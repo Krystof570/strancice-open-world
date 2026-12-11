@@ -1,0 +1,150 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)] [string] $EngineRoot,
+    [Parameter(Mandatory)] [string] $BlenderExe,
+    [string] $PythonExe = 'python.exe',
+    [string] $OutputDirectory,
+    [switch] $PrepareOnly,
+    [switch] $SkipWide,
+    [switch] $RunAutomation,
+    [switch] $Launch
+)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+function Require-File([string] $Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "Missing required file: $Path"
+    }
+}
+
+function Invoke-Checked([string] $Executable, [string[]] $ToolArguments) {
+    Write-Host "Running $(Split-Path -Leaf $Executable)"
+    & $Executable @ToolArguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "$Executable exited with code $LASTEXITCODE."
+    }
+}
+
+if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
+    throw 'Windows x64 with Unreal Engine 5.7 and the Visual Studio C++ toolchain is required.'
+}
+if (-not [Environment]::Is64BitOperatingSystem) {
+    throw 'Windows x64 is required.'
+}
+if ($PrepareOnly -and $Launch) {
+    throw '-Launch requires packaging. Remove -PrepareOnly to launch the built game.'
+}
+
+$repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+$project = Join-Path $repo 'Unreal/StranciceOpenWorld.uproject'
+$editor = Join-Path $EngineRoot 'Engine/Binaries/Win64/UnrealEditor.exe'
+$editorCmd = Join-Path $EngineRoot 'Engine/Binaries/Win64/UnrealEditor-Cmd.exe'
+$ubt = Join-Path $EngineRoot 'Engine/Build/BatchFiles/Build.bat'
+$uat = Join-Path $EngineRoot 'Engine/Build/BatchFiles/RunUAT.bat'
+$buildVersion = Join-Path $EngineRoot 'Engine/Build/Build.version'
+foreach ($file in @($project, $editor, $editorCmd, $ubt, $uat, $buildVersion, $BlenderExe)) {
+    Require-File $file
+}
+$version = Get-Content -LiteralPath $buildVersion -Raw | ConvertFrom-Json
+if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 7) {
+    throw "Expected UE 5.7, found $($version.MajorVersion).$($version.MinorVersion).$($version.PatchVersion)."
+}
+$python = (Get-Command $PythonExe -CommandType Application).Source
+Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] == (3,12) and struct.calcsize(''P'') == 8, ''Use Python 3.12 x64''')
+
+$saved = Join-Path $repo 'Unreal/Saved/Strancice'
+$geo = Join-Path $saved 'Geo'
+$venv = Join-Path $saved 'Python312'
+$venvPython = Join-Path $venv 'Scripts/python.exe'
+$marker = Join-Path $saved 'playable_import.ok'
+$geoRoot = Join-Path $repo 'Geo/Processed'
+$mapPackage = '/Game/Strancice/Maps/L_Strancice_GeoTest'
+$detailMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_GeoTest.umap'
+$wideMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_WideTest.umap'
+$buildId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
+$logDir = Join-Path $saved "Logs/$buildId"
+$common = @('-unattended', '-nop4', '-nosplash', '-NoSound')
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+
+if (-not (Test-Path -LiteralPath $venvPython -PathType Leaf)) {
+    Invoke-Checked $python @('-m', 'venv', $venv)
+}
+Invoke-Checked $venvPython @('-m', 'pip', 'install', '--disable-pip-version-check', '-r',
+    (Join-Path $PSScriptRoot 'requirements.txt'))
+Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'prepare_world.py'), '--output', $geo)
+
+$blenderOptions = @('-b', '--factory-startup', '--python-exit-code', '1')
+Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
+    (Join-Path $repo 'Tools/Blender/export_road_meshes.py'), '--', '--geo-dir', $geo))
+Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
+    (Join-Path $repo 'Tools/Blender/export_prototype_vehicle.py'), '--', '--output', $saved))
+
+Invoke-Checked $ubt @('StranciceOpenWorldEditor', 'Win64', 'Development', "-Project=$project", '-WaitMutex',
+    '-NoHotReloadFromIDE', "-Log=$(Join-Path $logDir 'UBT-Editor.log')")
+Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=detail', "-GeoRoot=$geoRoot", '-NullRHI',
+    "-abslog=$(Join-Path $logDir 'Landscape-Detail.log')") + $common)
+Require-File $detailMap
+if (-not $SkipWide) {
+    Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=wide', "-GeoRoot=$geoRoot", '-NullRHI',
+        "-abslog=$(Join-Path $logDir 'Landscape-Wide.log')") + $common)
+    Require-File $wideMap
+}
+
+if (Test-Path -LiteralPath $marker) {
+    Remove-Item -LiteralPath $marker
+}
+$importer = Join-Path $PSScriptRoot 'prepare_playable.py'
+Invoke-Checked $editorCmd (@($project, $mapPackage, "-ExecutePythonScript=$importer", '-NullRHI',
+    "-abslog=$(Join-Path $logDir 'Playable-Import.log')") + $common)
+Require-File $marker
+if ((Get-Content -LiteralPath $marker -Raw).Trim() -ne $mapPackage) {
+    throw "The import did not confirm $mapPackage. See $logDir."
+}
+
+if ($RunAutomation) {
+    $reports = Join-Path $logDir 'Automation'
+    Invoke-Checked $editorCmd (@($project, $mapPackage, '-NullRHI', '-ExecCmds=Automation RunTests Strancice',
+        '-TestExit=Automation Test Queue Empty', "-ReportExportPath=$reports",
+        "-abslog=$(Join-Path $logDir 'Automation.log')") + $common)
+    $index = Join-Path $reports 'index.json'
+    Require-File $index
+    $report = Get-Content -LiteralPath $index -Raw | ConvertFrom-Json
+    if ($report.failed -ne 0 -or $report.notRun -ne 0 -or ($report.succeeded + $report.succeededWithWarnings) -lt 1) {
+        throw "The Strancice automation tests did not pass. See $index."
+    }
+}
+
+Write-Host "Import logs: $logDir"
+if ($PrepareOnly) {
+    return
+}
+
+if (-not $OutputDirectory) {
+    $OutputDirectory = Join-Path (Split-Path -Parent $repo) 'StranciceBuild'
+}
+$OutputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
+$release = Join-Path $OutputDirectory $buildId
+$archive = Join-Path $release 'Distribution'
+New-Item -ItemType Directory -Path $archive | Out-Null
+Invoke-Checked $uat @('BuildCookRun', "-project=$project", '-noP4', '-unattended', '-platform=Win64',
+    '-clientconfig=Development', "-map=$mapPackage", '-build', '-cook', '-stage', '-pak', '-iostore', '-package',
+    '-archive', "-archivedirectory=$archive", "-abslog=$(Join-Path $logDir 'UAT-Win64.log')")
+$exe = Join-Path $archive 'Windows/StranciceOpenWorld.exe'
+Require-File $exe
+$paks = Join-Path $archive 'Windows/StranciceOpenWorld/Content/Paks'
+if (-not (Get-ChildItem -LiteralPath $paks -Filter '*.utoc' -File | Select-Object -First 1)) {
+    throw "No cooked IoStore package in $paks."
+}
+Copy-Item -LiteralPath (Join-Path $repo 'THIRD_PARTY_LICENSES.md') -Destination (Split-Path -Parent $exe)
+
+$zip = Join-Path $release 'StranciceOpenWorld-Windows-x64-Development.zip'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory(
+    (Split-Path -Parent $exe), $zip, [System.IO.Compression.CompressionLevel]::Optimal, $true)
+Write-Host "Win64 Development: $zip"
+Get-FileHash -LiteralPath $zip -Algorithm SHA256
+if ($Launch) {
+    Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe) -ArgumentList '-log'
+}
