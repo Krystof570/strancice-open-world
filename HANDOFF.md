@@ -1,5 +1,17 @@
 # Předání V0.3
 
+## V0.4 na integrační větvi
+
+Integrace používá dvě samostatné mapy centra se stejnou geografií. `L_Strancice_GeoTest` má původní pláště a prototyp. Výchozí `L_Strancice_VisualTest` používá exteriéry Worku se sedmi `anchor_ue_cm`, vykresluje 164 filtrovaných plášťů z odděleného exportu a ponechává kolize původních 19 skupin. Kolizní obálky Worku nejsou součástí herní fyziky. Při kontrole nalož stejnou trasu v obou mapách a srovnej místa, kde se viditelné průčelí, schod nebo přístřešek liší od kolizního povrchu.
+
+Přípravu spouští [Build-Windows.ps1](Tools/Unreal/Build-Windows.ps1). Výškový commandlet používá pro vizuální mapu `-Area=visual`, pro srovnávací `-Area=detail`. Předzpracování zapíše `Unreal/Saved/Strancice/Visual/visual_import.json` s kontrolami souřadnic a kopiemi WAV 16 bit. Skript připraví 16 FBX skupin vizuálního pozadí. Editorový import pod `/Game/Strancice/Visual` kontroluje meze FBX, UV, názvy materiálů, LOD stromů a dosedy kostí auta. Opakování přepisuje generované umístění podle štítku. Obě úrovně mají vlastní aktory.
+
+Použij `-RunAutomation` a přilož logy `Landscape-Visual.log`, `Visual-Import.log` a `Automation/index.json`. Při geometrické prohlídce se zaměř na jižní blok náměstí, sokolovnu a vstupy nádraží. Sleduj také strom u přístupu k nádraží, posed vozu po prvním fyzikálním kroku, animaci všech čtyř kol a okolí průjezdného okruhu. Vybavení s odhadnutými souřadnicemi má štítek `EstimatedFurniture`. Druhy stromů nejsou určeny.
+
+Přesné kroky pro spuštění jsou v [BUILD_WINDOWS.md](BUILD_WINDOWS.md), požadavky dalšího převzetí v [WORK_REQUESTS.md](WORK_REQUESTS.md) a původ vizuální dodávky ve [VISUAL_HANDOFF.md](VISUAL_HANDOFF.md).
+
+## Původní kontrakt geodat a kalibrační mapy
+
 Zdrojová větev `codex/first-playable` vychází z ověřeného geografického základu ve `work/geodata-foundation`, commit `b03b8f271b1ba3ee67cb1ef031171c27d9d127c3`. První kontrolní plocha pokrývá 500 × 500 m. Po vytvoření mapy pokračuj kontrolou prostorového zarovnání, pěšího průchodu a zkušební jízdy. Start a balení popisuje [sestavení Windows](BUILD_WINDOWS.md).
 
 ## Vstupy

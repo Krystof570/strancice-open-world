@@ -1,5 +1,11 @@
 # Změny
 
+## V0.4 · Zdrojová integrace
+
+- Převzata dodávka `8857fcd` na `codex/visual-integration`.
+- Nová vizuální mapa s filtračním pozadím, PBR, dvěma variantami stromů, referenčním mobiliářem, exteriérem Lípy 1.6 a devíti zvuky.
+- Srovnávací mapa a původní kolize zůstávají dostupné. Import a sestavení v UE čekají na kompatibilní prostředí.
+
 ## 2026-12-11 · Zdrojová iterace V0.3
 
 - Přidán C++ projekt pro Unreal Engine 5.7 a cíle hry a editoru.

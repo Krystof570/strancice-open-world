@@ -1,5 +1,50 @@
 # Zpráva o testování
 
+## V0.4 · Integrační větev
+
+Kontrola proběhla na Debianu 13 x86-64 s Blenderem 4.3.2, Pythonem 3.12.14 a 3.13.5, GDAL a PowerShellem 7.5.4. UE 5.7, Unreal Editor, UBT, UAT, MSVC, Windows SDK ani grafické zařízení `/dev/dri` v instanci nebyly dostupné.
+
+| Provedená kontrola | Výsledek |
+|---|---|
+| Původ zdrojů | `8857fcdde646d1e857df37bab84dd3d6cdd74ac2` obsahuje základ `9dbf688` z `codex/first-playable`. Zdrojové binární soubory dodávky byly načtené jako skutečná data. |
+| Souborové modely | Blender otevřel všech **37** ověřovaných FBX Worku včetně exteriérů, příloh, obou dvojic stromových LOD a Lípy 1.6. Sedm obvodů se vešlo do tolerance 2 mm vůči půdorysům datové dodávky. Ověřeno pojmenování pěti kostí, osy, dosedy a izolovaná rotace předního levého kola v Blenderu. |
+| Zachované pláště | Filtrace odstranila jen sedm RÚIAN ID. Blender znovu načetl 164 zbývajících plášťů v 16 FBX, GLB a zdrojové Blender scéně. Největší rozdíl obálky ve FBX byl 0,0168 cm. |
+| Souřadnice | Všech sedm kotev a osm poloh stromů prošlo přepočtem v toleranci 0,2 cm. Jeden strom je mapovaný bod kmene, sedm poloh vychází z korun. Přepočet ověřuje soubory a transformaci souřadnic. |
+| Mobiliář | Prošly čtyři polohy mimo půdorysy budov a jízdní povrch v plošné kontrole. Jeden bod lavičky pochází z OSM, tři referenční polohy a natočení jsou odhady. |
+| Zvuk a materiály | 11 PBR PNG kanálů, listový RGBA atlas a 9 WAV PCM24/48 kHz prošly kontrolou. Příprava dočasných PCM16 zachovala vzorkovací frekvenci, počty kanálů a délky. Stereo smyčka má 16 s a rozdíl krajních vzorků PCM16 je nejvýše dva kódy. |
+| Příprava a opakovatelnost | PowerShell a Python prošly syntaktickou kontrolou. Dvě čisté přípravy poskytly shodný soubor `visual_import.json`, filtrovaný seznam plášťů a všech devět WAV mezisouborů. Linuxová kontrola PowerShellu skončila očekávanou chybou požadovaného prostředí. |
+
+### Napojení staveb na terén
+
+Z hodnot `anchor_ue_cm` byl odečten bilineárně interpolovaný terén R16 přímo v XY pivotu. Rozdíl kladný směrem nahoru. Pomocný údaj minima srovnává dolní mez modelu s terénem v pivotu, takže neměří spáru po celé fasádě.
+
+| Budova | Pivot nad R16 v cm | Dolní mez modelu vůči R16 v pivotu v cm |
+|---|---:|---:|
+| Sokolovna | −85,9 | −277,9 |
+| ZŠ Emila Kolbena | +32,1 | −287,9 |
+| Obecní dům | +27,4 | −152,6 |
+| Náměstí, východní blok | +5,2 | −174,8 |
+| Náměstí, jižní blok | +95,9 | −84,1 |
+| Náměstí, severní blok | −35,9 | −215,9 |
+| Nádraží | +26,2 | −45,8 |
+
+Kontrola prahů, přístřešků, schodů, výškových skoků a částečně zahloubených stěn se provádí v UE z pohledu hráče. Ukotvení se automaticky neposouvá.
+
+### Kontroly V0.4 čekající na Unreal a Windows
+
+| Kontrola | Stav |
+|---|---|
+| C++ kompilace, dávkový import, opakovaný import bez duplicit a vizuální zarovnání budov a komunikací | Neprovedeno. Skript spouští kontrolu mapy a kontrolu assetů. |
+| Vizuální ověření Nanite, Lumen, VSM, denní expozice, PBR, střídání stromových LOD a větru | Neprovedeno. Vyzkoušet všechny čtyři profily ze stejné kamery. |
+| Průchod z náměstí k nádraží, přepínání kamer, kolize a soulad starých kolizí s novými fasádami | Neprovedeno. Ověřit zejména arkády, vstupy, sokolovnu a schodiště. |
+| Lípa 1.6, nastupování, zkušební jízda, brzdy, zatáčení, otáčení kol, odpružení a vystoupení | Neprovedeno. Kontrola kostí v Blenderu je uvedená výše. |
+| Poslech stereo smyčky, změna povrchu při chůzi a prostorové podání mono kroků | Neprovedeno. Při poslechu porovnat zpevněný povrch s terénem. Štěrkové kroky jsou dočasnou náhradou pro ostatní povrchy. |
+| FPS a frametime, skutečné herní screenshoty a hratelnost Windows EXE | Neprovedeno. Distribuční balík zatím nevznikl. |
+
+V běžící hře pro srovnání použij `stat fps` a `stat unit`, zaznamenej profil grafiky, rozlišení, CPU/GPU a stejný pohyb hráče od náměstí k nádraží. Pořiď herní snímky náměstí, sokolovny, přístupu k nádraží a auta ve třetí osobě. [Postup sestavení a spuštění](BUILD_WINDOWS.md)
+
+## Archiv výsledků V0.3 a podkladů Worku
+
 11. prosince 2026 · větev `codex/first-playable`. Testovací prostředí Debian 13 Linux x86_64, Python 3.13.5, GDAL 3.10.3, Blender 4.3.2, GNU g++ 14.2.0. Instance měla 7,5 GiB volného disku a 9,7 GiB RAM. K dispozici chyběly UE 5.7, UnrealEditor, UnrealEditor-Cmd, Unreal Build Tool, Automation Tool, Visual Studio, Windows SDK a grafické zařízení `/dev/dri`.
 
 ## Provedené kontroly dat

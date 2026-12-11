@@ -1,6 +1,6 @@
 # Stav projektu
 
-Aktualizace 11. prosince 2026 · větev `codex/first-playable` · cílový Unreal Engine 5.7.
+Aktualizace 11. prosince 2026 · větev `codex/visual-integration` · cílový Unreal Engine 5.7.
 
 | Etapa | Stav | Doklad |
 |---|---|---|
@@ -8,15 +8,16 @@ Aktualizace 11. prosince 2026 · větev `codex/first-playable` · cílový Unrea
 | V0.1 Geografická mapa | Datový základ znovu ověřený mimo UE. Ověření v UE čeká. | 2 016 × 2 016 m, RÚIAN + OSM ve dvou GPKG, exporty 16bit, ortofoto a 384 terénních profilů |
 | V0.2 Detailní zóna | Ověřené stavební pláště. Veřejné fasády čekají na reference. | 500 × 500 m, 171 exportovaných plášťů, 3 samostatně exportované veřejné stavby a 2 sady PBR textur |
 | V0.3 Hratelný průchod | Zdrojová implementace a příprava map v repozitáři. Hratelný milník čeká na ověření. | Projekt UE 5.7, pipeline pro import, prototyp základní hratelnosti a skript pro win64. Provedené a čekající kontroly v [testovací zprávě](TEST_REPORT.md). |
-| V0.4–V1.0 | Plánované | Podmínky v [roadmapě](ROADMAP.md) |
+| V0.4 Vizuální integrace | Automatizace a integrace ve zdrojích, kontrola v UE čeká | Sedm modelů, vegetace, mobiliář, Lípa 1.6, zvuk, srovnávací mapa a dávkové sestavení |
+| V0.5–V1.0 | Plánované | Podmínky v [roadmapě](ROADMAP.md) |
 
-První detailní čtverec pokrývá náměstí, nádraží, Sokolskou a centrální část Revoluční. Nádraží je referenční bod, kolejové osy a mapované plochy nástupišť. Další části Revoluční jsou v širším výřezu. Oficiální správní hranice je v RÚIAN vrstvě municipality. Herní čtverec je samostatný návrh.
+První detailní čtverec pokrývá náměstí, nádraží, Sokolskou a centrální část Revoluční. Nádraží má nově dodaný model budovy a dva přístřešky. Výšky nástupišť a lávky čekají na ověření. Další části Revoluční jsou v širším výřezu. Oficiální správní hranice je v RÚIAN vrstvě municipality. Herní čtverec je samostatný návrh.
 
 OSM, RÚIAN, DMR a ortofoto mají společné CRS. Podklady pokrývají reliéf, povrch a polohopis. Fasády, vstupy, přesná šířka běžných vozovek, výšky obrubníků, mostovky, železniční svršek a rozmístění mobiliáře potřebují referenční doplnění. Podmínky převzetí jsou v [zadání pro Work](WORK_REQUESTS.md).
 
 | Nástroj | Zjištěná dostupnost |
 |---|---|
-| Systém | Debian 13 Linux x86_64, 7,5 GiB volného disku a 9,7 GiB RAM. Grafické zařízení `/dev/dri` v instanci chybí. |
+| Systém | Debian 13 Linux x86_64, 6,9 GiB volného disku při kontrole V0.4 a 9,7 GiB RAM. Grafické zařízení `/dev/dri` v instanci chybí. |
 | Git, Git LFS | 2.56.1 a 3.6.1. Aktivní kapacita LFS vlastníka nebyla potvrzena. |
 | Python, GIS, Blender | Python 3.13.5 s osgeo pro GIS, GDAL 3.10.3, Blender 4.3.2 headless. Geografická a exportní kontrola proběhla. |
 | C++ | Dostupný GNU g++ 14.2.0. Clang a nástroje potřebné pro UE nebyly nalezeny. |
@@ -25,8 +26,10 @@ OSM, RÚIAN, DMR a ortofoto mají společné CRS. Podklady pokrývají reliéf, 
 
 První ověření ve vybaveném prostředí začíná vytvořením úrovně, porovnáním kontrolních bodů s podklady a reimportem budov. Herní test následuje po ověření kolizí a napojení silnic. Postup a kritéria pro převzetí balíku jsou v [sestavení Windows](BUILD_WINDOWS.md).
 
-## Vizuální větev work/visual-quality
+## Vizuální integrace
 
-Přírůstek obsahuje editovatelné exteriéry sedmi georeferencovaných staveb v 1:1, 8 architektonických modulů, 6 kusů mobiliáře, 2 varianty listnatých stromů s LOD a trsnatou trávu, 3 sady 2K PBR, exteriér automobilu Lípa 1.6 se skeletovým FBX a 9 zvukových souborů.
+Větev `codex/visual-integration` vychází přímo z dodávky Worku `8857fcdde646d1e857df37bab84dd3d6cdd74ac2`, jejímž předkem je `codex/first-playable` na `9dbf688`. V balíku je výchozí herní mapa `L_Strancice_VisualTest`. Původní `L_Strancice_GeoTest` je samostatná srovnávací mapa, široký výřez zůstává volitelný.
 
-Nádraží, sokolovna a obecní dům mají více fotografických pohledů. Převzaté jsou znaky veřejných fasád a střech, přičemž z fotografií odvozené výšky a rozměry otvorů jsou pracovní proporce. Škola a tři bloky náměstí vyžadují přesnější referenční převzetí některých průčelí. Automobil má hotový exteriér a čtyři rigidně vážená kola podle existující kostry. Geografická a výšková data i mechaniky jsou převzaty ze zdrojové větve. Import assetů do UE, kolize a vizuální kontrola z kamery spojité úrovně jsou další krok [předání](VISUAL_HANDOFF.md).
+Zdrojová příprava vizuální mapy pokrývá sedm exteriérů v souřadnicích RÚIAN, tři oddělené přílohy, 164 viditelných plášťů pozadí, osm stromů, čtyři umístění mobiliáře, skeletální exteriér Lípy 1.6 a devět zvuků. Fyziku budov poskytuje původní neviditelná kolizní vrstva. Vůz sdílí původní Physics Asset a konfiguraci Chaos Vehicles. Vizuální převzetí všech prvků čeká na běh UE 5.7.
+
+Převzaté modely a reference jsou v [předání Worku](VISUAL_HANDOFF.md). Změřené odchylky jsou v [testovací zprávě](TEST_REPORT.md) a postup vytvoření mapy a balíku je v [návodu pro Windows](BUILD_WINDOWS.md).

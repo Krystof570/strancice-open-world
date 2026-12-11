@@ -13,7 +13,8 @@ Ze stávajícího klonu spusť příkazy z kořene.
 
 ```powershell
 git lfs install
-git switch codex/first-playable
+git fetch origin
+git switch codex/visual-integration
 git lfs pull
 ```
 
@@ -26,15 +27,15 @@ git lfs pull
     -PrepareOnly
 ```
 
-Pokud `python.exe` v PATH ukazuje na jinou verzi, předej úplnou cestu k Pythonu 3.12 x64 přes `-PythonExe`. Skript sestaví cíl editoru a spustí dávkovou přípravu obsahu. Z dostupných souborů vznikne detailní mapa `/Game/Strancice/Maps/L_Strancice_GeoTest` a samostatná kontrolní mapa `/Game/Strancice/Maps/L_Strancice_WideTest`. Parametr `-SkipWide` u další iterace vynechá širokou mapu. Před grafickou kontrolou počkej na dokončení kompilace shaderů. Postup kontroly souřadnic je v [předání](HANDOFF.md).
+Pokud `python.exe` v PATH ukazuje na jinou verzi, předej úplnou cestu k Pythonu 3.12 x64 přes `-PythonExe`. Skript sestaví cíl editoru a spustí dávkovou přípravu obsahu. Vznikne výchozí herní mapa `/Game/Strancice/Maps/L_Strancice_VisualTest`, srovnávací `/Game/Strancice/Maps/L_Strancice_GeoTest` a samostatný široký výřez `/Game/Strancice/Maps/L_Strancice_WideTest`. Parametr `-SkipWide` vynechá široký výřez. `-PrepareOnly -BaselineOnly -SkipWide` připraví původní srovnávací mapu přímo ze stávajících podkladů. Před grafickou kontrolou počkej na dokončení kompilace shaderů. Postup kontroly souřadnic je v [předání](HANDOFF.md).
 
 ```powershell
 & 'C:\Program Files\Epic Games\UE_5.7\Engine\Binaries\Win64\UnrealEditor.exe' `
    (Resolve-Path .\Unreal\StranciceOpenWorld.uproject).Path `
-   /Game/Strancice/Maps/L_Strancice_GeoTest -log
+   /Game/Strancice/Maps/L_Strancice_VisualTest -log
 ```
 
-Pro záznam rozdílů spusť přípravu dvakrát a porovnej počty aktorů, data a výstup logu. Automatické ověření v Unreal spustí `-RunAutomation`. Po přípravě spusť v editoru Play In Editor a zaznamenej výsledky z [testovací matice](TEST_REPORT.md).
+Pro záznam rozdílů spusť přípravu dvakrát a porovnej počty aktorů, data a výstup logu. Automatické ověření v Unreal spustí `-RunAutomation`. V režimu `-BaselineOnly` se spustí pouze automatizovaná kontrola původní mapy. Plný průchod kontroluje i samostatnou vizuální mapu. Po přípravě spusť v editoru Play In Editor a zaznamenej výsledky z [testovací matice](TEST_REPORT.md).
 
 ## Balík Development
 
@@ -46,7 +47,7 @@ Pro záznam rozdílů spusť přípravu dvakrát a porovnej počty aktorů, data
     -RunAutomation -Launch
 ```
 
-Kompilaci, cook, staging a balíček Windows provádí Unreal Automation Tool. `-Launch` otevře výslednou hru mimo editor. ZIP `StranciceOpenWorld-Windows-x64-Development.zip` vznikne v podsložce s časovým razítkem pod `-OutputDirectory`. Výchozí `StranciceBuild` leží vedle klonu. Logy importu a automatizace jsou v `Unreal/Saved/Strancice/Logs/<čas>`. ZIP musí obsahovat celou distribuční složku včetně EXE a dat. Před převzetím ověř start z rozbalené kopie, hratelnou mapu, ovládání, jízdu, menu a log. Přilož protokol, revizi zdrojů a skutečnou verzi enginu. Distribuční archiv předej jako release artefakt nebo samostatný soubor mimo Git. [Packaging Unreal Projects](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.7)
+Kompilaci, cook, staging a balíček Windows provádí Unreal Automation Tool. `-Launch` otevře výslednou hru mimo editor. ZIP `StranciceOpenWorld-Windows-x64-Development.zip` vznikne v podsložce s časovým razítkem pod `-OutputDirectory`. Výchozí `StranciceBuild` leží vedle klonu. Logy importu a automatizace jsou v `Unreal/Saved/Strancice/Logs/<čas>`. ZIP obsahuje distribuční složku s EXE a daty obou detailních map. Po rozbalení otevři `Windows/StranciceOpenWorld.exe` a zvol **Hrát**. Pro srovnání spusť exe s argumentem `/Game/Strancice/Maps/L_Strancice_GeoTest`. Před převzetím ověř start z rozbalené kopie, hratelnou mapu, ovládání, jízdu, menu a log. Přilož protokol, revizi zdrojů a skutečnou verzi enginu. Distribuční archiv předej jako release artefakt nebo samostatný soubor mimo Git. [Packaging Unreal Projects](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.7)
 
 Aktivní tarif, volný prostor a měsíční přenos Git LFS vlastníka zatím nebyly potvrzeny. Při pozdějším verzování větších Unreal balíčků ověř dostupnou kapacitu ještě před nahráním. [Limity LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage) · [účtování](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)
 

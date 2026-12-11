@@ -16,3 +16,5 @@ Kontroly geodat a Blender modelů prošly. Editorový import, herní test a Wind
 Vybrané PBR textury [ambientCG](https://ambientcg.com/) · CC0 1.0
 
 Vizuální větev rozšiřuje centrum o detailnější exteriéry veřejných staveb, nádraží, vegetaci a vybavení ulic. [Předání vizuálních assetů](VISUAL_HANDOFF.md) · [Blender náhledy](Geo/References/VisualReview/) · [Inventář](ASSET_MANIFEST.md)
+
+Integrační větev `codex/visual-integration` připravuje samostatnou vizuální mapu V0.4 se zdrojovými podklady Worku. Postup přípravy a spuštění je v [BUILD_WINDOWS.md](BUILD_WINDOWS.md).

@@ -1,5 +1,16 @@
 # Zadání pro ChatGPT Work
 
+## Následující dodávka po integraci V0.4
+
+1. **Prahy a napojení základů.** Z veřejného prostoru zdokumentuj výšky prahů a spodní hrany fasád sokolovny, nádraží a jižního bloku náměstí. Ulož body v EPSG:25833 s výškou Bpv, datem, zdrojem a odhadem nejistoty. Ke každému bodu přidej fotografii či přípustný odkaz a odpovídající RÚIAN ID. Cílem je odlišit pracovní pivot od skutečné pochozí plochy.
+2. **Samostatné kolizní díly.** Po geometrické kontrole připrav pro ověřené schody, přístřešky, arkády a průchody jednotlivé zjednodušené meshe. Zachovej pivot příslušného exteriéru a přidej seznam průchodů, minimální světlou šířku, výšku stupňů a odpovídající referenci. Stávající hrubé obálky zůstávají kontrolní.
+3. **Přístup k nádraží a mobiliář.** Ověř v EPSG:25833 polohu paty stožáru v Sokolské, lavičky a květináče na náměstí a stromu u pěší trasy. U každé položky zaznamenej natočení, vztah k obrubě a nejmenší volnou šířku chodníku. Přidej současné veřejné snímky uliční i nástupištní strany.
+4. **Nasazení kvalitní postavy.** Dodej původní či redistribuovatelný humanoidní skeletální FBX v měřítku 1:1, PBR kanály a klipy pro klid, chůzi, běh, sprint, skok a nástup. Přilož rozměry kolizní kapsle, kontrakt názvů kostí a původ všech částí.
+5. **Vegetace a lokální zvuk.** Doplň ověřené body kmenů a druhy tam, kde to lze doložit. Připrav další úsporný LOD vzdálených korun a původní nebo výslovně licencovanou místní celodenní zvukovou smyčku. Pořiď samostatné mono kroky pro dlažbu a trávu, se seznamem kanálů, formátu a místa pořízení.
+6. **Fyzikální podklady Lípy.** Připrav jednoduché kolizní díly karoserie s popsanými rozměry a porovnáním vůči stávajícímu Physics Assetu. Dolož čtyři dosedy, volné podběhy při řízení a rozsah propružení. Kabina a kamera z interiéru mají vlastní podmínky převzetí.
+
+## Původní zadání a formáty předání
+
 Pořadí odpovídá přínosu pro detailní zónu 500 × 500 m. Používej stávající výškopis DMR, půdorysy RÚIAN, vrstvy OSM a ortofoto. Geografický a výškový kontrakt je v [předání](HANDOFF.md).
 
 Ke každému přírůstku přidej záznam s autorem, zdrojovou URL či identifikátorem, datem pořízení, verzí, licencí, požadovanou atribucí, změnami a jistotou jednotlivých prvků. Odděl ověřený rozměr, odvozenou hodnotu a pracovní odhad. U fotek uveď stanoviště na veřejně přístupném místě, přibližný směr a použitou metriku. Do repozitáře ukládej jen snímky s právem další distribuce. Veřejně dostupné snímky s jinými podmínkami eviduj odkazem a poznámkou o použití. Při pořízení vlastních snímků zachovej soukromí osob, registračních značek a interiérů.
