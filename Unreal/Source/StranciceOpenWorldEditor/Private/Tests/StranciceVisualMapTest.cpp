@@ -10,6 +10,8 @@
 #include "EngineUtils.h"
 #include "FileHelpers.h"
 #include "Misc/AutomationTest.h"
+#include "Misc/PackageName.h"
+#include "Misc/Paths.h"
 #include "StranciceVehiclePawn.h"
 #include "StranciceWorldAudio.h"
 
@@ -22,7 +24,9 @@ bool FStranciceVisualMapTest::RunTest(const FString& Parameters)
     UWorld* World = GEditor->GetEditorWorldContext().World();
     if (!World || World->GetOutermost()->GetName() != Map)
     {
-        World = UEditorLoadingAndSavingUtils::LoadMap(Map);
+        const FString Filename = FPaths::ConvertRelativePathToFull(
+            FPackageName::LongPackageNameToFilename(Map, FPackageName::GetMapPackageExtension()));
+        World = UEditorLoadingAndSavingUtils::LoadMap(Filename);
     }
     if (!TestNotNull(TEXT("Visual map was generated"), World))
     {
