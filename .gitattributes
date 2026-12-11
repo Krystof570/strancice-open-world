@@ -1,0 +1,15 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.ini text eol=lf
+*.tif binary
+*.gpkg binary
+*.png binary
+*.jpg binary
+*.r16 binary
+*.glb binary
+*.fbx binary
+*.blend binary
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap filter=lfs diff=lfs merge=lfs -text
+Assets/Source/** filter=lfs diff=lfs merge=lfs -text

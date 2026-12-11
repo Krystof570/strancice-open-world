@@ -1,0 +1,13 @@
+{
+  "horizontal_epsg": 25833,
+  "vertical_epsg": 8357,
+  "world_bounds_en_m": [475997, 5531917, 478013, 5533933],
+  "detail_bounds_en_m": [476650, 5532640, 477150, 5533140],
+  "world_samples": 1009,
+  "detail_samples": 505,
+  "landscape_z_reference_bpv_m": 425,
+  "landscape_z_scale": 25,
+  "osm_bbox_wgs84": [14.661, 49.937, 14.700, 49.963],
+  "ruian_snapshot": "20261130",
+  "municipality_code": "538809"
+}

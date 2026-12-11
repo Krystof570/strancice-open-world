@@ -1,0 +1,9 @@
+# Licence
+
+- **DMR 5G, DMP 1G a Ortofoto ČR** © Zeměměřický úřad / ČÚZK, CC BY 4.0. Úpravy jsou výřez, reprojekce a převzorkování v rovině, odvození a enkódování výšek, modelování plášťů a kontrolní vizualizace. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [zásady služeb](https://geoportal.cuzk.gov.cz/Dokumenty/Podminky.pdf).
+- **RÚIAN VFR** © Český úřad zeměměřický a katastrální, CC BY 4.0. Úpravy zahrnují výběr vrstev, ořez, transformaci a odvozenou geometrii plášťů. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ČÚZK VFR](https://cuzk.gov.cz/vfr).
+- **OpenStreetMap** © OpenStreetMap contributors, ODbL 1.0. Geodatabáze strancice_osm.gpkg a upravené prostorové linie surface_alignment_ue_cm.json zachovávají ODbL pro část odvozenou z OSM. Výškové hodnoty z ČÚZK mají současně CC BY 4.0. Při veřejném vydání uveď zdroje viditelně a podle použité kombinace a typu výstupu zkontroluj dostupnost podkladové OSM odvozené databáze. [ODbL 1.0](https://www.openstreetmap.org/copyright) · [atribuční zásady OSMF](https://osmfoundation.org/wiki/Attribution_Guidelines) · [produced work](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline).
+- **ambientCG** Asphalt012 a Plaster001 pod CC0 1.0. Převzaté jsou tři neupravené JPG kanály z každé původní 1K sady. [Asphalt012](https://ambientcg.com/view?id=Asphalt012) · [Plaster001](https://ambientcg.com/view?id=Plaster001) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Vývojové nástroje** GDAL/OGR, NumPy, SciPy, Pillow, Matplotlib, Blender a případně QGIS jsou samostatně instalované závislosti. Unreal Editor a Epic obsah se získávají podle licenčních podmínek Epic Games. [Podmínky Epic Games](https://www.unrealengine.com/eula/unreal).
+
+Atribuci zachovej v ukázkách, popisu geodat a herních poděkováních. Před veřejným vydáním hotové mapy zkontroluj konkrétní kombinaci databází a herních assetů.

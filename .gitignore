@@ -1,0 +1,33 @@
+# Unreal work products and user-local configuration
+[Bb]inaries/
+[Dd]erivedDataCache/
+[Ii]ntermediate/
+[Ss]aved/
+.vs/
+.idea/
+.vscode/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+*.xcodeproj/
+*.xcworkspace/
+*.DotSettings.user
+*.pdb
+*.dmp
+*.log
+
+# Re-download separately. Processed map deliverables are versioned.
+Geo/Raw/
+*.gpkg-wal
+*.gpkg-shm
+*.tif.aux.xml
+*.blend[0-9]
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example

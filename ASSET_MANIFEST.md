@@ -1,0 +1,17 @@
+# Inventář podkladů
+
+| Výstup | Umístění | Původ a stav |
+|---|---|---|
+| Terén širokého výřezu + centra | Geo/Processed/*_Bpv.tif, *_UE16.png, *_UE16.r16 | DMR 5G, CC BY 4.0. Dva samostatné velikostní výřezy ze stejného zdroje |
+| Geometrie a reference | Geo/Processed/*.gpkg, aoi_*.geojson, Centrum_ortofoto_CUZK.tif | RÚIAN ČÚZK, OSM a Ortofoto ČR. Licence v [přehledu](THIRD_PARTY_LICENSES.md) |
+| Křivky pro silnice, cesty a koleje | Geo/Processed/surface_alignment_ue_cm.json | 384 profilů v UE centimetrech. Výška je DMR 5G pod osou. Atributy vrstvy, mostu a tunelu zachovány, vlastní vzdušné i podzemní nivelety potřebují doplnit. |
+| Inventář plášťů | Geo/Processed/building_shells.json | 171 samostatných objektů, jejich půdorysy, odhady a metody. RÚIAN a DMR/DMP, CC BY 4.0. Přehled případů bez potvrzené výšky je přímo ve strojových datech. |
+| Sokolovna | Assets/Generated/Sokolovna.fbx | A, individuální půdorys RÚIAN, ověření proti OSM a ortofotu. DMP–DMR odhad 8,282 m a odhad povrchu střechy. Barva a fasádní detaily jsou pracovní. |
+| Obecní úřad, pošta a knihovna | Assets/Generated/Obecni_Urad.fbx | A, společný skutečný půdorys. DMP–DMR odhad 8,361 m a odhad povrchu střechy. Fasáda čeká na podklady z ulice. |
+| ZŠ Emila Kolbena | Assets/Generated/ZS_Emila_Kolbena.fbx | A, potvrzený půdorys. Výška 12,55 m je odvozena podlažním odhadem. DMP nestačil spolehlivě pokrýt současný objekt. |
+| Ostatní budovy centra | Assets/Generated/Centrum_*.fbx | B, 16 prostorových FBX skupin a individuální pláště, kódy podlaží, materiálová ID, UV. Barvy v exportu jsou pracovní odstíny. |
+| Editovatelná scéna a otevřený formát | Assets/Generated/Strancice_Centrum.blend, Strancice_Centrum.glb | 171 plášťů o metrické velikosti, individuálně editovatelných v Blenderu |
+| Asfalt 012 a Omítka 001 | Assets/Materials/*/*_1K-JPG_*.jpg | ambientCG, CC0. Originální Color, NormalDX a Roughness v 1 024². Připravené na zapojení v UE. Při zpracování plášťů byly použity oddělené pracovní PBR odstíny. |
+| Kontrolní mapa | Geo/References/Strancice_kontrola_mapy.png | DMR, RÚIAN, OSM a ortofoto s atribucí. Technické srovnání. |
+
+Kategorie C zůstává dostupná jako půdorysy v širší oblasti. Samostatné vzdálené budovy, funkční kolize a autentické české prvky ve výšce očí budou následovat podle roadmapy.
