@@ -1,0 +1,41 @@
+[
+  {
+    "id": "Bench_Station_OSM",
+    "model": "Bench_Courtyard",
+    "epsg25833": [476942.433, 5533100.289],
+    "yaw_ue": 178,
+    "position_evidence": "OSM bench node; orientation estimated",
+    "source": "https://www.openstreetmap.org/node/3792545637",
+    "license": "ODbL-1.0"
+  },
+  {
+    "id": "Bench_Square",
+    "model": "Bench_Courtyard",
+    "epsg25833": [476938.0, 5532965.0],
+    "yaw_ue": -72,
+    "position_evidence": "Estimated within the public square; bench type from street reference",
+    "source": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1m%C4%9Bst%C3%AD_Emila_Kolbena_%282%29.jpg",
+    "author": "Palickap",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "Planter_Square",
+    "model": "Square_ConcretePlanter",
+    "epsg25833": [476940.5, 5532964.6],
+    "yaw_ue": 22,
+    "position_evidence": "Estimated within the public square; planter type from street reference",
+    "source": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1m%C4%9Bst%C3%AD_Emila_Kolbena_%282%29.jpg",
+    "author": "Palickap",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "Lamp_Sokolska",
+    "model": "Sokolska_ConeLamp",
+    "epsg25833": [476854.0, 5533019.0],
+    "yaw_ue": 0,
+    "position_evidence": "Estimated near lamp in Sokolská street reference",
+    "source": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Sokolsk%C3%A1.jpg",
+    "author": "Palickap",
+    "license": "CC BY 4.0"
+  }
+]

@@ -224,6 +224,30 @@ float AStranciceVehiclePawn::GetSpeedKmh() const
 	return static_cast<float>(GetVelocity().Size2D() * 0.036);
 }
 
+bool AStranciceVehiclePawn::SetVisualBody(USkeletalMesh* VisualMesh, UPhysicsAsset* ExistingPhysicsAsset)
+{
+	if (!VisualMesh || !ExistingPhysicsAsset)
+	{
+		return false;
+	}
+	Modify();
+	USkeletalMeshComponent* Mesh = GetMesh();
+	Mesh->Modify();
+	USkeletalMesh* PreviousMesh = Mesh->GetSkeletalMeshAsset();
+	UPhysicsAsset* PreviousPhysics = Mesh->GetPhysicsAsset();
+	Mesh->SetSkeletalMeshAsset(VisualMesh);
+	Mesh->SetPhysicsAsset(ExistingPhysicsAsset, true);
+	if (!HasUsableVehicleSetup())
+	{
+		Mesh->SetSkeletalMeshAsset(PreviousMesh);
+		Mesh->SetPhysicsAsset(PreviousPhysics, true);
+		GetWheeledMovement()->RecreatePhysicsState();
+		return false;
+	}
+	GetWheeledMovement()->RecreatePhysicsState();
+	return true;
+}
+
 bool AStranciceVehiclePawn::HasUsableVehicleSetup() const
 {
 	const USkeletalMesh* SkeletalMesh = GetMesh()->GetSkeletalMeshAsset();

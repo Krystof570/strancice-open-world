@@ -4,10 +4,12 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "UObject/ConstructorHelpers.h"
+#include "StranciceWorldAudio.h"
 
 namespace
 {
@@ -90,11 +92,23 @@ AStranciceCharacter::AStranciceCharacter()
 	}
 }
 
+void AStranciceCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	PreviousFootLocation = GetActorLocation();
+	for (TActorIterator<AStranciceWorldAudio> It(GetWorld()); It; ++It)
+	{
+		WorldAudio = *It;
+		break;
+	}
+}
+
 void AStranciceCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	const float Speed = GetVelocity().Size2D();
 	const bool bOnGround = GetCharacterMovement()->IsMovingOnGround();
+	UpdateFootsteps(Speed, bOnGround);
 	const float Weight = FMath::Clamp(Speed / RunSpeed, 0.0f, 1.0f);
 	StepPhase = FMath::Fmod(StepPhase + DeltaSeconds * FMath::Lerp(6.0f, 13.0f, Weight), 2.0f * UE_PI);
 	const float Swing = bOnGround ? FMath::Sin(StepPhase) * 32.0f * Weight : 13.0f;
@@ -103,6 +117,29 @@ void AStranciceCharacter::Tick(float DeltaSeconds)
 		const float Sign = Side == 0 ? -1.0f : 1.0f;
 		Arms[Side]->SetRelativeRotation(FRotator(Swing * Sign * 0.7f, 0, Sign * 7.0f));
 		Legs[Side]->SetRelativeRotation(FRotator(-Swing * Sign, 0, 0));
+	}
+}
+
+void AStranciceCharacter::UpdateFootsteps(float Speed, bool bOnGround)
+{
+	const FVector Here = GetActorLocation();
+	const double Distance = FVector::Dist2D(Here, PreviousFootLocation);
+	PreviousFootLocation = Here;
+	AStranciceWorldAudio* Audio = WorldAudio.Get();
+	const FFindFloorResult& Floor = GetCharacterMovement()->CurrentFloor;
+	if (!Audio || !IsLocallyControlled() || !bOnGround || Speed < 55.0f || Distance > 130.0
+		|| !Floor.IsWalkableFloor())
+	{
+		FootDistanceCm = 0.0f;
+		return;
+	}
+
+	FootDistanceCm += static_cast<float>(Distance);
+	const float Stride = FMath::GetMappedRangeValueClamped(FVector2D(150, 620), FVector2D(65, 155), Speed);
+	if (FootDistanceCm >= Stride)
+	{
+		FootDistanceCm -= Stride;
+		Audio->PlayFootstep(Floor.HitResult, Speed);
 	}
 }
 

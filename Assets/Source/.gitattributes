@@ -1,4 +1,5 @@
 # Exact paths in the verified visual-1 snapshot. Parent LFS defaults apply to future assets.
+.gitattributes -filter diff -merge text eol=lf
 Architecture/Chimney_ClayFlue.fbx -filter -diff -merge -text
 Architecture/Czech_DoubleCasement.fbx -filter -diff -merge -text
 Architecture/Public_PanelDoor.fbx -filter -diff -merge -text

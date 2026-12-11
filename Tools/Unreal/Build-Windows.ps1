@@ -5,6 +5,7 @@ param(
     [string] $PythonExe = 'python.exe',
     [string] $OutputDirectory,
     [switch] $PrepareOnly,
+    [switch] $BaselineOnly,
     [switch] $SkipWide,
     [switch] $RunAutomation,
     [switch] $Launch
@@ -37,6 +38,10 @@ if ($PrepareOnly -and $Launch) {
     throw '-Launch requires packaging. Remove -PrepareOnly to launch the built game.'
 }
 
+if ($BaselineOnly -and -not $PrepareOnly) {
+    throw '-BaselineOnly creates the original comparison map. Use it with -PrepareOnly. The full build packages both detail maps.'
+}
+
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $project = Join-Path $repo 'Unreal/StranciceOpenWorld.uproject'
 $editor = Join-Path $EngineRoot 'Engine/Binaries/Win64/UnrealEditor.exe'
@@ -56,11 +61,15 @@ Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] =
 
 $saved = Join-Path $repo 'Unreal/Saved/Strancice'
 $geo = Join-Path $saved 'Geo'
+$visual = Join-Path $saved 'Visual'
 $venv = Join-Path $saved 'Python312'
 $venvPython = Join-Path $venv 'Scripts/python.exe'
 $marker = Join-Path $saved 'playable_import.ok'
 $geoRoot = Join-Path $repo 'Geo/Processed'
-$mapPackage = '/Game/Strancice/Maps/L_Strancice_GeoTest'
+$baselinePackage = '/Game/Strancice/Maps/L_Strancice_GeoTest'
+$visualPackage = '/Game/Strancice/Maps/L_Strancice_VisualTest'
+$visualMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_VisualTest.umap'
+$visualMarker = Join-Path $saved 'visual_import.ok'
 $detailMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_GeoTest.umap'
 $wideMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_WideTest.umap'
 $buildId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
@@ -81,6 +90,13 @@ Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
 Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
     (Join-Path $repo 'Tools/Blender/export_prototype_vehicle.py'), '--', '--output', $saved))
 
+if (-not $BaselineOnly) {
+    Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'prepare_visual.py'), '--output', $visual)
+    Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
+        (Join-Path $repo 'Tools/Blender/export_shells.py'), '--',
+        '--shells', (Join-Path $visual 'building_shells.json'), '--output', (Join-Path $visual 'Background')))
+}
+
 Invoke-Checked $ubt @('StranciceOpenWorldEditor', 'Win64', 'Development', "-Project=$project", '-WaitMutex',
     '-NoHotReloadFromIDE', "-Log=$(Join-Path $logDir 'UBT-Editor.log')")
 Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=detail', "-GeoRoot=$geoRoot", '-NullRHI',
@@ -96,16 +112,33 @@ if (Test-Path -LiteralPath $marker) {
     Remove-Item -LiteralPath $marker
 }
 $importer = Join-Path $PSScriptRoot 'prepare_playable.py'
-Invoke-Checked $editorCmd (@($project, $mapPackage, "-ExecutePythonScript=$importer", '-NullRHI',
+Invoke-Checked $editorCmd (@($project, $baselinePackage, "-ExecutePythonScript=$importer", '-NullRHI',
     "-abslog=$(Join-Path $logDir 'Playable-Import.log')") + $common)
 Require-File $marker
-if ((Get-Content -LiteralPath $marker -Raw).Trim() -ne $mapPackage) {
-    throw "The import did not confirm $mapPackage. See $logDir."
+if ((Get-Content -LiteralPath $marker -Raw).Trim() -ne $baselinePackage) {
+    throw "The import did not confirm $baselinePackage. See $logDir."
+}
+
+if (-not $BaselineOnly) {
+    Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=visual', "-GeoRoot=$geoRoot", '-NullRHI',
+        "-abslog=$(Join-Path $logDir 'Landscape-Visual.log')") + $common)
+    Require-File $visualMap
+    if (Test-Path -LiteralPath $visualMarker) {
+        Remove-Item -LiteralPath $visualMarker
+    }
+    Invoke-Checked $editorCmd (@($project, $visualPackage, "-ExecutePythonScript=$importer", '-StranciceVisual', '-NullRHI',
+        "-abslog=$(Join-Path $logDir 'Visual-Import.log')") + $common)
+    Require-File $visualMarker
+    if ((Get-Content -LiteralPath $visualMarker -Raw).Trim() -ne $visualPackage) {
+        throw "The import did not confirm $visualPackage. See $logDir."
+    }
 }
 
 if ($RunAutomation) {
     $reports = Join-Path $logDir 'Automation'
-    Invoke-Checked $editorCmd (@($project, $mapPackage, '-NullRHI', '-ExecCmds=Automation RunTests Strancice',
+    $testMap = if ($BaselineOnly) { $baselinePackage } else { $visualPackage }
+    $testFilter = if ($BaselineOnly) { 'Strancice.Editor.PlayableMap' } else { 'Strancice' }
+    Invoke-Checked $editorCmd (@($project, $testMap, '-NullRHI', "-ExecCmds=Automation RunTests $testFilter",
         '-TestExit=Automation Test Queue Empty', "-ReportExportPath=$reports",
         "-abslog=$(Join-Path $logDir 'Automation.log')") + $common)
     $index = Join-Path $reports 'index.json'
@@ -129,7 +162,7 @@ $release = Join-Path $OutputDirectory $buildId
 $archive = Join-Path $release 'Distribution'
 New-Item -ItemType Directory -Path $archive | Out-Null
 Invoke-Checked $uat @('BuildCookRun', "-project=$project", '-noP4', '-unattended', '-platform=Win64',
-    '-clientconfig=Development', "-map=$mapPackage", '-build', '-cook', '-stage', '-pak', '-iostore', '-package',
+    '-clientconfig=Development', "-map=$visualPackage+$baselinePackage", '-build', '-cook', '-stage', '-pak', '-iostore', '-package',
     '-archive', "-archivedirectory=$archive", "-abslog=$(Join-Path $logDir 'UAT-Win64.log')")
 $exe = Join-Path $archive 'Windows/StranciceOpenWorld.exe'
 Require-File $exe

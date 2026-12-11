@@ -198,17 +198,17 @@ def make_material(unreal, ortho_texture, detail_texture, normal_texture):
     return material
 
 
-def run(generated_geo_dir):
+def run(generated_geo_dir, *, map_name=MAP_NAME):
     import unreal
 
     editor = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
     world = editor.get_editor_world()
-    if world is None or world.get_name() != MAP_NAME:
-        raise RuntimeError(f"Open {MAP_NAME} before applying the detail ground material")
+    if world is None or world.get_name() != map_name:
+        raise RuntimeError(f"Open {map_name} before applying the detail ground material")
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
     landscapes = [actor for actor in actors if isinstance(actor, unreal.LandscapeProxy)]
     if len([actor for actor in landscapes if isinstance(actor, unreal.Landscape)]) != 1:
-        raise RuntimeError(f"Expected one loaded Landscape in {MAP_NAME}")
+        raise RuntimeError(f"Expected one loaded Landscape in {map_name}")
 
     directory = Path(generated_geo_dir).resolve()
     ortho = directory / "Ortho.png"
@@ -226,4 +226,4 @@ def run(generated_geo_dir):
     for landscape in landscapes:
         if landscape.get_editor_property("landscape_material") != material:
             landscape.set_editor_property("landscape_material", material)
-    unreal.log(f"Applied {MATERIAL_NAME} to {len(landscapes)} Landscape actor(s) in {MAP_NAME}")
+    unreal.log(f"Applied {MATERIAL_NAME} to {len(landscapes)} Landscape actor(s) in {map_name}")

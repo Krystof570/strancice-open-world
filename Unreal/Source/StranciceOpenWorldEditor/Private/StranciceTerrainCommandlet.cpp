@@ -7,6 +7,7 @@
 #include "Editor.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/ExponentialHeightFog.h"
+#include "Engine/PostProcessVolume.h"
 #include "Engine/SkyAtmosphere.h"
 #include "Engine/SkyLight.h"
 #include "Engine/World.h"
@@ -52,6 +53,9 @@ struct FTerrainRegion
 
 const FTerrainRegion Detail = {
     TEXT("L_Strancice_GeoTest"), TEXT("Centrum_500m_UE16.r16"), 505, 50000.0, FVector(65300, 79300, 0)
+};
+const FTerrainRegion Visual = {
+    TEXT("L_Strancice_VisualTest"), Detail.Filename, Detail.Samples, Detail.ExtentCm, Detail.NorthWestCm
 };
 const FTerrainRegion Wide = {
     TEXT("L_Strancice_WideTest"), TEXT("Strancice_2016m_UE16.r16"), 1009, 201600.0, FVector::ZeroVector
@@ -106,9 +110,10 @@ UMaterial* GetGroundMaterial()
     return Material;
 }
 
-bool AddDaylight(UWorld& World)
+bool AddDaylight(UWorld& World, bool bVisual)
 {
-    ADirectionalLight* Sun = World.SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-34, -42, 0));
+    const FRotator SunRotation = bVisual ? FRotator(-42, -58, 0) : FRotator(-34, -42, 0);
+    ADirectionalLight* Sun = World.SpawnActor<ADirectionalLight>(FVector::ZeroVector, SunRotation);
     ASkyAtmosphere* Atmosphere = World.SpawnActor<ASkyAtmosphere>();
     ASkyLight* Sky = World.SpawnActor<ASkyLight>();
     AExponentialHeightFog* Fog = World.SpawnActor<AExponentialHeightFog>();
@@ -120,7 +125,7 @@ bool AddDaylight(UWorld& World)
     Sun->SetActorLabel(TEXT("Strancice - slunce"));
     UDirectionalLightComponent* SunComponent = CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
     SunComponent->SetMobility(EComponentMobility::Movable);
-    SunComponent->SetIntensity(72000.0f);
+    SunComponent->SetIntensity(bVisual ? 62000.0f : 72000.0f);
     SunComponent->SetAtmosphereSunLight(true);
     Atmosphere->SetActorLabel(TEXT("Strancice - atmosfera"));
 
@@ -128,7 +133,30 @@ bool AddDaylight(UWorld& World)
     Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
     Sky->GetLightComponent()->SetRealTimeCaptureEnabled(true);
     Fog->SetActorLabel(TEXT("Strancice - opar"));
-    Fog->GetComponent()->SetFogDensity(0.004f);
+    Fog->GetComponent()->SetFogDensity(bVisual ? 0.003f : 0.004f);
+    if (bVisual)
+    {
+        APostProcessVolume* Post = World.SpawnActor<APostProcessVolume>();
+        if (!Post)
+        {
+            return false;
+        }
+        Post->SetActorLabel(TEXT("Strancice - denni expozice"));
+        Post->bUnbound = true;
+        FPostProcessSettings& Settings = Post->Settings;
+        Settings.bOverride_AutoExposureMethod = true;
+        Settings.AutoExposureMethod = AEM_Histogram;
+        Settings.bOverride_AutoExposureMinBrightness = true;
+        Settings.AutoExposureMinBrightness = 8.0f;
+        Settings.bOverride_AutoExposureMaxBrightness = true;
+        Settings.AutoExposureMaxBrightness = 14.0f;
+        Settings.bOverride_AutoExposureBias = true;
+        Settings.AutoExposureBias = -0.15f;
+        Settings.bOverride_BloomIntensity = true;
+        Settings.BloomIntensity = 0.22f;
+        Settings.bOverride_MotionBlurAmount = true;
+        Settings.MotionBlurAmount = 0.0f;
+    }
     return true;
 }
 
@@ -274,7 +302,7 @@ bool PrepareMap(const FTerrainRegion& Region, const FString& GeoRoot, bool bVeri
 
     ALandscape* Landscape = World->SpawnActor<ALandscape>(Region.NorthWestCm, FRotator::ZeroRotator);
     UMaterial* GroundMaterial = GetGroundMaterial();
-    if (!Landscape || !GroundMaterial || !AddDaylight(*World))
+    if (!Landscape || !GroundMaterial || !AddDaylight(*World, &Region == &Visual))
     {
         UE_LOG(LogStranciceTerrain, Error, TEXT("Could not create scene for %s"), *PackageName);
         return false;
@@ -323,16 +351,17 @@ int32 UStranciceTerrainCommandlet::Main(const FString& Params)
     FString Area = TEXT("all");
     FParse::Value(*Params, TEXT("Area="), Area);
     Area.ToLowerInline();
-    if (Area != TEXT("all") && Area != TEXT("detail") && Area != TEXT("wide"))
+    if (Area != TEXT("all") && Area != TEXT("detail") && Area != TEXT("wide") && Area != TEXT("visual"))
     {
-        UE_LOG(LogStranciceTerrain, Error, TEXT("-Area must be detail, wide, or all"));
+        UE_LOG(LogStranciceTerrain, Error, TEXT("-Area must be detail, wide, visual, or all"));
         return 2;
     }
 
     FString GeoRoot = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../Geo/Processed"));
     FParse::Value(*Params, TEXT("GeoRoot="), GeoRoot);
     const bool bVerifyOnly = FParse::Param(*Params, TEXT("VerifyOnly"));
-    const bool bDetailOk = Area == TEXT("wide") || PrepareMap(Detail, GeoRoot, bVerifyOnly);
-    const bool bWideOk = Area == TEXT("detail") || PrepareMap(Wide, GeoRoot, bVerifyOnly);
-    return bDetailOk && bWideOk ? 0 : 1;
+    const bool bDetailOk = (Area != TEXT("detail") && Area != TEXT("all")) || PrepareMap(Detail, GeoRoot, bVerifyOnly);
+    const bool bWideOk = (Area != TEXT("wide") && Area != TEXT("all")) || PrepareMap(Wide, GeoRoot, bVerifyOnly);
+    const bool bVisualOk = Area != TEXT("visual") || PrepareMap(Visual, GeoRoot, bVerifyOnly);
+    return bDetailOk && bWideOk && bVisualOk ? 0 : 1;
 }

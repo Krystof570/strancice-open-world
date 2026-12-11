@@ -1,6 +1,5 @@
 """Assemble the detailed playable map after the native Landscape pass."""
 
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,59 +12,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dress_terrain
 import import_prototype_vehicle
 import import_shells
+from editor_asset_import import fbx_options, import_asset
 from strancice_materials import load_asset, make_flat_material, make_surface_material, save_asset
 
 LEVEL = "/Game/Strancice/Maps/L_Strancice_GeoTest"
+VISUAL_LEVEL = "/Game/Strancice/Maps/L_Strancice_VisualTest"
 ROADS = "/Game/Strancice/Geo/Surfaces"
 MAPS = "/Game/Strancice/Geo/Map"
 TAG = "StranciceGeneratedPlayable"
-META = "StranciceSourceHash"
 COLORS = {
     "Setts": ((.23, .216, .193), .85), "Walk": ((.28, .263, .242), .87),
     "Curb": ((.31, .282, .248), .85), "Ballast": ((.12, .112, .104), .92),
     "Track": ((.145, .148, .155), .40), "Marking": ((.74, .73, .68), .70),
     "Barrier": ((.43, .23, .047), .85),
 }
-
-
-def import_asset(src, folder, name, kind, options=None):
-    digest = hashlib.sha256(src.read_bytes()).hexdigest()
-    asset = load_asset(folder, name, kind)
-    if asset is not None and unreal.EditorAssetLibrary.get_metadata_tag(asset, META) == digest:
-        return asset
-    task = unreal.AssetImportTask()
-    for prop, value in {
-        "filename": str(src), "destination_path": folder, "destination_name": name,
-        "automated": True, "replace_existing": asset is not None, "replace_existing_settings": True, "save": False,
-    }.items():
-        task.set_editor_property(prop, value)
-    if options:
-        task.set_editor_property("options", options)
-        task.set_editor_property("factory", unreal.FbxFactory())
-    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    exact_path = f"{folder}/{name}.{name}"
-    objects = [asset for asset in task.get_objects() if isinstance(asset, kind) and asset.get_path_name() == exact_path]
-    if len(objects) != 1:
-        raise RuntimeError(f"{exact_path} was not generated from {src}")
-    unreal.EditorAssetLibrary.set_metadata_tag(objects[0], META, digest)
-    return objects[0]
-
-
-def fbx_options():
-    options = unreal.FbxImportUI()
-    for key, value in {
-        "automated_import_should_detect_type": False, "mesh_type_to_import": unreal.FBXImportType.FBXIT_STATIC_MESH,
-        "import_mesh": True, "import_as_skeletal": False, "import_textures": False, "import_materials": False,
-    }.items():
-        options.set_editor_property(key, value)
-    data = options.get_editor_property("static_mesh_import_data")
-    for key, value in {
-        "combine_meshes": True, "auto_generate_collision": False, "convert_scene": True,
-        "convert_scene_unit": True, "force_front_x_axis": False, "transform_vertex_to_absolute": True,
-        "generate_lightmap_u_vs": False,
-    }.items():
-        data.set_editor_property(key, value)
-    return options
 
 
 def material_for(kind):
@@ -96,6 +56,7 @@ class GeneratedActors:
     def __init__(self):
         self.editor = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
         self.old = {}
+        self.current = {}
         for actor in self.editor.get_all_level_actors():
             if TAG in [str(tag) for tag in actor.get_editor_property("tags")]:
                 label = actor.get_actor_label()
@@ -120,6 +81,7 @@ class GeneratedActors:
         # Keep the prototype loaded in its entirety, and accessible on a headless rerun.
         if actor.get_editor_property("is_spatially_loaded"):
             actor.set_editor_property("is_spatially_loaded", False)
+        self.current[name] = actor
         return actor
 
     def remove_stale(self):
@@ -128,7 +90,7 @@ class GeneratedActors:
                 raise RuntimeError(f"Could not remove obsolete generated actor {actor.get_actor_label()}")
 
 
-def import_surfaces(geo, records, actors):
+def import_surfaces(geo, records, actors, paving_material=None):
     # Disable legacy/Interchange switching before creating FBX tasks.
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     unreal.SystemLibrary.execute_console_command(world, "Interchange.FeatureFlags.Import.FBX 0")
@@ -150,6 +112,9 @@ def import_surfaces(geo, records, actors):
         component = actor.static_mesh_component
         component.modify()
         component.set_static_mesh(mesh)
+        actor.set_editor_property("tags", [TAG, f"StranciceSurface.{record['kind']}"])
+        if paving_material and record["kind"] in {"Setts", "Walk"}:
+            component.set_material(0, paving_material)
         component.set_collision_profile_name("BlockAll" if record["collision"] else "NoCollision")
         component.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS if record["collision"]
                                         else unreal.CollisionEnabled.NO_COLLISION)
@@ -170,42 +135,50 @@ def spawn_points(records, actors):
                 actor.set_editor_property(name, value)
 
 
-def run(geo):
+def run(geo, visual=None):
+    if visual:
+        import import_visual
+    map_package = VISUAL_LEVEL if visual else LEVEL
     manifest = json.loads((geo / "world_import.json").read_text(encoding="utf-8"))
     level = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-    if not level.load_level(LEVEL):
-        raise RuntimeError(f"Generate {LEVEL} with the terrain commandlet first")
+    if not level.load_level(map_package):
+        raise RuntimeError(f"Generate {map_package} with the terrain commandlet first")
     actors = GeneratedActors()
-    dress_terrain.run(geo)
-    import_shells.run(save_level=False)
-    import_prototype_vehicle.import_vehicle(geo.parent)
+    dress_terrain.run(geo, map_name=map_package.rsplit("/", 1)[-1])
+    import_shells.run(save_level=False, level=map_package, visible=not visual)
+    prototype, _ = import_prototype_vehicle.import_vehicle(geo.parent)
     minimap = import_asset(geo / "T_StranciceMinimap.png", MAPS, "T_StranciceMinimap", unreal.Texture2D)
     save_asset(minimap)
-    import_surfaces(geo, manifest["meshes"], actors)
+    assets = import_visual.VisualAssets(visual) if visual else None
+    import_surfaces(geo, manifest["meshes"], actors, assets.material("StreetPaving") if assets else None)
     for record in manifest["splines"]:
         points = record["points_cm"]
         actor = actors.upsert("Spline_" + record["key"].replace(":", "_"), unreal.StranciceRoadSpline, points[0])
         actor.configure([unreal.Vector(*point) for point in points], record["key"], record["name"], record["kind"],
                         record["oneway"], record["width_cm"], *record["connections"])
     spawn_points(manifest["placements"], actors)
+    if assets:
+        assets.place(actors, prototype)
     actors.remove_stale()
     # World Partition external actor packages can be dirty independently of the level.
     if not level.save_current_level():
-        raise RuntimeError(f"Failed to save {LEVEL}")
+        raise RuntimeError(f"Failed to save {map_package}")
     if not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("Failed to save generated content or external actor packages")
-    unreal.log(f"Strancice: assembled {LEVEL} with {len(manifest['meshes'])} surfaces and "
+    unreal.log(f"Strancice: assembled {map_package} with {len(manifest['meshes'])} surfaces and "
                f"{len(manifest['splines'])} splines")
 
 
 def main():
     saved = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir())) / "Strancice"
     geo = Path(os.environ.get("STRANCICE_GEO_OUTPUT", str(saved / "Geo")))
-    marker = saved / "playable_import.ok"
+    command_line = unreal.SystemLibrary.get_command_line().lower()
+    visual = saved / "Visual" if "-strancicevisual" in command_line.split() else None
+    marker = saved / ("visual_import.ok" if visual else "playable_import.ok")
     marker.unlink(missing_ok=True)
     try:
-        run(geo)
-        marker.write_text(LEVEL + "\n", encoding="utf-8")
+        run(geo, visual)
+        marker.write_text((VISUAL_LEVEL if visual else LEVEL) + "\n", encoding="utf-8")
     except Exception:
         unreal.log_error(traceback.format_exc())
         raise

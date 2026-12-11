@@ -6,6 +6,8 @@
 
 class UAudioComponent;
 class UCameraComponent;
+class UPhysicsAsset;
+class USkeletalMesh;
 class USpringArmComponent;
 class UChaosWheeledVehicleMovementComponent;
 
@@ -28,6 +30,9 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Strancice|Vehicle")
 	bool HasUsableVehicleSetup() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Strancice|Vehicle")
+	bool SetVisualBody(USkeletalMesh* VisualMesh, UPhysicsAsset* ExistingPhysicsAsset);
 
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;

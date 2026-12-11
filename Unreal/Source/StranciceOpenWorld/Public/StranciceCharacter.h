@@ -4,6 +4,7 @@
 #include "GameFramework/Character.h"
 #include "StranciceCharacter.generated.h"
 
+class AStranciceWorldAudio;
 class UCameraComponent;
 class USpringArmComponent;
 class UStaticMeshComponent;
@@ -22,6 +23,9 @@ public:
 	void ToggleWalk();
 	void ToggleView();
 	void SetSeated(bool bSeated);
+
+protected:
+	virtual void BeginPlay() override;
 
 private:
 	UPROPERTY(VisibleAnywhere)
@@ -42,11 +46,16 @@ private:
 	UPROPERTY()
 	TArray<TObjectPtr<USceneComponent>> Legs;
 
+	TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
+	FVector PreviousFootLocation = FVector::ZeroVector;
+	float FootDistanceCm = 0.0f;
+
 	float StepPhase = 0.0f;
 	bool bWalking = false;
 	bool bSprinting = false;
 	bool bFirstPerson = false;
 
 	void UpdateDesiredSpeed();
+	void UpdateFootsteps(float Speed, bool bOnGround);
 	void SetFirstPerson(bool bEnabled);
 };
