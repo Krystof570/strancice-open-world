@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.7",
+  "Category": "Games",
+  "Description": "Strančice Open World",
+  "Modules": [
+    { "Name": "StranciceOpenWorld", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "StranciceOpenWorldEditor", "Type": "Editor", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "ChaosVehiclesPlugin", "Enabled": true },
+    { "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "PCG", "Enabled": true }
+  ]
+}

@@ -1,0 +1,55 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "WheeledVehiclePawn.h"
+#include "StranciceVehiclePawn.generated.h"
+
+class UAudioComponent;
+class UCameraComponent;
+class USpringArmComponent;
+class UChaosWheeledVehicleMovementComponent;
+
+UCLASS()
+class STRANCICEOPENWORLD_API AStranciceVehiclePawn : public AWheeledVehiclePawn
+{
+	GENERATED_BODY()
+
+public:
+	explicit AStranciceVehiclePawn(const FObjectInitializer& ObjectInitializer);
+
+	void Drive(float Throttle, float Steering, bool bHandbrake);
+	void ClearDriveInput();
+	void ToggleView();
+	void ResetToParkedPose();
+	bool FindSafeExit(float CapsuleRadius, float CapsuleHalfHeight, FVector& OutCapsuleLocation) const;
+
+	UFUNCTION(BlueprintPure, Category = "Strancice|Vehicle")
+	float GetSpeedKmh() const;
+
+	UFUNCTION(BlueprintPure, Category = "Strancice|Vehicle")
+	bool HasUsableVehicleSetup() const;
+
+protected:
+	virtual void OnConstruction(const FTransform& Transform) override;
+	virtual void BeginPlay() override;
+	virtual void PossessedBy(AController* NewController) override;
+	virtual void UnPossessed() override;
+	virtual void Tick(float DeltaSeconds) override;
+
+private:
+	void ApplyPrototypeAssets();
+	UChaosWheeledVehicleMovementComponent* GetWheeledMovement() const;
+
+	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
+	TObjectPtr<USpringArmComponent> CameraBoom;
+
+	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
+	TObjectPtr<UCameraComponent> DrivingCamera;
+
+	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
+	TObjectPtr<UAudioComponent> EngineAudio;
+
+	TOptional<FTransform> InitialParkedPose;
+	float PedalInput = 0.0f;
+	bool bFarChaseView = false;
+};

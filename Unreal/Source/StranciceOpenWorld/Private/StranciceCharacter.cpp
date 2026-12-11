@@ -1,0 +1,172 @@
+#include "StranciceCharacter.h"
+
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/Controller.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "UObject/ConstructorHelpers.h"
+
+namespace
+{
+constexpr float WalkSpeed = 195.0f;
+constexpr float RunSpeed = 420.0f;
+constexpr float SprintSpeed = 620.0f;
+}
+
+AStranciceCharacter::AStranciceCharacter()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	GetCapsuleComponent()->InitCapsuleSize(34.0f, 89.0f);
+	bUseControllerRotationYaw = false;
+
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	Movement->bOrientRotationToMovement = true;
+	Movement->RotationRate = FRotator(0.0f, 500.0f, 0.0f);
+	Movement->MaxAcceleration = 1850.0f;
+	Movement->GroundFriction = 7.0f;
+	Movement->BrakingDecelerationWalking = 1500.0f;
+	Movement->JumpZVelocity = 410.0f;
+	Movement->AirControl = 0.26f;
+	Movement->MaxStepHeight = 42.0f;
+	Movement->SetWalkableFloorAngle(46.0f);
+	UpdateDesiredSpeed();
+
+	CameraArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("ThirdPersonArm"));
+	CameraArm->SetupAttachment(GetRootComponent());
+	CameraArm->SetRelativeLocation(FVector(0, 0, 42));
+	CameraArm->SocketOffset = FVector(0, 34, 20);
+	CameraArm->TargetArmLength = 335.0f;
+	CameraArm->ProbeSize = 14.0f;
+	CameraArm->ProbeChannel = ECC_Camera;
+	CameraArm->bDoCollisionTest = true;
+	CameraArm->bUsePawnControlRotation = true;
+
+	ThirdPersonCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("ThirdPersonCamera"));
+	ThirdPersonCamera->SetupAttachment(CameraArm, USpringArmComponent::SocketName);
+	ThirdPersonCamera->bAutoActivate = true;
+
+	FirstPersonCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
+	FirstPersonCamera->SetupAttachment(GetRootComponent());
+	FirstPersonCamera->SetRelativeLocation(FVector(0, 0, 65));
+	FirstPersonCamera->bUsePawnControlRotation = true;
+	FirstPersonCamera->bAutoActivate = false;
+
+	// Articulated fallback for a checkout that has no licensed character mesh yet.
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cylinder(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+	const auto AddPart = [this](const FName Name, UStaticMesh* Mesh, USceneComponent* Parent,
+		const FVector& Location, const FVector& Scale)
+	{
+		UStaticMeshComponent* Part = CreateDefaultSubobject<UStaticMeshComponent>(Name);
+		Part->SetupAttachment(Parent);
+		Part->SetRelativeLocation(Location);
+		Part->SetRelativeScale3D(Scale);
+		Part->SetStaticMesh(Mesh);
+		Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		VisibleParts.Add(Part);
+	};
+	AddPart(TEXT("Torso"), Sphere.Object, GetRootComponent(), FVector(0, 0, 33), FVector(0.26, 0.44, 0.57));
+	AddPart(TEXT("Head"), Sphere.Object, GetRootComponent(), FVector(0, 0, 67), FVector(0.21, 0.21, 0.24));
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		const float Sign = Side == 0 ? -1.0f : 1.0f;
+		USceneComponent* Arm = CreateDefaultSubobject<USceneComponent>(Side == 0 ? TEXT("LeftShoulder") : TEXT("RightShoulder"));
+		Arm->SetupAttachment(GetRootComponent());
+		Arm->SetRelativeLocation(FVector(0, Sign * 25, 45));
+		Arms.Add(Arm);
+		AddPart(Side == 0 ? TEXT("LeftArm") : TEXT("RightArm"), Cylinder.Object, Arm,
+			FVector(0, 0, -26), FVector(0.12, 0.13, 0.56));
+		USceneComponent* Leg = CreateDefaultSubobject<USceneComponent>(Side == 0 ? TEXT("LeftHip") : TEXT("RightHip"));
+		Leg->SetupAttachment(GetRootComponent());
+		Leg->SetRelativeLocation(FVector(0, Sign * 11, 6));
+		Legs.Add(Leg);
+		AddPart(Side == 0 ? TEXT("LeftLeg") : TEXT("RightLeg"), Cylinder.Object, Leg,
+			FVector(0, 0, -44), FVector(0.17, 0.15, 0.87));
+		AddPart(Side == 0 ? TEXT("LeftFoot") : TEXT("RightFoot"), Sphere.Object, Leg,
+			FVector(7, 0, -87), FVector(0.27, 0.16, 0.12));
+	}
+}
+
+void AStranciceCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	const float Speed = GetVelocity().Size2D();
+	const bool bOnGround = GetCharacterMovement()->IsMovingOnGround();
+	const float Weight = FMath::Clamp(Speed / RunSpeed, 0.0f, 1.0f);
+	StepPhase = FMath::Fmod(StepPhase + DeltaSeconds * FMath::Lerp(6.0f, 13.0f, Weight), 2.0f * UE_PI);
+	const float Swing = bOnGround ? FMath::Sin(StepPhase) * 32.0f * Weight : 13.0f;
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		const float Sign = Side == 0 ? -1.0f : 1.0f;
+		Arms[Side]->SetRelativeRotation(FRotator(Swing * Sign * 0.7f, 0, Sign * 7.0f));
+		Legs[Side]->SetRelativeRotation(FRotator(-Swing * Sign, 0, 0));
+	}
+}
+
+void AStranciceCharacter::Move(const FVector2D& Direction)
+{
+	if (!Controller)
+	{
+		return;
+	}
+	const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
+	const FRotationMatrix Axes(Yaw);
+	AddMovementInput(Axes.GetUnitAxis(EAxis::X), Direction.Y);
+	AddMovementInput(Axes.GetUnitAxis(EAxis::Y), Direction.X);
+}
+
+void AStranciceCharacter::SetSprinting(bool bInSprinting)
+{
+	bSprinting = bInSprinting;
+	UpdateDesiredSpeed();
+}
+
+void AStranciceCharacter::ToggleWalk()
+{
+	bWalking = !bWalking;
+	UpdateDesiredSpeed();
+}
+
+void AStranciceCharacter::UpdateDesiredSpeed()
+{
+	GetCharacterMovement()->MaxWalkSpeed = bSprinting ? SprintSpeed : (bWalking ? WalkSpeed : RunSpeed);
+}
+
+void AStranciceCharacter::ToggleView()
+{
+	SetFirstPerson(!bFirstPerson);
+}
+
+void AStranciceCharacter::SetFirstPerson(bool bEnabled)
+{
+	bFirstPerson = bEnabled;
+	FirstPersonCamera->SetActive(bEnabled);
+	ThirdPersonCamera->SetActive(!bEnabled);
+	bUseControllerRotationYaw = bEnabled;
+	GetCharacterMovement()->bOrientRotationToMovement = !bEnabled;
+	for (UStaticMeshComponent* Part : VisibleParts)
+	{
+		Part->SetVisibility(!bEnabled);
+	}
+}
+
+void AStranciceCharacter::SetSeated(bool bSeated)
+{
+	SetActorHiddenInGame(bSeated);
+	SetActorEnableCollision(!bSeated);
+	SetActorTickEnabled(!bSeated);
+	if (bSeated)
+	{
+		StopJumping();
+		SetSprinting(false);
+		GetCharacterMovement()->StopMovementImmediately();
+		GetCharacterMovement()->DisableMovement();
+	}
+	else
+	{
+		GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+	}
+}
