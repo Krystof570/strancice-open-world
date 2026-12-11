@@ -1,0 +1,360 @@
+#include "StranciceMenu.h"
+
+#include "Fonts/SlateFontInfo.h"
+#include "Input/Events.h"
+#include "Styling/CoreStyle.h"
+#include "StranciceGameUserSettings.h"
+#include "StrancicePlayerController.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SSlider.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
+
+#define LOCTEXT_NAMESPACE "StranciceMenu"
+
+namespace
+{
+const FLinearColor MenuInk(0.90f, 0.94f, 0.96f);
+const FLinearColor MenuMuted(0.57f, 0.66f, 0.70f);
+const FLinearColor MenuAccent(0.20f, 0.70f, 0.57f);
+const FLinearColor MenuPanel(0.017f, 0.033f, 0.041f, 0.97f);
+
+TSharedRef<STextBlock> MenuText(const FText& Text, int32 Size, FLinearColor Color, bool bBold = false)
+{
+	return SNew(STextBlock)
+		.Text(Text)
+		.Font(FCoreStyle::GetDefaultFontStyle(bBold ? TEXT("Bold") : TEXT("Regular"), Size))
+		.ColorAndOpacity(Color);
+}
+
+TSharedRef<SWidget> MenuButton(const FText& Text, FOnClicked OnClicked, bool bPrimary = false)
+{
+	return SNew(SButton)
+		.ContentPadding(FMargin(15, 9))
+		.ButtonColorAndOpacity(bPrimary ? MenuAccent : FLinearColor::White)
+		.OnClicked(OnClicked)
+		[MenuText(Text, 14, bPrimary ? MenuPanel : MenuInk, bPrimary)];
+}
+}
+
+void SStranciceMenu::Construct(const FArguments& InArgs)
+{
+	Controller = InArgs._Controller;
+}
+
+void SStranciceMenu::Show(EStranciceScreen InScreen)
+{
+	PendingBinding = NAME_None;
+	BindingNotice = FText::GetEmpty();
+	const bool bSettings = InScreen == EStranciceScreen::Settings;
+	const TSharedRef<SWidget> Panel = bSettings ? MakeSettingsPanel() : MakeMainPanel(InScreen == EStranciceScreen::Pause);
+	ChildSlot
+	[
+		SNew(SOverlay)
+		+ SOverlay::Slot()
+		[
+			SNew(SBorder)
+			.BorderImage(FCoreStyle::Get().GetBrush(TEXT("WhiteBrush")))
+			.BorderBackgroundColor(FLinearColor(0.007f, 0.017f, 0.025f, 0.48f))
+		]
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Center)
+		.VAlign(VAlign_Center)
+		.Padding(22)
+		[
+			SNew(SBox)
+			.WidthOverride(bSettings ? 560.0f : 400.0f)
+			[
+				SNew(SBorder)
+				.BorderImage(FCoreStyle::Get().GetBrush(TEXT("WhiteBrush")))
+				.BorderBackgroundColor(MenuPanel)
+				.Padding(26)
+				[Panel]
+			]
+		]
+	];
+}
+
+TSharedRef<SWidget> SStranciceMenu::MakeMainPanel(bool bPaused)
+{
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 19)
+		[
+			MenuText(bPaused ? LOCTEXT("Paused", "Pauza") : LOCTEXT("Title", "Strančice Open World"),
+				29, MenuInk, true)
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
+		[
+			MenuButton(bPaused ? LOCTEXT("Resume", "Pokračovat") : LOCTEXT("Play", "Hrát"),
+				FOnClicked::CreateLambda([Owner = Controller]()
+				{
+					if (AStrancicePlayerController* Player = Owner.Get())
+					{
+						Player->ResumeGame();
+					}
+					return FReply::Handled();
+				}), true)
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
+		[
+			MenuButton(LOCTEXT("Settings", "Nastavení"), FOnClicked::CreateLambda([Owner = Controller]()
+			{
+				if (AStrancicePlayerController* Player = Owner.Get())
+				{
+					Player->OpenSettings();
+				}
+				return FReply::Handled();
+			}))
+		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			MenuButton(LOCTEXT("Exit", "Ukončit hru"), FOnClicked::CreateLambda([Owner = Controller]()
+			{
+				if (AStrancicePlayerController* Player = Owner.Get())
+				{
+					Player->ExitGame();
+				}
+				return FReply::Handled();
+			}))
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 17, 0, 0)
+		[
+			MenuText(LOCTEXT("Attribution", "© OpenStreetMap contributors · ČÚZK\nopenstreetmap.org/copyright"),
+				10, MenuMuted)
+		];
+}
+
+TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
+{
+	TSharedRef<SHorizontalBox> Presets = SNew(SHorizontalBox);
+	const FText PresetNames[] = {
+		LOCTEXT("Low", "Low"), LOCTEXT("Medium", "Medium"),
+		LOCTEXT("High", "High"), LOCTEXT("Ultra", "Ultra")
+	};
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(PresetNames); ++Index)
+	{
+		Presets->AddSlot().FillWidth(1).Padding(0, 0, 6, 0)
+		[
+			SNew(SButton)
+			.ContentPadding(FMargin(8, 6))
+			.ButtonColorAndOpacity_Lambda([Owner = Controller, Index]() -> FSlateColor
+			{
+				const AStrancicePlayerController* Player = Owner.Get();
+				const UStranciceGameUserSettings* Settings = Player ? Player->GetStranciceSettings() : nullptr;
+				return Settings && Settings->GetOverallScalabilityLevel() == Index ? MenuAccent : FLinearColor::White;
+			})
+			.OnClicked_Lambda([Owner = Controller, Index]()
+			{
+				if (AStrancicePlayerController* Player = Owner.Get())
+				{
+					if (UStranciceGameUserSettings* Settings = Player->GetStranciceSettings())
+					{
+						Settings->SetOverallScalabilityLevel(Index);
+						Settings->ApplyNonResolutionSettings();
+						Settings->SaveSettings();
+						Player->ApplyMasterVolume();
+					}
+				}
+				return FReply::Handled();
+			})
+			[SNew(STextBlock).Text(PresetNames[Index]).Font(FCoreStyle::GetDefaultFontStyle(TEXT("Bold"), 12))]
+		];
+	}
+
+	TSharedRef<SVerticalBox> KeyRows = SNew(SVerticalBox);
+	for (const FStranciceKeyBinding& Entry : UStranciceGameUserSettings::KeyBindings())
+	{
+		KeyRows->AddSlot().AutoHeight().Padding(0, 2)
+		[
+			MakeKeyBindingRow(Entry.Id, FText::FromString(Entry.Label))
+		];
+	}
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 12)
+		[
+			MenuText(LOCTEXT("SettingsTitle", "Nastavení"), 24, MenuInk, true)
+		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SBox).MaxDesiredHeight(430)
+			[
+				SNew(SScrollBox)
+				+ SScrollBox::Slot().Padding(0, 0, 12, 4)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
+					[
+						MenuText(LOCTEXT("Graphics", "Grafika"), 14, MenuInk, true)
+					]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 13)
+					[Presets]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+					[
+						SNew(STextBlock)
+						.Font(FCoreStyle::GetDefaultFontStyle(TEXT("Bold"), 14))
+						.ColorAndOpacity(MenuInk)
+						.Text_Lambda([Owner = Controller]()
+						{
+							const AStrancicePlayerController* Player = Owner.Get();
+							const UStranciceGameUserSettings* Settings = Player ? Player->GetStranciceSettings() : nullptr;
+							const float Volume = Settings ? Settings->GetMasterVolume() : 0.0f;
+							return FText::Format(LOCTEXT("Volume", "Hlasitost {0}"), FText::AsPercent(Volume));
+						})
+					]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 7, 12)
+					[
+						SNew(SSlider)
+						.Value_Lambda([Owner = Controller]()
+						{
+							const AStrancicePlayerController* Player = Owner.Get();
+							const UStranciceGameUserSettings* Settings = Player ? Player->GetStranciceSettings() : nullptr;
+							return Settings ? Settings->GetMasterVolume() : 0.0f;
+						})
+						.OnValueChanged_Lambda([Owner = Controller](float Value)
+						{
+							if (AStrancicePlayerController* Player = Owner.Get())
+							{
+								if (UStranciceGameUserSettings* Settings = Player->GetStranciceSettings())
+								{
+									Settings->SetMasterVolume(Value);
+									Player->ApplyMasterVolume();
+								}
+							}
+						})
+					]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+					[
+						MenuText(LOCTEXT("Bindings", "Ovládání"), 14, MenuInk, true)
+					]
+					+ SVerticalBox::Slot().AutoHeight()
+					[KeyRows]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 8)
+					[
+						MenuText(LOCTEXT("FixedControls", "Myš · rozhlížení    Esc · pauza"), 11, MenuMuted)
+					]
+					+ SVerticalBox::Slot().AutoHeight()
+					[
+						MenuButton(LOCTEXT("ResetBindings", "Obnovit výchozí klávesy"), FOnClicked::CreateLambda([this]()
+						{
+							PendingBinding = NAME_None;
+							BindingNotice = FText::GetEmpty();
+							if (AStrancicePlayerController* Player = Controller.Get())
+							{
+								if (UStranciceGameUserSettings* Settings = Player->GetStranciceSettings())
+								{
+									Settings->ResetBindings();
+									Settings->SaveSettings();
+									Player->RebuildMappings();
+								}
+							}
+							return FReply::Handled();
+						}))
+					]
+				]
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 7)
+		[
+			SNew(SBox).MinDesiredHeight(20)
+			[
+				SNew(STextBlock)
+				.ColorAndOpacity(MenuMuted)
+				.Text_Lambda([this]() { return BindingNotice; })
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			MenuButton(LOCTEXT("Back", "Zpět"), FOnClicked::CreateLambda([Owner = Controller]()
+			{
+				if (AStrancicePlayerController* Player = Owner.Get())
+				{
+					Player->CloseSettings();
+				}
+				return FReply::Handled();
+			}), true)
+		];
+}
+
+TSharedRef<SWidget> SStranciceMenu::MakeKeyBindingRow(FName Id, const FText& Label)
+{
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+		[MenuText(Label, 12, MenuInk)]
+		+ SHorizontalBox::Slot().AutoWidth()
+		[
+			SNew(SBox).MinDesiredWidth(152)
+			[
+				SNew(SButton)
+				.ContentPadding(FMargin(8, 3))
+				.OnClicked_Lambda([this, Id]()
+				{
+					PendingBinding = Id;
+					BindingNotice = LOCTEXT("WaitingForKey", "Stiskni novou klávesu. Esc zruší změnu.");
+					return FReply::Handled().SetUserFocus(AsShared(), EFocusCause::SetDirectly);
+				})
+				[
+					SNew(STextBlock)
+					.ColorAndOpacity(MenuInk)
+					.Text_Lambda([this, Id]()
+					{
+						const AStrancicePlayerController* Player = Controller.Get();
+						return Player ? Player->KeyFor(Id).GetDisplayName() : FText::GetEmpty();
+					})
+				]
+			]
+		];
+}
+
+FReply SStranciceMenu::OnPreviewKeyDown(const FGeometry& Geometry, const FKeyEvent& Event)
+{
+	AStrancicePlayerController* Player = Controller.Get();
+	if (!Player)
+	{
+		return FReply::Unhandled();
+	}
+
+	const FKey Key = Event.GetKey();
+	if (!PendingBinding.IsNone())
+	{
+		if (Key == EKeys::Escape)
+		{
+			BindingNotice = FText::GetEmpty();
+			PendingBinding = NAME_None;
+		}
+		else if (UStranciceGameUserSettings* Settings = Player->GetStranciceSettings();
+			Settings && Settings->TrySetBinding(PendingBinding, Key, BindingNotice))
+		{
+			PendingBinding = NAME_None;
+			Settings->SaveSettings();
+			Player->RebuildMappings();
+		}
+		return FReply::Handled();
+	}
+
+	if (Key == EKeys::Escape)
+	{
+		if (Player->GetScreen() == EStranciceScreen::Settings)
+		{
+			Player->CloseSettings();
+			return FReply::Handled();
+		}
+		if (Player->GetScreen() == EStranciceScreen::Pause)
+		{
+			Player->ResumeGame();
+			return FReply::Handled();
+		}
+	}
+	if (Key == EKeys::Enter && HasKeyboardFocus() &&
+		(Player->GetScreen() == EStranciceScreen::Main || Player->GetScreen() == EStranciceScreen::Pause))
+	{
+		Player->ResumeGame();
+		return FReply::Handled();
+	}
+	return SCompoundWidget::OnPreviewKeyDown(Geometry, Event);
+}
+
+#undef LOCTEXT_NAMESPACE

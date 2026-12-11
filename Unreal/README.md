@@ -1,3 +1,3 @@
-# Projekt Unreal Engine
+# Strančice Open World v Unreal Engine
 
-Cílové umístění projektu je Unreal/StranciceOpenWorld.uproject. První editorový projekt založ podle předání pro Codex v ověřené lokální instalaci UE 5.7. Git nastavení je v kořeni repozitáře. Větev obsahuje GIS a Blender výstupy i skript pro editorový import modelů. [Předání](../HANDOFF.md)
+C++ projekt pro Unreal Engine 5.7 je v souboru `StranciceOpenWorld.uproject`. Detailní úroveň a kontrolní široký výřez vznikají ze zdrojových geodat na počítači s nainstalovaným enginem. Postup importu, ověření a Windows sestavení je v [BUILD_WINDOWS.md](../BUILD_WINDOWS.md).

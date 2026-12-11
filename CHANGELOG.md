@@ -1,5 +1,14 @@
 # Změny
 
+## 2026-12-11 · Zdrojová iterace V0.3
+
+- Přidán C++ projekt pro Unreal Engine 5.7 a cíle hry a editoru.
+- Přidán editorový příkaz pro vytvoření a kontrolu detailního a širokého Landscape v oddělených mapách.
+- Rozšířen import FBX o přidělení materiálů, kolizí a kontrolu opakovatelnosti. Přidána reprodukovatelná příprava silničních povrchů a minimapy.
+- Přidána zdrojová implementace pohybu, kamer, interakcí, vozidla, českého rozhraní a nastavení.
+- Přidán skript přípravy a sestavení Win64 Development, sestavovací postup a zadání pro Work.
+- Znovu prošly GIS a Blender testy vstupních dat. Kompilace UE, import, grafická kontrola, hratelnost a Windows distribuce čekají na ověření. [Testovací zpráva](TEST_REPORT.md)
+
 ## 2026-12-11 · Geografický základ
 
 - Připravená struktura pro Unreal, zdrojová data, výstupy GIS, 3D assety, reprodukci a QA.

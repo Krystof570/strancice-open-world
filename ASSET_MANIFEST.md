@@ -11,7 +11,16 @@
 | ZŠ Emila Kolbena | Assets/Generated/ZS_Emila_Kolbena.fbx | A, potvrzený půdorys. Výška 12,55 m je odvozena podlažním odhadem. DMP nestačil spolehlivě pokrýt současný objekt. |
 | Ostatní budovy centra | Assets/Generated/Centrum_*.fbx | B, 16 prostorových FBX skupin a individuální pláště, kódy podlaží, materiálová ID, UV. Barvy v exportu jsou pracovní odstíny. |
 | Editovatelná scéna a otevřený formát | Assets/Generated/Strancice_Centrum.blend, Strancice_Centrum.glb | 171 plášťů o metrické velikosti, individuálně editovatelných v Blenderu |
-| Asfalt 012 a Omítka 001 | Assets/Materials/*/*_1K-JPG_*.jpg | ambientCG, CC0. Originální Color, NormalDX a Roughness v 1 024². Připravené na zapojení v UE. Při zpracování plášťů byly použity oddělené pracovní PBR odstíny. |
+| Asfalt 012 a Omítka 001 | Assets/Materials/*/*_1K-JPG_*.jpg | ambientCG, CC0. Originální Color, NormalDX a Roughness v 1 024². Vstupy pro materiály silnic a budov. Barevnost plášťů vychází z pracovních odstínů. |
 | Kontrolní mapa | Geo/References/Strancice_kontrola_mapy.png | DMR, RÚIAN, OSM a ortofoto s atribucí. Technické srovnání. |
 
-Kategorie C zůstává dostupná jako půdorysy v širší oblasti. Samostatné vzdálené budovy, funkční kolize a autentické české prvky ve výšce očí budou následovat podle roadmapy.
+| Detailní a široká úroveň | Unreal/Source/StranciceOpenWorldEditor | Editorový příkaz generuje dva samostatné Landscape z R16. Editorové výstupy vzniknou při lokální přípravě. |
+| Hranice, povrchy komunikací a síť | Tools/Unreal/prepare_world.py, Tools/Blender/export_road_meshes.py | Generace z OSM, DMR a ořezu plášťů RÚIAN. Rozlišuje skutečnou střednici a odhad šířky či výšky povrchu. |
+| Minimapa | Tools/Unreal/prepare_world.py | Sever nahoře, detail 500 × 500 m. Zdrojová kresba využívá geodata se zachováním atribuce. |
+| Pracovní materiál terénu centra | Tools/Unreal/dress_terrain.py | Makrostruktura z ortofota se správnou georeferencí. Jemné barevné, drsnostní a normálové složky se generují v 256² a opakují každé 2 m. Ortofoto 2 000² se převzorkuje do 2 048² pro mipmapy. Ortofoto obsahuje střechy a zachycené stíny. |
+| Prototyp osobního automobilu | Tools/Blender/export_prototype_vehicle.py | Originální fiktivní hatchback 4,28 m se skeletálním exportem. Jeden kořen podvozku a čtyři kosti kol. |
+| Šablona auta | `/Game/Strancice/Vehicles/BP_StrancicePrototype` | Dávkově vytvořený Blueprint odvozený od C++ podvozku. Slouží jako editovatelná šablona pro první osobní auto. |
+| Smyčka prototypového motoru | Tools/Blender/export_prototype_vehicle.py | Vlastní syntéza WAV, mono 44,1 kHz, základ 900 ot./min. Import a zvuk ve hře čekají na ověření. |
+| Pracovní postava | Unreal/Source/StranciceOpenWorld | Článkovaný model z interních geometrických tvarů UE s procedurálním pohybem. Vlastní rig a finální animace čekají na podklady. |
+
+Kategorie C zůstává dostupná jako půdorysy v širší oblasti. Reprezentativní fasády, věrný exteriér nádraží, vegetace a veřejné prvky ve výšce očí mají podmínky převzetí v [zadání pro Work](WORK_REQUESTS.md). Platnost kolizí a správné rozměry importu potvrď na skutečné mapě podle [testovací zprávy](TEST_REPORT.md).

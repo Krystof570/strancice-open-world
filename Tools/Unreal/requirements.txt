@@ -1,0 +1,4 @@
+# Offline geodata preparation. Unreal's embedded Python uses only its standard library.
+numpy==2.4.3
+Pillow==12.2.0
+shapely==2.1.2
