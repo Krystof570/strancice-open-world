@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://www.skolastrancice.cz/o-skole/",
+    "author": "ZŠ Emila Kolbena",
+    "source_version": "undated historical overview",
+    "license": "reference link only, no redistribution permission",
+    "use": "documentary facts, geometry from RÚIAN and own model",
+    "evidence": "etapizace pavilonů; poslední přístavba 2020",
+    "accessed": "2026-12-11",
+    "measurement_method": "2D roof blocks from Ortofoto ČR and RÚIAN"
+  },
+  {
+    "url": "https://c.trigema.cz/files/vyrocni_zprava-2019.pdf#page=56",
+    "author": "Trigema",
+    "source_version": "2019",
+    "license": "reference link only, no redistribution permission",
+    "use": "documentary facts, geometry from RÚIAN and own model",
+    "evidence": "veřejné referenční zobrazení přístavby, barevné proporce a horizontální členění",
+    "accessed": "2026-12-11",
+    "measurement_method": "2D roof blocks from Ortofoto ČR and RÚIAN"
+  },
+  {
+    "url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+    "author": "Zeměměřický úřad",
+    "license": "CC BY 4.0",
+    "accessed": "2026-12-11",
+    "source_version": "Geo/Processed/Centrum_ortofoto_CUZK.tif",
+    "evidence": "půdorysy střech, sklonová změna a výrazné pásy fotovoltaiky",
+    "source_scale_m_per_px": 0.25
+  }
+]

@@ -80,3 +80,7 @@ Stahování zachovává už uložené zdrojové soubory v Geo/Raw. Veřejná ži
 ## Předání další iterace
 
 Při ověření ve Windows přilož revizi zdrojů, skutečnou verzi UE, log editorového importu, číselné odchylky kontrolních bodů a snímky z editoru nebo běžící hry. První balík převezmi po úspěšném startu mimo editor a průchodu úrovní. Chybějící reference, fasády a nivelety jsou seřazené v [požadavcích pro Work](WORK_REQUESTS.md).
+
+## Vizuální assety ve work/visual-quality
+
+Pokyny k převzetí sedmi georeferencovaných exteriérů, nádražních přístřešků, vegetace, mobiliáře, textur, vozu Lípa 1.6 a zvuků jsou v [předání vizuálních podkladů](VISUAL_HANDOFF.md). Obsahují nastavení FBX, kotvy v UE cm a postup exportu zbývajících původních plášťů bez duplicit.

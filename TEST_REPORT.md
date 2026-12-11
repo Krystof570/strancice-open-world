@@ -60,3 +60,22 @@ Druhá nezávislá kontrola pracovala s bilineární interpolací v nepřepočí
 | Win64 Development export a start mimo editor | Neprovedeno | Log UAT, distribuční ZIP, běh EXE, správná mapa, funkční ovládání a zkouška jízdy |
 
 Postup sestavení je v [návodu pro Windows](BUILD_WINDOWS.md).
+
+## Kontrola work/visual-quality
+
+Ověřeno v Blenderu 4.3.2 na Linuxu. Testovaný vstup mechanik a geodat je commit 9dbf688b580c413e93741620a409b538e38f4c18.
+
+| Kontrola | Výsledek |
+|---|---|
+| Sedm exteriérů v 1:1 | Všechny vrcholy obvodových stěn po reimportu FBX odpovídají lokálnímu půdorysu RÚIAN v toleranci 2 mm. Jde o shodu souborů, ne přesnost zaměření reality. Převody anchor_ue_cm odpovídají UTM a Bpv vstupům. |
+| Blender a FBX | Otevřeny zdrojové .blend a zpětně načteno 37 FBX. U výstupů s porovnávanými hranicemi je tolerance 2 mm. Kontroly zahrnuly UV, nenulové plochy, normály, samostatné modely přístřešků, vstupu sokolovny a kolizní obálky. |
+| Nádraží a průčelí | Strana k ulici a ke kolejím posouzena proti samostatným pohledům. Dva přístřešky mají vlastní soubory. Geometrické detaily podle snímků z roku 2015 nejsou potvrzené pro všechny následné úpravy. |
+| Vegetace a vybavení | Dvojice LOD na každém stromu. LOD1 mají méně než 65 % počtu trojúhelníků LOD0. Geometrie mobiliáře prošla stejnou kontrolou jednotek a UV. Mapové pozice mají nejistotu a pocházejí z jednoho bodu OSM a ze sedmi viditelných korun na ortofotu. |
+| Lípa 1.6 | Reimport zachoval 5 kostí, hierarchii, osy kol a rigidní váhy vrcholů. Středy se shodují v toleranci 1 mm, pneumatiky odpovídají 0,324 m poloměru a 0,212 m šířky. Rotace levého předního kola v Blenderu nepohnula vrcholy karoserie ani jiných kol. |
+| PBR | Ověřeno 11 PNG kanálů a 1 RGBA listový atlas. Tři sady 2048², autolak 1024², alfa 1024². Všechny relativní obrazové cesty ve zdrojových .blend jsou platné. |
+| Zvuk | FFprobe ověřil 9 WAV PCM, 48 kHz/24 bit a počet kanálů. Smyčka má 16 s, stereo a numericky zkontrolovaný spoj, kroky jsou samostatné mono výřezy. |
+| Kontrolní render | Pokryto devět Blender pohledů. Render využívá neutrální studiové prostředí. |
+| Stávající pláště | Filtrace odstranila jen sedm RÚIAN ID s vizuální náhradou a zachovala dalších 164. Výchozí seznam a hráčská kolize se neupravují. |
+| Unreal | Ověření editorového importu, výsledného osvětlení, gameplay kolizí a zavěšení v Chaos Vehicles čeká na běžící UE 5.7. |
+
+[Předání modelů a postup reprodukce](VISUAL_HANDOFF.md)

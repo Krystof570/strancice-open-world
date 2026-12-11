@@ -1,0 +1,197 @@
+{
+  "ruian_id": "14544679",
+  "asset": "Strancice_Station",
+  "footprint_en_m": [
+    [
+      [
+        [
+          -4.9422,
+          6.3609
+        ],
+        [
+          5.5755,
+          6.3344
+        ],
+        [
+          11.5449,
+          6.3226
+        ],
+        [
+          11.5595,
+          -5.833
+        ],
+        [
+          4.7604,
+          -5.7978
+        ],
+        [
+          4.7626,
+          -7.0576
+        ],
+        [
+          -4.7643,
+          -7.0537
+        ],
+        [
+          -4.7664,
+          -5.7939
+        ],
+        [
+          -11.578,
+          -5.7402
+        ],
+        [
+          -11.5365,
+          6.3723
+        ],
+        [
+          -5.5262,
+          6.3557
+        ]
+      ]
+    ]
+  ],
+  "footprint_area_m2": 292.559,
+  "storeys_ruian": 2,
+  "anchor_en_bpv_m": [
+    476877.691,
+    5533041.988,
+    410.947
+  ],
+  "anchor_ue_cm": [
+    88069.1,
+    89101.2,
+    -1405.3
+  ],
+  "pivot_blender_m": [
+    0,
+    0,
+    0
+  ],
+  "datum_source": "DMR 5G near entrance",
+  "datum_sample_en_m": [
+    476877.8,
+    5533035.1
+  ],
+  "dmr_perimeter_bpv_m": [
+    410.322,
+    411.061
+  ],
+  "blender_bounds_m": [
+    [
+      -12.148,
+      -7.6846,
+      -0.72
+    ],
+    [
+      12.1295,
+      6.9367,
+      10.885
+    ]
+  ],
+  "dimensions_blender_m": [
+    24.2775,
+    14.6213,
+    11.605
+  ],
+  "triangles": 15803,
+  "vertices": 10213,
+  "mesh_objects": 34,
+  "materials": [
+    "Alloy",
+    "BacklitSign",
+    "Black",
+    "DarkStone",
+    "GlassDark",
+    "Linen",
+    "MetalGrey",
+    "Quoin",
+    "QuoinLight",
+    "RoofGrey",
+    "StationWhite",
+    "TimberGrey",
+    "WoodBrown"
+  ],
+  "uv": "Meters",
+  "dimension_evidence": {
+    "eaves_above_dmr_datum_m": 7.04,
+    "ridge_above_dmr_datum_m": 9.95,
+    "public_door_width_m": 1.77,
+    "street_threshold_above_datum_m": 0.13,
+    "platform_threshold_above_datum_m": 0.17,
+    "threshold_method": "photo ratio, not surveyed",
+    "footprint_plan_uncertainty": "official outline; eaves and attachments based on photographic ratios"
+  },
+  "parts": [
+    {
+      "file": "Strancice_Station_Street_Canopy.fbx",
+      "blender_bounds_m": [
+        [
+          -1.9218,
+          -8.6964,
+          0.12
+        ],
+        [
+          1.7289,
+          -7.035,
+          3.49
+        ]
+      ],
+      "dimensions_blender_m": [
+        3.6507,
+        1.6613,
+        3.37
+      ],
+      "triangles": 60,
+      "vertices": 40,
+      "mesh_objects": 1,
+      "materials": [
+        "MetalGrey",
+        "RailBlack"
+      ],
+      "uv": "Meters"
+    },
+    {
+      "file": "Strancice_Station_Platform_Canopy.fbx",
+      "blender_bounds_m": [
+        [
+          -2.2282,
+          6.3188,
+          0.12
+        ],
+        [
+          3.0755,
+          7.8341,
+          3.49
+        ]
+      ],
+      "dimensions_blender_m": [
+        5.3038,
+        1.5152,
+        3.37
+      ],
+      "triangles": 60,
+      "vertices": 40,
+      "mesh_objects": 1,
+      "materials": [
+        "MetalGrey",
+        "RailBlack"
+      ],
+      "uv": "Meters"
+    }
+  ],
+  "blend": "Strancice_Station.blend",
+  "fbx": "Strancice_Station.fbx",
+  "collision_guide": "Strancice_Station_CollisionGuide.fbx",
+  "placement": "absent rotation (local metric easting, northing); actor at anchor_ue_cm",
+  "footprint_source": "RÚIAN VFR 2026-11-30; CC BY 4.0",
+  "reference_manifest": "Geo/References/Facade/Station/references.json",
+  "attachment_pivot": "same local origin as the main building",
+  "author": "Strancice Open World",
+  "created": "2026-12-11",
+  "revision": "visual-1",
+  "geometry_license": "original project geometry",
+  "asset_id": "Strancice_Station",
+  "blender_axes": "+X east/forward, +Y north/left, +Z up",
+  "ue_axes": "+X east/forward, +Y south/right, +Z up"
+}

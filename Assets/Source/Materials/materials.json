@@ -1,0 +1,76 @@
+{
+  "Plaster": {
+    "asset": "Plaster001",
+    "meters_per_repeat": 2.0,
+    "source_url": "https://ambientcg.com/get?file=Plaster001_2K-JPG.zip",
+    "zip_sha256": "9894765632cfa0feb3349b581825a9c224dee9efa1cebb8aba63bd1c7bc9fc3c",
+    "page": "https://ambientcg.com/view?id=Plaster001",
+    "license": "CC0-1.0",
+    "creator": "ambientCG",
+    "files": {
+      "Color": "Plaster_Color.png",
+      "NormalGL": "Plaster_NormalGL.png",
+      "Roughness": "Plaster_Roughness.png"
+    },
+    "changes": "2K JPEG decoded to PNG. Color palette reduced to 256 entries. NormalGL RGB rounded down by at most 1 code value. Linear roughness.",
+    "retrieved_date": "2026-12-11",
+    "source_version": "2K-JPG"
+  },
+  "RoofTile": {
+    "asset": "RoofingTiles008",
+    "meters_per_repeat": 3.2,
+    "source_url": "https://ambientcg.com/get?file=RoofingTiles008_2K-JPG.zip",
+    "zip_sha256": "9cedd44c9d54e748640a114f3b03e8b1784e7ba11d25e096bcb6f56ac3834ad5",
+    "page": "https://ambientcg.com/view?id=RoofingTiles008",
+    "license": "CC0-1.0",
+    "creator": "ambientCG",
+    "files": {
+      "Color": "RoofTile_Color.png",
+      "NormalGL": "RoofTile_NormalGL.png",
+      "Roughness": "RoofTile_Roughness.png"
+    },
+    "changes": "2K JPEG decoded to PNG. Color palette reduced to 256 entries. NormalGL RGB rounded down by at most 1 code value. Linear roughness.",
+    "retrieved_date": "2026-12-11",
+    "source_version": "2K-JPG"
+  },
+  "Paving": {
+    "asset": "PavingStones129",
+    "meters_per_repeat": 2.05,
+    "source_url": "https://ambientcg.com/get?file=PavingStones129_2K-JPG.zip",
+    "zip_sha256": "55e00e7f14034f99f1dfa13466db64c1a6e619550324ed1638839f0aff660371",
+    "page": "https://ambientcg.com/view?id=PavingStones129",
+    "license": "CC0-1.0",
+    "creator": "ambientCG",
+    "files": {
+      "Color": "Paving_Color.png",
+      "NormalGL": "Paving_NormalGL.png",
+      "Roughness": "Paving_Roughness.png"
+    },
+    "changes": "2K JPEG decoded to PNG. Color palette reduced to 256 entries. NormalGL RGB rounded down by at most 1 code value. Linear roughness.",
+    "retrieved_date": "2026-12-11",
+    "source_version": "2K-JPG"
+  },
+  "Leaves": {
+    "asset": "LeafAtlas_ColorAlpha.png",
+    "license": "original project artwork",
+    "creator": "Strancice Open World",
+    "source_version": "v1",
+    "retrieved_date": "2026-12-11",
+    "resolution": 1024
+  },
+  "VehiclePaint": {
+    "asset": "VehiclePaint_Color.png",
+    "license": "original project artwork",
+    "creator": "Strancice Open World",
+    "source_version": "v1",
+    "retrieved_date": "2026-12-11",
+    "resolution": 1024,
+    "metallic": 0.54,
+    "clear_coat": 0.7,
+    "clear_coat_roughness": 0.16,
+    "files": {
+      "Color": "VehiclePaint_Color.png",
+      "Roughness": "VehiclePaint_Roughness.png"
+    }
+  }
+}

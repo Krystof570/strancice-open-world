@@ -24,3 +24,18 @@
 | Pracovní postava | Unreal/Source/StranciceOpenWorld | Článkovaný model z interních geometrických tvarů UE s procedurálním pohybem. Vlastní rig a finální animace čekají na podklady. |
 
 Kategorie C zůstává dostupná jako půdorysy v širší oblasti. Reprezentativní fasády, věrný exteriér nádraží, vegetace a veřejné prvky ve výšce očí mají podmínky převzetí v [zadání pro Work](WORK_REQUESTS.md). Platnost kolizí a správné rozměry importu potvrď na skutečné mapě podle [testovací zprávy](TEST_REPORT.md).
+
+## Přidané vizuální podklady
+
+| Podklad | Umístění | Pracovní stav |
+|---|---|---|
+| 7 veřejně viditelných exteriérů | [Landmarks](Assets/Source/Landmarks/) | Jednotlivé .blend, FBX a kotvy v cm. Půdorysy RÚIAN jsou doložené, výšky a jednotlivé prvky mají metodu v asset.json. |
+| Referenční pohledy z ulice | [Facade](Geo/References/Facade/) a [Street](Geo/References/Street/) | CC BY 4.0 kamera, její odhadovaná orientace, evidence a přípustné zdrojové odkazy |
+| 8 architektonických modulů | [Architecture](Assets/Source/Architecture/) | Editovatelná složka Blender kolekcí, jednotlivá FBX, katalog a montážní pivot |
+| 6 kusů veřejného mobiliáře | [Furniture](Assets/Source/Furniture/) | Lavička, betonový květináč, kuželová lampa, sloupek, stojan a odpadkový koš. Některé další detaily a umístění čekají na potvrzení. |
+| 2 listnaté stromy a tráva | [Vegetation](Assets/Source/Vegetation/) | Pata kmene, dvě LOD na strom, UV listového atlasu, 8 mapových kotev |
+| 3 sady materiálů + list a lak | [Materials](Assets/Source/Materials/) | 2K omítka, střešní krytina a dlažba. K tomu originální 1K listový atlas s alfou a autolak. |
+| Lípa 1.6 | [Lipa_16](Assets/Source/Vehicles/Lipa_16) | Fiktivní vůz, editovatelný exteriér, skeletal FBX se stejnou kostrou kol jako prototyp, geometricky ověřený v Blenderu |
+| Podkres a kroky | [Audio](Assets/Source/Audio/) | Stereo smyčka a osm mono kroků, PCM WAV 48 kHz/24 bit, ze skutečných CC0 nahrávek |
+
+Konkrétní původ, datum pořízení, autorství, licence, změny a odhady jsou vedle assetu v JSON. [Technické převzetí](VISUAL_HANDOFF.md)

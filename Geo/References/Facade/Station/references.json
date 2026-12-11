@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Strančice, Sokolská 39, nádraží.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Sokolsk%C3%A1_39%2C_n%C3%A1dra%C5%BE%C3%AD.jpg",
+    "author": "ŠJů",
+    "photo_date": "2015-04-22",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, Sokolská 39, nádraží.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476892.761,
+      5533024.273
+    ],
+    "camera_accuracy_m": 5,
+    "camera_evidence": "Commons location converted from WGS84",
+    "heading_true_deg_approx": 315,
+    "heading_tolerance_deg": 15,
+    "public_exterior_detail": "uliční průčelí včetně soklu, špalet, střechy a přístřešku",
+    "visual_asset": "Station",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 292.559,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  },
+  {
+    "title": "Strančice, nádražní budova, z lávky.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1dra%C5%BEn%C3%AD_budova%2C_z_l%C3%A1vky.jpg",
+    "author": "ŠJů",
+    "photo_date": "2015-04-22",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, nádražní budova, z lávky.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476915.012,
+      5533071.754
+    ],
+    "camera_accuracy_m": 5,
+    "camera_evidence": "Commons location converted from WGS84",
+    "heading_true_deg_approx": 240,
+    "heading_tolerance_deg": 15,
+    "public_exterior_detail": "nástupištní průčelí, střecha a přístřešek",
+    "visual_asset": "Station",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 292.559,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  },
+  {
+    "title": "Strančice, Ulička, pošta a nádraží.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Uli%C4%8Dka%2C_po%C5%A1ta_a_n%C3%A1dra%C5%BE%C3%AD.jpg",
+    "author": "ŠJů",
+    "photo_date": "2015-04-22",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, Ulička, pošta a nádraží.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476904.748,
+      5533003.753
+    ],
+    "camera_accuracy_m": 5,
+    "camera_evidence": "Commons location converted from WGS84",
+    "heading_true_deg_approx": 350,
+    "heading_tolerance_deg": 15,
+    "public_exterior_detail": "příchod z Uličky, nádraží a obecní dům",
+    "visual_asset": "Station",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 292.559,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  }
+]

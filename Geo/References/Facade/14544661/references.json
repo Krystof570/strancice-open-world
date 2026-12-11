@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Strančice, sokolovna (1).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_sokolovna_%281%29.jpg",
+    "author": "Palickap",
+    "photo_date": "2026-08-13",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, sokolovna (1).jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476852,
+      5533022
+    ],
+    "camera_accuracy_m": 8,
+    "camera_evidence": "estimated from photographed view",
+    "heading_true_deg_approx": 221,
+    "heading_tolerance_deg": 22,
+    "public_exterior_detail": "hlavní průčelí, schodiště, vchod, balkon a nápis",
+    "visual_asset": "14544661",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 692.856,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  },
+  {
+    "title": "Strančice, sokolovna (2).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_sokolovna_%282%29.jpg",
+    "author": "Palickap",
+    "photo_date": "2026-08-13",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, sokolovna (2).jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476853,
+      5533027
+    ],
+    "camera_accuracy_m": 8,
+    "camera_evidence": "estimated from photographed view",
+    "heading_true_deg_approx": 231,
+    "heading_tolerance_deg": 22,
+    "public_exterior_detail": "rytmus oken, dlouhá fasáda a korunní římsa",
+    "visual_asset": "14544661",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 692.856,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  },
+  {
+    "title": "Strančice, Sokolská.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Sokolsk%C3%A1.jpg",
+    "author": "Palickap",
+    "photo_date": "2026-08-13",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, Sokolská.jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476853,
+      5533028
+    ],
+    "camera_accuracy_m": 8,
+    "camera_evidence": "estimated from photographed view",
+    "heading_true_deg_approx": 230,
+    "heading_tolerance_deg": 22,
+    "public_exterior_detail": "chodník, lampa, dlouhá fasáda a terénní opěra",
+    "visual_asset": "14544661",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 692.856,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  }
+]

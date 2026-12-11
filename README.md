@@ -14,3 +14,5 @@ Kontroly geodat a Blender modelů prošly. Editorový import, herní test a Wind
 © Zeměměřický úřad / ČÚZK · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0  
 Vybrané PBR textury [ambientCG](https://ambientcg.com/) · CC0 1.0
+
+Vizuální větev rozšiřuje centrum o detailnější exteriéry veřejných staveb, nádraží, vegetaci a vybavení ulic. [Předání vizuálních assetů](VISUAL_HANDOFF.md) · [Blender náhledy](Geo/References/VisualReview/) · [Inventář](ASSET_MANIFEST.md)

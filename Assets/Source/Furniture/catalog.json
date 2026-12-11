@@ -1,0 +1,259 @@
+[
+  {
+    "blender_bounds_m": [
+      [
+        -0.89,
+        -0.2475,
+        0.0354
+      ],
+      [
+        0.89,
+        0.2845,
+        0.9346
+      ]
+    ],
+    "dimensions_blender_m": [
+      1.78,
+      0.532,
+      0.8991
+    ],
+    "triangles": 448,
+    "vertices": 272,
+    "mesh_objects": 4,
+    "materials": [
+      "Alloy",
+      "RailBlack",
+      "WoodBrown"
+    ],
+    "uv": "Meters",
+    "file": "Bench_Courtyard.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Bench_Courtyard",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.8,
+        -0.43,
+        0.05
+      ],
+      [
+        0.8,
+        0.43,
+        0.58
+      ]
+    ],
+    "dimensions_blender_m": [
+      1.6,
+      0.86,
+      0.53
+    ],
+    "triangles": 26,
+    "vertices": 28,
+    "mesh_objects": 4,
+    "materials": [
+      "Concrete",
+      "DarkStone",
+      "LimeWhite"
+    ],
+    "uv": "Meters",
+    "file": "Square_ConcretePlanter.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Square_ConcretePlanter",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.2125,
+        -0.2125,
+        0.03
+      ],
+      [
+        0.2154,
+        0.2125,
+        4.68
+      ]
+    ],
+    "dimensions_blender_m": [
+      0.4279,
+      0.4249,
+      4.65
+    ],
+    "triangles": 420,
+    "vertices": 226,
+    "mesh_objects": 6,
+    "materials": [
+      "Linen",
+      "MetalGrey",
+      "RailBlack"
+    ],
+    "uv": "Meters",
+    "file": "Sokolska_ConeLamp.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Sokolska_ConeLamp",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.0802,
+        -0.0802,
+        0.01
+      ],
+      [
+        0.0802,
+        0.0802,
+        0.789
+      ]
+    ],
+    "dimensions_blender_m": [
+      0.1603,
+      0.1603,
+      0.779
+    ],
+    "triangles": 200,
+    "vertices": 108,
+    "mesh_objects": 4,
+    "materials": [
+      "Alloy",
+      "RailBlack"
+    ],
+    "uv": "Meters",
+    "file": "Square_Bollard.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Square_Bollard",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.3028,
+        -0.0628,
+        0.004
+      ],
+      [
+        0.3028,
+        0.0628,
+        0.758
+      ]
+    ],
+    "dimensions_blender_m": [
+      0.6056,
+      0.1256,
+      0.754
+    ],
+    "triangles": 396,
+    "vertices": 216,
+    "mesh_objects": 2,
+    "materials": [
+      "MetalGrey",
+      "RailBlack"
+    ],
+    "uv": "Meters",
+    "file": "Municipal_BikeStand.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Municipal_BikeStand",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.2136,
+        -0.2136,
+        0.16
+      ],
+      [
+        0.2136,
+        0.2136,
+        0.939
+      ]
+    ],
+    "dimensions_blender_m": [
+      0.4273,
+      0.4273,
+      0.779
+    ],
+    "triangles": 516,
+    "vertices": 304,
+    "mesh_objects": 4,
+    "materials": [
+      "Black",
+      "MetalGrey",
+      "RailBlack",
+      "WoodBrown"
+    ],
+    "uv": "Meters",
+    "file": "Municipal_SlattedBin.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Municipal_SlattedBin",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  }
+]

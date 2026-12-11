@@ -24,3 +24,9 @@ OSM, RÚIAN, DMR a ortofoto mají společné CRS. Podklady pokrývají reliéf, 
 | Windows | Visual Studio 2022 a Windows SDK v instanci chybí. Přenosný PowerShell 7.5.4 ověřil syntaxi skriptu a odmítnutí spuštění buildu na Linuxu. |
 
 První ověření ve vybaveném prostředí začíná vytvořením úrovně, porovnáním kontrolních bodů s podklady a reimportem budov. Herní test následuje po ověření kolizí a napojení silnic. Postup a kritéria pro převzetí balíku jsou v [sestavení Windows](BUILD_WINDOWS.md).
+
+## Vizuální větev work/visual-quality
+
+Přírůstek obsahuje editovatelné exteriéry sedmi georeferencovaných staveb v 1:1, 8 architektonických modulů, 6 kusů mobiliáře, 2 varianty listnatých stromů s LOD a trsnatou trávu, 3 sady 2K PBR, exteriér automobilu Lípa 1.6 se skeletovým FBX a 9 zvukových souborů.
+
+Nádraží, sokolovna a obecní dům mají více fotografických pohledů. Převzaté jsou znaky veřejných fasád a střech, přičemž z fotografií odvozené výšky a rozměry otvorů jsou pracovní proporce. Škola a tři bloky náměstí vyžadují přesnější referenční převzetí některých průčelí. Automobil má hotový exteriér a čtyři rigidně vážená kola podle existující kostry. Geografická a výšková data i mechaniky jsou převzaty ze zdrojové větve. Import assetů do UE, kolize a vizuální kontrola z kamery spojité úrovně jsou další krok [předání](VISUAL_HANDOFF.md).

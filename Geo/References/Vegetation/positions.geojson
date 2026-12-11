@@ -1,0 +1,283 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::25833"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476913.957,
+          5533049.866
+        ]
+      },
+      "properties": {
+        "id": "Station_01",
+        "model": "Broadleaf_Low",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 6.6,
+        "crown_diameter_est_m": 4.7,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.0,
+        "base_bpv_m": 411.103,
+        "ue_cm": [
+          91695.7,
+          88313.4,
+          -1389.7
+        ],
+        "placement_confidence": "OSM mapped trunk",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://www.openstreetmap.org/node/13902349813",
+        "author": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476832.3,
+          5533051.5
+        ]
+      },
+      "properties": {
+        "id": "Station_02",
+        "model": "Broadleaf_Tall",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 12.4,
+        "crown_diameter_est_m": 8.5,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.8,
+        "base_bpv_m": 412.943,
+        "ue_cm": [
+          83530.0,
+          88150.0,
+          -1205.7
+        ],
+        "placement_confidence": "visible crown centre; verify trunk on site",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+        "author": "Zeměměřický úřad",
+        "license": "CC BY 4.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476856.1,
+          5533015.2
+        ]
+      },
+      "properties": {
+        "id": "Sokol_01",
+        "model": "Broadleaf_Tall",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 12.0,
+        "crown_diameter_est_m": 8.5,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.6,
+        "base_bpv_m": 414.035,
+        "ue_cm": [
+          85910.0,
+          91780.0,
+          -1096.5
+        ],
+        "placement_confidence": "visible crown centre; verify trunk on site",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+        "author": "Zeměměřický úřad",
+        "license": "CC BY 4.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476821.9,
+          5533010.1
+        ]
+      },
+      "properties": {
+        "id": "Sokol_02",
+        "model": "Broadleaf_Tall",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 11.0,
+        "crown_diameter_est_m": 7.2,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.6,
+        "base_bpv_m": 413.984,
+        "ue_cm": [
+          82490.0,
+          92290.0,
+          -1101.6
+        ],
+        "placement_confidence": "visible crown centre; verify trunk on site",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+        "author": "Zeměměřický úřad",
+        "license": "CC BY 4.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476927.2,
+          5532948.9
+        ]
+      },
+      "properties": {
+        "id": "Square_01",
+        "model": "Broadleaf_Low",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 5.9,
+        "crown_diameter_est_m": 4.9,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.0,
+        "base_bpv_m": 414.469,
+        "ue_cm": [
+          93020.0,
+          98410.0,
+          -1053.1
+        ],
+        "placement_confidence": "visible crown centre; verify trunk on site",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+        "author": "Zeměměřický úřad",
+        "license": "CC BY 4.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476978.2,
+          5532981.2
+        ]
+      },
+      "properties": {
+        "id": "Square_02",
+        "model": "Broadleaf_Tall",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 9.3,
+        "crown_diameter_est_m": 7.7,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.4,
+        "base_bpv_m": 413.715,
+        "ue_cm": [
+          98120.0,
+          95180.0,
+          -1128.5
+        ],
+        "placement_confidence": "visible crown centre; verify trunk on site",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+        "author": "Zeměměřický úřad",
+        "license": "CC BY 4.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476975.6,
+          5532944.5
+        ]
+      },
+      "properties": {
+        "id": "Square_03",
+        "model": "Broadleaf_Low",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 7.5,
+        "crown_diameter_est_m": 5.7,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.2,
+        "base_bpv_m": 415.851,
+        "ue_cm": [
+          97860.0,
+          98850.0,
+          -914.9
+        ],
+        "placement_confidence": "visible crown centre; verify trunk on site",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+        "author": "Zeměměřický úřad",
+        "license": "CC BY 4.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476940.5,
+          5533036.4
+        ]
+      },
+      "properties": {
+        "id": "Town_01",
+        "model": "Broadleaf_Tall",
+        "axis": "EPSG:25833 E,N; Bpv height",
+        "height_est_m": 8.8,
+        "crown_diameter_est_m": 5.6,
+        "height_uncertainty_m": 2.5,
+        "horizontal_uncertainty_m": 2.4,
+        "base_bpv_m": 411.715,
+        "ue_cm": [
+          94350.0,
+          89660.0,
+          -1328.5
+        ],
+        "placement_confidence": "visible crown centre; verify trunk on site",
+        "species_confidence": "broadleaf silhouette; genus unknown",
+        "source_url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+        "author": "Zeměměřický úřad",
+        "license": "CC BY 4.0",
+        "revision": "visual-1",
+        "map_data_ref_date": "2026-12-11",
+        "observation_date": null,
+        "note": "2026-12-11 is export/review date; aerial exposure and tree mapping dates unrecorded"
+      }
+    }
+  ]
+}

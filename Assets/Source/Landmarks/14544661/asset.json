@@ -1,0 +1,220 @@
+{
+  "ruian_id": "14544661",
+  "asset": "Sokolovna",
+  "footprint_en_m": [
+    [
+      [
+        [
+          15.1884,
+          8.01
+        ],
+        [
+          15.3766,
+          7.8026
+        ],
+        [
+          11.2671,
+          4.1242
+        ],
+        [
+          13.8337,
+          1.5136
+        ],
+        [
+          1.0846,
+          -10.0097
+        ],
+        [
+          3.2159,
+          -12.6062
+        ],
+        [
+          -3.3812,
+          -20.4985
+        ],
+        [
+          -9.3208,
+          -16.5211
+        ],
+        [
+          -9.6616,
+          -17.0794
+        ],
+        [
+          -10.4676,
+          -18.4038
+        ],
+        [
+          -11.8824,
+          -16.8232
+        ],
+        [
+          -10.7909,
+          -15.8348
+        ],
+        [
+          -19.4738,
+          -6.1749
+        ],
+        [
+          -16.1332,
+          -3.2515
+        ],
+        [
+          -16.4162,
+          -2.9354
+        ],
+        [
+          6.5388,
+          17.7246
+        ],
+        [
+          6.7295,
+          17.4974
+        ],
+        [
+          10.2944,
+          20.7119
+        ],
+        [
+          12.5046,
+          18.2063
+        ],
+        [
+          13.7009,
+          19.3192
+        ],
+        [
+          14.0188,
+          18.9673
+        ],
+        [
+          17.4379,
+          15.1467
+        ],
+        [
+          17.7433,
+          14.8134
+        ],
+        [
+          16.4973,
+          13.694
+        ],
+        [
+          18.7187,
+          11.1798
+        ]
+      ]
+    ]
+  ],
+  "footprint_area_m2": 692.856,
+  "storeys_ruian": 1,
+  "anchor_en_bpv_m": [
+    476836.335,
+    5532997.413,
+    414.532
+  ],
+  "anchor_ue_cm": [
+    83933.5,
+    93558.7,
+    -1046.8
+  ],
+  "pivot_blender_m": [
+    0,
+    0,
+    0
+  ],
+  "datum_source": "DMR 5G near entrance",
+  "datum_sample_en_m": [
+    476849.7,
+    5533014.0
+  ],
+  "dmr_perimeter_bpv_m": [
+    414.305,
+    416.19
+  ],
+  "blender_bounds_m": [
+    [
+      -19.6453,
+      -20.6884,
+      -1.92
+    ],
+    [
+      18.8914,
+      20.8939,
+      8.28
+    ]
+  ],
+  "dimensions_blender_m": [
+    38.5367,
+    41.5822,
+    10.2
+  ],
+  "triangles": 7555,
+  "vertices": 4646,
+  "mesh_objects": 25,
+  "materials": [
+    "Alloy",
+    "Concrete",
+    "DarkStone",
+    "GlassBlue",
+    "LimeWhite",
+    "MetalGrey",
+    "RoofGrey",
+    "SokolGrey",
+    "SokolRed",
+    "WoodBrown",
+    "WoodRed"
+  ],
+  "uv": "Meters",
+  "dimension_evidence": {
+    "cornice_height_m": 7.63,
+    "main_opening_width_m": 2.26,
+    "threshold_m": 1.07,
+    "entrance_steps_m": "7 visual risers; estimated dimensions; optional separate mesh"
+  },
+  "parts": [
+    {
+      "file": "Sokolovna_Entry_Stairs.fbx",
+      "blender_bounds_m": [
+        [
+          14.4421,
+          15.5862,
+          -0.14
+        ],
+        [
+          18.8273,
+          20.1322,
+          1.9748
+        ]
+      ],
+      "dimensions_blender_m": [
+        4.3851,
+        4.546,
+        2.1148
+      ],
+      "triangles": 268,
+      "vertices": 160,
+      "mesh_objects": 1,
+      "materials": [
+        "Concrete",
+        "RailBlack"
+      ],
+      "uv": "Meters"
+    }
+  ],
+  "blend": "Sokolovna.blend",
+  "fbx": "Sokolovna.fbx",
+  "collision_guide": "Sokolovna_CollisionGuide.fbx",
+  "placement": "absent rotation (local metric easting, northing); actor at anchor_ue_cm",
+  "footprint_source": "RÚIAN VFR 2026-11-30; CC BY 4.0",
+  "reference_manifest": "Geo/References/Facade/14544661/references.json",
+  "attachment_pivot": "same local origin as the main building",
+  "author": "Strancice Open World",
+  "created": "2026-12-11",
+  "revision": "visual-1",
+  "geometry_license": "original project geometry",
+  "asset_id": "Sokolovna",
+  "blender_axes": "+X east/forward, +Y north/left, +Z up",
+  "ue_axes": "+X east/forward, +Y south/right, +Z up"
+}

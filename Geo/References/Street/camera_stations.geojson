@@ -1,0 +1,331 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::25833"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476892.761,
+          5533024.273
+        ]
+      },
+      "properties": {
+        "title": "Strančice, Sokolská 39, nádraží.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Sokolsk%C3%A1_39%2C_n%C3%A1dra%C5%BE%C3%AD.jpg",
+        "author": "ŠJů",
+        "photo_date": "2015-04-22",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, Sokolská 39, nádraží.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 5,
+        "camera_evidence": "Commons location converted from WGS84",
+        "heading_true_deg_approx": 315,
+        "heading_tolerance_deg": 15,
+        "public_exterior_detail": "uliční průčelí včetně soklu, špalet, střechy a přístřešku",
+        "visual_asset": "Station",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 292.559,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476915.012,
+          5533071.754
+        ]
+      },
+      "properties": {
+        "title": "Strančice, nádražní budova, z lávky.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1dra%C5%BEn%C3%AD_budova%2C_z_l%C3%A1vky.jpg",
+        "author": "ŠJů",
+        "photo_date": "2015-04-22",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, nádražní budova, z lávky.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 5,
+        "camera_evidence": "Commons location converted from WGS84",
+        "heading_true_deg_approx": 240,
+        "heading_tolerance_deg": 15,
+        "public_exterior_detail": "nástupištní průčelí, střecha a přístřešek",
+        "visual_asset": "Station",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 292.559,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476904.748,
+          5533003.753
+        ]
+      },
+      "properties": {
+        "title": "Strančice, Ulička, pošta a nádraží.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Uli%C4%8Dka%2C_po%C5%A1ta_a_n%C3%A1dra%C5%BE%C3%AD.jpg",
+        "author": "ŠJů",
+        "photo_date": "2015-04-22",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, Ulička, pošta a nádraží.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 5,
+        "camera_evidence": "Commons location converted from WGS84",
+        "heading_true_deg_approx": 350,
+        "heading_tolerance_deg": 15,
+        "public_exterior_detail": "příchod z Uličky, nádraží a obecní dům",
+        "visual_asset": "Station",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 292.559,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476852,
+          5533022
+        ]
+      },
+      "properties": {
+        "title": "Strančice, sokolovna (1).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_sokolovna_%281%29.jpg",
+        "author": "Palickap",
+        "photo_date": "2026-08-13",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, sokolovna (1).jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 8,
+        "camera_evidence": "estimated from photographed view",
+        "heading_true_deg_approx": 221,
+        "heading_tolerance_deg": 22,
+        "public_exterior_detail": "hlavní průčelí, schodiště, vchod, balkon a nápis",
+        "visual_asset": "14544661",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 692.856,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476853,
+          5533027
+        ]
+      },
+      "properties": {
+        "title": "Strančice, sokolovna (2).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_sokolovna_%282%29.jpg",
+        "author": "Palickap",
+        "photo_date": "2026-08-13",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, sokolovna (2).jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 8,
+        "camera_evidence": "estimated from photographed view",
+        "heading_true_deg_approx": 231,
+        "heading_tolerance_deg": 22,
+        "public_exterior_detail": "rytmus oken, dlouhá fasáda a korunní římsa",
+        "visual_asset": "14544661",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 692.856,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476853,
+          5533028
+        ]
+      },
+      "properties": {
+        "title": "Strančice, Sokolská.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Sokolsk%C3%A1.jpg",
+        "author": "Palickap",
+        "photo_date": "2026-08-13",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, Sokolská.jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 8,
+        "camera_evidence": "estimated from photographed view",
+        "heading_true_deg_approx": 230,
+        "heading_tolerance_deg": 22,
+        "public_exterior_detail": "chodník, lampa, dlouhá fasáda a terénní opěra",
+        "visual_asset": "14544661",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 692.856,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476933,
+          5533007
+        ]
+      },
+      "properties": {
+        "title": "Strančice, OÚ.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_O%C3%9A.jpg",
+        "author": "Palickap",
+        "photo_date": "2026-08-13",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, OÚ.jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 8,
+        "camera_evidence": "estimated from photographed view",
+        "heading_true_deg_approx": 310,
+        "heading_tolerance_deg": 22,
+        "public_exterior_detail": "jižní věž, střešní okna, dřevěné zavětrování",
+        "visual_asset": "14548020",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 615.712,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476898.37,
+          5533020.569
+        ]
+      },
+      "properties": {
+        "title": "Strančice, Ulička, Revoluční 383, obecní dům.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Uli%C4%8Dka%2C_Revolu%C4%8Dn%C3%AD_383%2C_obecn%C3%AD_d%C5%AFm.jpg",
+        "author": "ŠJů",
+        "photo_date": "2015-04-22",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, Ulička, Revoluční 383, obecní dům.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 5,
+        "camera_evidence": "Commons location converted from WGS84",
+        "heading_true_deg_approx": 126,
+        "heading_tolerance_deg": 15,
+        "public_exterior_detail": "nádvoří, věž a dřevěné prosklení",
+        "visual_asset": "14548020",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 615.712,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476947,
+          5532946
+        ]
+      },
+      "properties": {
+        "title": "Strančice, náměstí Emila Kolbena (1).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1m%C4%9Bst%C3%AD_Emila_Kolbena_%281%29.jpg",
+        "author": "Palickap",
+        "photo_date": "2026-08-13",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, náměstí Emila Kolbena (1).jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 8,
+        "camera_evidence": "estimated from photographed view",
+        "heading_true_deg_approx": 126,
+        "heading_tolerance_deg": 22,
+        "public_exterior_detail": "chodníková strana, arkády, balkony, hodiny a střecha",
+        "visual_asset": "27498506",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 273.978,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          476950,
+          5532943
+        ]
+      },
+      "properties": {
+        "title": "Strančice, náměstí Emila Kolbena (2).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1m%C4%9Bst%C3%AD_Emila_Kolbena_%282%29.jpg",
+        "author": "Palickap",
+        "photo_date": "2026-08-13",
+        "accessed": "2026-12-11",
+        "source_version": "Commons original as accessed",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Strančice, náměstí Emila Kolbena (2).jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+        "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+        "camera_accuracy_m": 8,
+        "camera_evidence": "estimated from photographed view",
+        "heading_true_deg_approx": 321,
+        "heading_tolerance_deg": 22,
+        "public_exterior_detail": "květináče, lavička, veřejné fasády a dlažba",
+        "visual_asset": "27498506",
+        "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+        "plan_area_m2": 273.978,
+        "object_scale_m_per_blender_unit": 1.0,
+        "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+      }
+    }
+  ]
+}

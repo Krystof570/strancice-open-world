@@ -1,0 +1,126 @@
+{
+  "ruian_id": "27498506",
+  "asset": "Namesti_Sever",
+  "footprint_en_m": [
+    [
+      [
+        [
+          4.5324,
+          -4.4328
+        ],
+        [
+          -5.7504,
+          -11.9666
+        ],
+        [
+          -12.2434,
+          -3.1012
+        ],
+        [
+          -1.9603,
+          4.352
+        ],
+        [
+          -3.7756,
+          6.9996
+        ],
+        [
+          -2.2447,
+          8.1761
+        ],
+        [
+          -2.5057,
+          8.5555
+        ],
+        [
+          3.1058,
+          12.701
+        ],
+        [
+          12.0309,
+          0.5523
+        ],
+        [
+          4.777,
+          -4.7639
+        ]
+      ]
+    ]
+  ],
+  "footprint_area_m2": 273.978,
+  "storeys_ruian": 5,
+  "anchor_en_bpv_m": [
+    476939.73,
+    5532979.821,
+    412.87
+  ],
+  "anchor_ue_cm": [
+    94273.0,
+    95317.9,
+    -1213.0
+  ],
+  "pivot_blender_m": [
+    0,
+    0,
+    0
+  ],
+  "datum_source": "DMR 5G median at footprint perimeter",
+  "datum_sample_en_m": null,
+  "dmr_perimeter_bpv_m": [
+    412.342,
+    413.514
+  ],
+  "blender_bounds_m": [
+    [
+      -12.9577,
+      -12.1642,
+      -1.8
+    ],
+    [
+      12.2283,
+      12.898,
+      13.785
+    ]
+  ],
+  "dimensions_blender_m": [
+    25.186,
+    25.0622,
+    15.585
+  ],
+  "triangles": 18958,
+  "vertices": 12375,
+  "mesh_objects": 22,
+  "materials": [
+    "BlueGrey",
+    "Concrete",
+    "DarkStone",
+    "GlassBlue",
+    "LimeWhite",
+    "MetalGrey",
+    "RoofRed",
+    "SchoolClad",
+    "SquareGreen",
+    "WhiteFrame"
+  ],
+  "uv": "Meters",
+  "dimension_evidence": {
+    "estimated_eaves_m": 11.01,
+    "storeys_ruian_including_lower_levels": 5,
+    "frontage_uncertainty": "arcades, window rhythm and balcony types sampled from the 2026 photos; bay matching provisional"
+  },
+  "parts": [],
+  "blend": "Namesti_Sever.blend",
+  "fbx": "Namesti_Sever.fbx",
+  "collision_guide": "Namesti_Sever_CollisionGuide.fbx",
+  "placement": "absent rotation (local metric easting, northing); actor at anchor_ue_cm",
+  "footprint_source": "RÚIAN VFR 2026-11-30; CC BY 4.0",
+  "reference_manifest": "Geo/References/Facade/27498506/references.json",
+  "attachment_pivot": "same local origin as the main building",
+  "author": "Strancice Open World",
+  "created": "2026-12-11",
+  "revision": "visual-1",
+  "geometry_license": "original project geometry",
+  "asset_id": "Namesti_Sever",
+  "blender_axes": "+X east/forward, +Y north/left, +Z up",
+  "ue_axes": "+X east/forward, +Y south/right, +Z up"
+}

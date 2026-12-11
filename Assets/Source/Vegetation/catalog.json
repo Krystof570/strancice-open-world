@@ -1,0 +1,206 @@
+[
+  {
+    "blend": "Broadleaf_Low.blend",
+    "pivot_blender_m": [
+      0,
+      0,
+      0
+    ],
+    "species": "unresolved broadleaf",
+    "leaf_map": "Assets/Source/Materials/LeafAtlas_ColorAlpha.png",
+    "wind": "UE material WPO for leaf mesh; anchor at base; static in FBX reference",
+    "variants": [
+      {
+        "file": "Broadleaf_Low_LOD0.fbx",
+        "LOD": 0,
+        "blender_bounds_m": [
+          [
+            -4.2826,
+            -3.6626,
+            -0.0171
+          ],
+          [
+            3.2871,
+            3.7067,
+            10.572
+          ]
+        ],
+        "dimensions_blender_m": [
+          7.5697,
+          7.3693,
+          10.5891
+        ],
+        "triangles": 28212,
+        "vertices": 38192,
+        "mesh_objects": 5,
+        "materials": [
+          "BarkWarm",
+          "Leaves"
+        ],
+        "uv": "Meters"
+      },
+      {
+        "file": "Broadleaf_Low_LOD1.fbx",
+        "LOD": 1,
+        "blender_bounds_m": [
+          [
+            -3.3663,
+            -3.2142,
+            -0.0171
+          ],
+          [
+            3.1438,
+            3.3072,
+            9.8458
+          ]
+        ],
+        "dimensions_blender_m": [
+          6.5101,
+          6.5214,
+          9.8629
+        ],
+        "triangles": 10304,
+        "vertices": 13586,
+        "mesh_objects": 5,
+        "materials": [
+          "BarkWarm",
+          "Leaves"
+        ],
+        "uv": "Meters"
+      }
+    ],
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Broadleaf_Low",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blend": "Broadleaf_Tall.blend",
+    "pivot_blender_m": [
+      0,
+      0,
+      0
+    ],
+    "species": "unresolved broadleaf",
+    "leaf_map": "Assets/Source/Materials/LeafAtlas_ColorAlpha.png",
+    "wind": "UE material WPO for leaf mesh; anchor at base; static in FBX reference",
+    "variants": [
+      {
+        "file": "Broadleaf_Tall_LOD0.fbx",
+        "LOD": 0,
+        "blender_bounds_m": [
+          [
+            -5.0663,
+            -4.7959,
+            -0.0171
+          ],
+          [
+            4.3093,
+            4.3844,
+            15.489
+          ]
+        ],
+        "dimensions_blender_m": [
+          9.3756,
+          9.1804,
+          15.5061
+        ],
+        "triangles": 28212,
+        "vertices": 38192,
+        "mesh_objects": 5,
+        "materials": [
+          "BarkGrey",
+          "Leaves"
+        ],
+        "uv": "Meters"
+      },
+      {
+        "file": "Broadleaf_Tall_LOD1.fbx",
+        "LOD": 1,
+        "blender_bounds_m": [
+          [
+            -3.4389,
+            -3.4695,
+            -0.0171
+          ],
+          [
+            4.0426,
+            3.9165,
+            13.9993
+          ]
+        ],
+        "dimensions_blender_m": [
+          7.4815,
+          7.386,
+          14.0164
+        ],
+        "triangles": 10304,
+        "vertices": 13586,
+        "mesh_objects": 5,
+        "materials": [
+          "BarkGrey",
+          "Leaves"
+        ],
+        "uv": "Meters"
+      }
+    ],
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Broadleaf_Tall",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blend": "GrassClump.blend",
+    "pivot_blender_m": [
+      0,
+      0,
+      0
+    ],
+    "species": "mixed grass, approximate",
+    "leaf_map": null,
+    "wind": "UE material WPO for leaf mesh; anchor at base; static in FBX reference",
+    "variants": [
+      {
+        "file": "GrassClump_LOD0.fbx",
+        "LOD": 0,
+        "blender_bounds_m": [
+          [
+            -0.3519,
+            -0.3619,
+            0.0
+          ],
+          [
+            0.4526,
+            0.3547,
+            0.4779
+          ]
+        ],
+        "dimensions_blender_m": [
+          0.8045,
+          0.7166,
+          0.4779
+        ],
+        "triangles": 384,
+        "vertices": 640,
+        "mesh_objects": 2,
+        "materials": [
+          "GrassStem"
+        ],
+        "uv": "Meters"
+      }
+    ],
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "GrassClump",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  }
+]

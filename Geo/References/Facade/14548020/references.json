@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Strančice, OÚ.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_O%C3%9A.jpg",
+    "author": "Palickap",
+    "photo_date": "2026-08-13",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, OÚ.jpg · Palickap, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476933,
+      5533007
+    ],
+    "camera_accuracy_m": 8,
+    "camera_evidence": "estimated from photographed view",
+    "heading_true_deg_approx": 310,
+    "heading_tolerance_deg": 22,
+    "public_exterior_detail": "jižní věž, střešní okna, dřevěné zavětrování",
+    "visual_asset": "14548020",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 615.712,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  },
+  {
+    "title": "Strančice, Ulička, Revoluční 383, obecní dům.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Uli%C4%8Dka%2C_Revolu%C4%8Dn%C3%AD_383%2C_obecn%C3%AD_d%C5%AFm.jpg",
+    "author": "ŠJů",
+    "photo_date": "2015-04-22",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, Ulička, Revoluční 383, obecní dům.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476898.37,
+      5533020.569
+    ],
+    "camera_accuracy_m": 5,
+    "camera_evidence": "Commons location converted from WGS84",
+    "heading_true_deg_approx": 126,
+    "heading_tolerance_deg": 15,
+    "public_exterior_detail": "nádvoří, věž a dřevěné prosklení",
+    "visual_asset": "14548020",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 615.712,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  },
+  {
+    "title": "Strančice, Ulička, pošta a nádraží.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Uli%C4%8Dka%2C_po%C5%A1ta_a_n%C3%A1dra%C5%BE%C3%AD.jpg",
+    "author": "ŠJů",
+    "photo_date": "2015-04-22",
+    "accessed": "2026-12-11",
+    "source_version": "Commons original as accessed",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Strančice, Ulička, pošta a nádraží.jpg · ŠJů, Wikimedia Commons · CC BY 4.0",
+    "photo_changes": "linked only; own original mesh geometry and materials, no image pixels reused",
+    "camera_epsg25833": [
+      476904.748,
+      5533003.753
+    ],
+    "camera_accuracy_m": 5,
+    "camera_evidence": "Commons location converted from WGS84",
+    "heading_true_deg_approx": 350,
+    "heading_tolerance_deg": 15,
+    "public_exterior_detail": "příchod z Uličky, nádraží a obecní dům",
+    "visual_asset": "14548020",
+    "measurement_method": "proportional photograph interpretation anchored to official RÚIAN plan",
+    "plan_area_m2": 615.712,
+    "object_scale_m_per_blender_unit": 1.0,
+    "dimension_status": "surveyed registry outline; fixture dimensions estimated"
+  }
+]

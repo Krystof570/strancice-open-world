@@ -1,0 +1,202 @@
+[
+  {
+    "source": {
+      "id": "627062",
+      "author": "KaleidacousticsAudio",
+      "date_from_source": "2022-04-07",
+      "source": "Vielsalm, Belgium, X/Y stereo countryside recording",
+      "page": "https://freesound.org/people/KaleidacousticsAudio/sounds/627062/",
+      "format_acquired": "HQ MP3 preview",
+      "download": "https://cdn.freesound.org/previews/627/627062_13875907-hq.mp3",
+      "sha256": "7f616ad84f603d71319f10c9d3921e6272c7b75b8a7f73e8e098fd9639093599",
+      "license": "CC0-1.0",
+      "downloaded": "2026-12-11",
+      "revision": "visual-1",
+      "attribution": "KaleidacousticsAudio, Freesound #627062, CC0"
+    },
+    "files": [
+      {
+        "file": "AMB_Centrum_Day_Loop.wav",
+        "seconds": 16.0,
+        "channels": 2,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -9,
+        "first_last_delta": 4.1e-06,
+        "loop": [
+          0,
+          16.0
+        ],
+        "splice_seconds": 1.75,
+        "representation": "reference rural ambience, non-local",
+        "distance_m": null,
+        "loop_rotation_samples": 3456,
+        "changes": "55 Hz high-pass, 14 s in source, equal-power seam, normalized peak, nearby low-delta phase"
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "856942",
+      "author": "artemditkovsky",
+      "date_from_source": "2026-06-04",
+      "source": "field recording, asphalt steps",
+      "page": "https://freesound.org/people/artemditkovsky/sounds/856942/",
+      "format_acquired": "HQ MP3 preview",
+      "download": "https://cdn.freesound.org/previews/856/856942_9079786-hq.mp3",
+      "sha256": "11989522d00d5a158bdf451ad665fdb718a1490a8279ede799aa16dd861f05bc",
+      "license": "CC0-1.0",
+      "downloaded": "2026-12-11",
+      "revision": "visual-1",
+      "attribution": "artemditkovsky, Freesound #856942, CC0"
+    },
+    "files": [
+      {
+        "file": "FOOT_Asphalt_01.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 0.729,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      },
+      {
+        "file": "FOOT_Asphalt_02.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 3.563,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      },
+      {
+        "file": "FOOT_Asphalt_03.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 4.681,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      },
+      {
+        "file": "FOOT_Asphalt_04.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 10.934,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "521588",
+      "author": "Fission9",
+      "date_from_source": "2020-06-06",
+      "source": "four local gravel steps, recording date",
+      "page": "https://freesound.org/people/Fission9/sounds/521588/",
+      "format_acquired": "HQ MP3 preview",
+      "download": "https://cdn.freesound.org/previews/521/521588_9395330-hq.mp3",
+      "sha256": "085013ce436bc00838d28cf18bc90ac797c65db2aa49869f728c7dd10f3ded17",
+      "license": "CC0-1.0",
+      "downloaded": "2026-12-11",
+      "revision": "visual-1",
+      "attribution": "Fission9, Freesound #521588, CC0"
+    },
+    "files": [
+      {
+        "file": "FOOT_Gravel_01.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 0.027,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      },
+      {
+        "file": "FOOT_Gravel_02.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 0.781,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      },
+      {
+        "file": "FOOT_Gravel_03.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 1.548,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      },
+      {
+        "file": "FOOT_Gravel_04.wav",
+        "seconds": 0.37,
+        "channels": 1,
+        "hz": 48000,
+        "bits": 24,
+        "peak_dbfs": -4,
+        "first_last_delta": 0.0,
+        "distance_m": [
+          0.3,
+          1.5
+        ],
+        "loop": null,
+        "source_start_s": 2.146,
+        "changes": "mono downmix, 55 Hz high-pass, transient selection and edge fades"
+      }
+    ]
+  }
+]

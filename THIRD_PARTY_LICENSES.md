@@ -9,3 +9,10 @@
 - **Prototyp vozidla a motorová smyčka** vznikají v původním týmovém generátoru bez převzatého modelu nebo nahrávky. [Generátor](Tools/Blender/export_prototype_vehicle.py)
 
 Atribuci zachovej v ukázkách, popisu geodat a herních poděkováních. Před veřejným vydáním hotové mapy zkontroluj konkrétní kombinaci databází a herních assetů.
+
+## Vizuální podklady
+
+- Fotografie Strančic z Wikimedia Commons od ŠJů a Palickap pod CC BY 4.0 jsou jednotlivě uvedené u budov. Slouží jako reference pro vlastní modelování. Pixely zdrojových snímků nejsou použité v texturách a fotky se do projektu nekopírují. [Jednotlivé záznamy](Geo/References/Facade/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- ambientCG Plaster001, RoofingTiles008 a PavingStones129 pod CC0 1.0. Z 2K zdrojových JPEG byly vytvořené PNG kanály. Konverze a verze v [materiálovém manifestu](Assets/Source/Materials/materials.json). [ambientCG](https://ambientcg.com/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Freesound 627062 od KaleidacousticsAudio, 856942 od artemditkovsky a 521588 od Fission9 pod CC0 1.0. Převzaty veřejné HQ MP3 náhledy, upravených devět PCM WAV eviduje [zvukový manifest](Assets/Source/Audio/audio.json). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Veřejné materiály školy a stavební firmy slouží k doložení historie a hmoty přístavby. Evidují se odkazy, bez redistribuce grafické předlohy. [Původ podkladů školy](Geo/References/Facade/14545942/references.json)

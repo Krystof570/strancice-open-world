@@ -1,0 +1,351 @@
+[
+  {
+    "blender_bounds_m": [
+      [
+        -0.71,
+        -0.119,
+        -0.1475
+      ],
+      [
+        0.71,
+        0.19,
+        1.56
+      ]
+    ],
+    "dimensions_blender_m": [
+      1.42,
+      0.309,
+      1.7075
+    ],
+    "triangles": 104,
+    "vertices": 72,
+    "mesh_objects": 6,
+    "materials": [
+      "Concrete",
+      "GlassBlue",
+      "LimeWhite",
+      "WhiteFrame"
+    ],
+    "uv": "Meters",
+    "file": "Czech_DoubleCasement.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Czech_DoubleCasement",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.66,
+        -0.119,
+        -0.1475
+      ],
+      [
+        0.66,
+        0.19,
+        2.67
+      ]
+    ],
+    "dimensions_blender_m": [
+      1.32,
+      0.309,
+      2.8175
+    ],
+    "triangles": 200,
+    "vertices": 136,
+    "mesh_objects": 8,
+    "materials": [
+      "DarkStone",
+      "GlassBlue",
+      "Quoin",
+      "QuoinLight",
+      "WoodBrown"
+    ],
+    "uv": "Meters",
+    "file": "Station_SegmentalWindow.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Station_SegmentalWindow",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.51,
+        0.0,
+        0.0
+      ],
+      [
+        0.51,
+        0.19,
+        3.24
+      ]
+    ],
+    "dimensions_blender_m": [
+      1.02,
+      0.19,
+      3.24
+    ],
+    "triangles": 92,
+    "vertices": 64,
+    "mesh_objects": 6,
+    "materials": [
+      "GlassBlue",
+      "LimeWhite",
+      "WoodBrown"
+    ],
+    "uv": "Meters",
+    "file": "Sokol_TallWindow.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Sokol_TallWindow",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.95,
+        -0.095,
+        0.0
+      ],
+      [
+        0.95,
+        0.19,
+        3.37
+      ]
+    ],
+    "dimensions_blender_m": [
+      1.9,
+      0.285,
+      3.37
+    ],
+    "triangles": 280,
+    "vertices": 184,
+    "mesh_objects": 9,
+    "materials": [
+      "Alloy",
+      "DarkStone",
+      "GlassBlue",
+      "Quoin",
+      "QuoinLight",
+      "WoodBrown"
+    ],
+    "uv": "Meters",
+    "file": "Public_PanelDoor.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Public_PanelDoor",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -1.21,
+        0.0,
+        0.0
+      ],
+      [
+        1.21,
+        0.19,
+        3.15
+      ]
+    ],
+    "dimensions_blender_m": [
+      2.42,
+      0.19,
+      3.15
+    ],
+    "triangles": 116,
+    "vertices": 80,
+    "mesh_objects": 6,
+    "materials": [
+      "GlassBlue",
+      "LimeWhite",
+      "WoodRed"
+    ],
+    "uv": "Meters",
+    "file": "Timber_Curtainwall.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Timber_Curtainwall",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.052,
+        -0.2883,
+        0.0062
+      ],
+      [
+        0.052,
+        0.0,
+        3.5254
+      ]
+    ],
+    "dimensions_blender_m": [
+      0.104,
+      0.2883,
+      3.5191
+    ],
+    "triangles": 316,
+    "vertices": 172,
+    "mesh_objects": 2,
+    "materials": [
+      "MetalGrey",
+      "RailBlack"
+    ],
+    "uv": "Meters",
+    "file": "Zinc_RainwaterPipe.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Zinc_RainwaterPipe",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.405,
+        -0.345,
+        0.0
+      ],
+      [
+        0.405,
+        0.345,
+        1.374
+      ]
+    ],
+    "dimensions_blender_m": [
+      0.81,
+      0.69,
+      1.374
+    ],
+    "triangles": 152,
+    "vertices": 84,
+    "mesh_objects": 4,
+    "materials": [
+      "Black",
+      "Concrete",
+      "LimeWhite",
+      "RoofRed"
+    ],
+    "uv": "Meters",
+    "file": "Chimney_ClayFlue.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Chimney_ClayFlue",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  },
+  {
+    "blender_bounds_m": [
+      [
+        -0.74,
+        -0.2775,
+        -0.0125
+      ],
+      [
+        0.74,
+        0.06,
+        0.11
+      ]
+    ],
+    "dimensions_blender_m": [
+      1.48,
+      0.3375,
+      0.1225
+    ],
+    "triangles": 24,
+    "vertices": 16,
+    "mesh_objects": 2,
+    "materials": [
+      "Quoin",
+      "QuoinLight"
+    ],
+    "uv": "Meters",
+    "file": "Sandstone_WindowSill.fbx",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "reference": "local CC BY façade/streets photos described in Geo/References",
+    "dimension_confidence": "working dimensions derived visually",
+    "author": "Strancice Open World",
+    "created": "2026-12-11",
+    "revision": "visual-1",
+    "geometry_license": "original project geometry",
+    "asset_id": "Sandstone_WindowSill",
+    "blender_axes": "+X east/forward, +Y north/left, +Z up",
+    "ue_axes": "+X east/forward, +Y south/right, +Z up"
+  }
+]

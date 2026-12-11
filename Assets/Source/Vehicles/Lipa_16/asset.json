@@ -1,0 +1,122 @@
+{
+  "blender_bounds_m": [
+    [
+      -2.2155,
+      -1.0455,
+      0.016
+    ],
+    [
+      2.236,
+      1.0455,
+      1.5085
+    ]
+  ],
+  "dimensions_blender_m": [
+    4.4515,
+    2.091,
+    1.4925
+  ],
+  "triangles": 23448,
+  "vertices": 13334,
+  "mesh_objects": 1,
+  "materials": [
+    "Alloy",
+    "Amber",
+    "BrakeMetal",
+    "DarkTrim",
+    "GlassDark",
+    "Headlight",
+    "Linen",
+    "MetalGrey",
+    "PaintBlue",
+    "RailBlack",
+    "Rubber",
+    "Taillight"
+  ],
+  "uv": "Meters",
+  "fbx": "SK_Lipa_16.fbx",
+  "blend": "Lipa_16.blend",
+  "original_design": true,
+  "root": "chassis",
+  "blender_axle_direction": [
+    0,
+    1,
+    0
+  ],
+  "ue_axle_direction": [
+    0,
+    -1,
+    0
+  ],
+  "rotation_roles": "roll around local Y axle; front wheels steer around upright Z",
+  "wheel_centers_blender_m": {
+    "wheel_fl": [
+      1.29,
+      0.79,
+      0.34
+    ],
+    "wheel_fr": [
+      1.29,
+      -0.79,
+      0.34
+    ],
+    "wheel_rl": [
+      -1.29,
+      0.79,
+      0.34
+    ],
+    "wheel_rr": [
+      -1.29,
+      -0.79,
+      0.34
+    ]
+  },
+  "wheel_centers_ue_cm": {
+    "wheel_fl": [
+      129.0,
+      -79.0,
+      34.0
+    ],
+    "wheel_fr": [
+      129.0,
+      79.0,
+      34.0
+    ],
+    "wheel_rl": [
+      -129.0,
+      -79.0,
+      34.0
+    ],
+    "wheel_rr": [
+      -129.0,
+      79.0,
+      34.0
+    ]
+  },
+  "wheel_radius_m": 0.324,
+  "wheel_width_m": 0.212,
+  "wheelbase_m": 2.58,
+  "track_m": [
+    1.58,
+    1.58
+  ],
+  "chassis_mass_assumption_kg": 1230,
+  "chassis_com_ue_cm": [
+    10,
+    0,
+    51
+  ],
+  "prototype_skeleton_branch": "codex/first-playable",
+  "prototype_skeleton_commit": "9dbf688b580c413e93741620a409b538e38f4c18",
+  "prototype_source": "Tools/Blender/export_prototype_vehicle.py",
+  "cabin": "exterior-only, dark glazing, no interior geometry or first-person eye point",
+  "material_metadata": "Assets/Source/Materials/materials.json",
+  "reference": "original design, existing source branch dimensions and wheel-axis contract",
+  "author": "Strancice Open World",
+  "created": "2026-12-11",
+  "revision": "visual-1",
+  "geometry_license": "original project geometry",
+  "asset_id": "Lipa_16",
+  "blender_axes": "+X east/forward, +Y north/left, +Z up",
+  "ue_axes": "+X east/forward, +Y south/right, +Z up"
+}

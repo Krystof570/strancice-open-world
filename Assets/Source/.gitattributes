@@ -1,0 +1,85 @@
+# Exact paths in the verified visual-1 snapshot. Parent LFS defaults apply to future assets.
+Architecture/Chimney_ClayFlue.fbx -filter -diff -merge -text
+Architecture/Czech_DoubleCasement.fbx -filter -diff -merge -text
+Architecture/Public_PanelDoor.fbx -filter -diff -merge -text
+Architecture/Sandstone_WindowSill.fbx -filter -diff -merge -text
+Architecture/Sokol_TallWindow.fbx -filter -diff -merge -text
+Architecture/Station_SegmentalWindow.fbx -filter -diff -merge -text
+Architecture/Strancice_Architecture.blend -filter -diff -merge -text
+Architecture/Timber_Curtainwall.fbx -filter -diff -merge -text
+Architecture/Zinc_RainwaterPipe.fbx -filter -diff -merge -text
+Architecture/catalog.json -filter !diff !merge text eol=lf
+Audio/AMB_Centrum_Day_Loop.wav -filter -diff -merge -text
+Audio/FOOT_Asphalt_01.wav -filter -diff -merge -text
+Audio/FOOT_Asphalt_02.wav -filter -diff -merge -text
+Audio/FOOT_Asphalt_03.wav -filter -diff -merge -text
+Audio/FOOT_Asphalt_04.wav -filter -diff -merge -text
+Audio/FOOT_Gravel_01.wav -filter -diff -merge -text
+Audio/FOOT_Gravel_02.wav -filter -diff -merge -text
+Audio/FOOT_Gravel_03.wav -filter -diff -merge -text
+Audio/FOOT_Gravel_04.wav -filter -diff -merge -text
+Audio/audio.json -filter !diff !merge text eol=lf
+Furniture/Bench_Courtyard.fbx -filter -diff -merge -text
+Furniture/Municipal_BikeStand.fbx -filter -diff -merge -text
+Furniture/Municipal_SlattedBin.fbx -filter -diff -merge -text
+Furniture/Sokolska_ConeLamp.fbx -filter -diff -merge -text
+Furniture/Square_Bollard.fbx -filter -diff -merge -text
+Furniture/Square_ConcretePlanter.fbx -filter -diff -merge -text
+Furniture/Strancice_Furniture.blend -filter -diff -merge -text
+Furniture/catalog.json -filter !diff !merge text eol=lf
+Landmarks/14544661/Sokolovna.blend -filter -diff -merge -text
+Landmarks/14544661/Sokolovna.fbx -filter -diff -merge -text
+Landmarks/14544661/Sokolovna_CollisionGuide.fbx -filter -diff -merge -text
+Landmarks/14544661/Sokolovna_Entry_Stairs.fbx -filter -diff -merge -text
+Landmarks/14544661/asset.json -filter !diff !merge text eol=lf
+Landmarks/14545942/ZS_Emila_Kolbena.blend -filter -diff -merge -text
+Landmarks/14545942/ZS_Emila_Kolbena.fbx -filter -diff -merge -text
+Landmarks/14545942/ZS_Emila_Kolbena_CollisionGuide.fbx -filter -diff -merge -text
+Landmarks/14545942/asset.json -filter !diff !merge text eol=lf
+Landmarks/14548020/Obecni_Dum.blend -filter -diff -merge -text
+Landmarks/14548020/Obecni_Dum.fbx -filter -diff -merge -text
+Landmarks/14548020/Obecni_Dum_CollisionGuide.fbx -filter -diff -merge -text
+Landmarks/14548020/asset.json -filter !diff !merge text eol=lf
+Landmarks/26715023/Namesti_Vychod.blend -filter -diff -merge -text
+Landmarks/26715023/Namesti_Vychod.fbx -filter -diff -merge -text
+Landmarks/26715023/Namesti_Vychod_CollisionGuide.fbx -filter -diff -merge -text
+Landmarks/26715023/asset.json -filter !diff !merge text eol=lf
+Landmarks/26715031/Namesti_Jih.blend -filter -diff -merge -text
+Landmarks/26715031/Namesti_Jih.fbx -filter -diff -merge -text
+Landmarks/26715031/Namesti_Jih_CollisionGuide.fbx -filter -diff -merge -text
+Landmarks/26715031/asset.json -filter !diff !merge text eol=lf
+Landmarks/27498506/Namesti_Sever.blend -filter -diff -merge -text
+Landmarks/27498506/Namesti_Sever.fbx -filter -diff -merge -text
+Landmarks/27498506/Namesti_Sever_CollisionGuide.fbx -filter -diff -merge -text
+Landmarks/27498506/asset.json -filter !diff !merge text eol=lf
+Landmarks/Station/Strancice_Station.blend -filter -diff -merge -text
+Landmarks/Station/Strancice_Station.fbx -filter -diff -merge -text
+Landmarks/Station/Strancice_Station_CollisionGuide.fbx -filter -diff -merge -text
+Landmarks/Station/Strancice_Station_Platform_Canopy.fbx -filter -diff -merge -text
+Landmarks/Station/Strancice_Station_Street_Canopy.fbx -filter -diff -merge -text
+Landmarks/Station/asset.json -filter !diff !merge text eol=lf
+Materials/LeafAtlas_ColorAlpha.png -filter -diff -merge -text
+Materials/Paving_Color.png -filter -diff -merge -text
+Materials/Paving_NormalGL.png -filter -diff -merge -text
+Materials/Paving_Roughness.png -filter -diff -merge -text
+Materials/Plaster_Color.png -filter -diff -merge -text
+Materials/Plaster_NormalGL.png -filter -diff -merge -text
+Materials/Plaster_Roughness.png -filter -diff -merge -text
+Materials/RoofTile_Color.png -filter -diff -merge -text
+Materials/RoofTile_NormalGL.png -filter -diff -merge -text
+Materials/RoofTile_Roughness.png -filter -diff -merge -text
+Materials/VehiclePaint_Color.png -filter -diff -merge -text
+Materials/VehiclePaint_Roughness.png -filter -diff -merge -text
+Materials/materials.json -filter !diff !merge text eol=lf
+Vegetation/Broadleaf_Low.blend -filter -diff -merge -text
+Vegetation/Broadleaf_Low_LOD0.fbx -filter -diff -merge -text
+Vegetation/Broadleaf_Low_LOD1.fbx -filter -diff -merge -text
+Vegetation/Broadleaf_Tall.blend -filter -diff -merge -text
+Vegetation/Broadleaf_Tall_LOD0.fbx -filter -diff -merge -text
+Vegetation/Broadleaf_Tall_LOD1.fbx -filter -diff -merge -text
+Vegetation/GrassClump.blend -filter -diff -merge -text
+Vegetation/GrassClump_LOD0.fbx -filter -diff -merge -text
+Vegetation/catalog.json -filter !diff !merge text eol=lf
+Vehicles/Lipa_16/Lipa_16.blend -filter -diff -merge -text
+Vehicles/Lipa_16/SK_Lipa_16.fbx -filter -diff -merge -text
+Vehicles/Lipa_16/asset.json -filter !diff !merge text eol=lf
