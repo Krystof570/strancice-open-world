@@ -1,27 +1,26 @@
 # Stav projektu
 
-Aktualizace 11. prosince 2026.
+Aktualizace 11. prosince 2026 · větev `codex/first-playable` · cílový Unreal Engine 5.7.
 
 | Etapa | Stav | Doklad |
 |---|---|---|
 | V0.0 Technická příprava | Připravená | Pracovní větev, Git ignorování a LFS pravidla, volba UE 5.7, návody a oddělení rolí |
-| V0.1 Geografická mapa | Zpracovaný a ověřený datový základ, čeká kontrola v UE | DMR 5G pro 2 016 × 2 016 m, RÚIAN + OSM ve dvou GPKG, exporty 16bit, ortofoto a 384 terénních profilů |
-| V0.2 Detailní zóna | První prostorové modely | 500 × 500 m, 171 exportovaných plášťů, 3 samostatně exportované veřejné stavby a 2 sady PBR textur |
-| V0.3–V1.0 | Plánované | Podmínky v [roadmapě](ROADMAP.md) |
+| V0.1 Geografická mapa | Datový základ znovu ověřený mimo UE. Ověření v UE čeká. | 2 016 × 2 016 m, RÚIAN + OSM ve dvou GPKG, exporty 16bit, ortofoto a 384 terénních profilů |
+| V0.2 Detailní zóna | Ověřené stavební pláště. Veřejné fasády čekají na reference. | 500 × 500 m, 171 exportovaných plášťů, 3 samostatně exportované veřejné stavby a 2 sady PBR textur |
+| V0.3 Hratelný průchod | Zdrojová implementace a příprava map v repozitáři. Hratelný milník čeká na ověření. | Projekt UE 5.7, pipeline pro import, prototyp základní hratelnosti a skript pro win64. Provedené a čekající kontroly v [testovací zprávě](TEST_REPORT.md). |
+| V0.4–V1.0 | Plánované | Podmínky v [roadmapě](ROADMAP.md) |
 
-První detailní čtverec pokrývá náměstí, nádraží, Sokolskou a centrální část Revoluční. Nádraží je zatím referenční bod, kolejové osy a mapované plochy nástupišť. Další části Revoluční jsou v širším výřezu. Oficiální správní hranice je v RÚIAN vrstvě municipality. Herní čtverec je samostatný návrh.
+První detailní čtverec pokrývá náměstí, nádraží, Sokolskou a centrální část Revoluční. Nádraží je referenční bod, kolejové osy a mapované plochy nástupišť. Další části Revoluční jsou v širším výřezu. Oficiální správní hranice je v RÚIAN vrstvě municipality. Herní čtverec je samostatný návrh.
 
-OSM, RÚIAN, DMR a ortofoto byly pro kontrolu zobrazeny ve společném CRS. Veřejné podklady této etapy pokrývají reliéf, povrch a polohopis. Fasády, vstupy, kolize, výšky obrubníků, mostovky, přesná šířka běžných vozovek, železniční svršek, rozložení mobiliáře a většina detailů z ulice čekají na zpracování.
+OSM, RÚIAN, DMR a ortofoto mají společné CRS. Podklady pokrývají reliéf, povrch a polohopis. Fasády, vstupy, přesná šířka běžných vozovek, výšky obrubníků, mostovky, železniční svršek a rozmístění mobiliáře potřebují referenční doplnění. Podmínky převzetí jsou v [zadání pro Work](WORK_REQUESTS.md).
 
 | Nástroj | Zjištěná dostupnost |
 |---|---|
-| GitHub | Privátní repo existuje, push právo ověřené vytvořením úvodního commitu a pracovní větve |
-| Git, Git LFS | 2.56.1 a 3.6.1. Konfigurace LFS je verzovaná, autentizovaný Git CLI není v tomto prostředí přihlášený |
-| GDAL, QGIS | 3.10.3, 3.40.6. Produkční pipeline používá GDAL a jeho Python vazby |
-| Blender | 4.3.2 headless. Export i import ověřeny |
-| ČÚZK, OSM, ambientCG | Stahování ověřeno na konkrétních datech |
-| Context7, webové zdroje, pracovní postup kontroly | Použity pro dokumentaci formátů a ověření výstupů |
-| Unreal Editor a Windows toolchain | V prostředí nebyl dostupný UnrealEditor ani UnrealEditor-Cmd. Ověření v UE a Windows sestavení čeká |
-| Firecrawl, Figma, fal a Google Drive | Nepotřebné pro předaný výřez. Data pocházejí přímo z veřejných zdrojů |
+| Systém | Debian 13 Linux x86_64, 7,5 GiB volného disku a 9,7 GiB RAM. Grafické zařízení `/dev/dri` v instanci chybí. |
+| Git, Git LFS | 2.56.1 a 3.6.1. Aktivní kapacita LFS vlastníka nebyla potvrzena. |
+| Python, GIS, Blender | Python 3.13.5 s osgeo pro GIS, GDAL 3.10.3, Blender 4.3.2 headless. Geografická a exportní kontrola proběhla. |
+| C++ | Dostupný GNU g++ 14.2.0. Clang a nástroje potřebné pro UE nebyly nalezeny. |
+| Unreal | Unreal Engine 5.7, UnrealEditor, UnrealEditor-Cmd, Unreal Build Tool a Automation Tool nebyly nalezeny. Kompatibilita pluginů v běžícím editoru čeká na ověření. |
+| Windows | Visual Studio 2022 a Windows SDK v instanci chybí. Přenosný PowerShell 7.5.4 ověřil syntaxi skriptu a odmítnutí spuštění buildu na Linuxu. |
 
-Další úkol je ověřit v UE překryv jednoho Landscape s budovami a třemi kontrolními body. Potom pokračovat proveditelným okruhem pěšky a autem v detailním čtverci.
+První ověření ve vybaveném prostředí začíná vytvořením úrovně, porovnáním kontrolních bodů s podklady a reimportem budov. Herní test následuje po ověření kolizí a napojení silnic. Postup a kritéria pro převzetí balíku jsou v [sestavení Windows](BUILD_WINDOWS.md).

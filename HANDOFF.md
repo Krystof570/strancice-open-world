@@ -1,6 +1,6 @@
-# Předání pro Codex
+# Předání V0.3
 
-Větev work/geodata-foundation obsahuje skutečný terén, vektory a referenční ortofoto Strančic. První výstup v UE má být kontrolní úroveň centra 500 × 500 m. Po ověření měřítka vytvoř sjízdný okruh přes Revoluční, Sokolskou a okolí náměstí s pěším přístupem k nádraží. Hlavní podmínka je správné prostorové zarovnání, podle kterého se budou stavět další části.
+Zdrojová větev `codex/first-playable` vychází z ověřeného geografického základu ve `work/geodata-foundation`, commit `b03b8f271b1ba3ee67cb1ef031171c27d9d127c3`. První kontrolní plocha pokrývá 500 × 500 m. Po vytvoření mapy pokračuj kontrolou prostorového zarovnání, pěšího průchodu a zkušební jízdy. Start a balení popisuje [sestavení Windows](BUILD_WINDOWS.md).
 
 ## Vstupy
 
@@ -39,16 +39,30 @@ Vstupní rovina je ETRS89 / UTM 33N, EPSG:25833, horizontální metry. Výšky j
 | Souřadnice středu v UE cm | (100 800, 100 800) | (90 300, 104 300) |
 | Posun Z | 0 cm | 0 cm |
 
-## První import v UE 5.7
+## Příprava a kontrola v UE 5.7
 
-1. V ověřené instalaci založ C++ projekt Windows pod Unreal/StranciceOpenWorld.uproject, pomocí C++ šablony s World Partition nebo vytvořením úrovně Open World. Ulož zvláštní level s názvem L_Strancice_GeoTest. Odstraň výchozí demo Landscape ze stejné testovací úrovně, aby její výsledky odrážely importovaný terén. Povol Python Editor Script Plugin pro import plášťů.
-2. V Landscape > Manage > New > Import from File vyber Centrum_500m_UE16.png. Nastav čísla z tabulky, Rotation = 0 a Flip Y Axis vypnutý pro první pokus. Vyber jediný čtverec pro daný level. Široký výřez otestuj v oddělené úrovni, protože plochy centra a širokého území se překrývají.
-3. Prověř význam pivotu podle skutečně vytvořených komponent v editoru. Pro import okolo středu použij souřadnice středu z tabulky. Pokud editor kotví import podle prvního vrcholu, použij severozápadní souřadnice. Ověř severozápadní a jihovýchodní rohy před ukládáním. Pro centrum je jihovýchodní roh (115 300, 129 300).
-4. V Output Log spusť Python příkaz py s absolutní cestou k Tools/Unreal/import_shells.py. Skript před vložením ověřuje bounds každé skupiny s tolerancí 3 cm, pracuje se složkou /Game/Strancice/Geo/BuildingShells a vyhledává své existující aktory. Export je cílený na legacy FBX import a skupiny se kombinují po souborech. Případná chyba os, jednotek nebo importéru se projeví jako chybová hláška s očekávanými a zjištěnými hodnotami. Pro launchery se skladem mimo standardní složku použij proměnnou STRANCICE_GENERATED_ASSETS s absolutní cestou.
-5. Ověř měřítko před přidáním hráče. Stanice OSM 24589182 je poblíž (90 190, 86 580) cm s DMR cca 409,62 m Bpv, tedy Z −1 538 cm. Kontrolní bod uvnitř náměstí je (93 700, 96 800) cm s DMR cca 413,56 m Bpv, tedy Z −1 144 cm. Třetí kontrolu udělej překryvem obrysu sokolovny s ortofotem podle RÚIAN 14544661. Mapa je zobrazená severem nahoru. Dokumentace importu v Epic. [Landscape guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-technical-guide-in-unreal-engine?application_version=5.7) · [import výškových map](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-and-exporting-landscape-heightmaps-in-unreal-engine?application_version=5.7).
-6. Přidej přejezdové spline a pěší hrany z profilů. Body points_cm jsou seřazené podle původní čáry, přibližně po 4 m. OSM vlastnosti bridge, tunnel, layer, oneway, access, surface, maxspeed, width a lanes zůstávají u konkrétních tras, pokud byly ve zdroji. Větvící body porovnej se zdrojovou topologií. Niveleta v souboru je vzorkovaný terén pod osou, proto výšky mostů, schodů a podchodů zpracuj podle referencí.
-7. Pro ověřené budovy přidej zvláštní kolize a fasádní model. Pláště jsou půdorysné prototypy a editorový skript je vkládá s vypnutou kolizí. Vytvoř fyzikální kolize a test rampy až po kalibraci povrchů. U materiálů použij sRGB pro Color, režim Normal Map pro NormalDX a lineární Roughness. Asfalt a omítka jsou výchozí PBR sady.
-8. Ověř průchod hráče od náměstí k nádraží, přepnutí kamery a jeden okruh autem. Teprve podle výsledku rozšiřuj detaily, HLOD, Nanite, Lumen a PCG.
+1. Spusť přípravu z [návodu pro Windows](BUILD_WINDOWS.md). Editorový příkaz `-run=StranciceTerrain -Area=detail` vytváří `/Game/Strancice/Maps/L_Strancice_GeoTest`. Příkaz s `-Area=wide` vytváří vlastní `L_Strancice_WideTest` ze širokého R16. `-VerifyOnly` umožňuje samostatnou kontrolu už uložené mapy.
+2. V detailu zaznamenej souřadnice NW (65 300, 79 300), NE (115 300, 79 300), SW (65 300, 129 300), SE (115 300, 129 300) a střed (90 300, 104 300) v UE cm. V logu `LogStranciceTerrain` porovnej rohy a importované 16bitové vzorky se vstupem. Tolerance polohy krajních vrcholů je 0,1 cm. Editorový příkaz očekává 16 kolizních komponent centra a 64 v širokém výřezu. Obě mapy používají World Partition s vypnutým streamingem pro počáteční kontrolu celé plochy. Desetinná čísla a rozlišení patří k vrcholům, takže 505 vrcholů má mezi krajními vzorky 504 intervalů. Sever je směr klesající UE Y. [Technické parametry Landscape](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-technical-guide-in-unreal-engine?application_version=5.7)
+3. Ověř v pohledu shora přiložení náměstí, nádražní oblasti a sokolovny přes kontrolní vizualizaci a ortofoto. Při zkoušce z úrovně ulice zkontroluj okraje kolejí, průběh Revoluční a Sokolské a polohu plášťů. Nádražní bod OSM 24589182 je poblíž (90 190, 86 580) cm. Bod uvnitř náměstí je (93 700, 96 800) cm. Třetí bod porovnej s půdorysem sokolovny RÚIAN 14544661. Ukázkové výšky a skutečně provedené kontroly jsou v [testovací zprávě](TEST_REPORT.md).
+4. Vygeneruj pláště a komunikace v detailní mapě podle sestavovacího skriptu. `Tools/Unreal/import_shells.py` pro 19 FBX sleduje podklady v `Assets/Generated/mesh_import.json`, kontroluje osy a hranice s tolerancí 3 cm a používá prostor `/Game/Strancice/Geo/BuildingShells`. Na kolmém řezu a z úrovně ulice ověř vnější stěny, průjezdy mezi skupinami, UV, střešní hrany, normály a použité materiály. Náhradu fasád za referenční geometrii pokrývají [požadavky Work](WORK_REQUESTS.md).
+5. U komunikací ověř spojité krytí terénu, kontakt kol na rovině a ve sklonu, hladké vjezdy a volné prostory u budov. Hodnoty `points_cm` vycházejí ze střednic a terénu pod nimi. U mostů, schodů, nástupišť, podchodů a dalších výškově komplikovaných úseků je potřeba výškové ověření z externích podkladů. Do fyzického testu jeď po schválené části s dostupnou trasou pro návrat pěšky.
+6. V Play In Editor ověř start, chůzi od náměstí směrem k nádraží, přepnutí pohledu, nastoupení, pomalou zkušební jízdu a bezpečné vystoupení. Postup zopakuj v rozbaleném Windows buildu a doplň [testovací zprávu](TEST_REPORT.md).
+
+## Mikroprůchod a ovládání
+
+Zkoušku pěšky začni na bezpečném místě u náměstí. Pokračuj po veřejné trase směrem k nádraží, přepni kameru, vrať se k vozidlu a ověř celý zkušební průjezd. Směrový okruh vede po střednicích s OSM ID `122861819`, `375925637`, `1525239669`, `171880192`, `706995357`, `375928033`, `375928035` a `129004600`. Zkušební průjezd podle střednic měří 493,65 m, v minimapě je vyznačen tyrkysově. Při ověřování se drž vytyčené trasy a respektuj uzávěry mostu, podchodů, schodů a nestanovených výškových úseků. Vygenerované umístění pokrývá tři hráčské starty, první auto a dva informační body.
+
+| Vstup | Pěšky | Vozidlo |
+|---|---|---|
+| WASD a myš | Pohyb a rozhled | W plyn, S brzda a zpátečka, A/D řízení, myš rozhled |
+| Levý Ctrl, Shift | Přepnutí chůze a běhu, sprint | |
+| Mezerník | Skok | Ruční brzda |
+| F | Nastoupení | Vystoupení do 4 km/h s volným prostorem |
+| V | První nebo třetí osoba | Změna vnějšího pohledu |
+| E | Interakce u označeného bodu | |
+| M, Esc | Mapa a pauza | Mapa a pauza |
+
+Akce lze měnit v českém nastavení. Myš ovládá rozhled. Esc, Tab a Enter slouží navigaci menu. První vůz používá pracovní model bez kabiny a syntetickou motorovou smyčku. Záznam o převzetí produkční postavy, vozidla a zvuků patří do [inventáře podkladů](ASSET_MANIFEST.md).
 
 ## Obnovení dat a 3D exportu
 
@@ -65,4 +79,4 @@ Stahování zachovává už uložené zdrojové soubory v Geo/Raw. Veřejná ži
 
 ## Předání další iterace
 
-Vydej commit s projektovým souborem, testovací úrovní, logem editorového importu, porovnáním kontrolních bodů a alespoň jedním screenshotem. Uveď skutečnou verzi UE a spot kontrolu os FBX. První Windows balík publikuj až po ověření průchodu úrovní a startu mimo editor. Chybějící údaje a přesnost plášťů jsou popsané v [DATA_SOURCES.md](DATA_SOURCES.md) a [ASSET_MANIFEST.md](ASSET_MANIFEST.md).
+Při ověření ve Windows přilož revizi zdrojů, skutečnou verzi UE, log editorového importu, číselné odchylky kontrolních bodů a snímky z editoru nebo běžící hry. První balík převezmi po úspěšném startu mimo editor a průchodu úrovní. Chybějící reference, fasády a nivelety jsou seřazené v [požadavcích pro Work](WORK_REQUESTS.md).

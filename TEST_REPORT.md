@@ -1,19 +1,62 @@
 # Zpráva o testování
 
-11. prosince 2026 · Linux · Python 3, GDAL 3.10.3, Blender 4.3.2.
+11. prosince 2026 · větev `codex/first-playable`. Testovací prostředí Debian 13 Linux x86_64, Python 3.13.5, GDAL 3.10.3, Blender 4.3.2, GNU g++ 14.2.0. Instance měla 7,5 GiB volného disku a 9,7 GiB RAM. K dispozici chyběly UE 5.7, UnrealEditor, UnrealEditor-Cmd, Unreal Build Tool, Automation Tool, Visual Studio, Windows SDK a grafické zařízení `/dev/dri`.
+
+## Provedené kontroly dat
 
 | Kontrola | Výsledek |
 |---|---|
-| Skutečné stažení zdrojů | Výškové TIFF DMR 5G a DMP 1G, RÚIAN VFR ZIP z 30. 11., OSM XML, ortofoto JPG. Formáty, vstupní velikosti a SHA-256 v manifestu. |
-| Široký terén | 1009 × 1009, 2 m krok, rozsah 381,077–470,481 m Bpv. Ověřená pozice krajních vzorků i EPSG:25833. |
-| Terén centra | 505 × 505, krok 0,99206349 m, rozsah 407,633–450,220 m Bpv. Krok rastru vznikl interpolací zdroje po 2 m. |
-| Kódování pro Unreal | 16bit grayscale PNG = little-endian R16 vzorek po vzorku. Největší numerická chyba převodu výšky 0,977 mm. Číslo odpovídá kvantizaci souboru. |
-| GeoPackage | Dvě databáze prošly SQLite integrity check a kontrolou platné neprázdné geometrie. Tři zadané ulice v pojmenovaných vrstvách. Železnice a nádražní bod v detailu. |
-| Půdorysy a silniční síť | 959 RÚIAN stavebních objektů v širším výřezu, z nich 195 zasahuje do detailu. OSM obsahuje 57 silničních, 52 pěších a 10 kolejových objektů zasahujících do detailu. V širší oblasti prošlo kontrolou 384 výškových profilů. |
-| Registrace na ortofoto | Ortofoto 2 000 × 2 000, 0,25 m na pixel; souřadnice a orientace ověřeny. Vizuálně zkontrolovány souběh trati, průběh Revoluční a Sokolské a obrysy budov. |
-| Výškové kontrolní body | Nádražní bod 409,622 m Bpv a náměstí 413,561 m Bpv v modelu centra. Široký a lokální rastr mají na těchto pozicích rozdíl menší než 1 m při výběru nejbližšího vzorku. |
-| 3D export a import zpět | 19 FBX otevřeno v čistých Blender scénách. Měřené hranice zpětně importovaných skupin se vešly do tolerance 1 cm. GLB a Blender scéna mají 171 individuálních plášťů; všechny pláště uzavřené, s UV, střecha odpovídá ploše půdorysu v toleranci testu. |
-| Textury | Načteno a ověřeno 6 JPEG 1 024² pro 2 materiály |
-| Unreal Editor a Windows | Neověřené. V prostředí nebyla dostupná binárka editoru ani Windows toolchain. Neověřen import Landscape, FBX do UE, kolize, hratelnost a .exe. |
+| Geografický snapshot | Prošlo `/usr/bin/python3 Tools/GIS/verify.py`. Oba rastry a jejich pozice odpovídají manifestu. |
+| Široký terén | 1009 × 1009, 2 m krok, 381,077–470,481 m Bpv, EPSG:25833. |
+| Terén centra | 505 × 505, krok 0,99206349 m, 407,633–450,220 m Bpv. Zdroj byl převzorkován z 2 m kroku. |
+| Kódování pro Unreal | 16bitový odstínový PNG a little-endian R16 mají stejné vzorky. Největší numerická chyba převodu výšky je 0,977 mm. |
+| GeoPackage a polohopis | Dvě databáze prošly SQLite integrity check a kontrolou platné neprázdné geometrie. Tři cílové ulice, koleje a nádražní bod jsou přítomny. |
+| Stavební objekty a síť | Podklady obsahují 959 stavebních objektů v širším výřezu a 195 zasahujících do detailu. OSM obsahuje 57 silničních, 52 pěších a 10 kolejových objektů zasahujících do detailu. Kontrola prošla pro 384 terénních profilů. |
+| Ortofoto | Ověřená transformace a orientace, 2 000 × 2 000 px a 0,25 m na pixel. Původní vizuální kontrola Worku pokryla trať, Revoluční, Sokolskou a obrysy. |
+| 3D export a import zpět | Prošlo `blender -b --python-exit-code 1 --python Tools/Blender/verify_exports.py`. Všech 19 FBX se otevřelo v čistých scénách s největší odchylkou obálky proti manifestu 0,0168 cm. Prošla metrická UV, vnější orientace, kontrola materiálových slotů a 171 uzavřených plášťů se střechami vůči ploše půdorysů. |
+| Textury | Načteno a ověřeno 6 JPEG 1 024² pro 2 materiály. |
+| Prototyp auta | Blender 4.3.2 potvrdil export i zpětné načtení skeletálního FBX o rozměrech 4,2765 × 2,000 × 1,444 m, 5 352 vrcholech a osmi materiálových slotech. Prošly UV, plná váha jedné kosti pro každý vrchol a centra všech kol. Syntetický WAV má 2,0 s, mono PCM 16 bit a 44,1 kHz. Import a jízdní fyzika v Unreal čekají na ověření. |
+| Zdrojová síť komunikací | Prošlo `Tools/Unreal/prepare_world.py`. Okruh z 8 OSM linií měří 493,65 m, největší vzorkovaný sklon je 16,79 % a nejmenší vzdálenost střednice od půdorysu 4,59 m. Výstup má 100 spline záznamů, 6 umístění a 8 vyloučených cest. Dva čisté běhy vytvořily bajtově shodné importní mezisoubory. |
+| Silniční dlaždice | Blender 4.3.2 exportoval a zpětně načetl 54 FBX. U všech je jedna UV vrstva. Kontrola normál směřujících nahoru prošla na 107 830 horních plochách. Největší rozdíl obálky vůči importnímu manifestu je 0,006173 cm. Vygenerovaný povrch pokrývá celou střednici zkušebního okruhu a žádná uzávěra ji nekříží. |
+| Skript sestavení | PowerShell 7.5.4 provedl syntaktickou kontrolu a ověřil, že skript na Linuxu skončí s hláškou o požadovaném Windows x64, UE 5.7 a C++ toolchainu. Ověřena dostupnost všech tří verzovaných balíčků pro Python 3.12 na Windows x64. |
 
-Automatickou kontrolu spouští Tools/GIS/verify.py a Tools/Blender/verify_exports.py.
+Snapshot obsahuje zdroje změřené v předchozí iteraci Worku, včetně DMR 5G, DMP 1G, RÚIAN VFR, OSM a ortofota. Kontrolní součty zdrojů jsou v [manifestu](Geo/Processed/geodata_manifest.json).
+
+## Číselné kontroly zdrojového terénu
+
+Sever je první řádek R16. Krajní vzorky centra pokrývají přesně 50 000 cm v obou osách. Následující hodnoty pocházejí ze zdrojového R16 a mají sloužit k porovnání s pozdějším měřením Landscape v UE.
+
+| Kontrolní bod | X v cm | Y v cm | Z ze vzorku centra v cm | Široký − detail v cm |
+|---|---:|---:|---:|---:|
+| Severozápadní vrchol | 65 300 | 79 300 | +0,977 | |
+| Severovýchodní vrchol | 115 300 | 79 300 | −1 263,867 | |
+| Jihozápadní vrchol | 65 300 | 129 300 | +582,031 | |
+| Jihovýchodní vrchol | 115 300 | 129 300 | +2 504,883 | |
+| Střed výřezu | 90 300 | 104 300 | −859,961 | |
+| Náměstí Emila Kolbena | 93 700 | 96 800 | −1 143,945 | +0,391 |
+| Nádražní bod OSM 24589182 | 90 190 | 86 580 | −1 537,695 | +1,172 |
+| Těžiště sokolovny RÚIAN 14544661 | 83 933,54 | 93 558,74 | −960,352 | +0,195 |
+
+U kontrolních bodů se čte nejbližší terénní vrchol. Rozdíl mezi dvěma rastry se počítá z nejbližšího vzorku každého výřezu. Hodnoty v bodě sokolovny zachycují úroveň terénu. Postup pro ověření os, měřítka a překryvu je v [předání](HANDOFF.md).
+
+Druhá nezávislá kontrola pracovala s bilineární interpolací v nepřepočítaných pozicích. Detail vůči širokému výřezu se lišil u nádražního bodu OSM o −0,872 cm při (90 191,50, 86 584,65), u náměstí o −0,917 cm a u sokolovny o +0,061 cm. Mapování ortofota dává NW (0,0), střed (0,5; 0,5) a SE (1,1) v normalizovaných UV. Půdorysy sokolovny OSM a RÚIAN se překrývají z 54,7 % podle IoU a těžiště se liší o 3,23 m. Plášť používá půdorys RÚIAN o ploše 692,86 m². Hranice obálky sokolovny ve strojovém manifestu mají proti transformované obálce GPKG největší odchylku 0,0483 cm v důsledku exportního zaokrouhlení. Konflikt podkladů je důvod k vizuálnímu ověření na aktuálních veřejných snímcích.
+
+## Kontroly v Unreal a balíku Windows
+
+| Kontrola | Stav | Doklad k převzetí |
+|---|---|---|
+| Kompilace cíle editoru a hry | Neprovedeno | Výstup UBT, přesné verze UE a toolchainu |
+| Interaktivní start editoru a podpora pluginů | Neprovedeno | Načtená úroveň, log a dostupná diagnostika projektu |
+| Import Landscape, souřadnice, orientace a výšky | Neprovedeno | Log pro oba výřezy, rohy a tři body, kontrolní překryv s ortofotem |
+| Import FBX, normály, UV, materiály, Nanite a opakovaný import | Neprovedeno | Log pro 19 FBX a druhý průchod, porovnání počtů aktorů, vizuální kontrola |
+| Kolize budov a volné mezery | Neprovedeno | Průchod u stěn a průjezd volnými mezerami, kontrola stopy kolize v editoru |
+| Sjízdnost a pěší přístup | Neprovedeno | Projet každý spoj ve zkušebním okruhu, vrátit se pěšky, ověřit uzavřené nebo prototypové úseky |
+| Pohyb, sprint, skok, kamery a návrat po propadnutí | Neprovedeno | Pěší zkouška v obou pohledech včetně zdi, svažitého povrchu a obnovy pozice |
+| Nastoupení, jízda a vystoupení | Neprovedeno | Test brzd, zpátečky, ruční brzdy a odpružení. Nastoupit a vystoupit na rovině, u zdi a poblíž překážky. |
+| Menu, pauza, minimapa, tachometr a nastavení | Neprovedeno | Ve hře ověř LMB a klávesy, pozici na mapě, režimy kvality, hlasitost a remap po restartu |
+| Automatické testy Unreal | Neprovedeno | Výsledek testů nastavení vstupu, minimapy, postavy a mapy. Mapový test kontroluje Landscape, povrch okruhu, spawny, kolizi sokolovny a komponenty auta. |
+| Stabilita a výkon | Neprovedeno | Model CPU/GPU, RAM/VRAM, rozlišení, profil grafiky, FPS a frame time, vytížení stínů a materiálů, počet objektů, doba načtení |
+| Letecký pohled, ulice, kamera hráče, jízda a propracovaný detail | Neprovedeno | Skutečné snímky z editoru nebo běžící hry |
+| Win64 Development export a start mimo editor | Neprovedeno | Log UAT, distribuční ZIP, běh EXE, správná mapa, funkční ovládání a zkouška jízdy |
+
+Postup sestavení je v [návodu pro Windows](BUILD_WINDOWS.md).
