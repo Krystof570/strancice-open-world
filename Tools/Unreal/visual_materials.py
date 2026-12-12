@@ -160,6 +160,9 @@ class Palette:
             GRAPH.delete_all_material_expressions(mat)
             if slot == "Leaves":
                 self.foliage(mat)
+            elif slot == "TerrainLandcover":
+                finish(node(mat, unreal.MaterialExpressionVertexColor, (-400, 0)), PROP.MP_BASE_COLOR, "RGB")
+                finish(node(mat, unreal.MaterialExpressionConstant, (-400, 120), r=.89), PROP.MP_ROUGHNESS)
             else:
                 tint = node(mat, unreal.MaterialExpressionConstant3Vector, (-610, -170), constant=linear(color))
                 if group:

@@ -51,6 +51,28 @@ class EnvironmentAssets:
                 x = unreal.Vector(math.cos(angle), math.sin(angle), 0)
                 actor.set_actor_rotation(unreal.MathLibrary.make_rot_from_zx(z, x), True)
 
+        self.place_cabin(actors, car, meshes)
+        ambient = None
+        for record in self.manifest["audio"]:
+            file = self.visual.staged / "EnvironmentAudio" / record["file"]
+            sound = import_asset(file, AUDIO, file.stem, unreal.SoundWave)
+            sound.set_editor_property("looping", bool(record["loop"]))
+            save_asset(sound)
+            if file.stem == "Forest_Wind_Birdsong":
+                ambient = sound
+        if ambient is None:
+            raise RuntimeError("The V0.4.2 ambient loop was not imported")
+        return ambient
+
+    def place_cabin(self, actors, car, meshes=None):
+        if meshes is None:
+            meshes = {}
+            for part in self.manifest["cabin_parts"]:
+                key = part["mesh"]
+                path = Path(key)
+                meshes[key] = self.visual.static_mesh(
+                    SOURCE / path, self.manifest["meshes"][key], f"Environment/{path.parent.as_posix()}",
+                    material_for=self.palette.material)
         eye = self.manifest["driver_eye_cm"]
         if not car.configure_cabin_view(unreal.Vector(*eye), self.palette.material("DriverGlass")):
             raise RuntimeError("The installed Lípa mesh does not have the GlassDark slot")
@@ -66,15 +88,3 @@ class EnvironmentAssets:
                 raise RuntimeError(f"Unable to attach {label} to the chassis")
             actor.get_root_component().set_relative_location_and_rotation(
                 unreal.Vector(*part["pivot_cm"]), unreal.Rotator(), False, True)
-
-        ambient = None
-        for record in self.manifest["audio"]:
-            file = self.visual.staged / "EnvironmentAudio" / record["file"]
-            sound = import_asset(file, AUDIO, file.stem, unreal.SoundWave)
-            sound.set_editor_property("looping", bool(record["loop"]))
-            save_asset(sound)
-            if file.stem == "Forest_Wind_Birdsong":
-                ambient = sound
-        if ambient is None:
-            raise RuntimeError("The V0.4.2 ambient loop was not imported")
-        return ambient

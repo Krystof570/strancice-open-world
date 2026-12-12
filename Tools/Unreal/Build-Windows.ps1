@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)] [string] $EngineRoot,
+    [string] $EngineRoot,
     [string] $BlenderExe,
     [string] $PythonExe = 'python.exe',
     [string] $OutputDirectory,
@@ -8,6 +8,8 @@ param(
     [switch] $PrepareOnly,
     [switch] $BaselineOnly,
     [switch] $SkipWide,
+    [switch] $Lightweight,
+    [switch] $SkipCompleteWorld,
     [switch] $RunAutomation,
     [switch] $Launch
 )
@@ -38,14 +40,28 @@ if (-not [Environment]::Is64BitOperatingSystem) {
 if ($PrepareOnly -and $Launch) {
     throw '-Launch requires packaging. Remove -PrepareOnly to launch the built game.'
 }
-if ($CompileOnly -and ($PrepareOnly -or $BaselineOnly -or $SkipWide -or $RunAutomation -or $Launch)) {
+if ($CompileOnly -and ($PrepareOnly -or $BaselineOnly -or $SkipWide -or $Lightweight -or $SkipCompleteWorld -or $RunAutomation -or $Launch)) {
     throw '-CompileOnly cannot be combined with map preparation, automation, or launch flags.'
 }
 
-if ($BaselineOnly -and -not $PrepareOnly) {
+if ($Lightweight) {
+    $BaselineOnly = $true
+    $SkipWide = $true
+    $SkipCompleteWorld = $true
+}
+if ($BaselineOnly -and -not ($PrepareOnly -or $Lightweight)) {
     throw '-BaselineOnly creates the original comparison map. Use it with -PrepareOnly. The full build packages both detail maps.'
 }
 
+if (-not $EngineRoot) { $EngineRoot = $env:UE_5_9_ROOT }
+if (-not $EngineRoot) {
+    $epic = Get-ItemProperty 'HKLM:\SOFTWARE\EpicGames\Unreal Engine\5.9' -ErrorAction SilentlyContinue
+    if ($epic -and $epic.PSObject.Properties['InstalledDirectory']) {
+        $EngineRoot = $epic.InstalledDirectory
+    } else {
+        $EngineRoot = Join-Path $env:ProgramFiles 'Epic Games\UE_5.9'
+    }
+}
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $project = Join-Path $repo 'Unreal/StranciceOpenWorld.uproject'
 $editor = Join-Path $EngineRoot 'Engine/Binaries/Win64/UnrealEditor.exe'
@@ -62,7 +78,16 @@ if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 9 -or $version.Pat
 }
 if (-not $CompileOnly) {
     if (-not $BlenderExe) {
-        throw 'Provide -BlenderExe for map preparation or packaging.'
+        $command = Get-Command blender.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($command) {
+            $BlenderExe = $command.Source
+        } else {
+            $install = Get-ChildItem (Join-Path $env:ProgramFiles 'Blender Foundation') -Directory -ErrorAction SilentlyContinue |
+                Sort-Object Name -Descending | Where-Object { Test-Path (Join-Path $_.FullName 'blender.exe') } |
+                Select-Object -First 1
+            if ($install) { $BlenderExe = Join-Path $install.FullName 'blender.exe' }
+        }
+        if (-not $BlenderExe) { throw 'Blender was not discovered. Provide -BlenderExe.' }
     }
     Require-File $BlenderExe
     $python = (Get-Command $PythonExe -CommandType Application).Source
@@ -80,6 +105,9 @@ $baselinePackage = '/Game/Strancice/Maps/L_Strancice_GeoTest'
 $visualPackage = '/Game/Strancice/Maps/L_Strancice_VisualTest'
 $visualMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_VisualTest.umap'
 $visualMarker = Join-Path $saved 'visual_import.ok'
+$completePackage = '/Game/Strancice/Maps/L_Strancice_CompleteWorld'
+$completeMarker = Join-Path $saved 'complete_import.ok'
+$includeComplete = -not ($BaselineOnly -or $SkipCompleteWorld)
 $detailMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_GeoTest.umap'
 $wideMap = Join-Path $repo 'Unreal/Content/Strancice/Maps/L_Strancice_WideTest.umap'
 $buildId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
@@ -120,6 +148,15 @@ if (-not $BaselineOnly) {
         '--shells', (Join-Path $visual 'building_shells.json'), '--output', (Join-Path $visual 'Background')))
 }
 
+if ($includeComplete) {
+    $complete = Join-Path $saved 'CompleteWorld'
+    $snapshot = Join-Path $repo 'Geo/CompleteWorld/.Strancice_BuildWorld.blend'
+    Invoke-Checked $venvPython @((Join-Path $repo 'Tools/Blender/CompleteWorld/package_scene.py'), '--file', $snapshot)
+    Invoke-Checked $BlenderExe (@('-b', $snapshot, '--factory-startup', '--python-exit-code', '1', '--python',
+        (Join-Path $repo 'Tools/Blender/CompleteWorld/export_unreal_layers.py'), '--', '--out', $complete))
+    Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'prepare_complete_content.py'), '--out', $complete)
+}
+
 Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=detail', "-GeoRoot=$geoRoot", '-NullRHI',
     "-abslog=$(Join-Path $logDir 'Landscape-Detail.log')") + $common)
 Require-File $detailMap
@@ -155,6 +192,23 @@ if (-not $BaselineOnly) {
     }
 }
 
+if ($includeComplete) {
+    Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=complete', '-NullRHI',
+        "-abslog=$(Join-Path $logDir 'Complete-Map.log')") + $common)
+    if (Test-Path -LiteralPath $completeMarker) { Remove-Item -LiteralPath $completeMarker }
+    $completeImporter = Join-Path $PSScriptRoot 'import_complete_world.py'
+    Invoke-Checked $editorCmd (@($project, $completePackage, "-ExecutePythonScript=$completeImporter", '-NullRHI',
+        "-abslog=$(Join-Path $logDir 'Complete-Import.log')") + $common)
+    Require-File $completeMarker
+    if ((Get-Content -LiteralPath $completeMarker -Raw).Trim() -ne $completePackage) {
+        throw "The import did not confirm $completePackage. See $logDir."
+    }
+    Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=complete', '-EnableCompleteStreaming', '-NullRHI',
+        "-abslog=$(Join-Path $logDir 'Complete-Streaming.log')") + $common)
+    Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=complete', '-VerifyOnly', '-NullRHI',
+        "-abslog=$(Join-Path $logDir 'Complete-Verify.log')") + $common)
+}
+
 if ($RunAutomation) {
     $reports = Join-Path $logDir 'Automation'
     $testMap = if ($BaselineOnly) { $baselinePackage } else { $visualPackage }
@@ -176,14 +230,17 @@ if ($PrepareOnly) {
 }
 
 if (-not $OutputDirectory) {
-    $OutputDirectory = Join-Path (Split-Path -Parent $repo) 'StranciceBuild'
+    $OutputDirectory = Join-Path $env:LOCALAPPDATA 'Strancice\Builds'
 }
 $OutputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
 $release = Join-Path $OutputDirectory $buildId
 $archive = Join-Path $release 'Distribution'
 New-Item -ItemType Directory -Path $archive | Out-Null
+$maps = @($baselinePackage)
+if (-not $BaselineOnly) { $maps += $visualPackage }
+if ($includeComplete) { $maps += $completePackage }
 Invoke-Checked $uat @('BuildCookRun', "-project=$project", '-noP4', '-unattended', '-platform=Win64',
-    '-clientconfig=Development', "-map=$visualPackage+$baselinePackage", '-build', '-cook', '-stage', '-pak', '-iostore', '-package',
+    '-clientconfig=Development', "-map=$($maps -join '+')", '-build', '-cook', '-stage', '-pak', '-iostore', '-package',
     '-archive', "-archivedirectory=$archive", "-abslog=$(Join-Path $logDir 'UAT-Win64.log')")
 $exe = Join-Path $archive 'Windows/StranciceOpenWorld.exe'
 Require-File $exe
@@ -193,12 +250,24 @@ if (-not (Get-ChildItem -LiteralPath $paks -Filter '*.utoc' -File | Select-Objec
 }
 Copy-Item -LiteralPath (Join-Path $repo 'THIRD_PARTY_LICENSES.md') -Destination (Split-Path -Parent $exe)
 
-$zip = Join-Path $release 'StranciceOpenWorld-Windows-x64-Development.zip'
+$launcherDir = Split-Path -Parent $exe
+$lightArgs = "$baselinePackage -StranciceUltraLow -d3d11 -windowed -ResX=1280 -ResY=720"
+$exeCommand = '"%~dp0StranciceOpenWorld.exe" '
+Set-Content (Join-Path $launcherDir 'Play Centre Ultra Low.cmd') -Encoding Ascii -Value @('@echo off', "$exeCommand$lightArgs")
+if ($includeComplete) {
+    Set-Content (Join-Path $launcherDir 'Play Complete World.cmd') -Encoding Ascii -Value @('@echo off', "$exeCommand$completePackage")
+}
+if (-not $BaselineOnly) {
+    Set-Content (Join-Path $launcherDir 'Play Visual Centre.cmd') -Encoding Ascii -Value @('@echo off', "$exeCommand$visualPackage")
+}
+$profile = if ($Lightweight) { 'Centre-UltraLow' } else { 'Full' }
+$zip = Join-Path $release "StranciceOpenWorld-Windows-x64-Development-$profile.zip"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::CreateFromDirectory(
     (Split-Path -Parent $exe), $zip, [System.IO.Compression.CompressionLevel]::Optimal, $true)
 Write-Host "Win64 Development: $zip"
 Get-FileHash -LiteralPath $zip -Algorithm SHA256
 if ($Launch) {
-    Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe) -ArgumentList '-log'
+    $play = if ($Lightweight) { $lightArgs } elseif ($includeComplete) { $completePackage } else { $visualPackage }
+    Start-Process -FilePath $exe -WorkingDirectory $launcherDir -ArgumentList "$play -log"
 }

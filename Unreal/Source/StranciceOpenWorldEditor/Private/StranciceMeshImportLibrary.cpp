@@ -1,7 +1,9 @@
 #include "StranciceMeshImportLibrary.h"
 
 #include "Engine/StaticMesh.h"
+#include "Engine/SkeletalMesh.h"
 #include "PhysicsEngine/BodySetup.h"
+#include "ReferenceSkeleton.h"
 
 bool UStranciceMeshImportLibrary::ConfigureStaticCollision(UStaticMesh* Mesh, bool bDoubleSided)
 {
@@ -51,4 +53,27 @@ bool UStranciceMeshImportLibrary::ConfigureStaticCollision(UStaticMesh* Mesh, bo
     Body->CreatePhysicsMeshes();
     Mesh->MarkPackageDirty();
     return Body->bCreatedPhysicsMeshes && !Body->bFailedToCreatePhysicsMeshes;
+}
+
+bool UStranciceMeshImportLibrary::ValidateCharacterRig(USkeletalMesh* Mesh, const TMap<FName, FName>& BoneParents)
+{
+    if (!Mesh)
+    {
+        return false;
+    }
+    const FReferenceSkeleton& Skeleton = Mesh->GetRefSkeleton();
+    if (Skeleton.GetRawBoneNum() != BoneParents.Num())
+    {
+        return false;
+    }
+    for (int32 Index = 0; Index < Skeleton.GetRawBoneNum(); ++Index)
+    {
+        const FName* Expected = BoneParents.Find(Skeleton.GetBoneName(Index));
+        const int32 Parent = Skeleton.GetParentIndex(Index);
+        if (!Expected || *Expected != (Parent == INDEX_NONE ? NAME_None : Skeleton.GetBoneName(Parent)))
+        {
+            return false;
+        }
+    }
+    return true;
 }

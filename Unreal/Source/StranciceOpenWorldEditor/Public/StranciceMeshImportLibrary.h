@@ -4,6 +4,7 @@
 #include "StranciceMeshImportLibrary.generated.h"
 
 class UStaticMesh;
+class USkeletalMesh;
 
 UCLASS()
 class STRANCICEOPENWORLDEDITOR_API UStranciceMeshImportLibrary : public UBlueprintFunctionLibrary
@@ -14,4 +15,7 @@ public:
     /** Configure generated, immovable world geometry to collide against its own triangles. */
     UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
     static bool ConfigureStaticCollision(UStaticMesh* Mesh, bool bDoubleSided);
+
+    UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+    static bool ValidateCharacterRig(USkeletalMesh* Mesh, const TMap<FName, FName>& BoneParents);
 };

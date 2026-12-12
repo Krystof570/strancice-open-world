@@ -1,4 +1,5 @@
 #include "StranciceGameUserSettings.h"
+#include "HAL/IConsoleManager.h"
 
 const TArray<FStranciceKeyBinding>& UStranciceGameUserSettings::KeyBindings()
 {
@@ -61,4 +62,42 @@ void UStranciceGameUserSettings::ResetBindings()
 void UStranciceGameUserSettings::SetMasterVolume(float InVolume)
 {
 	MasterVolume = FMath::Clamp(InVolume, 0.0f, 1.0f);
+}
+
+int32 UStranciceGameUserSettings::GetGraphicsPreset() const
+{
+	return bUltraLow ? 0 : GetOverallScalabilityLevel() + 1;
+}
+
+void UStranciceGameUserSettings::SetGraphicsPreset(int32 Preset)
+{
+	const int32 Level = FMath::Clamp(Preset, 0, 4);
+	bUltraLow = Level == 0;
+	SetOverallScalabilityLevel(FMath::Max(0, Level - 1));
+	SetResolutionScaleValueEx(bUltraLow ? 60.f : 100.f);
+	bLumen = Level >= 3;
+	bNanite = Level >= 2;
+	bHeavyShadows = Level >= 3;
+	VegetationDensity = bUltraLow ? 0.20f : (Level == 1 ? 0.55f : 1.f);
+	DrawDistance = bUltraLow ? 0.45f : (Level == 1 ? 0.75f : 1.f);
+}
+
+void UStranciceGameUserSettings::ApplyNonResolutionSettings()
+{
+	Super::ApplyNonResolutionSettings();
+	const auto Set = [](const TCHAR* Name, float Value)
+	{
+		if (IConsoleVariable* Variable = IConsoleManager::Get().FindConsoleVariable(Name))
+		{
+			Variable->Set(Value, ECVF_SetByGameOverride);
+		}
+	};
+	Set(TEXT("r.Lumen.DiffuseIndirect.Allow"), bLumen ? 1.f : 0.f);
+	Set(TEXT("r.Lumen.Reflections.Allow"), bLumen ? 1.f : 0.f);
+	Set(TEXT("r.Nanite"), bNanite ? 1.f : 0.f);
+	Set(TEXT("r.Shadow.Virtual.Enable"), bHeavyShadows ? 1.f : 0.f);
+	Set(TEXT("r.ShadowQuality"), bHeavyShadows ? 5.f : (bUltraLow ? 0.f : 2.f));
+	Set(TEXT("foliage.DensityScale"), FMath::Clamp(VegetationDensity, 0.f, 1.f));
+	Set(TEXT("foliage.CullDistanceScale"), FMath::Clamp(DrawDistance, 0.35f, 1.f));
+	Set(TEXT("r.ViewDistanceScale"), FMath::Clamp(DrawDistance, 0.35f, 1.f));
 }

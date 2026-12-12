@@ -6,6 +6,7 @@
 #include "StranciceGameUserSettings.h"
 #include "StrancicePlayerController.h"
 #include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SCheckBox.h"
 #include "Widgets/Input/SSlider.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -132,7 +133,7 @@ TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
 {
 	TSharedRef<SHorizontalBox> Presets = SNew(SHorizontalBox);
 	const FText PresetNames[] = {
-		LOCTEXT("Low", "Low"), LOCTEXT("Medium", "Medium"),
+		LOCTEXT("UltraLow", "Ultra Low"), LOCTEXT("Low", "Low"), LOCTEXT("Medium", "Medium"),
 		LOCTEXT("High", "High"), LOCTEXT("Ultra", "Ultra")
 	};
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(PresetNames); ++Index)
@@ -145,7 +146,7 @@ TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
 			{
 				const AStrancicePlayerController* Player = Owner.Get();
 				const UStranciceGameUserSettings* Settings = Player ? Player->GetStranciceSettings() : nullptr;
-				return Settings && Settings->GetOverallScalabilityLevel() == Index ? MenuAccent : FLinearColor::White;
+				return Settings && Settings->GetGraphicsPreset() == Index ? MenuAccent : FLinearColor::White;
 			})
 			.OnClicked_Lambda([Owner = Controller, Index]()
 			{
@@ -153,7 +154,7 @@ TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
 				{
 					if (UStranciceGameUserSettings* Settings = Player->GetStranciceSettings())
 					{
-						Settings->SetOverallScalabilityLevel(Index);
+						Settings->SetGraphicsPreset(Index);
 						Settings->ApplyNonResolutionSettings();
 						Settings->SaveSettings();
 						Player->ApplyMasterVolume();
@@ -164,6 +165,82 @@ TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
 			[SNew(STextBlock).Text(PresetNames[Index]).Font(FCoreStyle::GetDefaultFontStyle(TEXT("Bold"), 12))]
 		];
 	}
+
+	TSharedRef<SVerticalBox> GraphicsOptions = SNew(SVerticalBox);
+	const auto Options = [Owner = Controller]() -> UStranciceGameUserSettings*
+	{
+		const AStrancicePlayerController* Player = Owner.Get();
+		return Player ? Player->GetStranciceSettings() : nullptr;
+	};
+	const auto Apply = [](UStranciceGameUserSettings* Settings)
+	{
+		Settings->ApplyNonResolutionSettings();
+		Settings->SaveSettings();
+	};
+	const auto AddToggle = [&](const FText& Label, auto Get, auto Set)
+	{
+		GraphicsOptions->AddSlot().AutoHeight().Padding(0, 0, 0, 5)
+		[
+			SNew(SCheckBox)
+			.IsChecked_Lambda([Options, Get]()
+			{
+				const UStranciceGameUserSettings* Settings = Options();
+				return Settings && (Settings->*Get)() ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
+			})
+			.OnCheckStateChanged_Lambda([Options, Set, Apply](ECheckBoxState State)
+			{
+				if (UStranciceGameUserSettings* Settings = Options())
+				{
+					(Settings->*Set)(State == ECheckBoxState::Checked);
+					Apply(Settings);
+				}
+			})
+			[MenuText(Label, 12, MenuInk)]
+		];
+	};
+	AddToggle(LOCTEXT("Lumen", "Lumen"), &UStranciceGameUserSettings::IsLumenEnabled, &UStranciceGameUserSettings::SetLumenEnabled);
+	AddToggle(LOCTEXT("Nanite", "Nanite"), &UStranciceGameUserSettings::IsNaniteEnabled, &UStranciceGameUserSettings::SetNaniteEnabled);
+	AddToggle(LOCTEXT("HeavyShadows", "Virtuální stíny"), &UStranciceGameUserSettings::AreHeavyShadowsEnabled,
+		&UStranciceGameUserSettings::SetHeavyShadowsEnabled);
+	const auto AddSlider = [&](const FText& Label, float Minimum, auto Get, auto Set)
+	{
+		GraphicsOptions->AddSlot().AutoHeight()[MenuText(Label, 12, MenuInk)];
+		GraphicsOptions->AddSlot().AutoHeight().Padding(0, 0, 0, 6)
+		[
+			SNew(SSlider)
+			.MinValue(Minimum)
+			.Value_Lambda([Options, Get]()
+			{
+				const UStranciceGameUserSettings* Settings = Options();
+				return Settings ? (Settings->*Get)() : 1.f;
+			})
+			.OnValueChanged_Lambda([Options, Set](float Value)
+			{
+				if (UStranciceGameUserSettings* Settings = Options())
+				{
+					(Settings->*Set)(Value);
+				}
+			})
+			.OnMouseCaptureEnd_Lambda([Options, Apply]()
+			{
+				if (UStranciceGameUserSettings* Settings = Options())
+				{
+					Apply(Settings);
+				}
+			})
+			.OnControllerCaptureEnd_Lambda([Options, Apply]()
+			{
+				if (UStranciceGameUserSettings* Settings = Options())
+				{
+					Apply(Settings);
+				}
+			})
+		];
+	};
+	AddSlider(LOCTEXT("VegetationDensity", "Hustota vegetace"), 0.f,
+		&UStranciceGameUserSettings::GetVegetationDensity, &UStranciceGameUserSettings::SetVegetationDensity);
+	AddSlider(LOCTEXT("DrawDistance", "Vykreslovací vzdálenost"), 0.35f,
+		&UStranciceGameUserSettings::GetDrawDistance, &UStranciceGameUserSettings::SetDrawDistance);
 
 	TSharedRef<SVerticalBox> KeyRows = SNew(SVerticalBox);
 	for (const FStranciceKeyBinding& Entry : UStranciceGameUserSettings::KeyBindings())
@@ -192,6 +269,8 @@ TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
 					]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 13)
 					[Presets]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
+					[GraphicsOptions]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
 					[
 						SNew(STextBlock)

@@ -9,6 +9,7 @@ class UCameraComponent;
 class UMaterialInterface;
 class UPhysicsAsset;
 class USkeletalMesh;
+class USoundWave;
 class USpringArmComponent;
 class UChaosWheeledVehicleMovementComponent;
 
@@ -40,6 +41,9 @@ public:
 
 	bool HasCabinView() const { return bHasCabinView; }
 
+	UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+	bool ConfigureVehicleLoops(const TArray<USoundWave*>& Sounds);
+
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
@@ -65,6 +69,13 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
 	TObjectPtr<UAudioComponent> EngineAudio;
+
+	UPROPERTY()
+	TArray<TObjectPtr<UAudioComponent>> LayerAudio;
+
+	float LayerVolumes[8] = {};
+	float TireSurfaceUpdate = 0.f;
+	int32 TireLayerIndex = 5;
 
 	TOptional<FTransform> InitialParkedPose;
 	float PedalInput = 0.0f;

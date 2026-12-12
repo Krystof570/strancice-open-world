@@ -3,6 +3,8 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "StrancicePlayerVisual.h"
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -95,6 +97,18 @@ AStranciceCharacter::AStranciceCharacter()
 void AStranciceCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	for (TActorIterator<AStrancicePlayerVisual> It(GetWorld()); It; ++It)
+	{
+		if (It->Body && It->RetargetedAnimation)
+		{
+			GetMesh()->SetSkeletalMeshAsset(It->Body);
+			GetMesh()->SetAnimInstanceClass(It->RetargetedAnimation);
+			GetMesh()->SetRelativeLocation(FVector(0, 0, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+			GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			break;
+		}
+	}
+	SetFirstPerson(bFirstPerson);
 	PreviousFootLocation = GetActorLocation();
 	for (TActorIterator<AStranciceWorldAudio> It(GetWorld()); It; ++It)
 	{
@@ -186,8 +200,9 @@ void AStranciceCharacter::SetFirstPerson(bool bEnabled)
 	GetCharacterMovement()->bOrientRotationToMovement = !bEnabled;
 	for (UStaticMeshComponent* Part : VisibleParts)
 	{
-		Part->SetVisibility(!bEnabled);
+		Part->SetVisibility(!bEnabled && !GetMesh()->GetSkeletalMeshAsset());
 	}
+	GetMesh()->SetVisibility(!bEnabled);
 }
 
 void AStranciceCharacter::SetSeated(bool bSeated)

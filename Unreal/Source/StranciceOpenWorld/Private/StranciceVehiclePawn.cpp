@@ -116,6 +116,14 @@ AStranciceVehiclePawn::AStranciceVehiclePawn(const FObjectInitializer& ObjectIni
 	EngineAudio->SetRelativeLocation(FVector(144, 0, 65));
 	EngineAudio->bAutoActivate = false;
 	EngineAudio->SetVolumeMultiplier(0.18f);
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(LayerVolumes); ++Index)
+	{
+		UAudioComponent* Layer = CreateDefaultSubobject<UAudioComponent>(*FString::Printf(TEXT("LipaLoop%d"), Index));
+		Layer->SetupAttachment(GetMesh());
+		Layer->bAutoActivate = false;
+		Layer->SetVolumeMultiplier(0.f);
+		LayerAudio.Add(Layer);
+	}
 }
 
 void AStranciceVehiclePawn::OnConstruction(const FTransform& Transform)
@@ -161,7 +169,14 @@ void AStranciceVehiclePawn::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 	GetWheeledMovement()->SetParked(false);
-	if (EngineAudio->Sound)
+	if (LayerAudio[0]->Sound)
+	{
+		for (UAudioComponent* Layer : LayerAudio)
+		{
+			Layer->Play();
+		}
+	}
+	else if (EngineAudio->Sound)
 	{
 		EngineAudio->Play();
 	}
@@ -172,6 +187,10 @@ void AStranciceVehiclePawn::UnPossessed()
 	ClearDriveInput();
 	GetWheeledMovement()->SetParked(true);
 	EngineAudio->Stop();
+	for (UAudioComponent* Layer : LayerAudio)
+	{
+		Layer->Stop();
+	}
 	Super::UnPossessed();
 }
 
@@ -185,6 +204,69 @@ void AStranciceVehiclePawn::Tick(float DeltaSeconds)
 		EngineAudio->SetPitchMultiplier(Pitch);
 		EngineAudio->SetVolumeMultiplier(0.18f + 0.14f * PedalInput);
 	}
+	if (!GetController() || !LayerAudio[0]->Sound)
+	{
+		return;
+	}
+	const float RPM = GetWheeledMovement()->GetEngineRotationSpeed();
+	const float Speed = GetSpeedKmh();
+	const float RPMCenters[] = {825.f, 1700.f, 3025.f, 4925.f};
+	int32 Band = 0;
+	while (Band < 2 && RPM > RPMCenters[Band + 1])
+	{
+		++Band;
+	}
+	const float Blend = FMath::GetMappedRangeValueClamped(FVector2D(RPMCenters[Band], RPMCenters[Band + 1]),
+		FVector2D(0, 1), RPM);
+	const bool bCabin = CabinCamera->IsActive();
+	const float Motor = (0.18f + 0.14f * PedalInput) * (bCabin ? 0.25f : 1.f);
+	float Target[8] = {};
+	Target[Band] = Motor * (1.f - Blend);
+	Target[Band + 1] = Motor * Blend;
+	Target[4] = bCabin ? 0.15f + 0.1f * PedalInput : 0.f;
+	TireSurfaceUpdate -= DeltaSeconds;
+	if (TireSurfaceUpdate <= 0.f)
+	{
+		TireSurfaceUpdate = 0.2f;
+		const FCollisionQueryParams Query(SCENE_QUERY_STAT(StranciceTireSound), true, this);
+		FHitResult Hit;
+		const FVector Point = GetActorLocation();
+		if (GetWorld()->LineTraceSingleByChannel(Hit, Point + FVector(0, 0, 30),
+			Point - FVector(0, 0, 200), ECC_Visibility, Query) && Hit.GetActor())
+		{
+			const AActor* Surface = Hit.GetActor();
+			TireLayerIndex = Surface->ActorHasTag(TEXT("StranciceSurface.Wet")) ? 6
+				: Surface->ActorHasTag(TEXT("StranciceSurface.Asphalt")) ? 5 : 7;
+		}
+	}
+	Target[TireLayerIndex] = FMath::GetMappedRangeValueClamped(FVector2D(5, 65), FVector2D(0, 0.22f), Speed);
+	for (int32 Index = 0; Index < LayerAudio.Num(); ++Index)
+	{
+		LayerVolumes[Index] = FMath::FInterpTo(LayerVolumes[Index], Target[Index], DeltaSeconds, 8.f);
+		LayerAudio[Index]->SetVolumeMultiplier(LayerVolumes[Index]);
+		const float Pitch = Index < 4 ? FMath::Clamp(RPM / RPMCenters[Index], 0.7f, 1.65f)
+			: Index == 4 ? FMath::Clamp(RPM / 2725.f, 0.65f, 1.55f)
+			: FMath::Clamp(Speed / 65.f, 0.62f, 1.35f);
+		LayerAudio[Index]->SetPitchMultiplier(Pitch);
+	}
+}
+
+bool AStranciceVehiclePawn::ConfigureVehicleLoops(const TArray<USoundWave*>& Sounds)
+{
+	if (Sounds.Num() != LayerAudio.Num() || Sounds.ContainsByPredicate([](const USoundWave* Sound)
+	{
+		return !Sound || Sound->NumChannels != 1;
+	}))
+	{
+		return false;
+	}
+	Modify();
+	for (int32 Index = 0; Index < Sounds.Num(); ++Index)
+	{
+		LayerAudio[Index]->Modify();
+		LayerAudio[Index]->SetSound(Sounds[Index]);
+	}
+	return true;
 }
 
 void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrake)

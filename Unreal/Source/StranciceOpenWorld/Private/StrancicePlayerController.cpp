@@ -11,6 +11,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/GameModeBase.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "StranciceCharacter.h"
 #include "StranciceGameUserSettings.h"
 #include "StranciceInformationPoint.h"
@@ -58,6 +60,14 @@ void AStrancicePlayerController::BeginPlay()
 	Super::BeginPlay();
 	if (IsLocalController())
 	{
+		if (UStranciceGameUserSettings* Settings = GetStranciceSettings())
+		{
+			if (FParse::Param(FCommandLine::Get(), TEXT("StranciceUltraLow")))
+			{
+				Settings->SetGraphicsPreset(0);
+			}
+			Settings->ApplyNonResolutionSettings();
+		}
 		ApplyMasterVolume();
 		SetScreen(EStranciceScreen::Main);
 	}

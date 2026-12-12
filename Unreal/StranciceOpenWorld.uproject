@@ -12,6 +12,7 @@
     { "Name": "ChaosVehiclesPlugin", "Enabled": true },
     { "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"] },
     { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "IKRig", "Enabled": true },
     { "Name": "PCG", "Enabled": true }
   ]
 }

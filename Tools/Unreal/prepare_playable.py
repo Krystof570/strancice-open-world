@@ -64,7 +64,7 @@ class GeneratedActors:
                     raise RuntimeError(f"Duplicate generated actor label {label}")
                 self.old[label] = actor
 
-    def upsert(self, name, type_, location, yaw=0, spawn_class=None):
+    def upsert(self, name, type_, location, yaw=0, spawn_class=None, *, spatial=False):
         pos, rot = unreal.Vector(*location), unreal.Rotator(yaw=yaw)
         actor = self.old.pop(name, None)
         if actor is None:
@@ -78,9 +78,8 @@ class GeneratedActors:
                 raise TypeError(f"Unexpected class for generated actor {name}")
             actor.modify()
             actor.set_actor_location_and_rotation(pos, rot, False, True)
-        # Keep the prototype loaded in its entirety, and accessible on a headless rerun.
-        if actor.get_editor_property("is_spatially_loaded"):
-            actor.set_editor_property("is_spatially_loaded", False)
+        if actor.get_editor_property("is_spatially_loaded") != spatial:
+            actor.set_editor_property("is_spatially_loaded", spatial)
         self.current[name] = actor
         return actor
 
@@ -137,6 +136,14 @@ def spawn_points(records, actors):
                 actor.set_editor_property(name, value)
 
 
+def spawn_splines(records, actors):
+    for record in records:
+        points = record["points_cm"]
+        actor = actors.upsert("Spline_" + record["key"].replace(":", "_"), unreal.StranciceRoadSpline, points[0])
+        actor.configure([unreal.Vector(*point) for point in points], record["key"], record["name"], record["kind"],
+                        record["oneway"], record["width_cm"], *record["connections"])
+
+
 def run(geo, visual=None):
     if visual:
         import import_visual
@@ -154,11 +161,7 @@ def run(geo, visual=None):
     assets = import_visual.VisualAssets(visual) if visual else None
     asphalt = assets.environment.palette.material("DepotAsphalt") if assets and assets.environment else None
     import_surfaces(geo, manifest["meshes"], actors, assets.material("StreetPaving") if assets else None, asphalt)
-    for record in manifest["splines"]:
-        points = record["points_cm"]
-        actor = actors.upsert("Spline_" + record["key"].replace(":", "_"), unreal.StranciceRoadSpline, points[0])
-        actor.configure([unreal.Vector(*point) for point in points], record["key"], record["name"], record["kind"],
-                        record["oneway"], record["width_cm"], *record["connections"])
+    spawn_splines(manifest["splines"], actors)
     spawn_points(manifest["placements"], actors)
     if assets:
         assets.place(actors, prototype)

@@ -335,6 +335,39 @@ bool PrepareMap(const FTerrainRegion& Region, const FString& GeoRoot, bool bVeri
     UE_LOG(LogStranciceTerrain, Display, TEXT("Saved %s"), *PackageName);
     return true;
 }
+
+bool PrepareCompleteWorld(bool bEnableStreaming, bool bVerifyOnly)
+{
+    const FString PackageName(TEXT("/Game/Strancice/Maps/L_Strancice_CompleteWorld"));
+    const FString Filename = FPaths::ConvertRelativePathToFull(
+        FPackageName::LongPackageNameToFilename(PackageName, FPackageName::GetMapPackageExtension()));
+    const bool bExists = FPackageName::DoesPackageExist(PackageName);
+    if (!bExists && (bEnableStreaming || bVerifyOnly))
+    {
+        return false;
+    }
+    UWorld* World = bExists ? UEditorLoadingAndSavingUtils::LoadMap(Filename) : GEditor->NewMap(true);
+    if (!World || !World->GetWorldPartition())
+    {
+        return false;
+    }
+    UWorldPartition* Partition = World->GetWorldPartition();
+    if (bVerifyOnly)
+    {
+        return Partition->IsStreamingEnabled();
+    }
+    if (!bExists && !AddDaylight(*World, true))
+    {
+        return false;
+    }
+    // Load every generated external actor in the separate import process.
+    // Restore runtime streaming after that process has saved the refreshed tiles.
+    Partition->Modify();
+    Partition->SetEnableStreaming(bEnableStreaming);
+    return IFileManager::Get().MakeDirectory(*FPaths::GetPath(Filename), true)
+        && FEditorFileUtils::SaveMap(World, Filename)
+        && UEditorLoadingAndSavingUtils::SaveDirtyPackages(true, true);
+}
 }
 
 UStranciceTerrainCommandlet::UStranciceTerrainCommandlet()
@@ -351,9 +384,16 @@ int32 UStranciceTerrainCommandlet::Main(const FString& Params)
     FString Area = TEXT("all");
     FParse::Value(*Params, TEXT("Area="), Area);
     Area.ToLowerInline();
+    if (Area == TEXT("complete"))
+    {
+        const bool bOk = PrepareCompleteWorld(FParse::Param(*Params, TEXT("EnableCompleteStreaming")),
+            FParse::Param(*Params, TEXT("VerifyOnly")));
+        UE_LOG(LogStranciceTerrain, Display, TEXT("Complete World Partition map: %s"), bOk ? TEXT("OK") : TEXT("FAILED"));
+        return bOk ? 0 : 1;
+    }
     if (Area != TEXT("all") && Area != TEXT("detail") && Area != TEXT("wide") && Area != TEXT("visual"))
     {
-        UE_LOG(LogStranciceTerrain, Error, TEXT("-Area must be detail, wide, visual, or all"));
+        UE_LOG(LogStranciceTerrain, Error, TEXT("-Area must be detail, wide, visual, complete, or all"));
         return 2;
     }
 
