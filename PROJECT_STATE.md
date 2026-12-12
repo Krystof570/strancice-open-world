@@ -1,5 +1,13 @@
 # Stav projektu
 
+## V0.4.3 · Sestavený svět v Blenderu
+
+Aktualizace 12. prosince 2026 · větev `work/complete-world` · cílový Unreal Engine 5.9.0 na Windows.
+
+Geografická sestava spojuje 500 m centrum a 2 016 m výřez do jednoho editovatelného Blender souboru s mapovaným terénem, 959 objekty RÚIAN, nádražím, vegetací, mobiliářem, Lípou s kabinou a čelním vozem Vltava. Obsahuje tři FBX náměstí s metrickými kotvami, prototyp hráče a osm syntetických smyček. Blender a GIS kontrola proběhly. Převzetí prostředí a hratelnosti v UE čeká na Windows. Technické detaily, opakování a omezení jsou v [předání](Geo/CompleteWorld/README.md). [Průběh](WORK_PROGRESS.md)
+
+## Historie V0.3–V0.4.2
+
 Aktualizace 11. prosince 2026 · větev `codex/first-playable` · cílový Unreal Engine 5.7.
 
 | Etapa | Stav | Doklad |

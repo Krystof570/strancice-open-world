@@ -98,3 +98,18 @@ Vstupem je `8857fcdde646d1e857df37bab84dd3d6cdd74ac2`. Kontroly používají Ble
 Součet prověřených exportů činí asi 700 550 trojúhelníků včetně všech LOD a samostatně použitelných modulů, z toho tratě 162 216, nástupiště 45 032 a 12 domů 89 476. Součet neodpovídá počtu trojúhelníků renderovaných v jednom záběru. Pokud bude potřeba snížit počet sekcí domů, začni sloučením ověřených instancí sdílených neprůhledných materiálů. Čtyři nové 2K sady při plných mipmapách odhadem využijí 53,3 MiB VRAM podle `4 × 2048² × (1 + 1 + 0,5) × 4/3` pro BC7 Color, BC5 Normal a BC4 Roughness. Odhad nezahrnuje starší textury, materiálová přepojení, GPU struktury Nanite a režii enginu.
 
 Největší soubor má 10 159 853 B. Nové zdrojové soubory mají výjimku z děděných pravidel LFS přes vlastní `.gitattributes`. Leží pod limitem 100 MiB na soubor pro běžný GitHub a převzetí těchto nových souborů nespotřebovává LFS kvótu. [Limit GitHubu](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+## V0.4.3 · work/complete-world · 12. prosince 2026
+
+Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.1 nebo novějším. Windows, Unreal Editor a Unreal Build Tool v této relaci nebyly k dispozici.
+
+| Kontrola | Výsledek |
+|---|---|
+| Geografický plán a měřítko | 959 identit RÚIAN po přípravě a 959 po novém otevření souboru. Původní CRS, Bpv a počátek byly potvrzeny. U půdorysů nebyl zjištěn průnik nad 0,04 m². [GIS audit](Geo/CompleteWorld/geo_audit.json) |
+| Šev terénu | 2 658 společných vrcholů terénních dlaždic, největší rozdíl 0 m. [Audit souboru](Geo/CompleteWorld/reopen_audit.json) |
+| Povrchy | 6 573 vzorků středů polygonů asfaltu, dlažby, chodníků, náměstí, štěrku a kolejí. Nejnižší změřený odstup vzorku asfaltu od terénu po korekci je 0,033 m. Kontrola pokrývá vybrané vzorky. |
+| Fasády a vozidla | Geografické kotvy původních detailů byly zachovány. Dům RÚIAN 14545101 má doplněných 54 segmentů soklu, nejvyšší záplata 0,69 m. Čtyři svislé paprsky u kol Lípy protly povrch a dva u Vltavy protly běhouny kolejí. [Audit sestavení](Geo/CompleteWorld/blender_audit.json) |
+| Stávající příprava trasy | Znovu prošel zdrojový `prepare_world.py`. Výstup má 54 mesh dlaždic a kontrolní trasu 493,65 m. Jízda ve hře nebyla součástí tohoto testu. |
+| Balení | Nativní scéna má 30 146 797 B, je uložená v deseti částech a po rekonstrukci se shodla po bajtech. Kontrolní SHA-256 je v [manifestu](Geo/CompleteWorld/Scene/manifest.json). |
+| FBX a WAV | Blender znovu načetl tři statické FBX náměstí s rozdílem obálek nejvýše 0,00001 m a hráče s 23 kostmi, 1 450 váženými vrcholy a výškou 1,78 m. Prošlo všech osm WAV 48 kHz/24 bit a numerická kontrola spoje smyček. |
+| UE 5.9.0 a Win64 | Stav je připravený zdrojový profil a výstupy pro import. Kompilace, kompatibilita v editoru, retarget, skutečný průchod, jízda a výkon nebyly ověřeny. |

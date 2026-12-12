@@ -1,0 +1,292 @@
+{
+  "scene": "Strancice_Complete_World.blend",
+  "counts": {
+    "MESH": 3085,
+    "EMPTY": 5601,
+    "ARMATURE": 1,
+    "CAMERA": 5,
+    "LIGHT": 1
+  },
+  "foundations": [
+    {
+      "id": "14544334",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14544466",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14544504",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14544610",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14544661",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14544679",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14544792",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14545101",
+      "patched_segments": 54,
+      "max_patch_m": 0.69
+    },
+    {
+      "id": "14545799",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14545896",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14545942",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14546426",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14546515",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "14548020",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "26715023",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "26715031",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "27498506",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "41487729",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    },
+    {
+      "id": "50031201",
+      "patched_segments": 0,
+      "max_patch_m": 0
+    }
+  ],
+  "locations": {
+    "14544661": {
+      "asset": "Assets/Source/Landmarks/14544661/Sokolovna.blend",
+      "anchor_ue_cm": [
+        83933.5,
+        93558.7,
+        -1046.8
+      ]
+    },
+    "14545942": {
+      "asset": "Assets/Source/Landmarks/14545942/ZS_Emila_Kolbena.blend",
+      "anchor_ue_cm": [
+        70694.1,
+        114543.6,
+        529.8
+      ]
+    },
+    "14548020": {
+      "asset": "Assets/Source/Landmarks/14548020/Obecni_Dum.blend",
+      "anchor_ue_cm": [
+        91914.7,
+        91023.1,
+        -1269.9
+      ]
+    },
+    "26715023": {
+      "asset": "Assets/Source/Landmarks/26715023/Namesti_Vychod.blend",
+      "anchor_ue_cm": [
+        95723.2,
+        97523.2,
+        -1102.0
+      ]
+    },
+    "26715031": {
+      "asset": "Assets/Source/Landmarks/26715031/Namesti_Jih.blend",
+      "anchor_ue_cm": [
+        95131.8,
+        99992.7,
+        -938.4
+      ]
+    },
+    "27498506": {
+      "asset": "Assets/Source/Landmarks/27498506/Namesti_Sever.blend",
+      "anchor_ue_cm": [
+        94273.0,
+        95317.9,
+        -1213.0
+      ]
+    },
+    "14544679": {
+      "asset": "Assets/Source/Landmarks/Station/Strancice_Station.blend",
+      "anchor_ue_cm": [
+        88069.1,
+        89101.2,
+        -1405.3
+      ]
+    },
+    "14544792": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        79048.364,
+        97025.644,
+        -576.222
+      ]
+    },
+    "14544334": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        96610.898,
+        90372.746,
+        -1364.858
+      ]
+    },
+    "14544504": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        88830.338,
+        95726.44,
+        -1163.609
+      ]
+    },
+    "14546515": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        81465.173,
+        100561.04,
+        -660.526
+      ]
+    },
+    "14544466": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        76830.679,
+        95751.661,
+        -538.355
+      ]
+    },
+    "14545799": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        80655.459,
+        95623.897,
+        -735.965
+      ]
+    },
+    "14544610": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        84287.998,
+        102281.97,
+        -815.939
+      ]
+    },
+    "14546426": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        75501.161,
+        100359.745,
+        -207.236
+      ]
+    },
+    "14545101": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        72854.362,
+        97924.36,
+        -280.114
+      ]
+    },
+    "14545896": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        89205.334,
+        92873.623,
+        -1242.301
+      ]
+    },
+    "41487729": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        80918.245,
+        97804.942,
+        -583.128
+      ]
+    },
+    "50031201": {
+      "asset": "Assets/Source/Environment/Residential/Circuit_Houses.blend",
+      "anchor_ue_cm": [
+        85421.566,
+        99814.499,
+        -926.15
+      ]
+    }
+  },
+  "vegetation": {
+    "Lipa_Crown/LOD0": 4,
+    "Javor_Domed/LOD0": 1,
+    "Okrasny_Kompaktni/LOD0": 1,
+    "Roadside_Grass/LOD0": 1,
+    "Dense_Shrub/LOD0": 1,
+    "Dense_Shrub/LOD1": 230,
+    "Dub_Spread/LOD1": 1040,
+    "Borovice_Umbrella/LOD1": 1062,
+    "Javor_Domed/LOD1": 1104,
+    "Smrk_Conical/LOD1": 1064,
+    "Briza_Slender/LOD1": 1065
+  },
+  "vehicle_contacts": {
+    "train_track_hits": 2,
+    "train_gauge_surface_delta_m": 7.62939453125e-06,
+    "car_wheel_surface_hits": 4
+  },
+  "road_triangle_centres_refit": {
+    "Asphalt": 1737,
+    "Walk": 39,
+    "Ballast": 23
+  },
+  "missing_image_paths": [],
+  "cameras": [
+    "Aerial",
+    "Driver",
+    "Pedestrian",
+    "Station",
+    "World"
+  ]
+}
