@@ -1,0 +1,1088 @@
+{
+  "houses": [
+    {
+      "file": "House_14544792_Starsi_Sedlova.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        79048.364,
+        97025.644,
+        -576.222
+      ],
+      "id": "14544792_0",
+      "type": "Starsi_Sedlova",
+      "floor_count_file": 2,
+      "plan_area_m2": 107.49287899999985,
+      "distance_to_test_loop_m": 5.63589696185939,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 8.054,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 2,
+        "typology": "Starsi_Sedlova",
+        "form": "gable",
+        "eaves_above_dmr_origin_m": 5.44,
+        "roof_fitted_rise_m": 2.614,
+        "roof_visual_material": "RoofRed",
+        "color_evidence": {
+          "median_srgb": [
+            177,
+            137,
+            123
+          ],
+          "warm_fraction_of_inner_polygon": 0.899,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -7.27503,
+          -6.66992,
+          -0.79
+        ],
+        [
+          7.46142,
+          6.95984,
+          8.59959
+        ]
+      ],
+      "triangles": 3934,
+      "vertices": 2612,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Quoin",
+        "RoofRed",
+        "WoodBrown",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade",
+        "Cornices",
+        "Gables",
+        "Reveals",
+        "Glazing",
+        "Jambs",
+        "Frames",
+        "Mullions",
+        "Sills",
+        "Half-round gutter channel",
+        "Rainwater pipes",
+        "Rainwater clamps",
+        "Door leaves",
+        "Raised door panels",
+        "Transom glass",
+        "Door join",
+        "Door hardware",
+        "Simple rendered hood",
+        "Metrically fitted roof skin",
+        "Chimney stem",
+        "Chimney cap"
+      ]
+    },
+    {
+      "file": "House_14544334_Mestsky_Sedlovy.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        96610.898,
+        90372.746,
+        -1364.858
+      ],
+      "id": "14544334_0",
+      "type": "Mestsky_Sedlovy",
+      "floor_count_file": 2,
+      "plan_area_m2": 182.65272199999936,
+      "distance_to_test_loop_m": 4.927262507644054,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 9.539,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 2,
+        "typology": "Mestsky_Sedlovy",
+        "form": "gable",
+        "eaves_above_dmr_origin_m": 5.44,
+        "roof_fitted_rise_m": 4.099,
+        "roof_visual_material": "RoofRed",
+        "color_evidence": {
+          "median_srgb": [
+            181,
+            132,
+            116
+          ],
+          "warm_fraction_of_inner_polygon": 0.902,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -11.25312,
+          -9.61376,
+          -0.79
+        ],
+        [
+          12.16239,
+          10.05419,
+          9.53767
+        ]
+      ],
+      "triangles": 8072,
+      "vertices": 5276,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Ochre",
+        "Quoin",
+        "RoofRed",
+        "WoodBrown",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.001",
+        "Reveals.001",
+        "Glazing.001",
+        "Jambs.001",
+        "Frames.001",
+        "Mullions.001",
+        "Sills.001",
+        "Cornices.001",
+        "Half-round gutter channel.001",
+        "Rainwater pipes.001",
+        "Rainwater clamps.001",
+        "Gables.001",
+        "Door leaves.001",
+        "Raised door panels.001",
+        "Transom glass.001",
+        "Door join.001",
+        "Door hardware.001",
+        "Simple rendered hood.001",
+        "Metrically fitted roof skin.001",
+        "Chimney stem.001",
+        "Chimney cap.001"
+      ]
+    },
+    {
+      "file": "House_14544504_Mansarda.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        88830.338,
+        95726.44,
+        -1163.609
+      ],
+      "id": "14544504_0",
+      "type": "Mansarda",
+      "floor_count_file": 2,
+      "plan_area_m2": 184.88412800000012,
+      "distance_to_test_loop_m": 6.416370948406954,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 9.089,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 2,
+        "typology": "Mansarda",
+        "form": "mansard",
+        "eaves_above_dmr_origin_m": 5.44,
+        "roof_fitted_rise_m": 3.649,
+        "roof_visual_material": "RoofRed",
+        "color_evidence": {
+          "median_srgb": [
+            193,
+            157,
+            143
+          ],
+          "warm_fraction_of_inner_polygon": 0.979,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -9.85655,
+          -10.51886,
+          -0.79
+        ],
+        [
+          9.39076,
+          10.03418,
+          10.02892
+        ]
+      ],
+      "triangles": 6174,
+      "vertices": 4116,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Quoin",
+        "RoofRed",
+        "WoodBrown",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.002",
+        "Reveals.002",
+        "Glazing.002",
+        "Jambs.002",
+        "Frames.002",
+        "Mullions.002",
+        "Sills.002",
+        "Cornices.002",
+        "Half-round gutter channel.002",
+        "Rainwater pipes.002",
+        "Rainwater clamps.002",
+        "Gables.002",
+        "Door leaves.002",
+        "Raised door panels.002",
+        "Transom glass.002",
+        "Door join.002",
+        "Door hardware.002",
+        "Simple rendered hood.002",
+        "Metrically fitted roof skin.002",
+        "Chimney stem.002",
+        "Chimney cap.002"
+      ]
+    },
+    {
+      "file": "House_14546515_Prizemni_Valba.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        81465.173,
+        100561.04,
+        -660.526
+      ],
+      "id": "14546515_0",
+      "type": "Prizemni_Valba",
+      "floor_count_file": 1,
+      "plan_area_m2": 70.6398955000002,
+      "distance_to_test_loop_m": 6.39165780935809,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 4.994,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 1,
+        "typology": "Prizemni_Valba",
+        "form": "hip",
+        "eaves_above_dmr_origin_m": 2.92,
+        "roof_fitted_rise_m": 2.074,
+        "roof_visual_material": "RoofGrey",
+        "color_evidence": {
+          "median_srgb": [
+            127,
+            114,
+            114
+          ],
+          "warm_fraction_of_inner_polygon": 0.274,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -5.94532,
+          -5.96909,
+          -0.79
+        ],
+        [
+          5.95642,
+          5.96904,
+          5.93733
+        ]
+      ],
+      "triangles": 2308,
+      "vertices": 1507,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Quoin",
+        "RoofGrey",
+        "SokolGrey",
+        "WhiteFrame",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.003",
+        "Reveals.003",
+        "Glazing.003",
+        "Jambs.003",
+        "Frames.003",
+        "Mullions.003",
+        "Sills.003",
+        "Door leaves.003",
+        "Raised door panels.003",
+        "Transom glass.003",
+        "Door join.003",
+        "Door hardware.003",
+        "Cornices.003",
+        "Half-round gutter channel.003",
+        "Rainwater pipes.003",
+        "Rainwater clamps.003",
+        "Metrically fitted roof skin.003",
+        "Chimney stem.003",
+        "Chimney cap.003"
+      ]
+    },
+    {
+      "file": "House_14544466_Patrova_Valba.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        76830.679,
+        95751.661,
+        -538.355
+      ],
+      "id": "14544466_0",
+      "type": "Patrova_Valba",
+      "floor_count_file": 2,
+      "plan_area_m2": 136.49870950000061,
+      "distance_to_test_loop_m": 7.1782617617631574,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 8.604,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 2,
+        "typology": "Patrova_Valba",
+        "form": "hip",
+        "eaves_above_dmr_origin_m": 5.44,
+        "roof_fitted_rise_m": 3.164,
+        "roof_visual_material": "RoofRed",
+        "color_evidence": {
+          "median_srgb": [
+            204,
+            148,
+            128
+          ],
+          "warm_fraction_of_inner_polygon": 0.999,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -8.65459,
+          -8.50533,
+          -0.79
+        ],
+        [
+          8.63546,
+          8.55357,
+          9.29822
+        ]
+      ],
+      "triangles": 5903,
+      "vertices": 3875,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Quoin",
+        "RoofRed",
+        "WhiteFrame",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.004",
+        "Reveals.004",
+        "Glazing.004",
+        "Jambs.004",
+        "Frames.004",
+        "Mullions.004",
+        "Sills.004",
+        "Door leaves.004",
+        "Raised door panels.004",
+        "Transom glass.004",
+        "Door join.004",
+        "Door hardware.004",
+        "Cornices.004",
+        "Half-round gutter channel.004",
+        "Rainwater pipes.004",
+        "Rainwater clamps.004",
+        "Gables.003",
+        "Metrically fitted roof skin.004",
+        "Chimney stem.004",
+        "Chimney cap.004"
+      ]
+    },
+    {
+      "file": "House_14545799_Polovalba.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        80655.459,
+        95623.897,
+        -735.965
+      ],
+      "id": "14545799_0",
+      "type": "Polovalba",
+      "floor_count_file": 2,
+      "plan_area_m2": 96.28055549999961,
+      "distance_to_test_loop_m": 8.012112717437157,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 8.451,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 2,
+        "typology": "Polovalba",
+        "form": "halfhip",
+        "eaves_above_dmr_origin_m": 5.44,
+        "roof_fitted_rise_m": 3.011,
+        "roof_visual_material": "RoofGrey",
+        "color_evidence": {
+          "median_srgb": [
+            133,
+            127,
+            126
+          ],
+          "warm_fraction_of_inner_polygon": 0.0,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -7.25362,
+          -7.03568,
+          -0.79
+        ],
+        [
+          6.65969,
+          6.81806,
+          9.09887
+        ]
+      ],
+      "triangles": 3803,
+      "vertices": 2530,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Ochre",
+        "Quoin",
+        "RoofGrey",
+        "WhiteFrame",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.005",
+        "Cornices.005",
+        "Gables.004",
+        "Reveals.005",
+        "Glazing.005",
+        "Jambs.005",
+        "Frames.005",
+        "Mullions.005",
+        "Sills.005",
+        "Door leaves.005",
+        "Raised door panels.005",
+        "Transom glass.005",
+        "Door join.005",
+        "Door hardware.005",
+        "Half-round gutter channel.005",
+        "Rainwater pipes.005",
+        "Rainwater clamps.005",
+        "Metrically fitted roof skin.005",
+        "Chimney stem.005",
+        "Chimney cap.005"
+      ]
+    },
+    {
+      "file": "House_14544610_Novostavba_Flat.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        84287.998,
+        102281.97,
+        -815.939
+      ],
+      "id": "14544610_0",
+      "type": "Novostavba_Flat",
+      "floor_count_file": 1,
+      "plan_area_m2": 118.50515900000013,
+      "distance_to_test_loop_m": 7.026690311894406,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 6.675,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 1,
+        "typology": "Novostavba_Flat",
+        "form": "flat",
+        "eaves_above_dmr_origin_m": 2.92,
+        "roof_fitted_rise_m": 0.26,
+        "roof_visual_material": "RoofGrey",
+        "color_evidence": {
+          "median_srgb": [
+            208,
+            159,
+            135
+          ],
+          "warm_fraction_of_inner_polygon": 0.967,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -7.62548,
+          -7.57802,
+          -0.79
+        ],
+        [
+          7.62632,
+          7.60078,
+          3.0
+        ]
+      ],
+      "triangles": 2894,
+      "vertices": 1896,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "LimeWhite",
+        "MetalGrey",
+        "RailBlack",
+        "RoofGrey",
+        "StationWhite",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.006",
+        "Reveals.006",
+        "Glazing.006",
+        "Jambs.006",
+        "Frames.006",
+        "Mullions.006",
+        "Sills.006",
+        "Door leaves.006",
+        "Raised door panels.006",
+        "Transom glass.006",
+        "Door join.006",
+        "Door hardware.006",
+        "Cornices.006",
+        "Half-round gutter channel.006",
+        "Rainwater pipes.006",
+        "Rainwater clamps.006",
+        "Gables.005",
+        "Metrically fitted roof skin.006"
+      ]
+    },
+    {
+      "file": "House_14546426_Vila_Valba.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        75501.161,
+        100359.745,
+        -207.236
+      ],
+      "id": "14546426_0",
+      "type": "Vila_Valba",
+      "floor_count_file": 3,
+      "plan_area_m2": 220.88335550000062,
+      "distance_to_test_loop_m": 13.841492462881288,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 11.381,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 3,
+        "typology": "Vila_Valba",
+        "form": "hip",
+        "eaves_above_dmr_origin_m": 7.96,
+        "roof_fitted_rise_m": 3.421,
+        "roof_visual_material": "RoofRed",
+        "color_evidence": {
+          "median_srgb": [
+            165,
+            122,
+            116
+          ],
+          "warm_fraction_of_inner_polygon": 0.814,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -10.05227,
+          -11.46666,
+          -0.79
+        ],
+        [
+          10.36429,
+          10.9278,
+          11.75688
+        ]
+      ],
+      "triangles": 9517,
+      "vertices": 6319,
+      "materials": [
+        "Alloy",
+        "BlueGrey",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Quoin",
+        "RailBlack",
+        "RoofRed",
+        "WhiteFrame",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.007",
+        "Reveals.007",
+        "Glazing.007",
+        "Jambs.007",
+        "Frames.007",
+        "Mullions.007",
+        "Sills.007",
+        "Cornices.007",
+        "Half-round gutter channel.007",
+        "Rainwater pipes.007",
+        "Rainwater clamps.007",
+        "Gables.006",
+        "Balcony slab",
+        "Balcony balusters",
+        "Balcony handrail",
+        "Door leaves.007",
+        "Raised door panels.007",
+        "Transom glass.007",
+        "Door join.007",
+        "Door hardware.007",
+        "Metrically fitted roof skin.007",
+        "Chimney stem.006",
+        "Chimney cap.006"
+      ]
+    },
+    {
+      "file": "House_14545101_Bytovy_Dum.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        72854.362,
+        97924.36,
+        -280.114
+      ],
+      "id": "14545101_0",
+      "type": "Bytovy_Dum",
+      "floor_count_file": 3,
+      "plan_area_m2": 804.7456100000002,
+      "distance_to_test_loop_m": 12.536694699959833,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 9.544,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 3,
+        "typology": "Bytovy_Dum",
+        "form": "flat",
+        "eaves_above_dmr_origin_m": 7.96,
+        "roof_fitted_rise_m": 0.26,
+        "roof_visual_material": "RoofGrey",
+        "color_evidence": {
+          "median_srgb": [
+            203,
+            202,
+            204
+          ],
+          "warm_fraction_of_inner_polygon": 0.084,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -27.83265,
+          -18.59116,
+          -0.79
+        ],
+        [
+          25.84649,
+          18.51864,
+          8.985
+        ]
+      ],
+      "triangles": 27302,
+      "vertices": 18181,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Quoin",
+        "RailBlack",
+        "RoofGrey",
+        "SokolGrey",
+        "WhiteFrame",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.008",
+        "Reveals.008",
+        "Glazing.008",
+        "Jambs.008",
+        "Frames.008",
+        "Mullions.008",
+        "Sills.008",
+        "Cornices.008",
+        "Half-round gutter channel.008",
+        "Rainwater pipes.008",
+        "Rainwater clamps.008",
+        "Gables.007",
+        "Balcony slab.001",
+        "Balcony balusters.001",
+        "Balcony handrail.001",
+        "Door leaves.008",
+        "Raised door panels.008",
+        "Transom glass.008",
+        "Door join.008",
+        "Door hardware.008",
+        "Metrically fitted roof skin.008",
+        "Chimney stem.007",
+        "Chimney cap.007"
+      ]
+    },
+    {
+      "file": "House_14545896_Mensich_Blok.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        89205.334,
+        92873.623,
+        -1242.301
+      ],
+      "id": "14545896_0",
+      "type": "Mensich_Blok",
+      "floor_count_file": 3,
+      "plan_area_m2": 382.94044550000064,
+      "distance_to_test_loop_m": 13.964279355289793,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 15.034,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 3,
+        "typology": "Mensich_Blok",
+        "form": "gable",
+        "eaves_above_dmr_origin_m": 7.96,
+        "roof_fitted_rise_m": 6.24,
+        "roof_visual_material": "RoofRed",
+        "color_evidence": {
+          "median_srgb": [
+            193,
+            143,
+            128
+          ],
+          "warm_fraction_of_inner_polygon": 0.951,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -15.01527,
+          -11.28203,
+          -0.79
+        ],
+        [
+          15.84702,
+          10.47797,
+          14.19347
+        ]
+      ],
+      "triangles": 16396,
+      "vertices": 10850,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "KerbEdge",
+        "LimeWhite",
+        "MetalGrey",
+        "Ochre",
+        "Quoin",
+        "RailBlack",
+        "RoofRed",
+        "WhiteFrame",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.009",
+        "Gables.008",
+        "Reveals.009",
+        "Glazing.009",
+        "Jambs.009",
+        "Frames.009",
+        "Mullions.009",
+        "Sills.009",
+        "Cornices.009",
+        "Half-round gutter channel.009",
+        "Rainwater pipes.009",
+        "Rainwater clamps.009",
+        "Balcony slab.002",
+        "Balcony balusters.002",
+        "Balcony handrail.002",
+        "Door leaves.009",
+        "Raised door panels.009",
+        "Transom glass.009",
+        "Door join.009",
+        "Door hardware.009",
+        "Metrically fitted roof skin.009",
+        "Chimney stem.008",
+        "Chimney cap.008"
+      ]
+    },
+    {
+      "file": "House_41487729_Garaz_Pultova.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        80918.245,
+        97804.942,
+        -583.128
+      ],
+      "id": "41487729_0",
+      "type": "Garaz_Pultova",
+      "floor_count_file": null,
+      "plan_area_m2": 34.24948650000012,
+      "distance_to_test_loop_m": 7.77188990087263,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 2.403,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 1,
+        "typology": "Garaz_Pultova",
+        "form": "shed",
+        "eaves_above_dmr_origin_m": 2.38,
+        "roof_fitted_rise_m": 0.65,
+        "roof_visual_material": "RoofGrey",
+        "color_evidence": {
+          "median_srgb": [
+            189,
+            188,
+            194
+          ],
+          "warm_fraction_of_inner_polygon": 0.038,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -4.93362,
+          -4.15276,
+          -0.79
+        ],
+        [
+          4.70769,
+          3.81459,
+          3.03
+        ]
+      ],
+      "triangles": 1724,
+      "vertices": 1090,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "LimeWhite",
+        "MetalGrey",
+        "RoofGrey",
+        "SokolGrey",
+        "WhiteFrame",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.010",
+        "Reveals.010",
+        "Glazing.010",
+        "Jambs.010",
+        "Frames.010",
+        "Mullions.010",
+        "Sills.010",
+        "Cornices.010",
+        "Half-round gutter channel.010",
+        "Rainwater pipes.010",
+        "Rainwater clamps.010",
+        "Gables.009",
+        "Door leaves.010",
+        "Raised door panels.010",
+        "Transom glass.010",
+        "Door join.010",
+        "Door hardware.010",
+        "Metrically fitted roof skin.010"
+      ]
+    },
+    {
+      "file": "House_50031201_Zahradni_Zazemi.fbx",
+      "role": "replacement render mesh",
+      "anchor_ue_cm": [
+        85421.566,
+        99814.499,
+        -926.15
+      ],
+      "id": "50031201_0",
+      "type": "Zahradni_Zazemi",
+      "floor_count_file": null,
+      "plan_area_m2": 30.9383070000001,
+      "distance_to_test_loop_m": 11.209893062203118,
+      "source": "RÚIAN and DMR; facades prototype",
+      "height_est_m": 4.0,
+      "roof_type_status": "typology for this geometry, verify actual roof",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "visual_details": {
+        "applied_levels": 1,
+        "typology": "Zahradni_Zazemi",
+        "form": "gable",
+        "eaves_above_dmr_origin_m": 2.19,
+        "roof_fitted_rise_m": 1.81,
+        "roof_visual_material": "RoofGrey",
+        "color_evidence": {
+          "median_srgb": [
+            93,
+            108,
+            89
+          ],
+          "warm_fraction_of_inner_polygon": 0.0,
+          "source": "ČÚZK Centrum_ortofoto_CUZK.tif; dated export, roof/mixed material cue only"
+        },
+        "dimensions_precision": "fit to RÚIAN outline; normative rather than photogrammetric detailing"
+      },
+      "collision": false,
+      "bounds_blender_m": [
+        [
+          -3.73608,
+          -4.12782,
+          -0.79
+        ],
+        [
+          3.75128,
+          4.07784,
+          3.99173
+        ]
+      ],
+      "triangles": 1449,
+      "vertices": 905,
+      "materials": [
+        "Alloy",
+        "DarkStone",
+        "GlassBlue",
+        "LimeWhite",
+        "MetalGrey",
+        "RoofGrey",
+        "WoodBrown",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Facade.011",
+        "Reveals.011",
+        "Glazing.011",
+        "Jambs.011",
+        "Frames.011",
+        "Mullions.011",
+        "Sills.011",
+        "Cornices.011",
+        "Half-round gutter channel.011",
+        "Rainwater pipes.011",
+        "Rainwater clamps.011",
+        "Gables.010",
+        "Door leaves.011",
+        "Raised door panels.011",
+        "Transom glass.011",
+        "Door join.011",
+        "Door hardware.011",
+        "Metrically fitted roof skin.011"
+      ]
+    }
+  ],
+  "edit_file": "Circuit_Houses.blend",
+  "edit_origin_ue_cm": [
+    90000,
+    92400,
+    -1200
+  ]
+}

@@ -1,0 +1,1329 @@
+{
+  "fbx": [
+    {
+      "file": "Centre_Road_Visual.fbx",
+      "role": "road artwork",
+      "edit_file": "Centre_Road_Visual.blend",
+      "anchor_ue_cm": [
+        90000.0,
+        92400.0,
+        -1200.0
+      ],
+      "collision": false,
+      "covers": "art layers only",
+      "bounds_blender_m": [
+        [
+          -135.93843,
+          -98.04559,
+          -2.55827
+        ],
+        [
+          55.10097,
+          41.45968,
+          8.6711
+        ]
+      ],
+      "triangles": 6760,
+      "vertices": 6267,
+      "materials": [
+        "DrivewayPavers",
+        "GrassVerge",
+        "KerbEdge",
+        "ParkingPaint",
+        "RepairDark",
+        "RepairFaded",
+        "SealedCrack",
+        "WalkPavers",
+        "ZebraPaint"
+      ],
+      "objects": [
+        "ZebraPaint",
+        "ParkingPaint",
+        "RepairDark",
+        "SealedCrack",
+        "RepairFaded",
+        "GrassVerge",
+        "WalkPavers",
+        "KerbEdge",
+        "DrivewayPavers"
+      ]
+    },
+    {
+      "file": "Station_Track.fbx",
+      "role": "station track study",
+      "edit_file": "Station_Track.blend",
+      "anchor_ue_cm": [
+        90000.0,
+        86300.0,
+        null
+      ],
+      "preview_ue_z_cm": -1526.05,
+      "collision": false,
+      "tracks": [
+        {
+          "source_track_id": "49532513",
+          "parent_segment": "rail:49532513:0:0",
+          "nominal_gauge_m": 1.435,
+          "rail_head_width_m": 0.072,
+          "sleeper_count": 365
+        },
+        {
+          "source_track_id": "282471246",
+          "parent_segment": "rail:282471246:0:0",
+          "nominal_gauge_m": 1.435,
+          "rail_head_width_m": 0.072,
+          "sleeper_count": 366
+        },
+        {
+          "source_track_id": "282471254",
+          "parent_segment": "rail:282471254:0:0",
+          "nominal_gauge_m": 1.435,
+          "rail_head_width_m": 0.072,
+          "sleeper_count": 186
+        },
+        {
+          "source_track_id": "1550522333",
+          "parent_segment": "rail:1550522333:0:0",
+          "nominal_gauge_m": 1.435,
+          "rail_head_width_m": 0.072,
+          "sleeper_count": 365
+        },
+        {
+          "source_track_id": "1550522334",
+          "parent_segment": "rail:1550522334:0:0",
+          "nominal_gauge_m": 1.435,
+          "rail_head_width_m": 0.072,
+          "sleeper_count": 178
+        }
+      ],
+      "bounds_blender_m": [
+        [
+          -102.2389,
+          -17.75594,
+          -0.35755
+        ],
+        [
+          119.07014,
+          13.66816,
+          0.75018
+        ]
+      ],
+      "triangles": 162216,
+      "vertices": 100668,
+      "materials": [
+        "RollIron",
+        "SleeperConcrete",
+        "SteelRunning",
+        "SteelRust",
+        "TrackGravel"
+      ],
+      "objects": [
+        "Trapezoid ballast bed",
+        "Rail web and flange",
+        "Rail polished tread",
+        "Chamfer-like concrete sleepers",
+        "Rail fastener base plate",
+        "Elastic rail clip"
+      ]
+    },
+    {
+      "file": "Station_Platform.fbx",
+      "role": "station platform study",
+      "edit_file": "Station_Platform.blend",
+      "anchor_ue_cm": [
+        90000.0,
+        86300.0,
+        null
+      ],
+      "preview_ue_z_cm": -1526.05,
+      "collision": false,
+      "platforms": [
+        {
+          "osm_id": "367958156",
+          "platform": "2",
+          "height_status": "requires independent Bpv measurement"
+        },
+        {
+          "osm_id": "367958157",
+          "platform": "1",
+          "height_status": "requires independent Bpv measurement"
+        }
+      ],
+      "bounds_blender_m": [
+        [
+          -91.91767,
+          -13.93706,
+          -0.167
+        ],
+        [
+          119.0015,
+          9.14443,
+          1.1862
+        ]
+      ],
+      "triangles": 45032,
+      "vertices": 30040,
+      "materials": [
+        "PlatformPavers",
+        "TactileYellow",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Concrete interlock paving",
+        "Platform exposed vertical panel",
+        "Pale coping strip",
+        "Yellow tactile module",
+        "Directional ribs"
+      ]
+    }
+  ],
+  "kit": [
+    {
+      "file": "Road_Manhole.fbx",
+      "role": "instancing prototype",
+      "object_id": "Road_Manhole",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.351,
+          -0.351,
+          -0.045
+        ],
+        [
+          0.351,
+          0.351,
+          0.024
+        ]
+      ],
+      "triangles": 1224,
+      "vertices": 760,
+      "materials": [
+        "RailBlack",
+        "RollIron",
+        "SteelRust"
+      ],
+      "objects": [
+        "Cast rim",
+        "Recessed seating",
+        "Cover",
+        "Diamond slip-resistant studs",
+        "Recessed lifting mark"
+      ],
+      "description": "flush insert, round utility cast iron"
+    },
+    {
+      "file": "Road_StormGrate.fbx",
+      "role": "instancing prototype",
+      "object_id": "Road_StormGrate",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.2595,
+          -0.218,
+          -0.071
+        ],
+        [
+          0.2595,
+          0.218,
+          0.0165
+        ]
+      ],
+      "triangles": 192,
+      "vertices": 128,
+      "materials": [
+        "Black",
+        "RollIron",
+        "SteelRust"
+      ],
+      "objects": [
+        "Outer frame",
+        "Dark recess",
+        "Cast transverse grate bar",
+        "Central spine"
+      ],
+      "description": "flush rectangular drainage"
+    },
+    {
+      "file": "Kerb_Granite.fbx",
+      "role": "instancing prototype",
+      "object_id": "Kerb_Granite",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.5,
+          -0.104,
+          -0.055
+        ],
+        [
+          0.5,
+          0.102,
+          0.13
+        ]
+      ],
+      "triangles": 20,
+      "vertices": 12,
+      "materials": [
+        "KerbEdge"
+      ],
+      "objects": [
+        "Granite edge unit"
+      ],
+      "description": "single straight road edge; pavement/kerb pair"
+    },
+    {
+      "file": "Kerb_Dropped.fbx",
+      "role": "instancing prototype",
+      "object_id": "Kerb_Dropped",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.5,
+          -0.104,
+          -0.055
+        ],
+        [
+          0.5,
+          0.102,
+          0.13
+        ]
+      ],
+      "triangles": 20,
+      "vertices": 12,
+      "materials": [
+        "KerbEdge"
+      ],
+      "objects": [
+        "Granite edge unit.001"
+      ],
+      "description": "descending driveway edge; attach high side at -X"
+    },
+    {
+      "file": "Paver_Interlock.fbx",
+      "role": "instancing prototype",
+      "object_id": "Paver_Interlock",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.7135,
+          -0.32,
+          -0.046
+        ],
+        [
+          0.7935,
+          0.32,
+          0.01
+        ]
+      ],
+      "triangles": 480,
+      "vertices": 320,
+      "materials": [
+        "WalkPavers"
+      ],
+      "objects": [
+        "Individual offset paver"
+      ],
+      "description": "common paving, hex-offset pattern"
+    },
+    {
+      "file": "Cracked_Asphalt_Module.fbx",
+      "role": "instancing prototype",
+      "object_id": "Cracked_Asphalt_Module",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.71,
+          -0.44,
+          -0.009
+        ],
+        [
+          0.74,
+          0.42,
+          0.0195
+        ]
+      ],
+      "triangles": 48,
+      "vertices": 30,
+      "materials": [
+        "RepairDark",
+        "SealedCrack"
+      ],
+      "objects": [
+        "Weathered repair",
+        "Tar seam"
+      ],
+      "description": "small irregular repaired visual insert"
+    },
+    {
+      "file": "GrassRoad_Margin.fbx",
+      "role": "instancing prototype",
+      "object_id": "GrassRoad_Margin",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.7,
+          -0.66,
+          -0.01999
+        ],
+        [
+          0.70003,
+          0.57087,
+          0.06
+        ]
+      ],
+      "triangles": 24,
+      "vertices": 16,
+      "materials": [
+        "GrassVerge",
+        "SoilWarm"
+      ],
+      "objects": [
+        "Soil border",
+        "Soil shoulder"
+      ],
+      "description": "single grass-soil transition"
+    },
+    {
+      "file": "BusStop_Sokol_Type.fbx",
+      "role": "instancing prototype",
+      "object_id": "BusStop_Sokol_Type",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -1.48,
+          -0.72513,
+          0.0005
+        ],
+        [
+          1.48,
+          0.67,
+          2.36
+        ]
+      ],
+      "triangles": 252,
+      "vertices": 168,
+      "materials": [
+        "DriverGlass",
+        "Galvanized",
+        "Linen",
+        "RailGreenGrey",
+        "WoodBrown",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Painted steel posts",
+        "Post footing",
+        "Back mullions",
+        "Back pane",
+        "Glass contrast band",
+        "Side pane",
+        "Shed metal roof",
+        "Shelter seat",
+        "Seat brackets",
+        "Public timetable"
+      ],
+      "description": "glazed shelter, directional sign and bench"
+    },
+    {
+      "file": "Rail_Seat_ThreeBay.fbx",
+      "role": "instancing prototype",
+      "object_id": "Rail_Seat_ThreeBay",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -1.014,
+          -0.24409,
+          -0.0015
+        ],
+        [
+          0.945,
+          0.3045,
+          0.879
+        ]
+      ],
+      "triangles": 420,
+      "vertices": 272,
+      "materials": [
+        "Galvanized",
+        "RollIron"
+      ],
+      "objects": [
+        "Seat legs",
+        "Folded foot",
+        "Perforated seat slats",
+        "Raised horizontal backrest",
+        "Seat band"
+      ],
+      "description": "galvanized three-seat bench"
+    },
+    {
+      "file": "Rail_Clock_Dual.fbx",
+      "role": "instancing prototype",
+      "object_id": "Rail_Clock_Dual",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.38,
+          -0.118,
+          0.018
+        ],
+        [
+          0.38,
+          0.118,
+          2.85813
+        ]
+      ],
+      "triangles": 972,
+      "vertices": 556,
+      "materials": [
+        "Galvanized",
+        "IndicatorBlue",
+        "Linen",
+        "RailBlack"
+      ],
+      "objects": [
+        "Pole",
+        "Black display",
+        "Guide field",
+        "Clock case",
+        "Clock dial",
+        "Hour marks",
+        "Hour hands"
+      ],
+      "description": "clock and generic platform information board"
+    },
+    {
+      "file": "Civic_Light_Twin.fbx",
+      "role": "instancing prototype",
+      "object_id": "Civic_Light_Twin",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.98,
+          -0.1125,
+          0.002
+        ],
+        [
+          0.98,
+          0.1125,
+          4.4135
+        ]
+      ],
+      "triangles": 192,
+      "vertices": 112,
+      "materials": [
+        "Galvanized",
+        "Linen",
+        "RailGreenGrey"
+      ],
+      "objects": [
+        "Light post",
+        "Post base",
+        "Light arm",
+        "Luminaire body",
+        "Frosted diffuser"
+      ],
+      "description": "two-head aluminium platform luminaire"
+    },
+    {
+      "file": "Civic_MeshFence.fbx",
+      "role": "instancing prototype",
+      "object_id": "Civic_MeshFence",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -1.2125,
+          -0.09,
+          0.0
+        ],
+        [
+          1.2125,
+          0.09,
+          1.8
+        ]
+      ],
+      "triangles": 816,
+      "vertices": 492,
+      "materials": [
+        "Galvanized",
+        "RailGreenGrey",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Precast base",
+        "Fence posts",
+        "Welded vertical wires",
+        "Welded horizontal wires"
+      ],
+      "description": "plinth, steel posts and welded wire"
+    },
+    {
+      "file": "Civic_Bollard_Green.fbx",
+      "role": "instancing prototype",
+      "object_id": "Civic_Bollard_Green",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.07194,
+          -0.07194,
+          0.023
+        ],
+        [
+          0.07145,
+          0.07145,
+          0.796
+        ]
+      ],
+      "triangles": 288,
+      "vertices": 152,
+      "materials": [
+        "Linen",
+        "SquareGreen"
+      ],
+      "objects": [
+        "Painted body",
+        "Reflective bands",
+        "Rounded crown"
+      ],
+      "description": "short cylindrical reflective bollard"
+    },
+    {
+      "file": "Civic_Utility_Cabinet.fbx",
+      "role": "instancing prototype",
+      "object_id": "Civic_Utility_Cabinet",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.335,
+          -0.2535,
+          0.0005
+        ],
+        [
+          0.335,
+          0.235,
+          1.145
+        ]
+      ],
+      "triangles": 168,
+      "vertices": 112,
+      "materials": [
+        "Galvanized",
+        "RailBlack",
+        "RailGreenGrey",
+        "RollIron",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Cabinet plinth",
+        "Painted shell",
+        "Hinged panel",
+        "Door seal",
+        "Pressed vents",
+        "Flush handle"
+      ],
+      "description": "painted utility cabinet with louvers"
+    },
+    {
+      "file": "Civic_Waste_Container.fbx",
+      "role": "instancing prototype",
+      "object_id": "Civic_Waste_Container",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.65,
+          -0.48,
+          0.001
+        ],
+        [
+          0.65,
+          0.48591,
+          1.134
+        ]
+      ],
+      "triangles": 312,
+      "vertices": 176,
+      "materials": [
+        "CabinPolymer",
+        "Galvanized",
+        "RailGreenGrey",
+        "Rubber"
+      ],
+      "objects": [
+        "Pressed steel container",
+        "Hinged container lid",
+        "Waste caster",
+        "Caster mount"
+      ],
+      "description": "wheelie container with hinged lid"
+    },
+    {
+      "file": "Platform_PicketRail.fbx",
+      "role": "instancing prototype",
+      "object_id": "Platform_PicketRail",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -1.2475,
+          -0.06,
+          -0.001
+        ],
+        [
+          1.2475,
+          0.06,
+          1.15
+        ]
+      ],
+      "triangles": 528,
+      "vertices": 306,
+      "materials": [
+        "Galvanized"
+      ],
+      "objects": [
+        "Railing posts",
+        "Anchor plates",
+        "Railing horizontals",
+        "Railing verticals"
+      ],
+      "description": "painted horizontal + vertical public railing"
+    },
+    {
+      "file": "Road_Zebra_Sign.fbx",
+      "role": "instancing prototype",
+      "object_id": "Road_Zebra_Sign",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.295,
+          -0.044,
+          0.0
+        ],
+        [
+          0.295,
+          0.03994,
+          2.785
+        ]
+      ],
+      "triangles": 193,
+      "vertices": 117,
+      "materials": [
+        "Black",
+        "Galvanized",
+        "IndicatorBlue",
+        "Linen"
+      ],
+      "objects": [
+        "Sign pole",
+        "Blue traffic sign",
+        "White triangular field",
+        "Walker head",
+        "Walker figure"
+      ],
+      "description": "original crossing sign representation"
+    },
+    {
+      "file": "Civic_Retaining_Panel.fbx",
+      "role": "instancing prototype",
+      "object_id": "Civic_Retaining_Panel",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -1.045,
+          -0.195,
+          0.0145
+        ],
+        [
+          1.074,
+          0.195,
+          1.219
+        ]
+      ],
+      "triangles": 372,
+      "vertices": 248,
+      "materials": [
+        "DarkStone",
+        "Quoin",
+        "QuoinLight",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Irregular dressed stone",
+        "Coping"
+      ],
+      "description": "panel of natural-stone retaining wall"
+    },
+    {
+      "file": "Civic_TimberPlanter.fbx",
+      "role": "instancing prototype",
+      "object_id": "Civic_TimberPlanter",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.618,
+          -0.4215,
+          0.118
+        ],
+        [
+          0.618,
+          0.4215,
+          0.632
+        ]
+      ],
+      "triangles": 204,
+      "vertices": 136,
+      "materials": [
+        "SoilWarm",
+        "WoodBrown"
+      ],
+      "objects": [
+        "Planter boards",
+        "Planting soil"
+      ],
+      "description": "outside square timber planter and fill"
+    },
+    {
+      "file": "Station_Footbridge.fbx",
+      "role": "instancing prototype",
+      "object_id": "Station_Footbridge",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -1.33458,
+          -14.26395,
+          0.9
+        ],
+        [
+          17.73458,
+          13.06395,
+          9.97
+        ]
+      ],
+      "triangles": 1316,
+      "vertices": 914,
+      "materials": [
+        "DriverGlass",
+        "Galvanized",
+        "RailGreenGrey",
+        "RoofGrey",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Walkway truss lower chords",
+        "Walkway truss upper chords",
+        "Cross braces",
+        "Truss posts",
+        "Walkway floor",
+        "Carved arched metal deck canopy",
+        "Lift tower mullions",
+        "Lift tower glazed panels",
+        "Tower horizontal frames",
+        "Flat lift shaft cap"
+      ]
+    },
+    {
+      "file": "Station_Canopy.fbx",
+      "role": "instancing prototype",
+      "object_id": "Station_Canopy",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -7.54,
+          -1.3615,
+          0.0
+        ],
+        [
+          7.54,
+          1.364,
+          3.24873
+        ]
+      ],
+      "triangles": 252,
+      "vertices": 168,
+      "materials": [
+        "Galvanized",
+        "RailGreenGrey",
+        "RoofGrey"
+      ],
+      "objects": [
+        "Tapered-style upright",
+        "Canted canopy cross beam",
+        "Diagonal canopy brace",
+        "Continuous canopy purlin",
+        "Sloping corrugated canopy"
+      ]
+    },
+    {
+      "file": "Station_Access_Stair.fbx",
+      "role": "instancing prototype",
+      "object_id": "Station_Access_Stair",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -0.144,
+          -0.88034,
+          0.0
+        ],
+        [
+          5.202,
+          0.88034,
+          4.31719
+        ]
+      ],
+      "triangles": 832,
+      "vertices": 512,
+      "materials": [
+        "Galvanized",
+        "RollIron",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Precast visual treads",
+        "Contrasting nosing",
+        "Access rail posts",
+        "Access handrails"
+      ]
+    },
+    {
+      "file": "Station_Catenary.fbx",
+      "role": "instancing prototype",
+      "object_id": "Station_Catenary",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "collision": "disabled in staging",
+      "bounds_blender_m": [
+        [
+          -19.315,
+          -11.305,
+          0.0
+        ],
+        [
+          19.315,
+          11.40969,
+          7.4725
+        ]
+      ],
+      "triangles": 4644,
+      "vertices": 2836,
+      "materials": [
+        "Galvanized",
+        "RailGreenGrey",
+        "RollIron",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Lattice mast plinth",
+        "Tower leg",
+        "Mast lattice",
+        "Transverse lattice portal chords",
+        "Portal braces",
+        "Catenary upper messenger",
+        "Contact wire",
+        "Suspension dropper"
+      ]
+    }
+  ],
+  "kit_edit_file": "Kit/Street_Station_Kit.blend",
+  "road_accessory_instances": [
+    {
+      "asset": "Road_Manhole",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        786.0373119380397,
+        980.5806828398696,
+        -4.397228070749677
+      ],
+      "yaw_ue_deg": 10.136349728119821,
+      "surface_normal_ue": [
+        0.0506481716102411,
+        -0.012254212818604277,
+        0.9986413755601837
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_StormGrate",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        785.0726080472763,
+        980.4082113838372,
+        -4.347996024892937
+      ],
+      "yaw_ue_deg": 10.136349728119821,
+      "surface_normal_ue": [
+        0.03488262381440331,
+        0.006986790379095818,
+        0.9993669933092755
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_Manhole",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        843.5945367375508,
+        1010.8999111053499,
+        -7.6953082742473695
+      ],
+      "yaw_ue_deg": 28.22459106438337,
+      "surface_normal_ue": [
+        0.04860388652530555,
+        0.02948644348591327,
+        0.9983827982618626
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_StormGrate",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        842.7310581941848,
+        1010.4364407123941,
+        -7.640591075121841
+      ],
+      "yaw_ue_deg": 28.22459106438337,
+      "surface_normal_ue": [
+        0.04702809596765295,
+        0.029162828479684773,
+        0.9984677699478944
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_Manhole",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        924.9614377872181,
+        936.554082510836,
+        -12.545776147801133
+      ],
+      "yaw_ue_deg": -48.84396599344147,
+      "surface_normal_ue": [
+        -0.006181046425107134,
+        -0.005906625371151892,
+        0.99996345255305
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_StormGrate",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        924.3164881255552,
+        937.291944241732,
+        -12.521936131997379
+      ],
+      "yaw_ue_deg": -48.84396599344147,
+      "surface_normal_ue": [
+        0.01324222564746024,
+        -0.032926336124875326,
+        0.999370051507095
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_Manhole",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        882.3904192140473,
+        904.6167986889382,
+        -13.862877270699391
+      ],
+      "yaw_ue_deg": -178.25031943313996,
+      "surface_normal_ue": [
+        0.0057622300530507636,
+        -0.05111864750064997,
+        0.9986759637552713
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_StormGrate",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        883.369962299904,
+        904.6467209707748,
+        -13.862837263796896
+      ],
+      "yaw_ue_deg": -178.25031943313996,
+      "surface_normal_ue": [
+        -0.005162757653463076,
+        -0.047191857500103455,
+        0.9988725016332674
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_Manhole",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        824.7854744422613,
+        923.6277962194185,
+        -10.829327723715176
+      ],
+      "yaw_ue_deg": 137.6262931613351,
+      "surface_normal_ue": [
+        0.06781102570779664,
+        -0.058820492676920216,
+        0.9959627575535649
+      ],
+      "collision": false
+    },
+    {
+      "asset": "Road_StormGrate",
+      "source": "candidate, approximate accessory location",
+      "position_m": [
+        825.509463849959,
+        922.9673120503869,
+        -10.911629806828644
+      ],
+      "yaw_ue_deg": 137.6262931613351,
+      "surface_normal_ue": [
+        0.05918299235625939,
+        -0.06889999921095538,
+        0.9958665390123767
+      ],
+      "collision": false
+    }
+  ],
+  "station_candidates": [
+    {
+      "asset": "Station_Footbridge",
+      "position_ue_cm": [
+        90660.0,
+        86120.0,
+        null
+      ],
+      "preview_z_cm": -1526.05,
+      "yaw_ue_deg": 0.0,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Station_Canopy",
+      "position_ue_cm": [
+        96650.0,
+        85560.0,
+        null
+      ],
+      "preview_z_cm": -1458.05,
+      "yaw_ue_deg": 2.9,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Station_Catenary",
+      "position_ue_cm": [
+        90560.0,
+        86640.0,
+        null
+      ],
+      "preview_z_cm": -1526.05,
+      "yaw_ue_deg": 0.0,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Station_Access_Stair",
+      "position_ue_cm": [
+        90240.0,
+        87960.0,
+        null
+      ],
+      "preview_z_cm": -1511.05,
+      "yaw_ue_deg": -43.0,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Rail_Seat_ThreeBay",
+      "position_ue_cm": [
+        87290.0,
+        87052.0,
+        null
+      ],
+      "preview_z_cm": -1438.05,
+      "yaw_ue_deg": 2.1,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Rail_Seat_ThreeBay",
+      "position_ue_cm": [
+        94690.0,
+        85840.0,
+        null
+      ],
+      "preview_z_cm": -1452.05,
+      "yaw_ue_deg": 1.4,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Rail_Clock_Dual",
+      "position_ue_cm": [
+        89890.0,
+        87052.0,
+        null
+      ],
+      "preview_z_cm": -1439.05,
+      "yaw_ue_deg": 2.1,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Civic_Light_Twin",
+      "position_ue_cm": [
+        92760.0,
+        87103.0,
+        null
+      ],
+      "preview_z_cm": -1444.05,
+      "yaw_ue_deg": 1.4,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Civic_Light_Twin",
+      "position_ue_cm": [
+        95330.0,
+        85620.0,
+        null
+      ],
+      "preview_z_cm": -1456.05,
+      "yaw_ue_deg": 2.0,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Civic_Waste_Container",
+      "position_ue_cm": [
+        89803.0,
+        87170.0,
+        null
+      ],
+      "preview_z_cm": -1437.05,
+      "yaw_ue_deg": 2.1,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    },
+    {
+      "asset": "Platform_PicketRail",
+      "position_ue_cm": [
+        87600.0,
+        87900.0,
+        null
+      ],
+      "preview_z_cm": -1522.05,
+      "yaw_ue_deg": 2.7,
+      "verification": "conditional; approximate plan based on photo and GIS"
+    }
+  ],
+  "parent_tin_sha256": "baa83cddab866718c40d58f196303218a66f19eced9946d0707980cf992be98f",
+  "route_qa": {
+    "length_m": 493.65,
+    "max_grade_percent": 16.79,
+    "min_centerline_building_clearance_m": 4.59
+  },
+  "has_new_physical_collision": false
+}

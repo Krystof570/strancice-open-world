@@ -1,0 +1,112 @@
+{
+  "png": [
+    {
+      "file": "DepotAsphalt_Color.png",
+      "bytes": 4164957
+    },
+    {
+      "file": "DepotAsphalt_Roughness.png",
+      "bytes": 3003995
+    },
+    {
+      "file": "DepotAsphalt_NormalGL.png",
+      "bytes": 9351855
+    },
+    {
+      "file": "WornConcrete_Color.png",
+      "bytes": 2610110
+    },
+    {
+      "file": "WornConcrete_Roughness.png",
+      "bytes": 2201612
+    },
+    {
+      "file": "WornConcrete_NormalGL.png",
+      "bytes": 6802118
+    },
+    {
+      "file": "TrackGravel_Color.png",
+      "bytes": 4068847
+    },
+    {
+      "file": "TrackGravel_Roughness.png",
+      "bytes": 2554164
+    },
+    {
+      "file": "TrackGravel_NormalGL.png",
+      "bytes": 10159853
+    },
+    {
+      "file": "TreeBark_Color.png",
+      "bytes": 3926541
+    },
+    {
+      "file": "TreeBark_Roughness.png",
+      "bytes": 2105108
+    },
+    {
+      "file": "TreeBark_NormalGL.png",
+      "bytes": 6881958
+    }
+  ],
+  "wav": [
+    {
+      "file": "Forest_Rain_Birds.wav",
+      "bytes": 5184102,
+      "seconds": 18.0,
+      "channels": 2
+    },
+    {
+      "file": "Forest_Wind_Birdsong.wav",
+      "bytes": 4896102,
+      "seconds": 17.0,
+      "channels": 2
+    },
+    {
+      "file": "Vehicle_Wet_Pass.wav",
+      "bytes": 1540902,
+      "seconds": 5.35,
+      "channels": 2
+    },
+    {
+      "file": "Rail_Train_Pass.wav",
+      "bytes": 756102,
+      "seconds": 5.25,
+      "channels": 1
+    },
+    {
+      "file": "Distant_Road_Cologne.wav",
+      "bytes": 5184102,
+      "seconds": 18.0,
+      "channels": 2
+    },
+    {
+      "file": "Car_Door_Open_Close.wav",
+      "bytes": 1677702,
+      "seconds": 11.65,
+      "channels": 1
+    },
+    {
+      "file": "Grass_Footsteps.wav",
+      "bytes": 705702,
+      "seconds": 4.9,
+      "channels": 1
+    },
+    {
+      "file": "Concrete_Footsteps.wav",
+      "bytes": 1915302,
+      "seconds": 13.3,
+      "channels": 1
+    }
+  ],
+  "previews": [
+    "Aerial.jpg",
+    "Driver.jpg",
+    "Pedestrian.jpg",
+    "Station.jpg",
+    "Station_Concourse.jpg",
+    "cabin.jpg",
+    "flora.jpg",
+    "train.jpg"
+  ]
+}

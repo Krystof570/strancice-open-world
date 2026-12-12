@@ -1,0 +1,506 @@
+{
+  "blend_sources": 8,
+  "fbx_count": 76,
+  "worst_fbx_bound_error_mm": 0.012237243652180041,
+  "worst_ruian_facade_deviation_mm": 0.0036013837810037813,
+  "fbx_metrics": [
+    {
+      "file": "Centre_Road_Visual.fbx",
+      "triangles_imported": 6760,
+      "bounds_max_deviation_mm": 0.0032617187457617547,
+      "material_count": 9
+    },
+    {
+      "file": "Station_Track.fbx",
+      "triangles_imported": 162216,
+      "bounds_max_deviation_mm": 0.007190856933902978,
+      "material_count": 5
+    },
+    {
+      "file": "Station_Platform.fbx",
+      "triangles_imported": 45032,
+      "bounds_max_deviation_mm": 0.012237243652180041,
+      "material_count": 3
+    },
+    {
+      "file": "Road_Manhole.fbx",
+      "triangles_imported": 1224,
+      "bounds_max_deviation_mm": 1.0967254659988157e-05,
+      "material_count": 3
+    },
+    {
+      "file": "Road_StormGrate.fbx",
+      "triangles_imported": 192,
+      "bounds_max_deviation_mm": 2.6702880850937305e-05,
+      "material_count": 3
+    },
+    {
+      "file": "Kerb_Granite.fbx",
+      "triangles_imported": 20,
+      "bounds_max_deviation_mm": 4.684925079823099e-05,
+      "material_count": 1
+    },
+    {
+      "file": "Kerb_Dropped.fbx",
+      "triangles_imported": 20,
+      "bounds_max_deviation_mm": 4.684925079823099e-05,
+      "material_count": 1
+    },
+    {
+      "file": "Paver_Interlock.fbx",
+      "triangles_imported": 480,
+      "bounds_max_deviation_mm": 5.245208739568241e-05,
+      "material_count": 1
+    },
+    {
+      "file": "Cracked_Asphalt_Module.fbx",
+      "triangles_imported": 48,
+      "bounds_max_deviation_mm": 8.106231685900411e-05,
+      "material_count": 2
+    },
+    {
+      "file": "GrassRoad_Margin.fbx",
+      "triangles_imported": 24,
+      "bounds_max_deviation_mm": 0.003951663970935826,
+      "material_count": 2
+    },
+    {
+      "file": "BusStop_Sokol_Type.fbx",
+      "triangles_imported": 252,
+      "bounds_max_deviation_mm": 0.0018857765198276866,
+      "material_count": 6
+    },
+    {
+      "file": "Rail_Seat_ThreeBay.fbx",
+      "triangles_imported": 420,
+      "bounds_max_deviation_mm": 0.0030902957916245644,
+      "material_count": 2
+    },
+    {
+      "file": "Rail_Clock_Dual.fbx",
+      "triangles_imported": 972,
+      "bounds_max_deviation_mm": 0.0009754943848250264,
+      "material_count": 4
+    },
+    {
+      "file": "Civic_Light_Twin.fbx",
+      "triangles_imported": 192,
+      "bounds_max_deviation_mm": 0.00016784667966618372,
+      "material_count": 3
+    },
+    {
+      "file": "Civic_MeshFence.fbx",
+      "triangles_imported": 816,
+      "bounds_max_deviation_mm": 0.0001078844070467877,
+      "material_count": 3
+    },
+    {
+      "file": "Civic_Bollard_Green.fbx",
+      "triangles_imported": 288,
+      "bounds_max_deviation_mm": 0.003000092506408314,
+      "material_count": 2
+    },
+    {
+      "file": "Civic_Utility_Cabinet.fbx",
+      "triangles_imported": 168,
+      "bounds_max_deviation_mm": 3.8146972636265986e-05,
+      "material_count": 5
+    },
+    {
+      "file": "Civic_Waste_Container.fbx",
+      "triangles_imported": 312,
+      "bounds_max_deviation_mm": 0.003935489654549595,
+      "material_count": 4
+    },
+    {
+      "file": "Platform_PicketRail.fbx",
+      "triangles_imported": 528,
+      "bounds_max_deviation_mm": 0.00010669231415016966,
+      "material_count": 1
+    },
+    {
+      "file": "Road_Zebra_Sign.fbx",
+      "triangles_imported": 193,
+      "bounds_max_deviation_mm": 0.0049989199638333925,
+      "material_count": 4
+    },
+    {
+      "file": "Civic_Retaining_Panel.fbx",
+      "triangles_imported": 372,
+      "bounds_max_deviation_mm": 8.225440978337772e-05,
+      "material_count": 4
+    },
+    {
+      "file": "Civic_TimberPlanter.fbx",
+      "triangles_imported": 204,
+      "bounds_max_deviation_mm": 5.698204041948429e-05,
+      "material_count": 2
+    },
+    {
+      "file": "Station_Footbridge.fbx",
+      "triangles_imported": 1316,
+      "bounds_max_deviation_mm": 0.0033996582029516276,
+      "material_count": 5
+    },
+    {
+      "file": "Station_Canopy.fbx",
+      "triangles_imported": 252,
+      "bounds_max_deviation_mm": 0.004108886718867666,
+      "material_count": 3
+    },
+    {
+      "file": "Station_Access_Stair.fbx",
+      "triangles_imported": 832,
+      "bounds_max_deviation_mm": 0.003984985351479509,
+      "material_count": 3
+    },
+    {
+      "file": "Station_Catenary.fbx",
+      "triangles_imported": 4644,
+      "bounds_max_deviation_mm": 0.006578979492743997,
+      "material_count": 4
+    },
+    {
+      "file": "House_14544792_Starsi_Sedlova.fbx",
+      "triangles_imported": 3934,
+      "bounds_max_deviation_mm": 0.004155426025498343,
+      "material_count": 10,
+      "ruian_facade_max_deviation_mm": 0.0008079857471464844
+    },
+    {
+      "file": "House_14544334_Mestsky_Sedlovy.fbx",
+      "triangles_imported": 8072,
+      "bounds_max_deviation_mm": 0.004903869628591906,
+      "material_count": 11,
+      "ruian_facade_max_deviation_mm": 0.0015279928571382024
+    },
+    {
+      "file": "House_14544504_Mansarda.fbx",
+      "triangles_imported": 6174,
+      "bounds_max_deviation_mm": 0.00403137206994586,
+      "material_count": 10,
+      "ruian_facade_max_deviation_mm": 0.001097662950924947
+    },
+    {
+      "file": "House_14546515_Prizemni_Valba.fbx",
+      "triangles_imported": 2308,
+      "bounds_max_deviation_mm": 0.004236297607818074,
+      "material_count": 11,
+      "ruian_facade_max_deviation_mm": 0.0012620111680377562
+    },
+    {
+      "file": "House_14544466_Patrova_Valba.fbx",
+      "triangles_imported": 5903,
+      "bounds_max_deviation_mm": 0.004421386718078679,
+      "material_count": 10,
+      "ruian_facade_max_deviation_mm": 0.0010866590731134762
+    },
+    {
+      "file": "House_14545799_Polovalba.fbx",
+      "triangles_imported": 3803,
+      "bounds_max_deviation_mm": 0.004194793700840194,
+      "material_count": 11,
+      "ruian_facade_max_deviation_mm": 0.0012784002417000411
+    },
+    {
+      "file": "House_14544610_Novostavba_Flat.fbx",
+      "triangles_imported": 2894,
+      "bounds_max_deviation_mm": 0.0020031738277026534,
+      "material_count": 9,
+      "ruian_facade_max_deviation_mm": 0.0014214988974415462
+    },
+    {
+      "file": "House_14546426_Vila_Valba.fbx",
+      "triangles_imported": 9517,
+      "bounds_max_deviation_mm": 0.0033151245109053207,
+      "material_count": 12,
+      "ruian_facade_max_deviation_mm": 0.0011528059336865326
+    },
+    {
+      "file": "House_14545101_Bytovy_Dum.fbx",
+      "triangles_imported": 27302,
+      "bounds_max_deviation_mm": 0.004674682617888948,
+      "material_count": 12,
+      "ruian_facade_max_deviation_mm": 0.0036013837810037813
+    },
+    {
+      "file": "House_14545896_Mensich_Blok.fbx",
+      "triangles_imported": 16396,
+      "bounds_max_deviation_mm": 0.004767150878492998,
+      "material_count": 12,
+      "ruian_facade_max_deviation_mm": 0.0018324585133017964
+    },
+    {
+      "file": "House_41487729_Garaz_Pultova.fbx",
+      "triangles_imported": 1724,
+      "bounds_max_deviation_mm": 0.003099975585563186,
+      "material_count": 9,
+      "ruian_facade_max_deviation_mm": 0.00046668856713688047
+    },
+    {
+      "file": "House_50031201_Zahradni_Zazemi.fbx",
+      "triangles_imported": 1449,
+      "bounds_max_deviation_mm": 0.003963317871225058,
+      "material_count": 8,
+      "ruian_facade_max_deviation_mm": 0.0006359212558171434
+    },
+    {
+      "file": "Lipa_Crown_LOD0.fbx",
+      "triangles_imported": 48412,
+      "bounds_max_deviation_mm": 0.003874816894011701,
+      "material_count": 4
+    },
+    {
+      "file": "Lipa_Crown_LOD1.fbx",
+      "triangles_imported": 11160,
+      "bounds_max_deviation_mm": 0.003983612060665109,
+      "material_count": 4
+    },
+    {
+      "file": "Dub_Spread_LOD0.fbx",
+      "triangles_imported": 57412,
+      "bounds_max_deviation_mm": 0.004999707043170862,
+      "material_count": 4
+    },
+    {
+      "file": "Dub_Spread_LOD1.fbx",
+      "triangles_imported": 13032,
+      "bounds_max_deviation_mm": 0.004999707043170862,
+      "material_count": 4
+    },
+    {
+      "file": "Briza_Slender_LOD0.fbx",
+      "triangles_imported": 30412,
+      "bounds_max_deviation_mm": 0.003054962157911234,
+      "material_count": 4
+    },
+    {
+      "file": "Briza_Slender_LOD1.fbx",
+      "triangles_imported": 7416,
+      "bounds_max_deviation_mm": 0.003983993530187746,
+      "material_count": 4
+    },
+    {
+      "file": "Javor_Domed_LOD0.fbx",
+      "triangles_imported": 48412,
+      "bounds_max_deviation_mm": 0.00495452880855396,
+      "material_count": 4
+    },
+    {
+      "file": "Javor_Domed_LOD1.fbx",
+      "triangles_imported": 11160,
+      "bounds_max_deviation_mm": 0.004788055419702175,
+      "material_count": 4
+    },
+    {
+      "file": "Smrk_Conical_LOD0.fbx",
+      "triangles_imported": 25412,
+      "bounds_max_deviation_mm": 0.004096755981564115,
+      "material_count": 2
+    },
+    {
+      "file": "Smrk_Conical_LOD1.fbx",
+      "triangles_imported": 6480,
+      "bounds_max_deviation_mm": 0.003923873901356956,
+      "material_count": 2
+    },
+    {
+      "file": "Borovice_Umbrella_LOD0.fbx",
+      "triangles_imported": 25412,
+      "bounds_max_deviation_mm": 0.004919891357424433,
+      "material_count": 2
+    },
+    {
+      "file": "Borovice_Umbrella_LOD1.fbx",
+      "triangles_imported": 6480,
+      "bounds_max_deviation_mm": 0.004000397920608453,
+      "material_count": 2
+    },
+    {
+      "file": "Okrasny_Kompaktni_LOD0.fbx",
+      "triangles_imported": 48412,
+      "bounds_max_deviation_mm": 0.004999836087227552,
+      "material_count": 4
+    },
+    {
+      "file": "Okrasny_Kompaktni_LOD1.fbx",
+      "triangles_imported": 11160,
+      "bounds_max_deviation_mm": 0.004999836087227552,
+      "material_count": 4
+    },
+    {
+      "file": "Dense_Shrub.fbx",
+      "triangles_imported": 4698,
+      "bounds_max_deviation_mm": 0.004001653194432575,
+      "material_count": 2
+    },
+    {
+      "file": "Trimmed_Hedge.fbx",
+      "triangles_imported": 4698,
+      "bounds_max_deviation_mm": 0.004013786315870682,
+      "material_count": 2
+    },
+    {
+      "file": "Roadside_Grass.fbx",
+      "triangles_imported": 384,
+      "bounds_max_deviation_mm": 0.004012022018440309,
+      "material_count": 1
+    },
+    {
+      "file": "Meadow_Forbs.fbx",
+      "triangles_imported": 1200,
+      "bounds_max_deviation_mm": 0.004007492065416507,
+      "material_count": 4
+    },
+    {
+      "file": "Forest_Ferns.fbx",
+      "triangles_imported": 2520,
+      "bounds_max_deviation_mm": 0.0029887008666795722,
+      "material_count": 2
+    },
+    {
+      "file": "Leaf_Litter.fbx",
+      "triangles_imported": 444,
+      "bounds_max_deviation_mm": 0.003064231872573764,
+      "material_count": 1
+    },
+    {
+      "file": "Granite_Rock.fbx",
+      "triangles_imported": 41,
+      "bounds_max_deviation_mm": 0.004980163574197505,
+      "material_count": 3
+    },
+    {
+      "file": "Lipa_16_Cabin.fbx",
+      "triangles_imported": 6176,
+      "bounds_max_deviation_mm": 0.0019872188568026417,
+      "material_count": 13
+    },
+    {
+      "file": "SteeringWheel.fbx",
+      "triangles_imported": 1328,
+      "bounds_max_deviation_mm": 0.0029970932006739837,
+      "material_count": 4
+    },
+    {
+      "file": "DoorPanel_FL.fbx",
+      "triangles_imported": 180,
+      "bounds_max_deviation_mm": 0.0030017805099369355,
+      "material_count": 4
+    },
+    {
+      "file": "DoorPanel_FR.fbx",
+      "triangles_imported": 180,
+      "bounds_max_deviation_mm": 0.0030017805099369355,
+      "material_count": 4
+    },
+    {
+      "file": "DoorPanel_RL.fbx",
+      "triangles_imported": 132,
+      "bounds_max_deviation_mm": 0.0030017805099369355,
+      "material_count": 4
+    },
+    {
+      "file": "DoorPanel_RR.fbx",
+      "triangles_imported": 132,
+      "bounds_max_deviation_mm": 0.0030017805099369355,
+      "material_count": 4
+    },
+    {
+      "file": "EMU_Vltava_Headcar.fbx",
+      "triangles_imported": 2788,
+      "bounds_max_deviation_mm": 0.0011072158814240396,
+      "material_count": 9
+    },
+    {
+      "file": "Bogie_A.fbx",
+      "triangles_imported": 1572,
+      "bounds_max_deviation_mm": 0.004104385376013653,
+      "material_count": 3
+    },
+    {
+      "file": "Bogie_B.fbx",
+      "triangles_imported": 1572,
+      "bounds_max_deviation_mm": 0.004104385376013653,
+      "material_count": 3
+    },
+    {
+      "file": "Door_L1.fbx",
+      "triangles_imported": 116,
+      "bounds_max_deviation_mm": 6.112456321649695e-05,
+      "material_count": 5
+    },
+    {
+      "file": "Door_R1.fbx",
+      "triangles_imported": 116,
+      "bounds_max_deviation_mm": 6.112456321649695e-05,
+      "material_count": 5
+    },
+    {
+      "file": "Door_L2.fbx",
+      "triangles_imported": 116,
+      "bounds_max_deviation_mm": 6.112456321649695e-05,
+      "material_count": 5
+    },
+    {
+      "file": "Door_R2.fbx",
+      "triangles_imported": 116,
+      "bounds_max_deviation_mm": 6.112456321649695e-05,
+      "material_count": 5
+    },
+    {
+      "file": "Wheelset_A1.fbx",
+      "triangles_imported": 1004,
+      "bounds_max_deviation_mm": 7.144927977043025e-05,
+      "material_count": 3
+    },
+    {
+      "file": "Wheelset_A2.fbx",
+      "triangles_imported": 1004,
+      "bounds_max_deviation_mm": 7.144927977043025e-05,
+      "material_count": 3
+    },
+    {
+      "file": "Wheelset_B1.fbx",
+      "triangles_imported": 1004,
+      "bounds_max_deviation_mm": 7.144927977043025e-05,
+      "material_count": 3
+    },
+    {
+      "file": "Wheelset_B2.fbx",
+      "triangles_imported": 1004,
+      "bounds_max_deviation_mm": 7.144927977043025e-05,
+      "material_count": 3
+    }
+  ],
+  "vegetation_lod_ratios": [
+    {
+      "species_model": "Lipa_Crown",
+      "ratio_lod1": 0.2305213583409072
+    },
+    {
+      "species_model": "Dub_Spread",
+      "ratio_lod1": 0.22699087298822546
+    },
+    {
+      "species_model": "Briza_Slender",
+      "ratio_lod1": 0.24385111140339338
+    },
+    {
+      "species_model": "Javor_Domed",
+      "ratio_lod1": 0.2305213583409072
+    },
+    {
+      "species_model": "Smrk_Conical",
+      "ratio_lod1": 0.25499763891075083
+    },
+    {
+      "species_model": "Borovice_Umbrella",
+      "ratio_lod1": 0.25499763891075083
+    },
+    {
+      "species_model": "Okrasny_Kompaktni",
+      "ratio_lod1": 0.2305213583409072
+    }
+  ]
+}

@@ -1,0 +1,793 @@
+{
+  "cabin": {
+    "parts": [
+      {
+        "file": "Lipa_16_Cabin.fbx",
+        "role": "cabin shell",
+        "pivot_blender_m": [
+          0,
+          0,
+          0
+        ],
+        "pivot_ue_cm": [
+          0,
+          0,
+          0
+        ],
+        "bounds_blender_m": [
+          [
+            -2.065,
+            -0.757,
+            0.3225
+          ],
+          [
+            0.995,
+            0.747,
+            1.424
+          ]
+        ],
+        "triangles": 6176,
+        "vertices": 3420,
+        "materials": [
+          "Alloy",
+          "Black",
+          "CabinPolymer",
+          "CabinStitch",
+          "Galvanized",
+          "GlassDark",
+          "IndicatorBlue",
+          "Linen",
+          "RailBlack",
+          "RollIron",
+          "Rubber",
+          "SokolRed",
+          "Upholstery"
+        ],
+        "objects": [
+          "Molded footwell and carpet",
+          "Luggage carpet",
+          "Folded storage side",
+          "Seat rails",
+          "Foam seat cushion",
+          "Seat cushion welt seam",
+          "Contoured seat backrest",
+          "Headrest rails",
+          "Seat adjustment",
+          "Padded head restraint",
+          "Seatbelt buckle",
+          "Red belt release button",
+          "Soft-touch dash segments",
+          "Dashboard upper trim",
+          "Aligned vent casing",
+          "Vent vane",
+          "Center vent casing",
+          "Center vent vane",
+          "Center roof console",
+          "Instrument pod",
+          "Gauge bezel",
+          "Gauge face",
+          "Gauge scale tick",
+          "Gauge needle",
+          "Indicator display",
+          "Center display body",
+          "Screen glass",
+          "Trim panel",
+          "Climate buttons",
+          "Center tunnel",
+          "Armrest",
+          "Gaiter trim",
+          "Manual shifter",
+          "Shift knob",
+          "Pedal arms",
+          "Pedal pad",
+          "Pedal grip lines",
+          "Mirror stalk",
+          "Rearview mirror body",
+          "Rearview reflecting glass",
+          "Visible seatbelt"
+        ]
+      },
+      {
+        "file": "SteeringWheel.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          0.5350000262260437,
+          0.36500000953674316,
+          0.996999979019165
+        ],
+        "pivot_ue_cm": [
+          53.50000262260437,
+          -36.500000953674316,
+          99.6999979019165
+        ],
+        "bounds_blender_m": [
+          [
+            -0.075,
+            -0.19093,
+            -0.19293
+          ],
+          [
+            0.046,
+            0.19093,
+            0.19293
+          ]
+        ],
+        "triangles": 1328,
+        "vertices": 772,
+        "materials": [
+          "Alloy",
+          "CabinPolymer",
+          "CabinStitch",
+          "Upholstery"
+        ],
+        "objects": [
+          "Leather wheel rim",
+          "Wheel seam stitches",
+          "Metallic steering spoke",
+          "Horn and airbag cover"
+        ]
+      },
+      {
+        "file": "DoorPanel_FL.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          0.7400000095367432,
+          0.8050000071525574,
+          0.6299999952316284
+        ],
+        "pivot_ue_cm": [
+          74.00000095367432,
+          -80.50000071525574,
+          62.99999952316284
+        ],
+        "bounds_blender_m": [
+          [
+            -0.695,
+            -0.1635,
+            -0.13578
+          ],
+          [
+            -0.001,
+            0.003,
+            0.2795
+          ]
+        ],
+        "triangles": 180,
+        "vertices": 108,
+        "materials": [
+          "Alloy",
+          "CabinPolymer",
+          "RailBlack",
+          "Upholstery"
+        ],
+        "objects": [
+          "Fabric door card",
+          "Armrest and switch pod",
+          "Bright release handle",
+          "Map pocket",
+          "Window switches",
+          "Oval speaker ring"
+        ]
+      },
+      {
+        "file": "DoorPanel_FR.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          0.7400000095367432,
+          -0.8050000071525574,
+          0.6299999952316284
+        ],
+        "pivot_ue_cm": [
+          74.00000095367432,
+          80.50000071525574,
+          62.99999952316284
+        ],
+        "bounds_blender_m": [
+          [
+            -0.695,
+            -0.003,
+            -0.13578
+          ],
+          [
+            -0.001,
+            0.1635,
+            0.2795
+          ]
+        ],
+        "triangles": 180,
+        "vertices": 108,
+        "materials": [
+          "Alloy",
+          "CabinPolymer",
+          "RailBlack",
+          "Upholstery"
+        ],
+        "objects": [
+          "Fabric door card.001",
+          "Armrest and switch pod.001",
+          "Bright release handle.001",
+          "Map pocket.001",
+          "Window switches.001",
+          "Oval speaker ring.001"
+        ]
+      },
+      {
+        "file": "DoorPanel_RL.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          -0.11999999731779099,
+          0.8080000281333923,
+          0.6499999761581421
+        ],
+        "pivot_ue_cm": [
+          -11.999999731779099,
+          -80.80000281333923,
+          64.99999761581421
+        ],
+        "bounds_blender_m": [
+          [
+            -0.695,
+            -0.1635,
+            -0.13578
+          ],
+          [
+            -0.001,
+            0.003,
+            0.2795
+          ]
+        ],
+        "triangles": 132,
+        "vertices": 76,
+        "materials": [
+          "Alloy",
+          "CabinPolymer",
+          "RailBlack",
+          "Upholstery"
+        ],
+        "objects": [
+          "Fabric door card.002",
+          "Armrest and switch pod.002",
+          "Bright release handle.002",
+          "Map pocket.002",
+          "Oval speaker ring.002"
+        ]
+      },
+      {
+        "file": "DoorPanel_RR.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          -0.11999999731779099,
+          -0.8080000281333923,
+          0.6499999761581421
+        ],
+        "pivot_ue_cm": [
+          -11.999999731779099,
+          80.80000281333923,
+          64.99999761581421
+        ],
+        "bounds_blender_m": [
+          [
+            -0.695,
+            -0.003,
+            -0.13578
+          ],
+          [
+            -0.001,
+            0.1635,
+            0.2795
+          ]
+        ],
+        "triangles": 132,
+        "vertices": 76,
+        "materials": [
+          "Alloy",
+          "CabinPolymer",
+          "RailBlack",
+          "Upholstery"
+        ],
+        "objects": [
+          "Fabric door card.003",
+          "Armrest and switch pod.003",
+          "Bright release handle.003",
+          "Map pocket.003",
+          "Oval speaker ring.003"
+        ]
+      }
+    ],
+    "folder": "Lipa_16_Cabin",
+    "edit_file": "Lipa_16_Cabin.blend",
+    "eye_blender_m": [
+      0.055,
+      0.365,
+      1.204
+    ],
+    "eye_ue_cm": [
+      5.5,
+      -36.5,
+      120.39999999999999
+    ],
+    "eye_forward_ue": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "glass": "DriverGlass is saved in the .blend. Replace GlassDark on the existing exterior with a UE thin translucent material; IOR 1.48 in Blender.",
+    "shell_and_suspension": "existing original model; use static components on chassis"
+  },
+  "train": {
+    "parts": [
+      {
+        "file": "EMU_Vltava_Headcar.fbx",
+        "role": "body shell",
+        "pivot_blender_m": [
+          0,
+          0,
+          0
+        ],
+        "pivot_ue_cm": [
+          0,
+          0,
+          0
+        ],
+        "bounds_blender_m": [
+          [
+            -12.3705,
+            -1.4765,
+            0.732
+          ],
+          [
+            12.91,
+            1.4765,
+            4.6815
+          ]
+        ],
+        "triangles": 2788,
+        "vertices": 1811,
+        "materials": [
+          "GlassDark",
+          "Headlight",
+          "RailBlack",
+          "RailBlue",
+          "RailGreenGrey",
+          "RailWhite",
+          "RollIron",
+          "Taillight",
+          "WornConcrete"
+        ],
+        "objects": [
+          "Rounded roof surfaces",
+          "Lower bodyside moulding",
+          "Upper bodyside header",
+          "Formed driver cab side",
+          "Passenger glass",
+          "Window vertical seals",
+          "Window pillar",
+          "Continuous belt",
+          "Glassy lamination and energy nose",
+          "Cab windscreen tinted panes",
+          "Cab lamp housing",
+          "Cab headlamp",
+          "Red marker light",
+          "Coupler guard",
+          "Unbranded mechanical coupler",
+          "Opposite vestibule end",
+          "Vestibule corridor diaphragm",
+          "Main underframe",
+          "Underfloor converter cabinets",
+          "Roof HVAC panelling",
+          "Ventilation louvers",
+          "Folded pantograph arm",
+          "Pantograph collector"
+        ]
+      },
+      {
+        "file": "Bogie_A.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          8.149999618530273,
+          0.0,
+          0.5299999713897705
+        ],
+        "pivot_ue_cm": [
+          814.9999618530273,
+          -0.0,
+          52.99999713897705
+        ],
+        "bounds_blender_m": [
+          [
+            -1.355,
+            -1.00074,
+            -0.139
+          ],
+          [
+            1.355,
+            1.00186,
+            0.315
+          ]
+        ],
+        "triangles": 1572,
+        "vertices": 840,
+        "materials": [
+          "RailBlack",
+          "RollIron",
+          "SteelRust"
+        ],
+        "objects": [
+          "Bogie side frame",
+          "Primary spring chamber",
+          "Steel spring segment",
+          "Bogie transverse bearer"
+        ]
+      },
+      {
+        "file": "Bogie_B.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          -8.149999618530273,
+          0.0,
+          0.5299999713897705
+        ],
+        "pivot_ue_cm": [
+          -814.9999618530273,
+          -0.0,
+          52.99999713897705
+        ],
+        "bounds_blender_m": [
+          [
+            -1.355,
+            -1.00074,
+            -0.139
+          ],
+          [
+            1.355,
+            1.00186,
+            0.315
+          ]
+        ],
+        "triangles": 1572,
+        "vertices": 840,
+        "materials": [
+          "RailBlack",
+          "RollIron",
+          "SteelRust"
+        ],
+        "objects": [
+          "Bogie side frame.001",
+          "Primary spring chamber.001",
+          "Steel spring segment.001",
+          "Bogie transverse bearer.001"
+        ]
+      },
+      {
+        "file": "Door_L1.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          6.539999961853027,
+          1.3600000143051147,
+          1.2300000190734863
+        ],
+        "pivot_ue_cm": [
+          653.9999961853027,
+          -136.00000143051147,
+          123.00000190734863
+        ],
+        "bounds_blender_m": [
+          [
+            -0.6795,
+            -0.032,
+            0.0295
+          ],
+          [
+            0.6795,
+            0.064,
+            2.325
+          ]
+        ],
+        "triangles": 116,
+        "vertices": 72,
+        "materials": [
+          "Black",
+          "GlassDark",
+          "Linen",
+          "RailBlue",
+          "TactileYellow"
+        ],
+        "objects": [
+          "Pocket sliding panel",
+          "Door flush window",
+          "Central seam",
+          "Contrast lock strip",
+          "Passenger request button"
+        ]
+      },
+      {
+        "file": "Door_R1.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          6.539999961853027,
+          -1.3600000143051147,
+          1.2300000190734863
+        ],
+        "pivot_ue_cm": [
+          653.9999961853027,
+          136.00000143051147,
+          123.00000190734863
+        ],
+        "bounds_blender_m": [
+          [
+            -0.6795,
+            -0.064,
+            0.0295
+          ],
+          [
+            0.6795,
+            0.032,
+            2.325
+          ]
+        ],
+        "triangles": 116,
+        "vertices": 72,
+        "materials": [
+          "Black",
+          "GlassDark",
+          "Linen",
+          "RailBlue",
+          "TactileYellow"
+        ],
+        "objects": [
+          "Pocket sliding panel.001",
+          "Door flush window.001",
+          "Central seam.001",
+          "Contrast lock strip.001",
+          "Passenger request button.001"
+        ]
+      },
+      {
+        "file": "Door_L2.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          -5.400000095367432,
+          1.3600000143051147,
+          1.2300000190734863
+        ],
+        "pivot_ue_cm": [
+          -540.0000095367432,
+          -136.00000143051147,
+          123.00000190734863
+        ],
+        "bounds_blender_m": [
+          [
+            -0.6795,
+            -0.032,
+            0.0295
+          ],
+          [
+            0.6795,
+            0.064,
+            2.325
+          ]
+        ],
+        "triangles": 116,
+        "vertices": 72,
+        "materials": [
+          "Black",
+          "GlassDark",
+          "Linen",
+          "RailBlue",
+          "TactileYellow"
+        ],
+        "objects": [
+          "Pocket sliding panel.002",
+          "Door flush window.002",
+          "Central seam.002",
+          "Contrast lock strip.002",
+          "Passenger request button.002"
+        ]
+      },
+      {
+        "file": "Door_R2.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          -5.400000095367432,
+          -1.3600000143051147,
+          1.2300000190734863
+        ],
+        "pivot_ue_cm": [
+          -540.0000095367432,
+          136.00000143051147,
+          123.00000190734863
+        ],
+        "bounds_blender_m": [
+          [
+            -0.6795,
+            -0.064,
+            0.0295
+          ],
+          [
+            0.6795,
+            0.032,
+            2.325
+          ]
+        ],
+        "triangles": 116,
+        "vertices": 72,
+        "materials": [
+          "Black",
+          "GlassDark",
+          "Linen",
+          "RailBlue",
+          "TactileYellow"
+        ],
+        "objects": [
+          "Pocket sliding panel.003",
+          "Door flush window.003",
+          "Central seam.003",
+          "Contrast lock strip.003",
+          "Passenger request button.003"
+        ]
+      },
+      {
+        "file": "Wheelset_A1.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          9.420000076293945,
+          0.0,
+          0.46000000834465027
+        ],
+        "pivot_ue_cm": [
+          942.0000076293945,
+          -0.0,
+          46.00000083446503
+        ],
+        "bounds_blender_m": [
+          [
+            -0.45783,
+            -0.961,
+            -0.45783
+          ],
+          [
+            0.45783,
+            0.961,
+            0.45783
+          ]
+        ],
+        "triangles": 1004,
+        "vertices": 516,
+        "materials": [
+          "RailBlack",
+          "RollIron",
+          "SteelRunning"
+        ],
+        "objects": [
+          "Axle",
+          "Forged wheel",
+          "Flange inner lip",
+          "Wheel dish hub"
+        ]
+      },
+      {
+        "file": "Wheelset_A2.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          6.880000114440918,
+          0.0,
+          0.46000000834465027
+        ],
+        "pivot_ue_cm": [
+          688.0000114440918,
+          -0.0,
+          46.00000083446503
+        ],
+        "bounds_blender_m": [
+          [
+            -0.45783,
+            -0.961,
+            -0.45783
+          ],
+          [
+            0.45783,
+            0.961,
+            0.45783
+          ]
+        ],
+        "triangles": 1004,
+        "vertices": 516,
+        "materials": [
+          "RailBlack",
+          "RollIron",
+          "SteelRunning"
+        ],
+        "objects": [
+          "Axle.001",
+          "Forged wheel.001",
+          "Flange inner lip.001",
+          "Wheel dish hub.001"
+        ]
+      },
+      {
+        "file": "Wheelset_B1.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          -6.880000114440918,
+          0.0,
+          0.46000000834465027
+        ],
+        "pivot_ue_cm": [
+          -688.0000114440918,
+          -0.0,
+          46.00000083446503
+        ],
+        "bounds_blender_m": [
+          [
+            -0.45783,
+            -0.961,
+            -0.45783
+          ],
+          [
+            0.45783,
+            0.961,
+            0.45783
+          ]
+        ],
+        "triangles": 1004,
+        "vertices": 516,
+        "materials": [
+          "RailBlack",
+          "RollIron",
+          "SteelRunning"
+        ],
+        "objects": [
+          "Axle.002",
+          "Forged wheel.002",
+          "Flange inner lip.002",
+          "Wheel dish hub.002"
+        ]
+      },
+      {
+        "file": "Wheelset_B2.fbx",
+        "role": "independent art part",
+        "pivot_blender_m": [
+          -9.420000076293945,
+          0.0,
+          0.46000000834465027
+        ],
+        "pivot_ue_cm": [
+          -942.0000076293945,
+          -0.0,
+          46.00000083446503
+        ],
+        "bounds_blender_m": [
+          [
+            -0.45783,
+            -0.961,
+            -0.45783
+          ],
+          [
+            0.45783,
+            0.961,
+            0.45783
+          ]
+        ],
+        "triangles": 1004,
+        "vertices": 516,
+        "materials": [
+          "RailBlack",
+          "RollIron",
+          "SteelRunning"
+        ],
+        "objects": [
+          "Axle.003",
+          "Forged wheel.003",
+          "Flange inner lip.003",
+          "Wheel dish hub.003"
+        ]
+      }
+    ],
+    "folder": "EMU_Vltava",
+    "edit_file": "EMU_Vltava_Headcar.blend",
+    "description": "original fictitious visual headcar, unpowered static component kit",
+    "gauge_m": 1.435,
+    "animated": false,
+    "base_origin": "track plane; wheel pivots above rail"
+  }
+}
