@@ -56,6 +56,11 @@ if ($kits) {
     } | Select-Object -ExpandProperty Name)
 }
 
+$launcher = Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($launcher -and -not $PSBoundParameters.ContainsKey('PythonExe')) {
+    $discoveredPython = & $launcher.Source -3.12 -c 'import sys; print(sys.executable)' 2>$null
+    if ($LASTEXITCODE -eq 0 -and $discoveredPython) { $PythonExe = $discoveredPython }
+}
 $python = Get-Command $PythonExe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 $pythonInfo = $null
 $pythonOk = $false

@@ -173,3 +173,14 @@ Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Win
 | FBX a WAV | Blender znovu načetl tři statické FBX náměstí s rozdílem obálek nejvýše 0,00001 m a hráče s 23 kostmi, 1 450 váženými vrcholy a výškou 1,78 m. Ohnutí levého lokte modelu pohnulo 120 váženými vrcholy. Všech osm WAV prošlo kontrolou formátu pomocí FFprobe a numerickou kontrolou spoje smyček. |
 | Finální rendery | Blender Cycles vykreslil pět pojmenovaných kamer v rozlišení 1 296 × 810. Galerie pokrývá chodce, kabinu, nádraží, centrum shora a celý široký výřez. Náhrady sedmi normal map použité pouze v náhledech uvádí [předání](Geo/CompleteWorld/README.md). [Rendery](Geo/CompleteWorld/Previews) |
 | UE 5.9.0 a Win64 | Stav je připravený zdrojový profil a výstupy pro import. Kompilace, kompatibilita v editoru, retarget, skutečný průchod, jízda a výkon nebyly ověřeny. |
+
+## 12. prosince 2026 — integrace Codexu V0.4.3
+
+| Kontrola | Výsledek |
+|---|---|
+| Otevření a georeference Blenderu | PASS. Rekonstrukce 34 929 410 B ze 12 částí s kontrolou SHA-256. Čerstvý audit ověřil 2 658 společných terénních vrcholů. |
+| Dlaždice a umístění | PASS. 235 exportovaných položek včetně 16 terénních dlaždic a tří FBX náměstí. Evidováno 959 identit RÚIAN a 5 985 vegetačních transformací ve 438 skupinách a 14 šablonách. Kolejové a vodní vrstvy mají v manifestu vypnuté kolize. |
+| FBX a materiály | PASS. 24 čerstvých kontrolních reimportů v Blenderu, včetně tří FBX náměstí, všech 14 vegetačních šablon a jednoho reprezentanta z ostatních vrstev. Největší rozdíl lokální obálky 0,012 cm. Pro terén ověřena vrcholová barva. V klonu dostupných 23 odkazovaných původních textur, z nich sedm normal map. |
+| Hráč a zvuk | PASS mimo UE. Po čerstvém Blender FBX importu shodné názvy a rodiče všech 23 kostí. Připraveno deset retargetovacích řetězců. Osm PCM16 výstupů má mono, 48 kHz a 115 200 vzorků. |
+| Nástroje pro Windows | PASS syntax PowerShell a očekávaná platformní ochrana obou skriptů na Linuxu. Ověřen JSON projektu a deklarace pluginů. Předpoklady pro runner zkontrolovány v dokumentaci GitHubu, runner nebyl registrován ani spuštěn. |
+| UE 5.9.0, výkon a hra | Neprovedeno. Chybí UE 5.9.0 a Windows toolchain. World Partition za běhu, shoda kolizí, UE FBX a IK Rig, audio mix, DX11/12, Low/Ultra a fyzika při jízdě čekají na Windows. EXE ani benchmark nevznikly. |

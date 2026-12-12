@@ -2,6 +2,25 @@
 
 Cílový nástroj je Unreal Engine 5.9.0 a cílový balík Win64 Development. Přípravu i sestavení provádí PowerShell skript [Build-Windows.ps1](Tools/Unreal/Build-Windows.ps1).
 
+## Nejkratší postup
+
+V PowerShellu v kořeni klonu větve `codex/v043-complete-world`:
+
+```powershell
+.\Tools\Unreal\Test-WindowsReadiness.ps1
+.\Tools\Unreal\Build-Windows.ps1 -Lightweight -RunAutomation
+```
+
+Lehký balík vaří původní hratelné centrum `L_Strancice_GeoTest` o ploše 500 × 500 m. Široký svět, vizuální centrum, jeho vegetace, nové audio a prototyp hráče se nepřipravují. Spusť `Play Centre Ultra Low.cmd` z rozbalené složky Windows. Tento spouštěč volí DX11, 1280 × 720, profil Ultra Low se 60 % renderovacího rozlišení, bez Lumen, Nanite a virtuálních stínů. Přepnout lze také v menu. Z běžné instalace se použije DX12, který dovoluje vyšší režimy.
+
+```powershell
+.\Tools\Unreal\Build-Windows.ps1 -RunAutomation
+```
+
+Plný balík obsahuje centrum, vizuální centrum a `L_Strancice_CompleteWorld`. Používej spouštěče `Play Complete World.cmd` a `Play Visual Centre.cmd`. Oba profily ukládají ZIP, kontrolní SHA-256 a připravenou distribuční složku do `%LOCALAPPDATA%\Strancice\Builds\<čas>`. `-Launch` otevře hru, start a hratelnost potvrď samostatně. `-SkipCompleteWorld` připraví pouze dosavadní dvě detailní mapy. `-SkipWide` vynechává starý kalibrační Landscape širokého výřezu.
+
+Cestu k UE skript hledá v `UE_5_9_ROOT`, v instalačním záznamu Epicu a ve standardní složce. Blender hledá v PATH a ve standardním instalačním adresáři. Nestandardní instalace lze určit přes `-EngineRoot`, `-BlenderExe` a `-PythonExe`. [Provoz na vzdáleném stroji](BUILD_REMOTE.md)
+
 ## Instalace
 
 - Unreal Engine 5.9.0 nainstalovaný s podporou Windows. V binárkách ověř `UnrealEditor.exe`, `UnrealEditor-Cmd.exe`, `Build.bat` a `RunUAT.bat`. Launcherová instalace obsahuje Unreal Build Tool a Automation Tool.
@@ -14,7 +33,7 @@ Ze stávajícího klonu spusť příkazy z kořene.
 ```powershell
 git lfs install
 git fetch origin
-git switch codex/v042-ue59
+git switch codex/v043-complete-world
 git lfs pull
 ```
 
@@ -35,7 +54,7 @@ Příklad cesty nahraď skutečnou instalační cestou. Skript před kompilací 
     -PrepareOnly
 ```
 
-Pokud `python.exe` v PATH ukazuje na jinou verzi, předej úplnou cestu k Pythonu 3.12 x64 přes `-PythonExe`. Skript sestaví cíl editoru a spustí dávkovou přípravu obsahu. Vznikne výchozí herní mapa `/Game/Strancice/Maps/L_Strancice_VisualTest`, srovnávací `/Game/Strancice/Maps/L_Strancice_GeoTest` a samostatný široký výřez `/Game/Strancice/Maps/L_Strancice_WideTest`. Parametr `-SkipWide` vynechá široký výřez. `-PrepareOnly -BaselineOnly -SkipWide` připraví původní srovnávací mapu přímo ze stávajících podkladů. Před grafickou kontrolou počkej na dokončení kompilace shaderů. Postup kontroly souřadnic je v [předání](HANDOFF.md).
+Pokud `python.exe` v PATH ukazuje na jinou verzi, předej úplnou cestu k Pythonu 3.12 x64 přes `-PythonExe`. Skript sestaví cíl editoru a spustí dávkovou přípravu obsahu. Vznikne samostatná vizuální mapa `/Game/Strancice/Maps/L_Strancice_VisualTest`, srovnávací `/Game/Strancice/Maps/L_Strancice_GeoTest` a samostatný široký výřez `/Game/Strancice/Maps/L_Strancice_WideTest`. Parametr `-SkipWide` vynechá široký výřez. `-PrepareOnly -BaselineOnly -SkipWide` připraví původní srovnávací mapu přímo ze stávajících podkladů. Před grafickou kontrolou počkej na dokončení kompilace shaderů. Postup kontroly souřadnic je v [předání](HANDOFF.md).
 
 ```powershell
 & 'C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe' `
@@ -55,7 +74,7 @@ Pro záznam rozdílů spusť přípravu dvakrát a porovnej počty aktorů, data
     -RunAutomation -Launch
 ```
 
-Kompilaci, cook, staging a balíček Windows provádí Unreal Automation Tool. `-Launch` otevře výslednou hru mimo editor. ZIP `StranciceOpenWorld-Windows-x64-Development.zip` vznikne v podsložce s časovým razítkem pod `-OutputDirectory`. Výchozí `StranciceBuild` leží vedle klonu. Logy importu a automatizace jsou v `Unreal/Saved/Strancice/Logs/<čas>`. ZIP obsahuje distribuční složku s EXE a daty obou detailních map. Po rozbalení otevři `Windows/StranciceOpenWorld.exe` a zvol **Hrát**. Pro srovnání spusť exe s argumentem `/Game/Strancice/Maps/L_Strancice_GeoTest`. Před převzetím ověř start z rozbalené kopie, hratelnou mapu, ovládání, jízdu, menu a log. Přilož protokol, revizi zdrojů a skutečnou verzi enginu. Distribuční archiv předej jako release artefakt nebo samostatný soubor mimo Git. [Packaging Unreal Projects](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project)
+Kompilaci, cook, staging a balíček Windows provádí Unreal Automation Tool. `-Launch` otevře výslednou hru mimo editor. ZIP `StranciceOpenWorld-Windows-x64-Development-<profil>.zip` vznikne v podsložce s časovým razítkem pod `-OutputDirectory`. Výchozí složka je `%LOCALAPPDATA%\Strancice\Builds`. Logy importu a automatizace jsou v `Unreal/Saved/Strancice/Logs/<čas>`. ZIP obsahuje distribuční složku s EXE, daty zvolených map a odpovídajícími spouštěči. Po rozbalení otevři `Windows/StranciceOpenWorld.exe` a zvol **Hrát**. Pro srovnání spusť exe s argumentem `/Game/Strancice/Maps/L_Strancice_GeoTest`. Před převzetím ověř start z rozbalené kopie, hratelnou mapu, ovládání, jízdu, menu a log. Přilož protokol, revizi zdrojů a skutečnou verzi enginu. Distribuční archiv předej jako release artefakt nebo samostatný soubor mimo Git. [Packaging Unreal Projects](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project)
 
 Aktivní tarif, volný prostor a měsíční přenos Git LFS vlastníka zatím nebyly potvrzeny. Při pozdějším verzování větších Unreal balíčků ověř dostupnou kapacitu ještě před nahráním. [Limity LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage) · [účtování](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)
 

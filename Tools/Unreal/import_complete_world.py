@@ -40,7 +40,8 @@ def palette_for(visual):
 
 
 def static_mesh(path, record, palette):
-    options = fbx_options(nanite=record["layer"] == "Rail" if "layer" in record else False, import_normals=True)
+    nanite = record.get("layer") == "Rail" and "DriverGlass" not in record.get("materials", [])
+    options = fbx_options(nanite=nanite, import_normals=True)
     if record.get("layer") == "Terrain":
         options.get_editor_property("static_mesh_import_data").set_editor_property(
             "vertex_color_import_option", unreal.VertexColorImportOption.REPLACE)

@@ -30,3 +30,7 @@ Poslední ověřená revize zdrojů: `a9fc4b45b2ab5c28bcf42bf9c73989e9de26e304`.
 Výchozí větev `codex/v042-ue59` byla ověřena na `dcc5a14`. Dodávka Worku je `c28d4de19bcd519d9a0beb15aa7f6e30d5c73521`. Sloučení ponechává oba rodiče a sestavovací skript Codexu včetně kompilace obou cílů. Další krok je audit složené Blender scény a export vrstev.
 
 Audit složené scény prošel a zdrojový export vygeneroval 235 položek, 959 RÚIAN identit a 5 985 instancí ve 438 skupinách HISM. Prošlo 24 kontrolních reimportů FBX, kontrola 23 kostí a všech osmi PCM16 smyček. K dispozici je všech sedm originálních normal map. Automat sestavení má lehké centrum, plný svět a detekci běžných instalačních cest. Zkouška parseru a ochrana platformy prošly pro oba PowerShell skripty v Linuxu. Chybí skutečný Windows běh.
+
+Zdrojový milník `1bd10ed` ukládá streamovanou mapu, oddělené lehké centrum, grafické profily a detekci Windows. Windows sestavení počítá s normálním profilem s kvalitními efekty i s režimem Ultra Low a se samostatným DX11 spouštěčem. [Windows](BUILD_WINDOWS.md) · [Vzdálené sestavení](BUILD_REMOTE.md)
+
+Přesný další krok je na licencovaném Windows stroji spustit `Test-WindowsReadiness.ps1`, `Build-Windows.ps1 -CompileOnly` a `Build-Windows.ps1 -Lightweight -RunAutomation`. Po ověření startu a průchodu lehkého centra spustit plnou přípravu s `Build-Windows.ps1 -RunAutomation -Launch`. Při první poruše začít příslušným UBT, Complete nebo UAT logem. Žádné skutečné EXE ani snímky z Unreal Engine zatím nemáme.

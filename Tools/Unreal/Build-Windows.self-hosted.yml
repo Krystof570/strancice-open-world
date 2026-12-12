@@ -1,0 +1,41 @@
+# Optional example. Install as .github/workflows/strancice-windows.yml on the
+# default branch only after registering a private, trusted Windows runner.
+name: Strancice Win64
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Build profile
+        type: choice
+        options:
+          - lightweight
+          - full
+        default: lightweight
+
+permissions:
+  contents: read
+
+concurrency:
+  group: strancice-win64-self-hosted
+  cancel-in-progress: false
+
+jobs:
+  win64:
+    runs-on: [self-hosted, Windows, X64, strancice-ue59]
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Inventory Windows tools
+        shell: powershell
+        run: ./Tools/Unreal/Test-WindowsReadiness.ps1 -RequireBuildTools -SkipDxDiag
+      - name: Build and verify editor automation
+        shell: powershell
+        env:
+          STRANCICE_BUILD_PROFILE: ${{ inputs.profile }}
+        run: |
+          $parts = @{ RunAutomation = $true }
+          if ($env:STRANCICE_BUILD_PROFILE -eq 'lightweight') { $parts.Lightweight = $true }
+          & ./Tools/Unreal/Build-Windows.ps1 @parts

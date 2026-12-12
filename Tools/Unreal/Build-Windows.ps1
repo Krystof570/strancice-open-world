@@ -90,7 +90,12 @@ if (-not $CompileOnly) {
         if (-not $BlenderExe) { throw 'Blender was not discovered. Provide -BlenderExe.' }
     }
     Require-File $BlenderExe
-    $python = (Get-Command $PythonExe -CommandType Application).Source
+    $launcher = Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($launcher -and -not $PSBoundParameters.ContainsKey('PythonExe')) {
+        $discoveredPython = & $launcher.Source -3.12 -c 'import sys; print(sys.executable)' 2>$null
+        if ($LASTEXITCODE -eq 0 -and $discoveredPython) { $PythonExe = $discoveredPython }
+    }
+    $python = (Get-Command $PythonExe -CommandType Application | Select-Object -First 1).Source
     Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] == (3,12) and struct.calcsize(''P'') == 8, ''Use Python 3.12 x64''')
 }
 
