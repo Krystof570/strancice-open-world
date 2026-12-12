@@ -60,6 +60,14 @@ $version = Get-Content -LiteralPath $buildVersion -Raw | ConvertFrom-Json
 if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 9 -or $version.PatchVersion -ne 0) {
     throw "Expected UE 5.9.0, found $($version.MajorVersion).$($version.MinorVersion).$($version.PatchVersion)."
 }
+if (-not $CompileOnly) {
+    if (-not $BlenderExe) {
+        throw 'Provide -BlenderExe for map preparation or packaging.'
+    }
+    Require-File $BlenderExe
+    $python = (Get-Command $PythonExe -CommandType Application).Source
+    Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] == (3,12) and struct.calcsize(''P'') == 8, ''Use Python 3.12 x64''')
+}
 
 $saved = Join-Path $repo 'Unreal/Saved/Strancice'
 $geo = Join-Path $saved 'Geo'
@@ -88,13 +96,6 @@ if ($CompileOnly) {
     return
 }
 
-if (-not $BlenderExe) {
-    throw 'Provide -BlenderExe for map preparation or packaging.'
-}
-Require-File $BlenderExe
-$python = (Get-Command $PythonExe -CommandType Application).Source
-Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] == (3,12) and struct.calcsize(''P'') == 8, ''Use Python 3.12 x64''')
-
 if (-not (Test-Path -LiteralPath $venvPython -PathType Leaf)) {
     Invoke-Checked $python @('-m', 'venv', $venv)
 }
@@ -109,7 +110,11 @@ Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
     (Join-Path $repo 'Tools/Blender/export_prototype_vehicle.py'), '--', '--output', $saved))
 
 if (-not $BaselineOnly) {
-    Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'prepare_visual.py'), '--output', $visual)
+    $environmentPlan = Join-Path $saved 'EnvironmentPlan.json'
+    Invoke-Checked $venvPython @((Join-Path $repo 'Tools/Blender/Environment/prepare_geo.py'),
+        '--codex-geo', $geo, '--plan', $environmentPlan, '--geojson', (Join-Path $saved 'EnvironmentPlacements.geojson'))
+    Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'prepare_visual.py'), '--output', $visual,
+        '--environment-plan', $environmentPlan)
     Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
         (Join-Path $repo 'Tools/Blender/export_shells.py'), '--',
         '--shells', (Join-Path $visual 'building_shells.json'), '--output', (Join-Path $visual 'Background')))

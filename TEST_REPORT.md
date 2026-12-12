@@ -143,3 +143,17 @@ Vstupem je `8857fcdde646d1e857df37bab84dd3d6cdd74ac2`. Kontroly používají Ble
 Součet prověřených exportů činí asi 700 550 trojúhelníků včetně všech LOD a samostatně použitelných modulů, z toho tratě 162 216, nástupiště 45 032 a 12 domů 89 476. Součet neodpovídá počtu trojúhelníků renderovaných v jednom záběru. Pokud bude potřeba snížit počet sekcí domů, začni sloučením ověřených instancí sdílených neprůhledných materiálů. Čtyři nové 2K sady při plných mipmapách odhadem využijí 53,3 MiB VRAM podle `4 × 2048² × (1 + 1 + 0,5) × 4/3` pro BC7 Color, BC5 Normal a BC4 Roughness. Odhad nezahrnuje starší textury, materiálová přepojení, GPU struktury Nanite a režii enginu.
 
 Největší soubor má 10 159 853 B. Nové zdrojové soubory mají výjimku z děděných pravidel LFS přes vlastní `.gitattributes`. Leží pod limitem 100 MiB na soubor pro běžný GitHub a převzetí těchto nových souborů nespotřebovává LFS kvótu. [Limit GitHubu](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+## 12. prosince 2026 — V0.4.2 v Linux cloudu
+
+| Kontrola | Výsledek |
+|---|---|
+| GIS a georeference | PASS. R16 detail 505², široký výřez 1009², kontrolní body v Bpv, 384 profilů, dva GeoPackage. |
+| Zdrojový jízdní okruh | PASS. Vygenerovaný okruh 493,65 m, 54 ploch a 100 spline záznamů, max. sklon 16,79 %, min. odstup střednice od budovy 4,59 m. Praktická jízda neprovedena. |
+| Vazba vrstev V0.4.2 | PASS. 2 245 road-overlay trojúhelníků proti nezávislé ploše, maximální odchylka výšky 0,0011 mm. Dvanáct půdorysů proti RÚIAN, nejhorší odchylka 0,606 mm. Pět kolejových tras; absolutní výška obou nástupišť zůstává pracovní. |
+| Blender a média | PASS. Osm zdrojových .blend, 76 čerstvých reimportů FBX a nejhorší rozdíl obálky 0,01224 mm. Ověřeno 12 PNG, osm PCM24 WAV a osm existujících náhledů podkladů. |
+| Staging | PASS. Pozadí 152 plášťů, 12 unikátních náhrad, 53 světových instancí, šest dílů kabiny, osm připravených PCM16 zvuků. Dvě přípravy vytvořily shodné výstupy. Převod řádků vstupu LF/CRLF zachoval otisk silničního podkladu a záměrně nesouladný otisk import zastavil. Blender vyexportoval 152 plášťů v 16 skupinách se shodnými ID, 54 dlaždic povrchu i prototyp vozidla. |
+| Kontrola jižního bloku | Pivot +95,9 cm proti R16. Vzorkování obvodu po 0,25 m dalo nejmenší krytí dolní roviny základu terénem +10,2 cm. Skutečný kontakt fasády v editoru čeká na vizuální kontrolu. |
+| PowerShell a projekt | PASS. Syntaktická kontrola PowerShell 7.6.8, očekávaný blok při spuštění ve Windows-nekompatibilním prostředí, platná syntaxe Pythonu a JSON s asociací 5.9. |
+| Kompilace a UE runtime | Neprovedeno. Bez UE 5.9.0, UnrealEditor, UBT, UAT, MSVC a Windows SDK. Kompatibilita C++ a pluginů v 5.9.0, Landscape commandlet, Interchange/legacy FBX, oba importy, PIE, Chaos Vehicles, Enhanced Input, World Partition, PCG, Nanite a Lumen čekají na ověření. |
+| Praktická kontrola a Win64 | Neprovedeno. FPS, frame time, RAM a VRAM nebyly měřeny. Snímky z UE, distribuční složka ani Win64 EXE nevznikly. |

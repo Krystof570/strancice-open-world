@@ -40,6 +40,9 @@ bool FStranciceVisualMapTest::RunTest(const FString& Parameters)
     int32 TreeCount = 0;
     int32 FurnitureCount = 0;
     int32 DetailPartCount = 0;
+    int32 EnvironmentCount = 0;
+    int32 CabinPartCount = 0;
+    TSet<FName> HouseIds;
     for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
     {
         const AStaticMeshActor& Actor = **It;
@@ -56,7 +59,8 @@ bool FStranciceVisualMapTest::RunTest(const FString& Parameters)
         const bool bPart = Actor.ActorHasTag(TEXT("LandmarkPart"));
         const bool bTree = Actor.ActorHasTag(TEXT("MappedTrunk")) || Actor.ActorHasTag(TEXT("EstimatedTree"));
         const bool bFurniture = Actor.ActorHasTag(TEXT("MappedFurniture")) || Actor.ActorHasTag(TEXT("EstimatedFurniture"));
-        if (!(bBackground || bExterior || bPart || bTree || bFurniture))
+        const bool bEnvironment = Actor.ActorHasTag(TEXT("StranciceEnvironment042"));
+        if (!(bBackground || bExterior || bPart || bTree || bFurniture || bEnvironment))
         {
             continue;
         }
@@ -69,6 +73,23 @@ bool FStranciceVisualMapTest::RunTest(const FString& Parameters)
         TreeCount += bTree ? 1 : 0;
         FurnitureCount += bFurniture ? 1 : 0;
         DetailPartCount += bPart ? 1 : 0;
+        if (bEnvironment)
+        {
+            ++EnvironmentCount;
+            if (Actor.ActorHasTag(TEXT("LipaCabin")))
+            {
+                ++CabinPartCount;
+                TestNotNull(TEXT("Cabin part is attached to the car"), Cast<AStranciceVehiclePawn>(Actor.GetAttachParentActor()));
+            }
+            for (const FName Tag : Actor.Tags)
+            {
+                if (Tag.ToString().StartsWith(TEXT("RUIAN_")))
+                {
+                    TestFalse(TEXT("One residential exterior per RÚIAN shell ID"), HouseIds.Contains(Tag));
+                    HouseIds.Add(Tag);
+                }
+            }
+        }
         if (bExterior)
         {
             TestTrue(TEXT("Landmark keeps a unit actor scale"), Actor.GetActorScale3D().Equals(FVector::OneVector));
@@ -93,6 +114,9 @@ bool FStranciceVisualMapTest::RunTest(const FString& Parameters)
     TestEqual(TEXT("Schodiště a oba přístřešky"), DetailPartCount, 3);
     TestEqual(TEXT("All surveyed or estimated trees are placed"), TreeCount, 8);
     TestEqual(TEXT("Four reference furniture placements"), FurnitureCount, 4);
+    TestEqual(TEXT("Twelve V0.4.2 registered houses"), HouseIds.Num(), 12);
+    TestEqual(TEXT("All V0.4.2 visual actors are placed"), EnvironmentCount, 59);
+    TestEqual(TEXT("Cabin shell, doors and steering wheel"), CabinPartCount, 6);
 
     const FCollisionQueryParams Trace(SCENE_QUERY_STAT(StranciceVisualMap), true);
     FHitResult RoofHit;
@@ -109,6 +133,7 @@ bool FStranciceVisualMapTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("Lipa 1.6 exterior is assigned"),
             SkeletalMesh && SkeletalMesh->GetFName() == TEXT("SK_Lipa_16"));
         TestTrue(TEXT("Lipa preserves the four Chaos wheel centers and chassis"), It->HasUsableVehicleSetup());
+        TestTrue(TEXT("Lipa driver view is configured"), It->HasCabinView());
     }
     TestEqual(TEXT("One player vehicle"), VehicleCount, 1);
 

@@ -90,7 +90,7 @@ class GeneratedActors:
                 raise RuntimeError(f"Could not remove obsolete generated actor {actor.get_actor_label()}")
 
 
-def import_surfaces(geo, records, actors, paving_material=None):
+def import_surfaces(geo, records, actors, paving_material=None, asphalt_material=None):
     # Disable legacy/Interchange switching before creating FBX tasks.
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     unreal.SystemLibrary.execute_console_command(world, "Interchange.FeatureFlags.Import.FBX 0")
@@ -115,6 +115,8 @@ def import_surfaces(geo, records, actors, paving_material=None):
         actor.set_editor_property("tags", [TAG, f"StranciceSurface.{record['kind']}"])
         if paving_material and record["kind"] in {"Setts", "Walk"}:
             component.set_material(0, paving_material)
+        if asphalt_material and record["kind"] == "Asphalt":
+            component.set_material(0, asphalt_material)
         component.set_collision_profile_name("BlockAll" if record["collision"] else "NoCollision")
         component.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS if record["collision"]
                                         else unreal.CollisionEnabled.NO_COLLISION)
@@ -150,7 +152,8 @@ def run(geo, visual=None):
     minimap = import_asset(geo / "T_StranciceMinimap.png", MAPS, "T_StranciceMinimap", unreal.Texture2D)
     save_asset(minimap)
     assets = import_visual.VisualAssets(visual) if visual else None
-    import_surfaces(geo, manifest["meshes"], actors, assets.material("StreetPaving") if assets else None)
+    asphalt = assets.environment.palette.material("DepotAsphalt") if assets and assets.environment else None
+    import_surfaces(geo, manifest["meshes"], actors, assets.material("StreetPaving") if assets else None, asphalt)
     for record in manifest["splines"]:
         points = record["points_cm"]
         actor = actors.upsert("Spline_" + record["key"].replace(":", "_"), unreal.StranciceRoadSpline, points[0])

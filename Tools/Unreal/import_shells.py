@@ -1,4 +1,4 @@
-"""Import the checked-in Strančice shells into the generated center level in UE 5.7."""
+"""Import the Strančice shells into the generated center levels."""
 
 import json
 import os
@@ -11,7 +11,8 @@ SCRIPT_DIRECTORY = Path(__file__).resolve().parent
 if str(SCRIPT_DIRECTORY) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIRECTORY))
 
-from strancice_materials import load_asset, make_flat_material, make_plaster_instance, save_asset
+from editor_asset_import import fbx_options, import_asset
+from strancice_materials import make_flat_material, make_plaster_instance, save_asset
 
 TAG = "Strancice_Geo_Prototype"
 DESTINATION = "/Game/Strancice/Geo/BuildingShells"
@@ -34,49 +35,13 @@ ROOF_SURFACES = {
 }
 
 
-def asset_task(name, record, source, destination):
-    path = source / record["file"]
-    if not path.is_file():
-        raise FileNotFoundError(path)
-    options = unreal.FbxImportUI()
-    options.set_editor_property("automated_import_should_detect_type", False)
-    options.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
-    options.set_editor_property("import_mesh", True)
-    options.set_editor_property("import_as_skeletal", False)
-    # Legacy FBX retains the authored slot names while leaving the material assets to this script.
-    options.set_editor_property("import_materials", False)
-    options.set_editor_property("import_textures", False)
+def shell_options():
+    options = fbx_options(import_normals=True)
     mesh_data = options.get_editor_property("static_mesh_import_data")
-    for prop, value in {
-        "combine_meshes": True, "auto_generate_collision": False,
-        "convert_scene": True, "convert_scene_unit": True, "force_front_x_axis": False,
-        "transform_vertex_to_absolute": True, "import_uniform_scale": 1.0,
-        "normal_import_method": unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS,
-        "generate_lightmap_u_vs": True, "remove_degenerates": True, "build_nanite": False,
-    }.items():
-        mesh_data.set_editor_property(prop, value)
-    task = unreal.AssetImportTask()
-    for prop, value in {
-        "automated": True, "filename": str(path), "destination_name": name,
-        "destination_path": destination, "replace_existing": False,
-        "save": False, "options": options, "factory": unreal.FbxFactory(),
-    }.items():
-        task.set_editor_property(prop, value)
-    return task
-
-
-def load_or_import_mesh(name, record, source, destination):
-    mesh = load_asset(destination, name, unreal.StaticMesh)
-    if mesh is None:
-        task = asset_task(name, record, source, destination)
-        unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-        meshes = task.get_objects()
-        if len(meshes) != 1 or not isinstance(meshes[0], unreal.StaticMesh):
-            raise RuntimeError(f"{name}: expected one static mesh, got {len(meshes)} imported objects")
-        mesh = meshes[0]
-        if mesh.get_path_name() != f"{destination}/{name}.{name}":
-            raise RuntimeError(f"{name}: unexpected mesh path {mesh.get_path_name()}")
-    return mesh
+    mesh_data.set_editor_property("import_uniform_scale", 1.0)
+    mesh_data.set_editor_property("generate_lightmap_u_vs", True)
+    mesh_data.set_editor_property("remove_degenerates", True)
+    return options
 
 
 def as_list(vector):
@@ -123,7 +88,7 @@ def place_actors(meshes, tag, *, visible=True, collision=True):
     prior = {}
     for actor in subsystem.get_all_level_actors():
         label = actor.get_actor_label()
-        if label not in expected or not actor.actor_has_tag(tag):
+        if not actor.actor_has_tag(tag):
             continue
         if label in prior or not isinstance(actor, unreal.StaticMeshActor):
             raise RuntimeError(f"Invalid or duplicate generated actor {label}")
@@ -131,7 +96,7 @@ def place_actors(meshes, tag, *, visible=True, collision=True):
 
     with unreal.ScopedEditorTransaction("Place Strancice geodata building shells"):
         for label, mesh in expected.items():
-            actor = prior.get(label)
+            actor = prior.pop(label, None)
             if actor is None:
                 actor = subsystem.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector())
                 if actor is None:
@@ -152,10 +117,14 @@ def place_actors(meshes, tag, *, visible=True, collision=True):
             component.set_collision_profile_name("BlockAll" if collision else "NoCollision")
             component.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS if collision
                                             else unreal.CollisionEnabled.NO_COLLISION)
+        if not collision:
+            for label, actor in prior.items():
+                if not subsystem.destroy_actor(actor):
+                    raise RuntimeError(f"Could not remove obsolete background group {label}")
     return len(expected)
 
 
-def run(*, save_level=True, level=None, visible=True, assets=None):
+def run(*, save_level=True, level=None, visible=True, assets=None, expected_objects=None):
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     level = level or LEVEL.rsplit(".", 1)[0]
     if world is None or world.get_path_name() != f"{level}.{level.rsplit('/', 1)[-1]}":
@@ -165,8 +134,10 @@ def run(*, save_level=True, level=None, visible=True, assets=None):
     tag = TAG if collision else "StranciceFilteredBackground"
     destination = DESTINATION if collision else "/Game/Strancice/Visual/Background"
     manifest = json.loads((source / "mesh_import.json").read_text(encoding="utf-8"))
-    if not collision and sum(len(r["objects"]) for r in manifest.values()) != 164:
-        raise RuntimeError("The collision-independent visual background must have 164 shells")
+    if expected_objects is not None:
+        objects = [name for record in manifest.values() for name in record["objects"]]
+        if len(objects) != len(expected_objects) or set(objects) != expected_objects:
+            raise RuntimeError("Background FBX exports do not match the staged shell IDs")
     for record in manifest.values():
         if not (source / record["file"]).is_file():
             raise FileNotFoundError(source / record["file"])
@@ -180,7 +151,7 @@ def run(*, save_level=True, level=None, visible=True, assets=None):
         if system.get_console_variable_int_value(FBX_INTERCHANGE) != 0:
             raise RuntimeError(f"Could not select the legacy FBX importer. Set {FBX_INTERCHANGE}=0 for this editor session")
         for name, record in manifest.items():
-            mesh = load_or_import_mesh(name, record, source, destination)
+            mesh = import_asset(source / record["file"], destination, name, unreal.StaticMesh, shell_options())
             check_bounds(name, mesh, record["bounds_ue_cm"])
             if mesh_editor.get_num_uv_channels(mesh, 0) < 2:
                 raise RuntimeError(f"{name}: expected metric UV0 and generated lightmap UV1")

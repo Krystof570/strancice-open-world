@@ -3,13 +3,14 @@
 import argparse
 import ast
 import json
+import math
 from pathlib import Path
 import struct
 import sys
 import wave
 
 from PIL import Image
-from shapely.geometry import Point, Polygon
+from shapely.geometry import LineString, Point
 
 from prepare_world import Terrain, footprints, lines_for, surfaces
 
@@ -67,8 +68,17 @@ def prepare_landmarks(terrain, output):
         at_pivot = terrain.z(anchor[0] / 100, anchor[1] / 100)
         floor_z = anchor[2] / 100 + record["blender_bounds_m"][0][2]
         bounds = record["blender_bounds_m"]
+        foundation_cover = []
+        for polygon in control["footprint_en_m"]:
+            for ring in polygon:
+                outline = LineString([*ring, ring[0]])
+                for index in range(math.ceil(outline.length / .25)):
+                    sample = outline.interpolate(index * .25)
+                    ground = terrain.z(anchor[0] / 100 + sample.x, anchor[1] / 100 - sample.y)
+                    foundation_cover.append(100 * (ground - floor_z))
         result.append({**record, "key": key, "pivot_ground_difference_cm": round(anchor[2] - 100 * at_pivot, 1),
                        "foundation_bounds_vs_pivot_ground_cm": round(100 * (floor_z - at_pivot), 1),
+                       "min_terrain_above_foundation_bound_cm": round(min(foundation_cover), 1),
                        "world_xy_bounds_cm": [[anchor[0] + bounds[0][0] * 100, anchor[1] - bounds[1][1] * 100],
                                                [anchor[0] + bounds[1][0] * 100, anchor[1] - bounds[0][1] * 100]]})
     return result
@@ -123,6 +133,24 @@ def prepare_furniture(terrain):
     return catalog, result
 
 
+def stage_pcm(source_path, target_path, channels, hz, seconds):
+    with wave.open(str(source_path), "rb") as source:
+        require(source.getsampwidth() == 3 and source.getframerate() == hz == 48000
+                and source.getnchannels() == channels, f"{source_path}: expected declared PCM24/48 kHz")
+        frames = source.getnframes()
+        require(abs(frames / hz - seconds) < .0001, f"{source_path}: wrong duration")
+        samples = source.readframes(frames)
+        require(len(samples) == frames * channels * 3, f"{source_path}: truncated")
+    # Keep the most significant two PCM bytes without changing timing or gain.
+    data = bytearray(len(samples) // 3 * 2)
+    data[0::2], data[1::2] = samples[1::3], samples[2::3]
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(target_path), "wb") as target:
+        target.setparams((channels, 2, hz, frames, "NONE", "not compressed"))
+        target.writeframes(data)
+    return data
+
+
 def prepare_audio(output):
     folder = SOURCE / "Audio"
     audio = output / "Audio"
@@ -131,19 +159,7 @@ def prepare_audio(output):
     for group in read(folder / "audio.json"):
         for record in group["files"]:
             name = record["file"]
-            with wave.open(str(folder / name), "rb") as source:
-                require(source.getsampwidth() == 3 and source.getframerate() == record["hz"] == 48000
-                        and source.getnchannels() == record["channels"], f"{name}: expected declared PCM24/48 kHz")
-                frames = source.getnframes()
-                require(abs(frames / 48000 - record["seconds"]) < .0001, f"{name}: wrong duration")
-                samples = source.readframes(frames)
-                require(len(samples) == frames * record["channels"] * 3, f"{name}: truncated")
-            # Pick the most significant two PCM bytes. This keeps timings and applies no gain.
-            data = bytearray(len(samples) // 3 * 2)
-            data[0::2], data[1::2] = samples[1::3], samples[2::3]
-            with wave.open(str(audio / name), "wb") as target:
-                target.setparams((record["channels"], 2, 48000, frames, "NONE", "not compressed"))
-                target.writeframes(data)
+            data = stage_pcm(folder / name, audio / name, record["channels"], record["hz"], record["seconds"])
             if record["loop"]:
                 a = struct.unpack_from("<hh", data)
                 b = struct.unpack_from("<hh", data, len(data) - 4)
@@ -176,6 +192,7 @@ def prepare_materials():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=REPO / "Unreal/Saved/Strancice/Visual")
+    parser.add_argument("--environment-plan", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     terrain = Terrain()
@@ -197,10 +214,32 @@ def main():
     require(not unknown, f"Unknown FBX material slots: {unknown}")
     manifest = dict(landmarks=landmarks, trees=trees, tree_positions=tree_positions, furniture=furniture,
                     furniture_positions=furniture_positions, audio=audio, textures=textures, swatches=swatches, vehicle=vehicle)
+    if args.environment_plan:
+        from prepare_environment import SOURCE as environment_source, stage_catalog
+
+        environment = stage_catalog(args.environment_plan, terrain, swatches)
+        replacements = {label.removeprefix("House_") for label in environment["placements"] if label.startswith("House_")}
+        shell_file = args.output / "building_shells.json"
+        shells = read(shell_file)
+        retained = [row for row in shells if row["id"] not in replacements]
+        require(len(replacements) == 12 and len(retained) == len(shells) - len(replacements),
+                "Each V0.4.2 house must replace one existing visual shell")
+        shell_file.write_text(json.dumps(retained, ensure_ascii=False) + "\n", encoding="utf-8")
+        environment["audio"] = read(environment_source / "Audio/audio.json")
+        for record in environment["audio"]:
+            name = record["file"]
+            stage_pcm(environment_source / "Audio" / name, args.output / "EnvironmentAudio" / name,
+                      record["channels"], record["hertz"], record["seconds"])
+        manifest["environment"] = environment
+        print(f"PASS V0.4.2: {len(replacements)} replacements, {len(retained)} background shells, "
+              f"{len(environment['meshes'])} FBX and {len(environment['audio'])} staged sounds")
     (args.output / "visual_import.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"PASS {len(landmarks)} landmark anchors, {len(tree_positions)} trees, "
           f"{len(furniture_positions)} furniture placements and {len(audio)} sounds")
     print("Landmark pivot minus R16 (cm):", {row["asset_id"]: row["pivot_ground_difference_cm"] for row in landmarks})
+    south = next(row for row in landmarks if row["ruian_id"] == "26715031")
+    print("South block: minimum R16 cover above foundation lower bound (cm):",
+          south["min_terrain_above_foundation_bound_cm"])
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@
 
 class UAudioComponent;
 class UCameraComponent;
+class UMaterialInterface;
 class UPhysicsAsset;
 class USkeletalMesh;
 class USpringArmComponent;
@@ -34,6 +35,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Strancice|Vehicle")
 	bool SetVisualBody(USkeletalMesh* VisualMesh, UPhysicsAsset* ExistingPhysicsAsset);
 
+	UFUNCTION(BlueprintCallable, Category = "Strancice|Vehicle")
+	bool ConfigureCabinView(FVector EyeOnChassis, UMaterialInterface* Glass);
+
+	bool HasCabinView() const { return bHasCabinView; }
+
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
@@ -50,6 +56,12 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
 	TObjectPtr<UCameraComponent> DrivingCamera;
+
+	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
+	TObjectPtr<UCameraComponent> CabinCamera;
+
+	UPROPERTY()
+	bool bHasCabinView = false;
 
 	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
 	TObjectPtr<UAudioComponent> EngineAudio;

@@ -44,10 +44,12 @@ def finish(source, pin, output=""):
 
 
 class Palette:
-    def __init__(self, source, textures, swatches):
+    def __init__(self, source, textures, swatches, *, root=ROOT, mapped=MAPPED):
         self.source = source
         self.textures = textures
         self.swatches = swatches
+        self.root = root
+        self.mapping = mapped
         self.materials = {}
         self.imported_textures = {}
         self.texture_hashes = {}
@@ -64,7 +66,7 @@ class Palette:
         texture = self.imported_textures.get(key)
         if texture is None:
             path = self.source / filename
-            texture = import_asset(path, f"{ROOT}/Textures", path.stem, unreal.Texture2D)
+            texture = import_asset(path, f"{self.root}/Textures", path.stem, unreal.Texture2D)
             for name, value in {"srgb": srgb, "compression_settings": compression,
                                 "flip_green_channel": mode == "NormalGL", "virtual_texture_streaming": False}.items():
                 if texture.get_editor_property(name) != value:
@@ -107,13 +109,14 @@ class Palette:
         finish(offset, PROP.MP_WORLD_POSITION_OFFSET)
 
     def mapped(self, material, slot, tint):
-        group = MAPPED[slot]
+        group = self.mapping[slot]
         filenames = self.textures[group]["files"]
         uv = None
-        if slot == "StreetPaving":
+        if slot in {"StreetPaving", "DepotAsphalt"}:
             world = node(material, unreal.MaterialExpressionWorldPosition, (-1160, 150))
             xy = node(material, unreal.MaterialExpressionComponentMask, (-970, 150), r=True, g=True)
-            uv = node(material, unreal.MaterialExpressionDivide, (-800, 150), const_b=205)
+            uv = node(material, unreal.MaterialExpressionDivide, (-800, 150),
+                      const_b=205 if slot == "StreetPaving" else 300)
             connect(world, xy, "")
             connect(xy, uv, "A")
         color = self.sample(material, filenames["Color"], "Color", (-610, 30), uv)
@@ -122,7 +125,7 @@ class Palette:
         if "NormalGL" in filenames:
             normal = self.sample(material, filenames["NormalGL"], "NormalGL", (-610, 570), uv)
             finish(normal, PROP.MP_NORMAL, "RGB")
-        if slot in {"PaintBlue", "StreetPaving"}:
+        if slot in {"PaintBlue", "StreetPaving", "DepotAsphalt"}:
             finish(color, PROP.MP_BASE_COLOR, "RGB")
             return
         multiply = node(material, unreal.MaterialExpressionMultiply, (-390, 30))
@@ -137,7 +140,7 @@ class Palette:
         if slot in self.materials:
             return self.materials[slot]
         color, roughness, metallic = self.swatches["Concrete" if slot == "StreetPaving" else slot]
-        group = MAPPED.get(slot, "Leaves" if slot == "Leaves" else "")
+        group = self.mapping.get(slot, "Leaves" if slot == "Leaves" else "")
         group_info = self.textures.get(group, {})
         filenames = list(group_info.get("files", {}).values())
         if group == "Leaves":
@@ -148,9 +151,9 @@ class Palette:
         revision = hashlib.sha256(repr((self.revision, color, roughness, metallic, group_info,
                                         [self.texture_hashes[f] for f in filenames])).encode()).hexdigest()
         name = f"M_Visual_{slot}"
-        mat = load_asset(ROOT, name, unreal.Material)
+        mat = load_asset(self.root, name, unreal.Material)
         if mat is None:
-            mat = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, ROOT, unreal.Material, unreal.MaterialFactoryNew())
+            mat = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, self.root, unreal.Material, unreal.MaterialFactoryNew())
         if mat is None:
             raise RuntimeError(f"Could not create visual material {name}")
         if unreal.EditorAssetLibrary.get_metadata_tag(mat, REVISION) != revision:
@@ -164,6 +167,11 @@ class Palette:
                 else:
                     finish(tint, PROP.MP_BASE_COLOR)
                     finish(node(mat, unreal.MaterialExpressionConstant, (-410, 110), r=roughness), PROP.MP_ROUGHNESS)
+            if slot in {"DriverGlass", "LeafDeep", "LeafLime", "LeafGold", "NeedleGreen", "GrassDark", "GrassVerge"}:
+                mat.set_editor_property("two_sided", True)
+            if slot == "DriverGlass":
+                mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+                finish(node(mat, unreal.MaterialExpressionConstant, (-200, 720), r=.20), PROP.MP_OPACITY)
             if slot == "Leaves":
                 finish(node(mat, unreal.MaterialExpressionConstant, (-200, 400), r=roughness), PROP.MP_ROUGHNESS)
             finish(node(mat, unreal.MaterialExpressionConstant, (-200, 590), r=metallic), PROP.MP_METALLIC)

@@ -106,6 +106,11 @@ AStranciceVehiclePawn::AStranciceVehiclePawn(const FObjectInitializer& ObjectIni
 	DrivingCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	DrivingCamera->SetFieldOfView(85.0f);
 
+	CabinCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("CabinCamera"));
+	CabinCamera->SetupAttachment(GetMesh(), ChassisBone);
+	CabinCamera->SetAutoActivate(false);
+	CabinCamera->SetFieldOfView(85.0f);
+
 	EngineAudio = CreateDefaultSubobject<UAudioComponent>(TEXT("EngineLoop"));
 	EngineAudio->SetupAttachment(GetMesh());
 	EngineAudio->SetRelativeLocation(FVector(144, 0, 65));
@@ -214,9 +219,32 @@ void AStranciceVehiclePawn::ResetToParkedPose()
 
 void AStranciceVehiclePawn::ToggleView()
 {
+	if (bHasCabinView)
+	{
+		const bool bShowCabin = !CabinCamera->IsActive();
+		DrivingCamera->SetActive(!bShowCabin);
+		CabinCamera->SetActive(bShowCabin);
+		return;
+	}
 	bFarChaseView = !bFarChaseView;
 	CameraBoom->TargetArmLength = bFarChaseView ? 650.0f : 460.0f;
 	CameraBoom->SetRelativeLocation(FVector(0, 0, bFarChaseView ? 200 : 150));
+}
+
+bool AStranciceVehiclePawn::ConfigureCabinView(FVector EyeOnChassis, UMaterialInterface* Glass)
+{
+	const int32 GlassIndex = GetMesh()->GetMaterialIndex(TEXT("GlassDark"));
+	if (!Glass || GlassIndex == INDEX_NONE)
+	{
+		return false;
+	}
+	Modify();
+	CabinCamera->Modify();
+	CabinCamera->SetRelativeLocation(EyeOnChassis);
+	GetMesh()->Modify();
+	GetMesh()->SetMaterial(GlassIndex, Glass);
+	bHasCabinView = true;
+	return true;
 }
 
 float AStranciceVehiclePawn::GetSpeedKmh() const

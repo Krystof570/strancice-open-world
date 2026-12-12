@@ -449,7 +449,7 @@ def build(base, codex, out, meta):
             preview.append([(a,b,terrain.z(a,b)-.055) for a,b in corners])
     dump(out,{"roads":roads,"rail":rail,"houses":houses_list,"preview_surfaces":core,
               "preview_terrain":preview,"route_qa":report,"trees":[f["properties"] for f in greens],
-              "parent_tin_sha256":sha256((codex/"road_meshes.jsonl").read_bytes()).hexdigest()})
+              "parent_tin_sha256":sha256((codex/"road_meshes.jsonl").read_bytes().replace(b"\r\n", b"\n")).hexdigest()})
     dump(meta,{"type":"FeatureCollection","crs":CRS,"features":road_refs+rail_refs+houses_refs+greens})
     print(f"PASS generated {sum(len(x) for x in roads['surfaces'].values())} art triangles, "
           f"{len(rail['tracks'])} rail axes, {len(rail['platforms'])} platforms, {len(houses_list)} buildings")

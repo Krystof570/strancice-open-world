@@ -30,3 +30,10 @@
 - Dvě listnaté modelové varianty s LOD, tráva a mapa kandidátních kmenů.
 - Tři PBR sady 2K, listový atlas s alfou a lak vozu. Originální Lípa 1.6 se skinnovaným FBX a kompatibilními předepsanými rozměry kol.
 - Zvukový podkres a kroky z licencovaných terénních nahrávek. Editorové předání, reference, metodika exportu a kontrola v Blenderu.
+
+## 2026-12-12 — V0.4.2 / příprava UE 5.9.0
+
+- Spojeny historie vizuální integrace a dodávky V0.4.2, včetně původních zdrojů a licencí.
+- Konfigurace cílí na UE 5.9.0 a Windows skript má samostatnou kompilaci obou cílů. Úspěšná migrace čeká na skutečnou kompilaci.
+- Vizuální příprava načítá katalog nových materiálů, prostředí, domů, kolejových studií, Vltavy, vegetace, zvuků a kabiny s kamerou Lípy. Zachovává georeferenci a původní kolizní vrstvu.
+- Geodata a Blender podklady prošly opakovaným ověřením v Linuxu. Stav editoru, hratelnosti a sestavení je v [testovací zprávě](TEST_REPORT.md).

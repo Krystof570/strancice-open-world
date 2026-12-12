@@ -42,6 +42,11 @@ class VisualAssets:
         self.staged = staged
         self.manifest = json.loads((staged / "visual_import.json").read_text(encoding="utf-8"))
         self.palette = Palette(SOURCE / "Materials", self.manifest["textures"], self.manifest["swatches"])
+        self.environment = None
+        if "environment" in self.manifest:
+            from import_environment import EnvironmentAssets
+
+            self.environment = EnvironmentAssets(self, self.manifest["environment"])
         self.mesh_editor = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
         world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
         unreal.SystemLibrary.execute_console_command(world, "Interchange.FeatureFlags.Import.FBX 0")
@@ -51,7 +56,7 @@ class VisualAssets:
     def material(self, slot):
         return self.palette.material(slot)
 
-    def static_mesh(self, file, record, directory, *, nanite=False):
+    def static_mesh(self, file, record, directory, *, nanite=False, material_for=None):
         mesh = import_asset(file, f"{ROOT}/{directory}", f"SM_{file.stem}", unreal.StaticMesh,
                             fbx_options(nanite=nanite, import_normals=True))
         check_bounds(mesh, record)
@@ -61,7 +66,7 @@ class VisualAssets:
         if set(slots) != set(record["materials"]):
             raise RuntimeError(f"{file.name}: material slots {slots}, expected {record['materials']}")
         for index, name in enumerate(slots):
-            material = self.material(name)
+            material = (material_for or self.material)(name)
             if mesh.get_material(index) != material:
                 mesh.set_material(index, material)
         save_asset(mesh)
@@ -102,21 +107,23 @@ class VisualAssets:
         for name, record in self.manifest["trees"].items():
             main, lod = record["variants"]
             mesh = self.static_mesh(folder / main["file"], main, "Vegetation")
-            lodfile = folder / lod["file"]
-            digest = hashlib.sha256(lodfile.read_bytes()).hexdigest()
-            if (self.mesh_editor.get_lod_count(mesh) != 2 or
-                    unreal.EditorAssetLibrary.get_metadata_tag(mesh, "StranciceLOD1Hash") != digest):
-                if self.mesh_editor.import_lod(mesh, 1, str(lodfile)) != 1:
-                    raise RuntimeError(f"{name}: unable to import authored LOD1")
-                unreal.EditorAssetLibrary.set_metadata_tag(mesh, "StranciceLOD1Hash", digest)
-            if self.mesh_editor.get_lod_count(mesh) != 2:
-                raise RuntimeError(f"{name}: expected LOD0 and LOD1")
-            save_asset(mesh)
+            self.add_lod(mesh, folder / lod["file"])
             models[name] = mesh
         for record in self.manifest["tree_positions"]:
             evidence = "MappedTrunk" if record["placement_confidence"] == "OSM mapped trunk" else "EstimatedTree"
             self.place_mesh(actors, f"Tree_{record['id']}", models[record["model"]], record["ue_cm"],
                             scale=record["scale"], tags=(evidence,))
+
+    def add_lod(self, mesh, lodfile):
+        digest = hashlib.sha256(lodfile.read_bytes()).hexdigest()
+        if (self.mesh_editor.get_lod_count(mesh) != 2 or
+                unreal.EditorAssetLibrary.get_metadata_tag(mesh, "StranciceLOD1Hash") != digest):
+            if self.mesh_editor.import_lod(mesh, 1, str(lodfile)) != 1:
+                raise RuntimeError(f"{lodfile}: unable to import authored LOD1")
+            unreal.EditorAssetLibrary.set_metadata_tag(mesh, "StranciceLOD1Hash", digest)
+        if self.mesh_editor.get_lod_count(mesh) != 2:
+            raise RuntimeError(f"{lodfile}: expected LOD0 and LOD1")
+        save_asset(mesh)
 
     def place_furniture(self, actors):
         folder = SOURCE / "Furniture"
@@ -147,7 +154,7 @@ class VisualAssets:
         if not car.set_visual_body(mesh, prototype.get_editor_property("physics_asset")):
             raise RuntimeError("Lipa failed the existing Chaos chassis and four wheel reference-pose checks")
 
-    def place_audio(self, actors):
+    def place_audio(self, actors, environment_ambient=None):
         ambient = None
         steps = {"Asphalt": [], "Gravel": []}
         for record in self.manifest["audio"]:
@@ -163,15 +170,18 @@ class VisualAssets:
         if ambient is None or any(len(clips) != 4 for clips in steps.values()):
             raise RuntimeError("Missing world ambience or footstep assets")
         actor = actors.upsert("Visual_WorldAudio", unreal.StranciceWorldAudio, (90300, 104300, 0))
-        actor.configure(ambient, steps["Asphalt"], steps["Gravel"])
+        actor.configure(environment_ambient or ambient, steps["Asphalt"], steps["Gravel"])
         if not actor.has_complete_audio():
             raise RuntimeError("The editor did not preserve the audio clip channel layout")
 
     def place(self, actors, prototype):
+        shells = json.loads((self.staged / "building_shells.json").read_text(encoding="utf-8"))
         import_shells.run(save_level=False, level="/Game/Strancice/Maps/L_Strancice_VisualTest",
-                          assets=self.staged / "Background")
+                          assets=self.staged / "Background", expected_objects={f"SO_{row['id']}" for row in shells})
         self.place_landmarks(actors)
         self.place_trees(actors)
         self.place_furniture(actors)
-        self.apply_vehicle(actors.current["Car"], prototype)
-        self.place_audio(actors)
+        car = actors.current["Car"]
+        self.apply_vehicle(car, prototype)
+        environment_ambient = self.environment.place(actors, car) if self.environment else None
+        self.place_audio(actors, environment_ambient)

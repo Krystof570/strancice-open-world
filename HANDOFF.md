@@ -96,3 +96,11 @@ Při ověření ve Windows přilož revizi zdrojů, skutečnou verzi UE, log edi
 ## Vizuální assety ve work/visual-quality
 
 Pokyny k převzetí sedmi georeferencovaných exteriérů, nádražních přístřešků, vegetace, mobiliáře, textur, vozu Lípa 1.6 a zvuků jsou v [předání vizuálních podkladů](VISUAL_HANDOFF.md). Obsahují nastavení FBX, kotvy v UE cm a postup exportu zbývajících původních plášťů bez duplicit.
+
+## Integrace V0.4.2
+
+Pipeline pro `L_Strancice_VisualTest` navazuje na původní detailní Landscape a vytvoří samostatnou vizuální vrstvu z [dodávky Worku](ENVIRONMENT_HANDOFF.md). Kontrolní mapa `L_Strancice_GeoTest` používá původní pláště i původní vozidlo. Ve vizuální mapě všech 19 původních skupin plášťů zachovává kolizi. Z 171 původních plášťů zůstává viditelných 152, sedm nahrazují dosavadní samostatné exteriéry a 12 katalogové modely V0.4.2. Automatizace používá přesná ID plášťů a aktualizuje generované aktory podle stabilních jmen.
+
+R16 v jižním bloku náměstí (RÚIAN 26715031) dává ve středu pivotu rozdíl +95,9 cm. Vzorky po 0,25 m na prstencích jeho půdorysu jsou nejméně 10,2 cm nad dolní rovinou obálky existujícího základu. Zachovanou kotvu a kontakt skutečné geometrie s terénem ověř v editoru, zejména u dveří a arkád. Z-výšky kolejí, nástupišť, lávky i Vltavy jsou výhradně náhledové.
+
+V vizuální mapě má Lípa připojenou kabinu, čtyři výplně dveří, volant a kameru v podvozkovém bodě `[5,5; −36,5; 120,4]` cm. Klávesa V používá vnější a vnitřní pohled. Fyzika dál používá původní Physics Asset a kontrolu referenčních středů čtyř kol; jejich rozvor je 258 cm. Volant je statický. Podkres `Forest_Wind_Birdsong` se používá ve vizuální mapě, původní kroky zůstávají součástí herní stopy a dalších sedm nových klipů je importováno do zvukové knihovny. Praktický test kamery, skla, kolizí a mixu čeká na běh UE 5.9.0.

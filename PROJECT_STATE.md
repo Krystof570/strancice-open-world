@@ -1,6 +1,6 @@
 # Stav projektu
 
-Aktualizace 11. prosince 2026 · větev `codex/visual-integration` · cílový Unreal Engine 5.7.
+Aktualizace 12. prosince 2026 · větev `codex/v042-ue59` · cílový Unreal Engine 5.9.0. Kompilace v této verzi čeká na ověření.
 
 | Etapa | Stav | Doklad |
 |---|---|---|
@@ -9,11 +9,14 @@ Aktualizace 11. prosince 2026 · větev `codex/visual-integration` · cílový U
 | V0.2 Detailní zóna | Ověřené stavební pláště. Veřejné fasády čekají na reference. | 500 × 500 m, 171 exportovaných plášťů, 3 samostatně exportované veřejné stavby a 2 sady PBR textur |
 | V0.3 Hratelný průchod | Zdrojová implementace a příprava map v repozitáři. Hratelný milník čeká na ověření. | Projekt UE 5.7, pipeline pro import, prototyp základní hratelnosti a skript pro win64. Provedené a čekající kontroly v [testovací zprávě](TEST_REPORT.md). |
 | V0.4 Vizuální integrace | Automatizace a integrace ve zdrojích, kontrola v UE čeká | Sedm modelů, vegetace, mobiliář, Lípa 1.6, zvuk, srovnávací mapa a dávkové sestavení |
+| V0.4.2 Rozšíření prostředí | Dodávka a importní pipeline ve zdrojích, běh v UE čeká | 12 náhrad RÚIAN, rozšířená silnice a stanice, Vltava, kabina Lípy, vegetace a zvuk |
 | V0.5–V1.0 | Plánované | Podmínky v [roadmapě](ROADMAP.md) |
 
 První detailní čtverec pokrývá náměstí, nádraží, Sokolskou a centrální část Revoluční. Nádraží má nově dodaný model budovy a dva přístřešky. Výšky nástupišť a lávky čekají na ověření. Další části Revoluční jsou v širším výřezu. Oficiální správní hranice je v RÚIAN vrstvě municipality. Herní čtverec je samostatný návrh.
 
 OSM, RÚIAN, DMR a ortofoto mají společné CRS. Podklady pokrývají reliéf, povrch a polohopis. Fasády, vstupy, přesná šířka běžných vozovek, výšky obrubníků, mostovky, železniční svršek a rozmístění mobiliáře potřebují referenční doplnění. Podmínky převzetí jsou v [zadání pro Work](WORK_REQUESTS.md).
+
+### Dřívější kontrola V0.4 na Linuxu
 
 | Nástroj | Zjištěná dostupnost |
 |---|---|
@@ -40,3 +43,9 @@ Nádraží, sokolovna a obecní dům mají více fotografických pohledů. Přev
 Větev `work/environment-expansion` navazuje na `work/visual-quality` (`8857fcd`). Přidává vizuální vrstvy zkušebního okruhu, kolejový svršek a dvě plochy nástupišť, 12 plášťů zástavby na půdorysech RÚIAN, vegetaci, mobiliář, kabinu Lípy a čelní vůz fiktivní jednotky Vltava. Aktiva jsou v metrech a používají stávající geografický počátek a výškový referenční bod. Kolize a herní kód přebírá zdrojová větev.
 
 Blender a geografické kontroly proběhly. Převzetí v UE 5.7, výkon, přesné výšky nástupišť a úplná shoda se současnými uličními fasádami čekají na ověření. [Technické předání V0.4.2](ENVIRONMENT_HANDOFF.md)
+
+### Kontrola prostředí V0.4.2
+
+Běh cloudu měl 5 vCPU Xeon Platinum 8573C, 33 GiB RAM a 60 GiB volného prostoru ve svazku `/workspace`. Zařízení GPU nebylo zpřístupněno. Použity byly Blender 4.3.2, Python 3.12.14 pro staging, systémový Python 3.13.5 s GDAL 3.10.3 pro GIS, Git 2.56.1 a Git LFS 3.6.1. PowerShell 7.6.8 byl spuštěn přenosně z ověřeného balíku Microsoftu. Windows PC, UE 5.9.0, Visual Studio, Windows SDK a skutečné parametry GPU/VRAM čekají na kontrolu v připojeném prostředí.
+
+Zůstávají dvě samostatné detailní mapy. Příprava vizuální mapy nyní čte katalog V0.4.2, odebírá 12 původních viditelných plášťů ze stagingu a používá původní kolizní vrstvu. Původní mapu a fyziku lze dál ověřit odděleně. Sedm nových variant stromů má autorské LOD. Pouze připravené kandidátní výsadby se osazují do úrovně, ostatní varianty zůstávají v knihovně. Pracovní výšky na železnici jsou označené `RailPreviewHeight` a nové železniční podklady nemají herní kolize.

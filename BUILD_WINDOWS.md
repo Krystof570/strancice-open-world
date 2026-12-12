@@ -60,3 +60,26 @@ Kompilaci, cook, staging a balíček Windows provádí Unreal Automation Tool. `
 Aktivní tarif, volný prostor a měsíční přenos Git LFS vlastníka zatím nebyly potvrzeny. Při pozdějším verzování větších Unreal balíčků ověř dostupnou kapacitu ještě před nahráním. [Limity LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage) · [účtování](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)
 
 Kompilace UE, import a distribuce mají stav neprovedeno na této Linux instanci. Zjištěné prostředí a kontrolní body jsou v [testovací zprávě](TEST_REPORT.md).
+
+## Kontrola konkrétního Windows počítače
+
+Před prvním během ověř skutečné cesty a verze v PowerShellu na Windows. `$EngineRoot` nastav na nalezenou složku UE. `dxdiag` zaznamená i video paměť a verzi ovladače. Pole `AdapterRAM` ve Win32_VideoController může přetékat přes 4 GiB, proto je pro VRAM nepoužívej.
+
+```powershell
+Get-Content (Join-Path $EngineRoot 'Engine\Build\Build.version')
+Get-Command blender.exe, python.exe, git.exe -All -ErrorAction SilentlyContinue
+git --version
+git lfs version
+python -c "import struct,sys; print(sys.executable,sys.version,8*struct.calcsize('P'))"
+$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+& $vswhere -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json
+$kits = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows Kits\Installed Roots').KitsRoot10
+Get-ChildItem (Join-Path $kits 'Include') -Directory | Select-Object Name, FullName
+Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
+Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size
+Get-Volume | Where-Object DriveLetter | Select-Object DriveLetter, SizeRemaining
+Start-Process dxdiag.exe -ArgumentList ('/t "{0}\Strancice-DxDiag.txt"' -f $env:TEMP) -Wait
+```
+
+Po kompilaci obou cílů připrav oba detailní levely. V režimu s vizuální mapou skript zkontroluje vazbu V0.4.2 na původní geometrii vozovky a připraví 12 samostatných náhrad budov. Před vytvořením balíku dvakrát ověř opakovatelný import. V editoru a pak v zabalené hře proveď záznam výkonu na profilech Low, Medium, High a Ultra během stejného průjezdu. Použij `stat unit`, `stat RHI` a měření paměti ve Windows. Zachyť náměstí, nádraží, pohled chodce, pohled řidiče a letecký pohled ze skutečné úrovně. Každý snímek spoj s revizí, profilem a logem.
