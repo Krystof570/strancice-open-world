@@ -1,9 +1,10 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string] $EngineRoot,
-    [Parameter(Mandatory)] [string] $BlenderExe,
+    [string] $BlenderExe,
     [string] $PythonExe = 'python.exe',
     [string] $OutputDirectory,
+    [switch] $CompileOnly,
     [switch] $PrepareOnly,
     [switch] $BaselineOnly,
     [switch] $SkipWide,
@@ -29,13 +30,16 @@ function Invoke-Checked([string] $Executable, [string[]] $ToolArguments) {
 }
 
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
-    throw 'Windows x64 with Unreal Engine 5.7 and the Visual Studio C++ toolchain is required.'
+    throw 'Windows x64 with Unreal Engine 5.9.0 and the Visual Studio C++ toolchain is required.'
 }
 if (-not [Environment]::Is64BitOperatingSystem) {
     throw 'Windows x64 is required.'
 }
 if ($PrepareOnly -and $Launch) {
     throw '-Launch requires packaging. Remove -PrepareOnly to launch the built game.'
+}
+if ($CompileOnly -and ($PrepareOnly -or $BaselineOnly -or $SkipWide -or $RunAutomation -or $Launch)) {
+    throw '-CompileOnly cannot be combined with map preparation, automation, or launch flags.'
 }
 
 if ($BaselineOnly -and -not $PrepareOnly) {
@@ -49,15 +53,13 @@ $editorCmd = Join-Path $EngineRoot 'Engine/Binaries/Win64/UnrealEditor-Cmd.exe'
 $ubt = Join-Path $EngineRoot 'Engine/Build/BatchFiles/Build.bat'
 $uat = Join-Path $EngineRoot 'Engine/Build/BatchFiles/RunUAT.bat'
 $buildVersion = Join-Path $EngineRoot 'Engine/Build/Build.version'
-foreach ($file in @($project, $editor, $editorCmd, $ubt, $uat, $buildVersion, $BlenderExe)) {
+foreach ($file in @($project, $editor, $editorCmd, $ubt, $uat, $buildVersion)) {
     Require-File $file
 }
 $version = Get-Content -LiteralPath $buildVersion -Raw | ConvertFrom-Json
-if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 7) {
-    throw "Expected UE 5.7, found $($version.MajorVersion).$($version.MinorVersion).$($version.PatchVersion)."
+if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 9 -or $version.PatchVersion -ne 0) {
+    throw "Expected UE 5.9.0, found $($version.MajorVersion).$($version.MinorVersion).$($version.PatchVersion)."
 }
-$python = (Get-Command $PythonExe -CommandType Application).Source
-Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] == (3,12) and struct.calcsize(''P'') == 8, ''Use Python 3.12 x64''')
 
 $saved = Join-Path $repo 'Unreal/Saved/Strancice'
 $geo = Join-Path $saved 'Geo'
@@ -76,6 +78,22 @@ $buildId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
 $logDir = Join-Path $saved "Logs/$buildId"
 $common = @('-unattended', '-nop4', '-nosplash', '-NoSound')
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+
+Invoke-Checked $ubt @('StranciceOpenWorldEditor', 'Win64', 'Development', "-Project=$project", '-WaitMutex',
+    '-NoHotReloadFromIDE', "-Log=$(Join-Path $logDir 'UBT-Editor.log')")
+if ($CompileOnly) {
+    Invoke-Checked $ubt @('StranciceOpenWorld', 'Win64', 'Development', "-Project=$project", '-WaitMutex',
+        "-Log=$(Join-Path $logDir 'UBT-Game.log')")
+    Write-Host "Compilation logs: $logDir"
+    return
+}
+
+if (-not $BlenderExe) {
+    throw 'Provide -BlenderExe for map preparation or packaging.'
+}
+Require-File $BlenderExe
+$python = (Get-Command $PythonExe -CommandType Application).Source
+Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] == (3,12) and struct.calcsize(''P'') == 8, ''Use Python 3.12 x64''')
 
 if (-not (Test-Path -LiteralPath $venvPython -PathType Leaf)) {
     Invoke-Checked $python @('-m', 'venv', $venv)
@@ -97,8 +115,6 @@ if (-not $BaselineOnly) {
         '--shells', (Join-Path $visual 'building_shells.json'), '--output', (Join-Path $visual 'Background')))
 }
 
-Invoke-Checked $ubt @('StranciceOpenWorldEditor', 'Win64', 'Development', "-Project=$project", '-WaitMutex',
-    '-NoHotReloadFromIDE', "-Log=$(Join-Path $logDir 'UBT-Editor.log')")
 Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=detail', "-GeoRoot=$geoRoot", '-NullRHI',
     "-abslog=$(Join-Path $logDir 'Landscape-Detail.log')") + $common)
 Require-File $detailMap
