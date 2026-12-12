@@ -14,3 +14,13 @@
 - PowerShell 7.6.8 na Linuxu ověřil syntaxi a očekávané odmítnutí běhu mimo Windows. Kompilace a ověření API 5.9.0 čekají na instalaci enginu ve Windows. Cloud proxy odmítla přístup k webu a dokumentaci Epic HTTP 403, takže dostupnost této instalace se zde nepodařilo potvrdit.
 - Znovu prošla GIS kontrola, příprava okruhu 493,65 m, geometrická kontrola 12 půdorysů a pěti kolejových úseků, čerstvý reimport 76 FBX v Blenderu a kontrola 12 PNG a osmi WAV.
 - Další krok v cloudu: připojit předané vizuální assety k existujícímu importu. Další krok ve Windows: spustit `-CompileOnly` a vyhodnotit oba logy UBT.
+
+### Integrační milník
+
+Poslední ověřená revize zdrojů: `a9fc4b45b2ab5c28bcf42bf9c73989e9de26e304`.
+
+- V0.4.2 se v přípravě vizuální mapy načítá z katalogu Worku. Příprava ověřuje otisk vozovky, vyřazuje přesná ID 12 nahrazovaných plášťů a připravuje 53 světových instancí, šest dílů kabiny a osm WAV. Import pozadí ověřuje ID objektů proti stagingu a reimportuje změněné FBX.
+- Opakované přípravy na stejném vstupu jsou shodné. Převod LF/CRLF nezměnil plán. Uměle odlišný otisk vozovky byl správně odmítnut. Blender vyexportoval 152 plášťů s očekávanými ID, všech 54 povrchových dlaždic a prototyp vozidla. PowerShell a Python prošly syntaktickou kontrolou.
+- Stávající kolizní vrstvy, kotvy, rozvor a Physics Asset jsou zachovány ve zdrojovém kontraktu. V editoru stále chybí důkaz správných os, kontaktu s terénem, kamery a průjezdu. Železniční výšky jsou náhledové.
+- Otevřené: první kompilace UE 5.9.0, editorové a herní testy, ověření Windows toolchainu a hardwaru, měření čtyř profilů, pět snímků z UE a ověřené spuštění Win64 Development. Reálný EXE dosud nemá cestu.
+- Přesný následující krok v dostupném Windows prostředí: ověřit skutečnou verzi a cestu UE a toolchain podle `BUILD_WINDOWS.md`, spustit `Build-Windows.ps1 -EngineRoot <skutečná cesta> -CompileOnly` a vyhodnotit `UBT-Editor.log` a `UBT-Game.log`. Po obou úspěších spustit přípravu kontrolní mapy s `-PrepareOnly -BaselineOnly -SkipWide -RunAutomation` a potom přípravu obou map s `-PrepareOnly -SkipWide -RunAutomation`. U přípravy předej skutečnou cestu k Blenderu. Teprve podle logů a praktického průchodu vytvoř Win64 balík.
