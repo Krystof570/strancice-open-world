@@ -1,0 +1,1485 @@
+{
+ "type": "FeatureCollection",
+ "name": "strancice_locations",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "str-arplus",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.675106,
+     49.95129
+    ]
+   },
+   "properties": {
+    "id": "str-arplus",
+    "name": "Arplus.cz",
+    "category": "retail_other",
+    "ruian_id": "24750719",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-025"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-atelier-drevostavby",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.681613,
+     49.944515
+    ]
+   },
+   "properties": {
+    "id": "str-atelier-drevostavby",
+    "name": "Dřevostavby levně (PMW Group)",
+    "category": "industry",
+    "ruian_id": "81609001",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-024"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-autoservis-voboril",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.666947,
+     49.951543
+    ]
+   },
+   "properties": {
+    "id": "str-autoservis-voboril",
+    "name": "Autoservis Vobořil",
+    "category": "auto_service",
+    "ruian_id": "79477925",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-021"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-benea",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678067,
+     49.948921
+    ]
+   },
+   "properties": {
+    "id": "str-benea",
+    "name": "Pekařství a cukrárna BENEA",
+    "category": "bakery",
+    "ruian_id": "14545896",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-005",
+     "src-006"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-betonarna-cemex",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.662726,
+     49.954384
+    ]
+   },
+   "properties": {
+    "id": "str-betonarna-cemex",
+    "name": "Betonárna Strančice (Cemex)",
+    "category": "industry",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-023"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-billa",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.669911,
+     49.946369
+    ]
+   },
+   "properties": {
+    "id": "str-billa",
+    "name": "BILLA",
+    "category": "grocery",
+    "ruian_id": "93906404",
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-001",
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bistro-golf",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6796,
+     49.950768
+    ]
+   },
+   "properties": {
+    "id": "str-bistro-golf",
+    "name": "Bistro golf Strančice",
+    "category": "fast_food",
+    "ruian_id": "115348719",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-010"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-kunice-u-dalnice-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.668456,
+     49.939164
+    ]
+   },
+   "properties": {
+    "id": "str-bus-kunice-u-dalnice-1",
+    "name": "Zastávka Kunice, U Dálnice",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-kunice-u-dalnice-2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.668638,
+     49.93938
+    ]
+   },
+   "properties": {
+    "id": "str-bus-kunice-u-dalnice-2",
+    "name": "Zastávka Kunice, U Dálnice",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-obchodni-centrum-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.670776,
+     49.946685
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-obchodni-centrum-1",
+    "name": "Zastávka Strančice, obchodní centrum",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-obchodni-centrum-2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67063,
+     49.94545
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-obchodni-centrum-2",
+    "name": "Zastávka Strančice, obchodní centrum",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-obchodni-centrum-3",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6708,
+     49.94561
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-obchodni-centrum-3",
+    "name": "Zastávka Strančice, obchodní centrum",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-skola-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.674566,
+     49.947131
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-skola-1",
+    "name": "Zastávka Strančice, škola",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-zeleznicni-stanice-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.679811,
+     49.950253
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-zeleznicni-stanice-1",
+    "name": "Zastávka Strančice, železniční stanice",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-zeleznicni-stanice-2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.679719,
+     49.949688
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-zeleznicni-stanice-2",
+    "name": "Zastávka Strančice, železniční stanice",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-zeleznicni-stanice-3",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678674,
+     49.949789
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-zeleznicni-stanice-3",
+    "name": "Zastávka Strančice, železniční stanice",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-strancice-zeleznicni-stanice-4",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678167,
+     49.949323
+    ]
+   },
+   "properties": {
+    "id": "str-bus-strancice-zeleznicni-stanice-4",
+    "name": "Zastávka Strančice, železniční stanice",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-vsestary-strancicka-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.683508,
+     49.954816
+    ]
+   },
+   "properties": {
+    "id": "str-bus-vsestary-strancicka-1",
+    "name": "Zastávka Všestary, Strančická",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-vsestary-strancicka-2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.683409,
+     49.95491
+    ]
+   },
+   "properties": {
+    "id": "str-bus-vsestary-strancicka-2",
+    "name": "Zastávka Všestary, Strančická",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-vsestary-vavrov-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.692159,
+     49.945639
+    ]
+   },
+   "properties": {
+    "id": "str-bus-vsestary-vavrov-1",
+    "name": "Zastávka Všestary, Vávrov",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-bus-vsestary-vavrov-2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.692235,
+     49.945572
+    ]
+   },
+   "properties": {
+    "id": "str-bus-vsestary-vavrov-2",
+    "name": "Zastávka Všestary, Vávrov",
+    "category": "transit_bus",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-byvaly-zidovsky-hrbitov",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.665534,
+     49.947147
+    ]
+   },
+   "properties": {
+    "id": "str-byvaly-zidovsky-hrbitov",
+    "name": "Bývalý židovský hřbitov",
+    "category": "public_space",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-calypso",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.666734,
+     49.949947
+    ]
+   },
+   "properties": {
+    "id": "str-calypso",
+    "name": "Klub sportovního tance Calypso",
+    "category": "sport",
+    "ruian_id": "25532553",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-020"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-cukrarna-u-moucku",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678418,
+     49.949243
+    ]
+   },
+   "properties": {
+    "id": "str-cukrarna-u-moucku",
+    "name": "Cukrárna U Moučků",
+    "category": "cafe",
+    "ruian_id": "14548020",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-008"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-energy-service",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.675839,
+     49.951332
+    ]
+   },
+   "properties": {
+    "id": "str-energy-service",
+    "name": "Energy service",
+    "category": "industry",
+    "ruian_id": "14546396",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-024"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-kamil-potraviny",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678775,
+     49.950207
+    ]
+   },
+   "properties": {
+    "id": "str-kamil-potraviny",
+    "name": "Kamil Potraviny",
+    "category": "grocery",
+    "ruian_id": "14546922",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-004"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-kaple-sv-anny",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.686967,
+     49.94334
+    ]
+   },
+   "properties": {
+    "id": "str-kaple-sv-anny",
+    "name": "Kaple sv. Anny",
+    "category": "sacral",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-kebab",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67554,
+     49.948107
+    ]
+   },
+   "properties": {
+    "id": "str-kebab",
+    "name": "Kebab Strančice",
+    "category": "fast_food",
+    "ruian_id": "14545071",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-009"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-knihovna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678182,
+     49.949154
+    ]
+   },
+   "properties": {
+    "id": "str-knihovna",
+    "name": "Místní knihovna Strančice",
+    "category": "library",
+    "ruian_id": "14548020",
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-017",
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-lekarna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678105,
+     49.948208
+    ]
+   },
+   "properties": {
+    "id": "str-lekarna",
+    "name": "Lékárna U bílého lva (OOVL)",
+    "category": "pharmacy",
+    "ruian_id": "79506712",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-012"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-leseni",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.676127,
+     49.95055
+    ]
+   },
+   "properties": {
+    "id": "str-leseni",
+    "name": "Leseni.cz",
+    "category": "industry",
+    "ruian_id": "14544784",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-023"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-materska-skola",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.685682,
+     49.947984
+    ]
+   },
+   "properties": {
+    "id": "str-materska-skola",
+    "name": "Mateřská škola Strančice",
+    "category": "kindergarten",
+    "ruian_id": "14546574",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-019"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-nadrazi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.677998,
+     49.949514
+    ]
+   },
+   "properties": {
+    "id": "str-nadrazi",
+    "name": "Železniční stanice Strančice",
+    "category": "transit_rail",
+    "ruian_id": "14544679",
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-obecni-urad",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678181,
+     49.949152
+    ]
+   },
+   "properties": {
+    "id": "str-obecni-urad",
+    "name": "Obecní úřad Strančice",
+    "category": "townhall",
+    "ruian_id": "14548020",
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-015",
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-1205963457",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678157,
+     49.948568
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-1205963457",
+    "name": "Parkoviště č. 1 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-1205963458",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.677673,
+     49.949161
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-1205963458",
+    "name": "Parkoviště č. 2 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-1205963459",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.676888,
+     49.948939
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-1205963459",
+    "name": "Parkoviště č. 3 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-1547829266",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.675765,
+     49.947236
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-1547829266",
+    "name": "Parkoviště č. 4 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-366212204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.685785,
+     49.947677
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-366212204",
+    "name": "Parkoviště č. 5 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-451736441",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.686549,
+     49.944567
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-451736441",
+    "name": "Parkoviště č. 6 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-585973297",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.680545,
+     49.949196
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-585973297",
+    "name": "Parkoviště č. 7 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-589071095",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.669615,
+     49.94632
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-589071095",
+    "name": "Parkoviště č. 8 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-646792105",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.691945,
+     49.955256
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-646792105",
+    "name": "Parkoviště č. 9 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-parkoviste-706995360",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.680379,
+     49.94978
+    ]
+   },
+   "properties": {
+    "id": "str-parkoviste-706995360",
+    "name": "Parkoviště č. 10 (bez názvu)",
+    "category": "parking",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-pitch-156615895",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.679455,
+     49.951105
+    ]
+   },
+   "properties": {
+    "id": "str-pitch-156615895",
+    "name": "Sportovní hřiště (bez názvu)",
+    "category": "sport",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-pitch-180241608",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.669972,
+     49.947007
+    ]
+   },
+   "properties": {
+    "id": "str-pitch-180241608",
+    "name": "Sportovní hřiště (bez názvu)",
+    "category": "sport",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-pitch-180241610",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67306,
+     49.945394
+    ]
+   },
+   "properties": {
+    "id": "str-pitch-180241610",
+    "name": "Sportovní hřiště (bez názvu)",
+    "category": "sport",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-pitch-180241611",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.675346,
+     49.946636
+    ]
+   },
+   "properties": {
+    "id": "str-pitch-180241611",
+    "name": "Sportovní hřiště (bez názvu)",
+    "category": "sport",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-pkit",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678743,
+     49.948536
+    ]
+   },
+   "properties": {
+    "id": "str-pkit",
+    "name": "PKIT Praha",
+    "category": "industry",
+    "ruian_id": "26715023",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-025"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-playground-1547829265",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67759,
+     49.944765
+    ]
+   },
+   "properties": {
+    "id": "str-playground-1547829265",
+    "name": "Dětské hřiště (bez názvu)",
+    "category": "public_space",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-playground-156615894",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678981,
+     49.950388
+    ]
+   },
+   "properties": {
+    "id": "str-playground-156615894",
+    "name": "Dětské hřiště (bez názvu)",
+    "category": "public_space",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-pneuservis-jasek",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.676128,
+     49.95055
+    ]
+   },
+   "properties": {
+    "id": "str-pneuservis-jasek",
+    "name": "Pneuservis Jásek",
+    "category": "tyre_service",
+    "ruian_id": "14544784",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-022"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-posta",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678176,
+     49.949153
+    ]
+   },
+   "properties": {
+    "id": "str-posta",
+    "name": "Česká pošta Strančice",
+    "category": "post",
+    "ruian_id": "14548020",
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-016",
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-potraviny-bala",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.677815,
+     49.948715
+    ]
+   },
+   "properties": {
+    "id": "str-potraviny-bala",
+    "name": "Potraviny BALA",
+    "category": "grocery",
+    "ruian_id": "14544504",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-003"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-prakticky-lekar",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678181,
+     49.949152
+    ]
+   },
+   "properties": {
+    "id": "str-prakticky-lekar",
+    "name": "Ordinace praktického lékaře (budova OÚ)",
+    "category": "health",
+    "ruian_id": "14548020",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-013"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-restaurace-ahv",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.662504,
+     49.955994
+    ]
+   },
+   "properties": {
+    "id": "str-restaurace-ahv",
+    "name": "Restaurace AHV",
+    "category": "restaurant",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-010"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-stomatologie",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678181,
+     49.949152
+    ]
+   },
+   "properties": {
+    "id": "str-stomatologie",
+    "name": "Stomatologická ordinace",
+    "category": "health",
+    "ruian_id": "14548020",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-014"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-strancicky-hrbitov",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.686229,
+     49.944458
+    ]
+   },
+   "properties": {
+    "id": "str-strancicky-hrbitov",
+    "name": "Strančický hřbitov",
+    "category": "public_space",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-studio-endzi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678567,
+     49.948738
+    ]
+   },
+   "properties": {
+    "id": "str-studio-endzi",
+    "name": "Studio EnDží",
+    "category": "services",
+    "ruian_id": "27498506",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-024"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-tabak-valmont",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.669911,
+     49.946379
+    ]
+   },
+   "properties": {
+    "id": "str-tabak-valmont",
+    "name": "Tabák Valmont",
+    "category": "tobacco",
+    "ruian_id": "93906404",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-011"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-techgreen",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678052,
+     49.947678
+    ]
+   },
+   "properties": {
+    "id": "str-techgreen",
+    "name": "TechGreen",
+    "category": "services",
+    "ruian_id": "14544407",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-024"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-tj-sokol",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.677135,
+     49.948933
+    ]
+   },
+   "properties": {
+    "id": "str-tj-sokol",
+    "name": "TJ Sokol Strančice — sokolovna",
+    "category": "sport",
+    "ruian_id": "14544661",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-020"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-u-milotu",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67787,
+     49.948989
+    ]
+   },
+   "properties": {
+    "id": "str-u-milotu",
+    "name": "Restaurace U Milotů",
+    "category": "restaurant",
+    "ruian_id": "14545896",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-007"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-viet-thai",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.654844,
+     49.948189
+    ]
+   },
+   "properties": {
+    "id": "str-viet-thai",
+    "name": "Viet Thai Chuť",
+    "category": "restaurant",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-010"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-zemedelsky-podnik",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6666,
+     49.953243
+    ]
+   },
+   "properties": {
+    "id": "str-zemedelsky-podnik",
+    "name": "Agrochemický podnik Mstětice (Strančice)",
+    "category": "industry",
+    "ruian_id": "14546973",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-023"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-zs-emila-kolbena",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.674982,
+     49.947003
+    ]
+   },
+   "properties": {
+    "id": "str-zs-emila-kolbena",
+    "name": "Základní škola Emila Kolbena",
+    "category": "school",
+    "ruian_id": "14545942",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-018"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-zs-vsestary",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.683372,
+     49.95192
+    ]
+   },
+   "properties": {
+    "id": "str-zs-vsestary",
+    "name": "Základní škola Všestary",
+    "category": "school",
+    "ruian_id": "14545993",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-020"
+    ]
+   }
+  }
+ ]
+}

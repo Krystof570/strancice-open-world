@@ -1,0 +1,2489 @@
+{
+ "schema_version": 1,
+ "generated_from": "Tools/RealLocations/build_locations.py",
+ "crs": "EPSG:25833 (E, N), výšky Bpv EPSG:8357",
+ "origin_e_n_h": [
+  475997,
+  5533933,
+  425
+ ],
+ "accessed": "2026-12-12",
+ "attribution": [
+  "© OpenStreetMap contributors (ODbL 1.0)",
+  "© ČÚZK (CC BY 4.0)",
+  "údaje o podnicích: firmy.cz, zivefirmy.cz (viz location_sources.json)"
+ ],
+ "confidence_scale": {
+  "high": "otevřená autoritativní data nebo dva shodné zdroje",
+  "medium": "jeden veřejný zdroj",
+  "low": "odvozený nebo rozporný údaj",
+  "unverified": "neověřeno"
+ },
+ "locations": [
+  {
+   "id": "str-arplus",
+   "name": "Arplus.cz",
+   "category": "retail_other",
+   "address": {
+    "value": "Průmyslová 395, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.95129,
+    "lon": 14.675106,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476692.3,
+    "n": 5533265.51
+   },
+   "elevation": {
+    "bpv_m": 424.715,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    695.302,
+    -667.488,
+    -0.285
+   ],
+   "ue_cm": [
+    69530.2,
+    66748.8,
+    -28.5
+   ],
+   "building": {
+    "ruian_id": "24750719",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476692.29,
+    "n": 5533273.41,
+    "h_bpv_m": 424.708,
+    "outward_normal_en": [
+     0.559,
+     0.829
+    ],
+    "ue_cm": [
+     69529.3,
+     65959.2,
+     -29.2
+    ],
+    "facing_ue_yaw_deg": 124.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "náhradní díly a autodoplňky"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "koupit díly"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "prodejce dílů"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-025"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-atelier-drevostavby",
+   "name": "Dřevostavby levně (PMW Group)",
+   "category": "industry",
+   "address": {
+    "value": "Na Vráž 554, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.944515,
+    "lon": 14.681613,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 477155.91,
+    "n": 5532510.24
+   },
+   "elevation": {
+    "bpv_m": 459.051,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1158.905,
+    -1422.761,
+    34.051
+   ],
+   "ue_cm": [
+    115890.5,
+    142276.1,
+    3405.1
+   ],
+   "building": {
+    "ruian_id": "81609001",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 477157.46,
+    "n": 5532512.64,
+    "h_bpv_m": 459.031,
+    "outward_normal_en": [
+     0.744,
+     0.668
+    ],
+    "ue_cm": [
+     116046.4,
+     142036.1,
+     3403.1
+    ],
+    "facing_ue_yaw_deg": 138.1,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "dřevostavby"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "pomocný tesař"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-024"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-autoservis-voboril",
+   "name": "Autoservis Vobořil",
+   "category": "auto_service",
+   "address": {
+    "value": "K Měnírně 542, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.951543,
+    "lon": 14.666947,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476107.11,
+    "n": 5533296.21
+   },
+   "elevation": {
+    "bpv_m": 412.779,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    110.106,
+    -636.786,
+    -12.221
+   ],
+   "ue_cm": [
+    11010.6,
+    63678.6,
+    -1222.1
+   ],
+   "building": {
+    "ruian_id": "79477925",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476106.35,
+    "n": 5533290.26,
+    "h_bpv_m": 412.681,
+    "outward_normal_en": [
+     -0.358,
+     -0.934
+    ],
+    "ue_cm": [
+     10935.5,
+     64273.9,
+     -1231.9
+    ],
+    "facing_ue_yaw_deg": -69.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "tue": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "wed": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "thu": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "fri": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "servis",
+    "diagnostika",
+    "karosárna",
+    "odtah nonstop",
+    "autosklo",
+    "pneuservis",
+    "příprava na STK"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "nechat opravit auto",
+     "zavolat odtah"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "pomocný mechanik",
+     "řidič odtahu"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-021"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-benea",
+   "name": "Pekařství a cukrárna BENEA",
+   "category": "bakery",
+   "address": {
+    "value": "Ulička 165, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948921,
+    "lon": 14.678067,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476903.59,
+    "n": 5533001.2
+   },
+   "elevation": {
+    "bpv_m": 412.566,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    906.589,
+    -931.8,
+    -12.434
+   ],
+   "ue_cm": [
+    90658.9,
+    93180.0,
+    -1243.4
+   ],
+   "building": {
+    "ruian_id": "14545896",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476905.19,
+    "n": 5533000.62,
+    "h_bpv_m": 412.58,
+    "outward_normal_en": [
+     0.82,
+     0.573
+    ],
+    "ue_cm": [
+     90819.4,
+     93238.0,
+     -1242.0
+    ],
+    "facing_ue_yaw_deg": 145.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "06:00",
+       "18:00"
+      ]
+     ],
+     "tue": [
+      [
+       "06:00",
+       "18:00"
+      ]
+     ],
+     "wed": [
+      [
+       "06:00",
+       "18:00"
+      ]
+     ],
+     "thu": [
+      [
+       "06:00",
+       "18:00"
+      ]
+     ],
+     "fri": [
+      [
+       "06:00",
+       "18:00"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "pečivo",
+    "cukrářské výrobky",
+    "mléčné výrobky",
+    "nápoje"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "koupit svačinu",
+     "koupit pečivo"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "prodavač/ka v pekárně"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-005",
+    "src-006"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-betonarna-cemex",
+   "name": "Betonárna Strančice (Cemex)",
+   "category": "industry",
+   "address": {
+    "value": "Svojšovice 27, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.954384,
+    "lon": 14.662726,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 475805.72,
+    "n": 5533613.44
+   },
+   "elevation": {
+    "bpv_m": null,
+    "method": null,
+    "confidence": "unverified"
+   },
+   "blender_m": null,
+   "ue_cm": null,
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "beton, písek, štěrk"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "řidič",
+     "obsluha betonárny"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-023"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": false,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-billa",
+   "name": "BILLA",
+   "category": "grocery",
+   "address": {
+    "value": "Revoluční 593, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.946369,
+    "lon": 14.669911,
+    "confidence": "high",
+    "source": "katalog, bod leží v prvku OSM"
+   },
+   "epsg25833": {
+    "e": 476317.2,
+    "n": 5532720.01
+   },
+   "elevation": {
+    "bpv_m": 445.192,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    320.203,
+    -1212.991,
+    20.192
+   ],
+   "ue_cm": [
+    32020.3,
+    121299.1,
+    2019.2
+   ],
+   "building": {
+    "ruian_id": "93906404",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": {
+    "type": "way",
+    "id": "589071096"
+   },
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476305.91,
+    "n": 5532696.27,
+    "h_bpv_m": 445.21,
+    "outward_normal_en": [
+     -0.187,
+     -0.982
+    ],
+    "ue_cm": [
+     30891.2,
+     123672.8,
+     2021.0
+    ],
+    "facing_ue_yaw_deg": -79.2,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "07:00",
+       "21:00"
+      ]
+     ],
+     "tue": [
+      [
+       "07:00",
+       "21:00"
+      ]
+     ],
+     "wed": [
+      [
+       "07:00",
+       "21:00"
+      ]
+     ],
+     "thu": [
+      [
+       "07:00",
+       "21:00"
+      ]
+     ],
+     "fri": [
+      [
+       "07:00",
+       "21:00"
+      ]
+     ],
+     "sat": [
+      [
+       "07:00",
+       "21:00"
+      ]
+     ],
+     "sun": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ]
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "potraviny",
+    "platba kartou",
+    "cashback",
+    "stravenky"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "nakoupit",
+     "zaplatit u pokladny"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "prodavač/ka",
+     "doplňování zboží"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-001",
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-bistro-golf",
+   "name": "Bistro golf Strančice",
+   "category": "fast_food",
+   "address": {
+    "value": "Hrdinů, 251 63 Strančice",
+    "confidence": "low"
+   },
+   "wgs84": {
+    "lat": 49.950768,
+    "lon": 14.6796,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 477014.45,
+    "n": 5533206.08
+   },
+   "elevation": {
+    "bpv_m": 418.879,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1017.45,
+    -726.916,
+    -6.121
+   ],
+   "ue_cm": [
+    101745.0,
+    72691.6,
+    -612.1
+   ],
+   "building": {
+    "ruian_id": "115348719",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 477015.08,
+    "n": 5533192.47,
+    "h_bpv_m": 417.782,
+    "outward_normal_en": [
+     0.812,
+     -0.584
+    ],
+    "ue_cm": [
+     101807.8,
+     74052.8,
+     -721.8
+    ],
+    "facing_ue_yaw_deg": -144.2,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "bistro"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "občerstvit se"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-010"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-cukrarna-u-moucku",
+   "name": "Cukrárna U Moučků",
+   "category": "cafe",
+   "address": {
+    "value": "Revoluční 383, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.949243,
+    "lon": 14.678418,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476928.92,
+    "n": 5533036.89
+   },
+   "elevation": {
+    "bpv_m": 411.562,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    931.924,
+    -896.107,
+    -13.438
+   ],
+   "ue_cm": [
+    93192.4,
+    89610.7,
+    -1343.8
+   ],
+   "building": {
+    "ruian_id": "14548020",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476907.13,
+    "n": 5533002.75,
+    "h_bpv_m": 412.539,
+    "outward_normal_en": [
+     -0.82,
+     -0.573
+    ],
+    "ue_cm": [
+     91013.1,
+     93024.9,
+     -1246.1
+    ],
+    "facing_ue_yaw_deg": -35.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [],
+     "tue": [],
+     "wed": [],
+     "thu": [
+      [
+       "10:00",
+       "17:00"
+      ]
+     ],
+     "fri": [
+      [
+       "10:00",
+       "17:00"
+      ]
+     ],
+     "sat": [
+      [
+       "10:00",
+       "17:00"
+      ]
+     ],
+     "sun": [
+      [
+       "10:00",
+       "17:00"
+      ]
+     ]
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "cukrárna",
+    "venkovní sezení",
+    "bezbariérově",
+    "jen hotově"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "dát si zákusek",
+     "rande"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "brigáda v cukrárně"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-008"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-energy-service",
+   "name": "Energy service",
+   "category": "industry",
+   "address": {
+    "value": "Průmyslová 217, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.951332,
+    "lon": 14.675839,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476744.91,
+    "n": 5533269.95
+   },
+   "elevation": {
+    "bpv_m": 422.68,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    747.907,
+    -663.047,
+    -2.32
+   ],
+   "ue_cm": [
+    74790.7,
+    66304.7,
+    -232.0
+   ],
+   "building": {
+    "ruian_id": "14546396",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476741.67,
+    "n": 5533263.09,
+    "h_bpv_m": 422.188,
+    "outward_normal_en": [
+     -0.559,
+     -0.829
+    ],
+    "ue_cm": [
+     74467.3,
+     66991.0,
+     -281.2
+    ],
+    "facing_ue_yaw_deg": -56.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "elektro revize"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "technik (herní návrh)"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-024"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-kamil-potraviny",
+   "name": "Kamil Potraviny",
+   "category": "grocery",
+   "address": {
+    "value": "Průmyslová 272, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.950207,
+    "lon": 14.678775,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476955.0,
+    "n": 5533143.96
+   },
+   "elevation": {
+    "bpv_m": 414.412,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    957.996,
+    -789.036,
+    -10.588
+   ],
+   "ue_cm": [
+    95799.6,
+    78903.6,
+    -1058.8
+   ],
+   "building": {
+    "ruian_id": "14546922",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476943.55,
+    "n": 5533145.58,
+    "h_bpv_m": 414.302,
+    "outward_normal_en": [
+     -0.788,
+     -0.616
+    ],
+    "ue_cm": [
+     94654.5,
+     78741.6,
+     -1069.8
+    ],
+    "facing_ue_yaw_deg": -38.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "tue": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "wed": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "thu": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "fri": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "sat": [
+      [
+       "07:00",
+       "19:00"
+      ]
+     ],
+     "sun": [
+      [
+       "07:00",
+       "19:00"
+      ]
+     ]
+    },
+    "confidence": "low"
+   },
+   "services": [
+    "smíšené zboží",
+    "výdej zásilek DPD a PPL"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "nakoupit",
+     "vyzvednout balík"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "brigáda za pultem"
+    ]
+   },
+   "website": null,
+   "note": "Zdroj uvádí denní rozpis s letopočtem 2025, může být zastaralý.",
+   "sources": [
+    "src-004"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-kebab",
+   "name": "Kebab Strančice",
+   "category": "fast_food",
+   "address": {
+    "value": "Zahradní 572, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948107,
+    "lon": 14.67554,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476721.9,
+    "n": 5532911.48
+   },
+   "elevation": {
+    "bpv_m": 425.144,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    724.902,
+    -1021.52,
+    0.144
+   ],
+   "ue_cm": [
+    72490.2,
+    102152.0,
+    14.4
+   ],
+   "building": {
+    "ruian_id": "14545071",
+    "method": "nearest_footprint",
+    "distance_m": 12.85,
+    "confidence": "low"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476719.0,
+    "n": 5532899.04,
+    "h_bpv_m": 425.885,
+    "outward_normal_en": [
+     0.991,
+     -0.131
+    ],
+    "ue_cm": [
+     72200.3,
+     103396.0,
+     88.5
+    ],
+    "facing_ue_yaw_deg": -172.5,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "kebab"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "koupit jídlo s sebou"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "obsluha"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-009"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-lekarna",
+   "name": "Lékárna U bílého lva (OOVL)",
+   "category": "pharmacy",
+   "address": {
+    "value": "náves Četníka J. Bojase 541, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948208,
+    "lon": 14.678105,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476905.97,
+    "n": 5532921.92
+   },
+   "elevation": {
+    "bpv_m": 415.003,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    908.974,
+    -1011.085,
+    -9.997
+   ],
+   "ue_cm": [
+    90897.4,
+    101108.5,
+    -999.7
+   ],
+   "building": {
+    "ruian_id": "79506712",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476902.46,
+    "n": 5532924.91,
+    "h_bpv_m": 414.901,
+    "outward_normal_en": [
+     -0.988,
+     -0.152
+    ],
+    "ue_cm": [
+     90546.4,
+     100809.0,
+     -1009.9
+    ],
+    "facing_ue_yaw_deg": -8.8,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "tue": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "wed": [
+      [
+       "12:00",
+       "18:00"
+      ]
+     ],
+     "thu": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "fri": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "léky",
+    "půjčovna kojeneckých potřeb"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "vyzvednout léky"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "skladník/ce"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-012"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business",
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-leseni",
+   "name": "Leseni.cz",
+   "category": "industry",
+   "address": {
+    "value": "Průmyslová 50, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.95055,
+    "lon": 14.676127,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476765.19,
+    "n": 5533182.92
+   },
+   "elevation": {
+    "bpv_m": 420.184,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    768.192,
+    -750.082,
+    -4.816
+   ],
+   "ue_cm": [
+    76819.2,
+    75008.2,
+    -481.6
+   ],
+   "building": {
+    "ruian_id": "14544784",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476774.54,
+    "n": 5533203.73,
+    "h_bpv_m": 420.106,
+    "outward_normal_en": [
+     0.521,
+     0.854
+    ],
+    "ue_cm": [
+     77753.9,
+     72926.8,
+     -489.4
+    ],
+    "facing_ue_yaw_deg": 121.4,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "lešení — prodej a půjčovna"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "skladník",
+     "montážník (brigáda)"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-023"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-pkit",
+   "name": "PKIT Praha",
+   "category": "industry",
+   "address": {
+    "value": "náměstí Emila Kolbena 461, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948536,
+    "lon": 14.678743,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476951.9,
+    "n": 5532958.19
+   },
+   "elevation": {
+    "bpv_m": 413.915,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    954.903,
+    -974.814,
+    -11.085
+   ],
+   "ue_cm": [
+    95490.3,
+    97481.4,
+    -1108.5
+   ],
+   "building": {
+    "ruian_id": "26715023",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476961.32,
+    "n": 5532963.52,
+    "h_bpv_m": 413.761,
+    "outward_normal_en": [
+     0.669,
+     0.743
+    ],
+    "ue_cm": [
+     96432.2,
+     96948.0,
+     -1123.9
+    ],
+    "facing_ue_yaw_deg": 132.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "průmyslové lakování"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "lakýrník (herní návrh)"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-025"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-pneuservis-jasek",
+   "name": "Pneuservis Jásek",
+   "category": "tyre_service",
+   "address": {
+    "value": "Průmyslová 50, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.95055,
+    "lon": 14.676128,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476765.26,
+    "n": 5533182.92
+   },
+   "elevation": {
+    "bpv_m": 420.184,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    768.263,
+    -750.082,
+    -4.816
+   ],
+   "ue_cm": [
+    76826.3,
+    75008.2,
+    -481.6
+   ],
+   "building": {
+    "ruian_id": "14544784",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476774.54,
+    "n": 5533203.73,
+    "h_bpv_m": 420.106,
+    "outward_normal_en": [
+     0.521,
+     0.854
+    ],
+    "ue_cm": [
+     77753.9,
+     72926.8,
+     -489.4
+    ],
+    "facing_ue_yaw_deg": 121.4,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "tue": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "wed": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "thu": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "17:00"
+      ]
+     ],
+     "fri": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "15:30"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "pneuservis",
+    "prodej pneumatik",
+    "rovnání disků"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "přezout auto",
+     "opravit defekt"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "pomocník v pneuservisu"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-022"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-potraviny-bala",
+   "name": "Potraviny BALA",
+   "category": "grocery",
+   "address": {
+    "value": "Revoluční 22, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948715,
+    "lon": 14.677815,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476885.41,
+    "n": 5532978.37
+   },
+   "elevation": {
+    "bpv_m": 413.304,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    888.411,
+    -954.626,
+    -11.696
+   ],
+   "ue_cm": [
+    88841.1,
+    95462.6,
+    -1169.6
+   ],
+   "building": {
+    "ruian_id": "14544504",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476888.01,
+    "n": 5532965.02,
+    "h_bpv_m": 413.503,
+    "outward_normal_en": [
+     0.794,
+     -0.607
+    ],
+    "ue_cm": [
+     89101.2,
+     96797.7,
+     -1149.7
+    ],
+    "facing_ue_yaw_deg": -142.6,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "tue": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "wed": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "thu": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "fri": [
+      [
+       "06:00",
+       "20:00"
+      ]
+     ],
+     "sat": [
+      [
+       "07:00",
+       "20:00"
+      ]
+     ],
+     "sun": [
+      [
+       "07:00",
+       "20:00"
+      ]
+     ]
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "potraviny",
+    "čerstvé pečivo",
+    "výdej zásilek (Balíkovna)"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "nakoupit",
+     "vyzvednout balík"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "brigáda za pultem"
+    ]
+   },
+   "website": "mojebala.cz",
+   "note": "Kopie stránky ze dne 2026-12-10.",
+   "sources": [
+    "src-003"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-restaurace-ahv",
+   "name": "Restaurace AHV",
+   "category": "restaurant",
+   "address": {
+    "value": "Svojšovice 40, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.955994,
+    "lon": 14.662504,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 475790.6,
+    "n": 5533792.52
+   },
+   "elevation": {
+    "bpv_m": null,
+    "method": null,
+    "confidence": "unverified"
+   },
+   "blender_m": null,
+   "ue_cm": null,
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-010"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": false,
+   "in_detail_area": false,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-studio-endzi",
+   "name": "Studio EnDží",
+   "category": "services",
+   "address": {
+    "value": "náměstí Emila Kolbena 476, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948738,
+    "lon": 14.678567,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476939.37,
+    "n": 5532980.7
+   },
+   "elevation": {
+    "bpv_m": 413.189,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    942.373,
+    -952.3,
+    -11.811
+   ],
+   "ue_cm": [
+    94237.3,
+    95230.0,
+    -1181.1
+   ],
+   "building": {
+    "ruian_id": "27498506",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476943.3,
+    "n": 5532992.9,
+    "h_bpv_m": 412.321,
+    "outward_normal_en": [
+     0.773,
+     0.635
+    ],
+    "ue_cm": [
+     94629.9,
+     94009.7,
+     -1267.9
+    ],
+    "facing_ue_yaw_deg": 140.6,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "masáže"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-024"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-tabak-valmont",
+   "name": "Tabák Valmont",
+   "category": "tobacco",
+   "address": {
+    "value": "Revoluční 593, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.946379,
+    "lon": 14.669911,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476317.21,
+    "n": 5532721.12
+   },
+   "elevation": {
+    "bpv_m": 445.177,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    320.208,
+    -1211.879,
+    20.177
+   ],
+   "ue_cm": [
+    32020.8,
+    121187.9,
+    2017.7
+   ],
+   "building": {
+    "ruian_id": "93906404",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476305.91,
+    "n": 5532696.27,
+    "h_bpv_m": 445.21,
+    "outward_normal_en": [
+     -0.187,
+     -0.982
+    ],
+    "ue_cm": [
+     30891.2,
+     123672.8,
+     2021.0
+    ],
+    "facing_ue_yaw_deg": -79.2,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "07:00",
+       "12:30"
+      ],
+      [
+       "13:00",
+       "21:00"
+      ]
+     ],
+     "tue": [
+      [
+       "07:00",
+       "12:30"
+      ],
+      [
+       "13:00",
+       "21:00"
+      ]
+     ],
+     "wed": [
+      [
+       "07:00",
+       "12:30"
+      ],
+      [
+       "13:00",
+       "21:00"
+      ]
+     ],
+     "thu": [
+      [
+       "07:00",
+       "12:30"
+      ],
+      [
+       "13:00",
+       "21:00"
+      ]
+     ],
+     "fri": [
+      [
+       "07:00",
+       "12:30"
+      ],
+      [
+       "13:00",
+       "21:00"
+      ]
+     ],
+     "sat": [
+      [
+       "08:00",
+       "12:30"
+      ],
+      [
+       "13:00",
+       "21:00"
+      ]
+     ],
+     "sun": [
+      [
+       "08:00",
+       "12:30"
+      ],
+      [
+       "13:00",
+       "21:00"
+      ]
+     ]
+    },
+    "confidence": "low"
+   },
+   "services": [
+    "trafika"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "koupit noviny",
+     "koupit jízdenku (herní návrh)"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Zdroj si u soboty odporuje (uvádí i 'Zavřeno'). Zboží omezené věkem se studentovi neprodává.",
+   "sources": [
+    "src-011"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-techgreen",
+   "name": "TechGreen",
+   "category": "services",
+   "address": {
+    "value": "Aloise Nováka 11, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.947678,
+    "lon": 14.678052,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476901.92,
+    "n": 5532863.0
+   },
+   "elevation": {
+    "bpv_m": 418.427,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    904.918,
+    -1069.996,
+    -6.573
+   ],
+   "ue_cm": [
+    90491.8,
+    106999.6,
+    -657.3
+   ],
+   "building": {
+    "ruian_id": "14544407",
+    "method": "nearest_footprint",
+    "distance_m": 7.71,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476903.14,
+    "n": 5532876.57,
+    "h_bpv_m": 417.421,
+    "outward_normal_en": [
+     0.65,
+     0.76
+    ],
+    "ue_cm": [
+     90613.8,
+     105643.5,
+     -757.9
+    ],
+    "facing_ue_yaw_deg": 130.6,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "servis zahradní a komunální techniky"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "servisní technik"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-024"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  },
+  {
+   "id": "str-u-milotu",
+   "name": "Restaurace U Milotů",
+   "category": "restaurant",
+   "address": {
+    "value": "Ulička 165, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948989,
+    "lon": 14.67787,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476889.49,
+    "n": 5533008.82
+   },
+   "elevation": {
+    "bpv_m": 412.563,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    892.488,
+    -924.178,
+    -12.437
+   ],
+   "ue_cm": [
+    89248.8,
+    92417.8,
+    -1243.7
+   ],
+   "building": {
+    "ruian_id": "14545896",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476905.19,
+    "n": 5533000.62,
+    "h_bpv_m": 412.58,
+    "outward_normal_en": [
+     0.82,
+     0.573
+    ],
+    "ue_cm": [
+     90819.4,
+     93238.0,
+     -1242.0
+    ],
+    "facing_ue_yaw_deg": 145.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "10:30",
+       "22:00"
+      ]
+     ],
+     "tue": [
+      [
+       "10:30",
+       "22:00"
+      ]
+     ],
+     "wed": [
+      [
+       "10:30",
+       "22:00"
+      ]
+     ],
+     "thu": [
+      [
+       "10:30",
+       "22:00"
+      ]
+     ],
+     "fri": [
+      [
+       "10:30",
+       "24:00"
+      ]
+     ],
+     "sat": [
+      [
+       "11:00",
+       "24:00"
+      ]
+     ],
+     "sun": [
+      [
+       "11:00",
+       "22:00"
+      ]
+     ]
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "restaurace",
+    "zahrádka",
+    "dětský koutek",
+    "Wi-Fi",
+    "platba jen hotově"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "dát si oběd",
+     "sejít se s přáteli"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "číšník/servírka",
+     "pomocná síla v kuchyni"
+    ]
+   },
+   "website": "www.umilotu.cz",
+   "note": null,
+   "sources": [
+    "src-007"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-viet-thai",
+   "name": "Viet Thai Chuť",
+   "category": "restaurant",
+   "address": {
+    "value": "Všechromy 58, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948189,
+    "lon": 14.654844,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 475237.13,
+    "n": 5532927.24
+   },
+   "elevation": {
+    "bpv_m": null,
+    "method": null,
+    "confidence": "unverified"
+   },
+   "blender_m": null,
+   "ue_cm": null,
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-010"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": false,
+   "in_detail_area": false,
+   "flags": [
+    "business"
+   ]
+  },
+  {
+   "id": "str-zemedelsky-podnik",
+   "name": "Agrochemický podnik Mstětice (Strančice)",
+   "category": "industry",
+   "address": {
+    "value": "Rudé armády 277, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.953243,
+    "lon": 14.6666,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476083.05,
+    "n": 5533485.34
+   },
+   "elevation": {
+    "bpv_m": 405.983,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    86.055,
+    -447.664,
+    -19.017
+   ],
+   "ue_cm": [
+    8605.5,
+    44766.4,
+    -1901.7
+   ],
+   "building": {
+    "ruian_id": "14546973",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476089.14,
+    "n": 5533509.43,
+    "h_bpv_m": 405.925,
+    "outward_normal_en": [
+     0.286,
+     0.958
+    ],
+    "ue_cm": [
+     9213.8,
+     42357.1,
+     -1907.5
+    ],
+    "facing_ue_yaw_deg": 106.6,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "zemědělské komodity"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "sezónní pracovník"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-023"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "business",
+    "employer"
+   ]
+  }
+ ]
+}

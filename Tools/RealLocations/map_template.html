@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strančice – mapa míst</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#f4f3ee;color:#1d2321;display:flex;height:100vh;height:100dvh}
+aside{width:340px;min-width:340px;display:flex;flex-direction:column;border-right:1px solid #cfcdc4;background:#fff}
+header{padding:10px 16px;border-bottom:1px solid #e3e1d8}h1{font-size:17px;margin:0 0 6px}
+input[type=search]{width:100%;padding:7px;border:1px solid #bbb;border-radius:6px}
+#filters{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;max-height:110px;overflow:auto}
+#filters button{border:1px solid #bbb;border-radius:12px;background:#fff;padding:2px 8px;cursor:pointer;font-size:12px}
+#filters button[aria-pressed=true]{background:#1d5c4a;color:#fff;border-color:#1d5c4a}
+#list{overflow:auto;flex:1;margin:0;padding:0;list-style:none}#list li{padding:7px 16px;border-bottom:1px solid #eee;cursor:pointer}
+#list li.sel{background:#e4f1ec}small{color:#666}
+main{flex:1;position:relative;min-width:0}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#detail{position:absolute;right:10px;top:10px;width:320px;max-width:calc(100% - 20px);max-height:calc(100% - 20px);overflow:auto;background:#fff;border:1px solid #bbb;border-radius:8px;padding:12px;display:none}
+#detail h2{font-size:16px;margin:0 24px 8px 0}#detail dt{font-weight:600;margin-top:6px}#detail dd{margin:0}#close{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;cursor:pointer}
+.c-high{color:#17733f}.c-medium{color:#8a6100}.c-low,.c-unverified{color:#b3261e}
+footer{font-size:11px;color:#555;padding:6px 16px;border-top:1px solid #e3e1d8}
+@media(max-width:720px){body{flex-direction:column}aside{width:100%;min-width:0;height:45%;order:2;border-right:0;border-top:1px solid #ccc}main{height:55%}}
+</style>
+</head>
+<body>
+<aside>
+<header><h1>Strančice – skutečná místa</h1><input type="search" id="q" placeholder="Hledat název, adresu, službu…" aria-label="Hledat"><div id="filters"></div></header>
+<ul id="list"></ul>
+<footer>© OpenStreetMap contributors (ODbL) · © ČÚZK (CC BY 4.0) · údaje o podnicích: firmy.cz, zivefirmy.cz. Ověřeno rešerší __DATE__, bez terénní kontroly.</footer>
+</aside>
+<main><canvas id="map" aria-label="Mapa Strančic"></canvas><div id="detail"></div></main>
+<script>
+const D = __DATA__;
+const CAT = {grocery:"Potraviny",bakery:"Pekárna",restaurant:"Restaurace",fast_food:"Občerstvení",cafe:"Cukrárna",tobacco:"Trafika",pharmacy:"Lékárna",health:"Zdravotnictví",townhall:"Úřad",post:"Pošta",library:"Knihovna",school:"Škola",kindergarten:"Mateřská škola",sport:"Sport",public_space:"Veřejný prostor",sacral:"Sakrální",transit_rail:"Vlak",transit_bus:"Autobus",parking:"Parkování",auto_service:"Autoservis",tyre_service:"Pneuservis",industry:"Firmy",retail_other:"Ostatní obchody",services:"Služby"};
+const CONF = {high:"vysoká",medium:"střední",low:"nízká",unverified:"neověřeno"};
+const COLOR = c => ({grocery:"#c4302b",bakery:"#c4302b",tobacco:"#c4302b",retail_other:"#c4302b",restaurant:"#d77a00",fast_food:"#d77a00",cafe:"#d77a00",pharmacy:"#0a7d55",health:"#0a7d55",school:"#6a3fb5",kindergarten:"#6a3fb5",library:"#6a3fb5",townhall:"#1f4e9c",post:"#1f4e9c",transit_rail:"#111",transit_bus:"#0077a8",parking:"#667",sport:"#4f8a10",public_space:"#4f8a10",sacral:"#4f8a10"}[c]||"#7a4b2b");
+const $ = s => document.querySelector(s), el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const cv=$("#map"),g=cv.getContext("2d");let off=new Set(),sel=null,view={x:0,y:0,s:1};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const shown=()=>{const q=norm($("#q").value.trim());return D.places.filter(p=>!off.has(p.category)&&(!q||norm([p.name,p.address.value||"",CAT[p.category]||"",p.services.join(" ")].join(" ")).includes(q)))};
+const P=(x,y)=>[(x-view.x)*view.s+cv.clientWidth/2,(view.y-y)*view.s+cv.clientHeight/2];
+function path(line){line.forEach((c,i)=>{const p=P(c[0],c[1]);i?g.lineTo(...p):g.moveTo(...p)})}
+function draw(){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);
+ g.fillStyle="#eeede6";g.fillRect(0,0,w,h);
+ const [x0,y0]=P(0,0),[x1,y1]=P(2016,-2016);g.fillStyle="#f8f7f2";g.fillRect(x0,y0,x1-x0,y1-y0);g.strokeStyle="#999";g.strokeRect(x0,y0,x1-x0,y1-y0);
+ g.lineCap="round";
+ for(const [key,color,width] of [["paths","#d5cfc0",2],["roads","#c9c3b2",5],["rail","#555",1.6]]){g.strokeStyle=color;g.lineWidth=Math.max(1,width*view.s/1.2);g.beginPath();D[key].forEach(path);g.stroke()}
+ g.fillStyle="#b9b4a8";g.beginPath();D.buildings.forEach(b=>{path(b[1]);g.closePath()});g.fill();
+ if(sel&&sel.building.ruian_id){g.fillStyle="#1d5c4a";g.beginPath();D.buildings.filter(b=>b[0]===sel.building.ruian_id).forEach(b=>{path(b[1]);g.closePath()});g.fill()}
+ for(const p of shown()){if(!p.blender_m)continue;const [x,y]=P(p.blender_m[0],p.blender_m[1]);g.beginPath();g.arc(x,y,p===sel?9:5.5,0,7);g.fillStyle=COLOR(p.category);g.fill();g.lineWidth=p===sel?3:1.5;g.strokeStyle="#fff";g.stroke();
+  if(p===sel||view.s>2.2){g.font="12px system-ui";g.lineWidth=3;g.strokeText(p.name,x+9,y+4);g.fillStyle="#111";g.fillText(p.name,x+9,y+4)}}}
+function detail(p){const box=$("#detail");box.replaceChildren();if(!p){box.style.display="none";return}
+ box.style.display="block";const b=el("button","×");b.id="close";b.setAttribute("aria-label","Zavřít");b.onclick=()=>select(null);box.append(b,el("h2",p.name));
+ const dl=el("dl");const row=(t,v,c)=>{dl.append(el("dt",t));const dd=el("dd",v);if(c){const s=el("span"," · jistota "+CONF[c]);s.className="c-"+c;dd.append(s)}dl.append(dd)};
+ row("Kategorie",CAT[p.category]||p.category);row("Adresa",p.address.value||"neznámá",p.address.confidence);
+ row("Poloha",p.wgs84.lat+", "+p.wgs84.lon+" ("+p.wgs84.source+")",p.wgs84.confidence);
+ row("Budova RÚIAN",p.building.ruian_id||"nepřiřazena",p.building.confidence);
+ row("Vstup",p.entrance.status==="navrh"?"jen návrh, neověřen":"neznámý");
+ const names={mon:"Po",tue:"Út",wed:"St",thu:"Čt",fri:"Pá",sat:"So",sun:"Ne"};const h=p.opening_hours.weekly;
+ row("Otevírací doba",h?Object.entries(names).map(([k,n])=>n+" "+(h[k].length?h[k].map(a=>a.join("–")).join(", "):"zavřeno")).join("; "):"neověřena",h?p.opening_hours.confidence:null);
+ if(p.services.length)row("Služby",p.services.join(", "));
+ if(p.game_interactions.values.length)row("Interakce (herní návrh)",p.game_interactions.values.join(", "));
+ if(p.game_employment.values.length)row("Práce (herní návrh, ne nabídka firmy)",p.game_employment.values.join(", "));
+ if(!p.in_game_map)row("Pozor","Leží mimo herní čtverec.");if(p.note)row("Poznámka",p.note);
+ dl.append(el("dt","Zdroje"));for(const id of p.sources){const s=D.sources[id];const dd=el("dd"),a=el("a",s.publisher);a.href=s.url;a.target="_blank";a.rel="noopener";dd.append(a," ("+s.accessed+")");dl.append(dd)}
+ box.append(dl)}
+function list(){const ul=$("#list");ul.replaceChildren();const items=shown().sort((a,b)=>a.name.localeCompare(b.name,"cs"));
+ if(!items.length)ul.append(el("li","Nic nenalezeno."));
+ for(const p of items){const li=el("li");li.tabIndex=0;li.className=p===sel?"sel":"";li.append(el("div",p.name),el("small",(CAT[p.category]||p.category)+(p.address.value?" · "+p.address.value.split(",")[0]:"")+(p.in_game_map?"":" · mimo mapu")));
+  li.onclick=()=>select(p,true);li.onkeydown=e=>{if(e.key==="Enter")select(p,true)};ul.append(li)}}
+function select(p,center){sel=p;if(p&&center&&p.blender_m){view.x=p.blender_m[0];view.y=p.blender_m[1];view.s=Math.max(view.s,2)}detail(p);list();draw()}
+for(const c of [...new Set(D.places.map(p=>p.category))].sort((a,b)=>(CAT[a]||a).localeCompare(CAT[b]||b,"cs"))){const b=el("button",CAT[c]||c);b.setAttribute("aria-pressed","true");b.onclick=()=>{off.has(c)?off.delete(c):off.add(c);b.setAttribute("aria-pressed",String(!off.has(c)));list();draw()};$("#filters").append(b)}
+function zoom(f,mx,my){const w=cv.clientWidth,h=cv.clientHeight,wx=view.x+(mx-w/2)/view.s,wy=view.y-(my-h/2)/view.s;view.s=Math.min(12,Math.max(.15,view.s*f));view.x=wx-(mx-w/2)/view.s;view.y=wy+(my-h/2)/view.s;draw()}
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.offsetX,e.offsetY)},{passive:false});
+const pts=new Map();let moved=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);if(pts.size===1)moved=0};
+cv.onpointermove=e=>{const old=pts.get(e.pointerId);if(!old)return;const now=[e.offsetX,e.offsetY];
+ if(pts.size===2){const o=[...pts].find(([k])=>k!==e.pointerId)[1];const a=Math.hypot(old[0]-o[0],old[1]-o[1]),b=Math.hypot(now[0]-o[0],now[1]-o[1]);moved=99;if(a>0)zoom(b/a,(now[0]+o[0])/2,(now[1]+o[1])/2)}
+ else{view.x-=(now[0]-old[0])/view.s;view.y+=(now[1]-old[1])/view.s;moved+=Math.abs(now[0]-old[0])+Math.abs(now[1]-old[1]);draw()}pts.set(e.pointerId,now)};
+cv.onpointerup=e=>{pts.delete(e.pointerId);if(moved<5){let best=null,d=14;for(const p of shown()){if(!p.blender_m)continue;const [x,y]=P(p.blender_m[0],p.blender_m[1]),k=Math.hypot(x-e.offsetX,y-e.offsetY);if(k<d){d=k;best=p}}select(best)}};
+cv.onpointercancel=e=>pts.delete(e.pointerId);
+$("#q").oninput=()=>{list();draw()};
+function fit(){view={x:750,y:-960,s:Math.max(.2,Math.min(cv.clientWidth,cv.clientHeight)/1500)};draw()}
+addEventListener("resize",draw);list();fit();
+</script>
+</body>
+</html>
