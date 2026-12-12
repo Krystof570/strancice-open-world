@@ -1,57 +1,67 @@
 {
   "file": "Strancice_Complete_World.blend",
-  "bytes": 30146797,
-  "sha256": "39d39fd4211f2f2e9536f1f5fa348ad7a6eb467d10a399de234696cd181a41c7",
+  "bytes": 34929410,
+  "sha256": "60bc86bc7192de954f7b4db44f5904b9c6c4a501128083e6e339f11547d34bb0",
   "parts": [
     {
       "file": "World_01.bin",
       "bytes": 3120000,
-      "sha256": "7b0938c8a4ec96fd61fddea5bcff70307cda47935171ff24922717c6831873d8"
+      "sha256": "9e659399ee1ea7e5a2c52745dbdc018c0485120ad750f3dff6b473849c3fbd6f"
     },
     {
       "file": "World_02.bin",
       "bytes": 3120000,
-      "sha256": "308a9917b66a17a2069709dad2067a963f589547cf0a442d7b31d0e0870ff0b0"
+      "sha256": "666e86c69fee18c5181041daa54c98d7320d1d1ba00ee40bdc9e97ec18b97c3c"
     },
     {
       "file": "World_03.bin",
       "bytes": 3120000,
-      "sha256": "3276ec6af41cc18334cd7ee1ecf2a7983b063a3a0ba55b602ec81e9f7b9d555f"
+      "sha256": "573622e3145dd4c3db030140c1795d6d64510845a0dfe21112a821b0f0ef8663"
     },
     {
       "file": "World_04.bin",
       "bytes": 3120000,
-      "sha256": "8be2321fa35d8e3b6389964cb2d92c03bf6d2d6c4dbc4448da887b4e057af1dd"
+      "sha256": "5f454165376860948747ee2fb177e95bf2e37de4eaa7533d1fac004d6912b0d8"
     },
     {
       "file": "World_05.bin",
       "bytes": 3120000,
-      "sha256": "c979f38752d38b633c2c8498f85562c8aa78396a252d290ac6834526d7b0e802"
+      "sha256": "ddb81a889617cc69d5f1c23005774dde88b1f267c7f387c5465fb128c56ca7ba"
     },
     {
       "file": "World_06.bin",
       "bytes": 3120000,
-      "sha256": "386f2c1de84f6327bf54145b88df2aa7814784f61bc00b79a5e0e51c4600da5c"
+      "sha256": "c9c605c75e3ae91546618442098a0de1229610aa909c177eae6eddc02251accf"
     },
     {
       "file": "World_07.bin",
       "bytes": 3120000,
-      "sha256": "afd38cca0f092867ec944896012450049afa48b66adf8ba5b26e2d1f4dde7346"
+      "sha256": "d32137fb99cd4bf97a359e307476d31fca280a65f6e3500e8ee496d51c2a2dad"
     },
     {
       "file": "World_08.bin",
       "bytes": 3120000,
-      "sha256": "5cf8be7b1195921add0d8fef91c931d02503114dbcf4aafbb2046a5afec61c5c"
+      "sha256": "55ce4b7e80bd878c1c93a3bf6247c291d1ad9e8bab35a3f144fbdb350d4c471c"
     },
     {
       "file": "World_09.bin",
       "bytes": 3120000,
-      "sha256": "3080f28bdd2f3d9126fac7e949c6ecd84b86c78f568e3bf11a13ac5337813896"
+      "sha256": "8bfa2948ea15c7cbc8068ac85b6f787af078c8b5768b640e6ed0b7764887882b"
     },
     {
       "file": "World_10.bin",
-      "bytes": 2066797,
-      "sha256": "b23f2cf2a4780dd3c6886b38fddf5fe55bbd9b6bdb2d74b745bbd7059f67fba4"
+      "bytes": 3120000,
+      "sha256": "25ee51891f376c859e505903301945de27acd75e01bea976c5f6e4945dc20749"
+    },
+    {
+      "file": "World_11.bin",
+      "bytes": 3120000,
+      "sha256": "8015ee521b0efa0e3676a868fad8c8d23bca09ac17469aff00cdbcef1069f4ea"
+    },
+    {
+      "file": "World_12.bin",
+      "bytes": 609410,
+      "sha256": "f6963f1c3a746722cacf18379ae8c7b1b6ec11b1a06673444bc37679728fd170"
     }
   ]
 }

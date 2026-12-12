@@ -1,8 +1,8 @@
 {
   "scene": "Strancice_Complete_World.blend",
   "counts": {
-    "MESH": 3085,
-    "EMPTY": 5601,
+    "MESH": 3148,
+    "EMPTY": 6013,
     "ARMATURE": 1,
     "CAMERA": 5,
     "LIGHT": 1
@@ -259,17 +259,20 @@
     }
   },
   "vegetation": {
-    "Lipa_Crown/LOD0": 4,
-    "Javor_Domed/LOD0": 1,
-    "Okrasny_Kompaktni/LOD0": 1,
+    "Lipa_Crown/LOD0": 5,
+    "Javor_Domed/LOD0": 16,
+    "Dub_Spread/LOD0": 1,
+    "Briza_Slender/LOD0": 1,
+    "Okrasny_Kompaktni/LOD0": 25,
     "Roadside_Grass/LOD0": 1,
-    "Dense_Shrub/LOD0": 1,
-    "Dense_Shrub/LOD1": 230,
-    "Dub_Spread/LOD1": 1040,
-    "Borovice_Umbrella/LOD1": 1062,
-    "Javor_Domed/LOD1": 1104,
-    "Smrk_Conical/LOD1": 1064,
-    "Briza_Slender/LOD1": 1065
+    "Dense_Shrub/LOD0": 3,
+    "Javor_Domed/LOD1": 1279,
+    "Okrasny_Kompaktni/LOD1": 165,
+    "Dense_Shrub/LOD1": 216,
+    "Borovice_Umbrella/LOD1": 1021,
+    "Dub_Spread/LOD1": 1085,
+    "Briza_Slender/LOD1": 1066,
+    "Smrk_Conical/LOD1": 1101
   },
   "vehicle_contacts": {
     "train_track_hits": 2,

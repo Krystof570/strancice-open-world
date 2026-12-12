@@ -1,7 +1,9 @@
 # Strančice Open World
 
-Originální PC hra v Unreal Engine 5 zasazená do Strančic. Větev `codex/first-playable` přidává zdrojový C++ projekt pro Unreal Engine 5.7 a přípravu hratelné mapy centra o rozloze 500 × 500 m. Výškopis a stavební podklady vycházejí ze skutečných Strančic v měřítku 1:1.
+Originální PC hra zasazená do Strančic. V0.4.3 v této větvi obsahuje editovatelnou mapu Strančic v měřítku 1:1 s výřezem 2 016 × 2 016 m. Aktuální cíl hry je Unreal Engine 5.9.0 na Windows.
 
+- [Otevření Blender mapy a předání do UE](Geo/CompleteWorld/README.md)
+- [Průběh V0.4.3](WORK_PROGRESS.md)
 - [Předání pro Codex](HANDOFF.md)
 - [Stav vývoje](PROJECT_STATE.md) a [roadmapa](ROADMAP.md)
 - [Kontrolní mapa](Geo/References/Strancice_kontrola_mapy.png) a [provedené testy](TEST_REPORT.md)
@@ -9,7 +11,7 @@ Originální PC hra v Unreal Engine 5 zasazená do Strančic. Větev `codex/firs
 - [Zdroje dat](DATA_SOURCES.md), [inventář modelů](ASSET_MANIFEST.md) a [licence](THIRD_PARTY_LICENSES.md)
 - [Sestavení pro Windows](BUILD_WINDOWS.md) a [zadání pro Work](WORK_REQUESTS.md)
 
-Kontroly geodat a Blender modelů prošly. Editorový import, herní test a Windows sestavení čekají na ověření v Unreal Engine 5.7.
+Kontroly geodat a Blender modelů prošly. Editorový import, herní test a Windows sestavení čekají na ověření v Unreal Engine 5.9.0.
 
 © Zeměměřický úřad / ČÚZK · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0  

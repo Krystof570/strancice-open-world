@@ -10,6 +10,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import distance_transform_edt, gaussian_filter, maximum_filter
 from shapely import constrained_delaunay_triangles, contains_xy, from_wkb, make_valid
 from shapely.affinity import affine_transform
 from shapely.geometry import LineString, Point, Polygon, box
@@ -273,11 +274,35 @@ def road_layers(ground, footprint_geoms, out):
     return wide_layers, dict(count), triangles, blocked
 
 
+def ortho_canopies():
+    """Conservative candidates from cover and local shadows in the centre orthophoto."""
+    with Image.open(GEO / "Centrum_ortofoto_CUZK.tif") as image:
+        rgb = np.asarray(image.convert("RGB"), dtype=np.float32) / 255
+    red, green, blue = np.moveaxis(rgb, -1, 0)
+    eligible = (green - red > .015) & (green - blue > .04) & (green > .115) & (green < .60)
+    cover = gaussian_filter(eligible.astype(np.float32), 5)
+    shade = gaussian_filter(green, 6)
+    contrast = gaussian_filter(green, 21) - shade
+    score = cover * np.clip(contrast + .055, .02, .22)
+    mask = (maximum_filter(score, size=25) == score) & (score > .077) & (cover > .61) & (shade < .42)
+    radius = distance_transform_edt(cover > .54) / 4
+    candidates = np.argwhere(mask)
+    for j, i in sorted(candidates, key=lambda ji: -score[tuple(ji)]):
+        p = Point(653 + (i + .5) / 4, 793 + (j + .5) / 4)
+        width = min(7.5, max(2.6, radius[j, i] * 2 + 1.1))
+        yield p, width
+
+
 def landcover(ground, footprint_geoms, road_areas):
     areas = list(features(GEO / "strancice_osm.gpkg", "landcover"))
     waters = list(features(GEO / "strancice_osm.gpkg", "water_areas"))
     mask = unary_union([*footprint_geoms, *(road_areas[k] for k in ("Asphalt", "Setts", "Walk", "Track", "Ballast", "Square")),
-                        STATION, *(g for g, _ in waters)])
+                        *(g for g, _ in waters)])
+    station_lines, _ = roads.lines_for(ground.detail)
+    station_conflicts = unary_union([
+        *(r["line"].intersection(STATION).buffer(2.1) for r in station_lines if r["kind"] == "rail"),
+        *(g for g, _ in features(GEO / "strancice_osm.gpkg", "platforms")),
+    ])
     blockers = STRtree(list(polygons(mask)))
     rng = random.Random(90143)
     vegetation = []
@@ -300,7 +325,7 @@ def landcover(ground, footprint_geoms, road_areas):
     for p, model, height, meta in explicit:
         if any(q.distance(p) < 1.5 for q in occupied):
             continue
-        if len(blockers.query(p.buffer(.36), predicate="intersects")):
+        if len(blockers.query(p.buffer(.36), predicate="intersects")) or station_conflicts.distance(p) < .36:
             rejected += 1
             continue
         model = {"Broadleaf_Low": "Javor_Domed", "Broadleaf_Tall": "Lipa_Crown"}.get(model, model)
@@ -310,7 +335,20 @@ def landcover(ground, footprint_geoms, road_areas):
         vegetation.append((p.x, p.y, ground.z(p.x, p.y), model, .85, rng.uniform(-math.pi, math.pi),
                            "mapped" if "osm_id" in meta or "mapped trunk" in meta.get("placement_confidence", "") else
                            "candidate", height))
-    zones = Counter()
+    canopy_total = 0
+    for p, crown in ortho_canopies():
+        clearance = min(3.2, crown * .41)
+        if STATION.distance(p) < clearance or len(blockers.query(p.buffer(clearance), predicate="intersects")):
+            continue
+        if any(q.distance(p) < max(4.5, crown * .85) for q in occupied):
+            continue
+        occupied.append(p)
+        height = min(9.4, crown * 1.31 + .65)
+        variety = "Javor_Domed" if crown >= 4.1 else "Okrasny_Kompaktni"
+        vegetation.append((p.x, p.y, ground.z(p.x, p.y), variety, 1, rng.uniform(-math.pi, math.pi),
+                           "ČÚZK orthophoto canopy candidate", height))
+        canopy_total += 1
+    zones = Counter({"ČÚZK orthophoto canopy candidate": canopy_total})
     ground_tints = []
     for geometry, attrs in areas:
         kind = attrs.get("landuse") or attrs.get("natural") or attrs.get("leisure") or attrs.get("class")

@@ -101,7 +101,7 @@ Největší soubor má 10 159 853 B. Nové zdrojové soubory mají výjimku z d�
 
 ## V0.4.3 · work/complete-world · 12. prosince 2026
 
-Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.1 nebo novějším. Windows, Unreal Editor a Unreal Build Tool v této relaci nebyly k dispozici.
+Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Windows, Unreal Editor a Unreal Build Tool v této relaci nebyly k dispozici.
 
 | Kontrola | Výsledek |
 |---|---|
@@ -109,7 +109,8 @@ Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.1 nebo
 | Šev terénu | 2 658 společných vrcholů terénních dlaždic, největší rozdíl 0 m. [Audit souboru](Geo/CompleteWorld/reopen_audit.json) |
 | Povrchy | 6 573 vzorků středů polygonů asfaltu, dlažby, chodníků, náměstí, štěrku a kolejí. Nejnižší změřený odstup vzorku asfaltu od terénu po korekci je 0,033 m. Kontrola pokrývá vybrané vzorky. |
 | Fasády a vozidla | Geografické kotvy původních detailů byly zachovány. Dům RÚIAN 14545101 má doplněných 54 segmentů soklu, nejvyšší záplata 0,69 m. Čtyři svislé paprsky u kol Lípy protly povrch a dva u Vltavy protly běhouny kolejí. [Audit sestavení](Geo/CompleteWorld/blender_audit.json) |
+| Vizuální doplnění | 362 kandidátů korun z ortofota ČÚZK a 63 ploch hran vozovek a chodníků dotažených k terénu. Tentýž audit byl zopakován po úpravách. |
 | Stávající příprava trasy | Znovu prošel zdrojový `prepare_world.py`. Výstup má 54 mesh dlaždic a kontrolní trasu 493,65 m. Jízda ve hře nebyla součástí tohoto testu. |
-| Balení | Nativní scéna má 30 146 797 B, je uložená v deseti částech a po rekonstrukci se shodla po bajtech. Kontrolní SHA-256 je v [manifestu](Geo/CompleteWorld/Scene/manifest.json). |
-| FBX a WAV | Blender znovu načetl tři statické FBX náměstí s rozdílem obálek nejvýše 0,00001 m a hráče s 23 kostmi, 1 450 váženými vrcholy a výškou 1,78 m. Prošlo všech osm WAV 48 kHz/24 bit a numerická kontrola spoje smyček. |
+| Balení | Nativní scéna má 34 929 410 B, je uložená ve dvanácti částech a po rekonstrukci se shodla po bajtech. Kontrolní SHA-256 je v [manifestu](Geo/CompleteWorld/Scene/manifest.json). |
+| FBX a WAV | Blender znovu načetl tři statické FBX náměstí s rozdílem obálek nejvýše 0,00001 m a hráče s 23 kostmi, 1 450 váženými vrcholy a výškou 1,78 m. Ohnutí levého lokte modelu pohnulo 120 váženými vrcholy. Všech osm WAV prošlo kontrolou formátu pomocí FFprobe a numerickou kontrolou spoje smyček. |
 | UE 5.9.0 a Win64 | Stav je připravený zdrojový profil a výstupy pro import. Kompilace, kompatibilita v editoru, retarget, skutečný průchod, jízda a výkon nebyly ověřeny. |

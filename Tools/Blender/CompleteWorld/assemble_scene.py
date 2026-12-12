@@ -233,6 +233,27 @@ def fit_road(ground, xyz, vertices, faces, kind):
 
 
 
+def road_edges(name, target, obj, ground, vertices, faces, xyz, kind):
+    """Continue exposed paved edges down to terrain so overlays read as solid construction."""
+    if kind not in {"Asphalt", "Setts", "Walk", "Square"}:
+        return
+    triangles = np.asarray(faces, dtype=np.int32)
+    edges = np.concatenate((triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]]))
+    _, keys, counts = np.unique(np.sort(edges, axis=1), return_index=True, return_counts=True, axis=0)
+    border = edges[keys[counts == 1]]
+    if not len(border):
+        return
+    top = np.asarray(vertices, dtype=np.float64)[border]
+    bottom = top.copy()
+    bottom[:, :, 2] = ground.sample(top[:, :, 0] + xyz.x, -top[:, :, 1] - xyz.y) - .055
+    full = np.stack((top[:, 1], top[:, 0], bottom[:, 0], bottom[:, 1]), axis=1).reshape(-1, 3)
+    materials = {"Asphalt": "RepairDark", "Setts": "KerbEdge", "Walk": "WornConcrete", "Square": "KerbEdge"}
+    quads = [(a, a + 1, a + 2, a + 3) for a in range(0, len(full), 4)]
+    flank = mesh(name + " · hrana", full, quads, target, art.material(materials[kind]), uv_size=1.6)
+    flank.location = obj.location
+    flank["source_layer"] = "Draped edge support"
+
+
 def build_roads(work, plan, ground):
     target = collection("02 · Silnice a chodníky OSM")
     street = {}
@@ -256,6 +277,7 @@ def build_roads(work, plan, ground):
                        uv_size=art.TILE.get(finish, 2.4))
             obj.location = xyz
             obj["source_layer"] = kind
+            road_edges(obj.name, current, obj, ground, vertices, faces, xyz, kind)
     return target, rail, dict(conformed)
 
 
