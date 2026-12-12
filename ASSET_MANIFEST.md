@@ -39,3 +39,18 @@ Kategorie C zůstává dostupná jako půdorysy v širší oblasti. Reprezentati
 | Podkres a kroky | [Audio](Assets/Source/Audio/) | Stereo smyčka a osm mono kroků, PCM WAV 48 kHz/24 bit, ze skutečných CC0 nahrávek |
 
 Konkrétní původ, datum pořízení, autorství, licence, změny a odhady jsou vedle assetu v JSON. [Technické převzetí](VISUAL_HANDOFF.md)
+
+## Rozšíření prostředí V0.4.2
+
+| Výstup | Umístění | Vlastnosti |
+|---|---|---|
+| Silnice, koleje a nástupiště | [Infrastructure](Assets/Source/Environment/Infrastructure/) | Tři georeferencované scény .blend a FBX. Vozovkové vrstvy sedí na původním TIN, nástupiště mají doložený půdorys a pracovní relativní výšku. |
+| Silniční a obecní moduly | [Infrastructure/Kit](Assets/Source/Environment/Infrastructure/Kit/) | 23 samostatných FBX a editovatelná montáž včetně zastávky, vybavení nástupišť, lávky, sloupů, osvětlení, značek, kanalizace a opěrné zdi. Katalog uvádí rozměry, pivoty a materiály. |
+| Okolní zástavba | [Residential](Assets/Source/Environment/Residential/) | 12 různých typologií a 12 skutečných půdorysů. Okna, dveře, ostění, střecha a odvodnění jsou editovatelná geometrie. |
+| Dřeviny a podrost | [Vegetation](Assets/Source/Environment/Vegetation/) | Sedm modelů stromů po dvou LOD, sedm modelů podrostu a povrchových detailů. |
+| Vozy a kabina | [Vehicles](Assets/Source/Environment/Vehicles/) | Kabina Lípy, čtyři výplně dveří, volant, řidičova kotva, zdrojový shader tenkého skla. Čelní vůz Vltava s oddělenými podvozky, dvojkolími a dveřmi. |
+| Fotomateriály | [Materials](Assets/Source/Environment/Materials/) | Čtyři sady 2K PNG CC0, každá obsahuje sRGB Color, lineární Roughness a NormalGL. Další povrchy používají starší materiály nebo vlastní shaderové konstanty. |
+| Zvukové podklady | [Audio](Assets/Source/Environment/Audio/) | PCM WAV, 48 kHz, 24 bitů. Skutečné obecné nahrávky s evidencí autora, licence, místa, délky a zamýšleného použití. |
+| Kotvy, zdroje, kontroly a rendery | [Geo/Environment](Geo/Environment/) | GeoJSON v EPSG:25833, katalog licencí a shrnutí automatických kontrol. Pohledy chodce, řidiče, z dronu a studiové záběry. |
+
+Původní kolekce `Assets/Source/Furniture` obsahuje veřejné prvky, které lze použít společně s novými moduly. [Podmínky importu](ENVIRONMENT_HANDOFF.md)

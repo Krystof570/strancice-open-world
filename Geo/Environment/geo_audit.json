@@ -1,0 +1,73 @@
+{
+  "road": {
+    "decal_triangles": {
+      "ZebraPaint": 752,
+      "ParkingPaint": 559,
+      "RepairDark": 317,
+      "RepairFaded": 256,
+      "SealedCrack": 361
+    },
+    "max_decal_fit_error_mm": 0.001135426510145976,
+    "areas_m2": {
+      "WalkPavers": 120.852,
+      "KerbEdge": 20.553,
+      "GrassVerge": 478.211,
+      "DrivewayPavers": 20.201
+    }
+  },
+  "houses": [
+    {
+      "id": "14544792_0",
+      "boundary_error_mm": 0.5982289206374901
+    },
+    {
+      "id": "14544334_0",
+      "boundary_error_mm": 0.5201750779224846
+    },
+    {
+      "id": "14544504_0",
+      "boundary_error_mm": 0.45881497792821413
+    },
+    {
+      "id": "14546515_0",
+      "boundary_error_mm": 0.5927755734091419
+    },
+    {
+      "id": "14544466_0",
+      "boundary_error_mm": 0.5740581715595794
+    },
+    {
+      "id": "14545799_0",
+      "boundary_error_mm": 0.47352316362473396
+    },
+    {
+      "id": "14544610_0",
+      "boundary_error_mm": 0.594429390881136
+    },
+    {
+      "id": "14546426_0",
+      "boundary_error_mm": 0.49830009482762494
+    },
+    {
+      "id": "14545101_0",
+      "boundary_error_mm": 0.6059816235037997
+    },
+    {
+      "id": "14545896_0",
+      "boundary_error_mm": 0.5108703106301103
+    },
+    {
+      "id": "41487729_0",
+      "boundary_error_mm": 0.5044462677045543
+    },
+    {
+      "id": "50031201_0",
+      "boundary_error_mm": 0.5153519363511067
+    }
+  ],
+  "rail": {
+    "axes": 5,
+    "max_plan_sample_deviation_mm": 0.005051477470927334,
+    "decks": 2
+  }
+}

@@ -1,0 +1,808 @@
+{
+  "types": [
+    {
+      "file": "Lipa_Crown_LOD0.fbx",
+      "role": "species appearance model",
+      "type": "Lipa_Crown",
+      "lod": 0,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "linden",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -5.00927,
+          -5.25319,
+          -0.01468
+        ],
+        [
+          4.9071,
+          6.20606,
+          14.46379
+        ]
+      ],
+      "triangles": 48412,
+      "vertices": 55962,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "TreeBark"
+      ],
+      "objects": [
+        "Non-uniform trunk",
+        "Root buttresses",
+        "Tapered woody branches",
+        "Twigs",
+        "Shared leaf geometry"
+      ]
+    },
+    {
+      "file": "Lipa_Crown_LOD1.fbx",
+      "role": "species appearance model",
+      "type": "Lipa_Crown",
+      "lod": 1,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "linden",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -3.81715,
+          -4.39719,
+          -0.01468
+        ],
+        [
+          5.11173,
+          4.40813,
+          14.05081
+        ]
+      ],
+      "triangles": 11160,
+      "vertices": 12252,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "TreeBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.001",
+        "Root buttresses.001",
+        "Tapered woody branches.001",
+        "Twigs.001",
+        "Shared leaf geometry.001"
+      ]
+    },
+    {
+      "file": "Dub_Spread_LOD0.fbx",
+      "role": "species appearance model",
+      "type": "Dub_Spread",
+      "lod": 0,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "oak",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -6.37272,
+          -6.26689,
+          -0.01469
+        ],
+        [
+          6.95635,
+          7.199,
+          15.46574
+        ]
+      ],
+      "triangles": 57412,
+      "vertices": 64962,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "TreeBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.001",
+        "Root buttresses.001",
+        "Tapered woody branches.001",
+        "Twigs.001",
+        "Shared leaf geometry.001"
+      ]
+    },
+    {
+      "file": "Dub_Spread_LOD1.fbx",
+      "role": "species appearance model",
+      "type": "Dub_Spread",
+      "lod": 1,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "oak",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -5.78451,
+          -4.83423,
+          -0.01469
+        ],
+        [
+          5.51186,
+          5.31813,
+          15.29566
+        ]
+      ],
+      "triangles": 13032,
+      "vertices": 14124,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "TreeBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.002",
+        "Root buttresses.002",
+        "Tapered woody branches.002",
+        "Twigs.002",
+        "Shared leaf geometry.002"
+      ]
+    },
+    {
+      "file": "Briza_Slender_LOD0.fbx",
+      "role": "species appearance model",
+      "type": "Briza_Slender",
+      "lod": 0,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "birch",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -4.73511,
+          -4.60333,
+          -0.01088
+        ],
+        [
+          4.6277,
+          4.54483,
+          16.5536
+        ]
+      ],
+      "triangles": 30412,
+      "vertices": 37962,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "LightBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.002",
+        "Root buttresses.002",
+        "Tapered woody branches.002",
+        "Twigs.002",
+        "Shared leaf geometry.002"
+      ]
+    },
+    {
+      "file": "Briza_Slender_LOD1.fbx",
+      "role": "species appearance model",
+      "type": "Briza_Slender",
+      "lod": 1,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "birch",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -3.48666,
+          -3.86898,
+          -0.01088
+        ],
+        [
+          3.55882,
+          3.93282,
+          15.81141
+        ]
+      ],
+      "triangles": 7416,
+      "vertices": 8508,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "LightBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.003",
+        "Root buttresses.003",
+        "Tapered woody branches.003",
+        "Twigs.003",
+        "Shared leaf geometry.003"
+      ]
+    },
+    {
+      "file": "Javor_Domed_LOD0.fbx",
+      "role": "species appearance model",
+      "type": "Javor_Domed",
+      "lod": 0,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "maple",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -6.51145,
+          -5.81414,
+          -0.01468
+        ],
+        [
+          5.48111,
+          6.01696,
+          14.56538
+        ]
+      ],
+      "triangles": 48412,
+      "vertices": 55962,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "TreeBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.003",
+        "Root buttresses.003",
+        "Tapered woody branches.003",
+        "Twigs.003",
+        "Shared leaf geometry.003"
+      ]
+    },
+    {
+      "file": "Javor_Domed_LOD1.fbx",
+      "role": "species appearance model",
+      "type": "Javor_Domed",
+      "lod": 1,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "maple",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -5.6338,
+          -4.25695,
+          -0.01468
+        ],
+        [
+          4.28264,
+          4.75929,
+          13.65103
+        ]
+      ],
+      "triangles": 11160,
+      "vertices": 12252,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "TreeBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.004",
+        "Root buttresses.004",
+        "Tapered woody branches.004",
+        "Twigs.004",
+        "Shared leaf geometry.004"
+      ]
+    },
+    {
+      "file": "Smrk_Conical_LOD0.fbx",
+      "role": "species appearance model",
+      "type": "Smrk_Conical",
+      "lod": 0,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "spruce",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -4.34263,
+          -4.06902,
+          -0.01469
+        ],
+        [
+          3.68501,
+          3.97344,
+          16.10581
+        ]
+      ],
+      "triangles": 25412,
+      "vertices": 45962,
+      "materials": [
+        "NeedleGreen",
+        "PineBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.004",
+        "Root buttresses.004",
+        "Tapered woody branches.004",
+        "Twigs.004",
+        "Needle sprays"
+      ]
+    },
+    {
+      "file": "Smrk_Conical_LOD1.fbx",
+      "role": "species appearance model",
+      "type": "Smrk_Conical",
+      "lod": 1,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "spruce",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -3.88864,
+          -3.08088,
+          -0.01469
+        ],
+        [
+          3.16211,
+          3.52027,
+          16.10581
+        ]
+      ],
+      "triangles": 6480,
+      "vertices": 10380,
+      "materials": [
+        "NeedleGreen",
+        "PineBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.005",
+        "Root buttresses.005",
+        "Tapered woody branches.005",
+        "Twigs.005",
+        "Needle sprays.001"
+      ]
+    },
+    {
+      "file": "Borovice_Umbrella_LOD0.fbx",
+      "role": "species appearance model",
+      "type": "Borovice_Umbrella",
+      "lod": 0,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "pine",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -5.26837,
+          -4.99015,
+          -0.01469
+        ],
+        [
+          4.99561,
+          5.42839,
+          16.11346
+        ]
+      ],
+      "triangles": 25412,
+      "vertices": 45962,
+      "materials": [
+        "NeedleGreen",
+        "PineBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.005",
+        "Root buttresses.005",
+        "Tapered woody branches.005",
+        "Twigs.005",
+        "Needle sprays.001"
+      ]
+    },
+    {
+      "file": "Borovice_Umbrella_LOD1.fbx",
+      "role": "species appearance model",
+      "type": "Borovice_Umbrella",
+      "lod": 1,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "pine",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -5.15644,
+          -4.56032,
+          -0.01469
+        ],
+        [
+          4.13017,
+          4.58769,
+          15.59564
+        ]
+      ],
+      "triangles": 6480,
+      "vertices": 10380,
+      "materials": [
+        "NeedleGreen",
+        "PineBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.006",
+        "Root buttresses.006",
+        "Tapered woody branches.006",
+        "Twigs.006",
+        "Needle sprays.002"
+      ]
+    },
+    {
+      "file": "Okrasny_Kompaktni_LOD0.fbx",
+      "role": "species appearance model",
+      "type": "Okrasny_Kompaktni",
+      "lod": 0,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "ornamental",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -3.43359,
+          -3.44532,
+          -0.01462
+        ],
+        [
+          3.44309,
+          3.34424,
+          7.17239
+        ]
+      ],
+      "triangles": 48412,
+      "vertices": 55962,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "LightBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.006",
+        "Root buttresses.006",
+        "Tapered woody branches.006",
+        "Twigs.006",
+        "Shared leaf geometry.004"
+      ]
+    },
+    {
+      "file": "Okrasny_Kompaktni_LOD1.fbx",
+      "role": "species appearance model",
+      "type": "Okrasny_Kompaktni",
+      "lod": 1,
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "species": "ornamental",
+      "identified_in_field": false,
+      "foliage": "curved polygon leaves or needle sprays",
+      "bounds_blender_m": [
+        [
+          -2.79581,
+          -2.56321,
+          -0.01462
+        ],
+        [
+          3.06837,
+          3.25975,
+          6.88448
+        ]
+      ],
+      "triangles": 11160,
+      "vertices": 12252,
+      "materials": [
+        "LeafDeep",
+        "LeafGold",
+        "LeafLime",
+        "LightBark"
+      ],
+      "objects": [
+        "Non-uniform trunk.007",
+        "Root buttresses.007",
+        "Tapered woody branches.007",
+        "Twigs.007",
+        "Shared leaf geometry.005"
+      ]
+    },
+    {
+      "file": "Dense_Shrub.fbx",
+      "role": "undergrowth and ground props",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "type": "Dense_Shrub",
+      "lod": 0,
+      "bounds_blender_m": [
+        [
+          -0.71808,
+          -0.49475,
+          -0.1224
+        ],
+        [
+          0.72243,
+          0.56454,
+          1.08961
+        ]
+      ],
+      "triangles": 4698,
+      "vertices": 5238,
+      "materials": [
+        "LeafDeep",
+        "TreeBark"
+      ],
+      "objects": [
+        "Shrub stem",
+        "Shrub leaves"
+      ]
+    },
+    {
+      "file": "Trimmed_Hedge.fbx",
+      "role": "undergrowth and ground props",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "type": "Trimmed_Hedge",
+      "lod": 0,
+      "bounds_blender_m": [
+        [
+          -0.91409,
+          -0.56449,
+          -0.02356
+        ],
+        [
+          1.01599,
+          0.60248,
+          1.02432
+        ]
+      ],
+      "triangles": 4698,
+      "vertices": 5238,
+      "materials": [
+        "LeafDeep",
+        "TreeBark"
+      ],
+      "objects": [
+        "Shrub stem.001",
+        "Shrub leaves.001"
+      ]
+    },
+    {
+      "file": "Roadside_Grass.fbx",
+      "role": "undergrowth and ground props",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "type": "Roadside_Grass",
+      "lod": 0,
+      "bounds_blender_m": [
+        [
+          -0.35188,
+          -0.36186,
+          0.0
+        ],
+        [
+          0.45259,
+          0.35469,
+          0.47788
+        ]
+      ],
+      "triangles": 384,
+      "vertices": 640,
+      "materials": [
+        "GrassStem"
+      ],
+      "objects": [
+        "Grass blades",
+        "Grass reverse"
+      ]
+    },
+    {
+      "file": "Meadow_Forbs.fbx",
+      "role": "undergrowth and ground props",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "type": "Meadow_Forbs",
+      "lod": 0,
+      "bounds_blender_m": [
+        [
+          -0.39891,
+          -0.38945,
+          -0.0054
+        ],
+        [
+          0.44246,
+          0.41247,
+          0.49712
+        ]
+      ],
+      "triangles": 1200,
+      "vertices": 1032,
+      "materials": [
+        "GrassStem",
+        "LeafLime",
+        "Linen",
+        "TactileYellow"
+      ],
+      "objects": [
+        "Fine meadow stalk",
+        "Meadow leaves",
+        "Wildflower head"
+      ]
+    },
+    {
+      "file": "Forest_Ferns.fbx",
+      "role": "undergrowth and ground props",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "type": "Forest_Ferns",
+      "lod": 0,
+      "bounds_blender_m": [
+        [
+          -0.84344,
+          -0.86329,
+          -0.00537
+        ],
+        [
+          0.86085,
+          0.86329,
+          0.55038
+        ]
+      ],
+      "triangles": 2520,
+      "vertices": 2250,
+      "materials": [
+        "GrassStem",
+        "LeafDeep"
+      ],
+      "objects": [
+        "Fern petiole",
+        "Fern leaflets"
+      ]
+    },
+    {
+      "file": "Leaf_Litter.fbx",
+      "role": "undergrowth and ground props",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "type": "Leaf_Litter",
+      "lod": 0,
+      "bounds_blender_m": [
+        [
+          -0.49587,
+          -0.4496,
+          0.00634
+        ],
+        [
+          0.60417,
+          0.49814,
+          0.06338
+        ]
+      ],
+      "triangles": 444,
+      "vertices": 518,
+      "materials": [
+        "LeafGold"
+      ],
+      "objects": [
+        "Dry fallen leaf"
+      ]
+    },
+    {
+      "file": "Granite_Rock.fbx",
+      "role": "undergrowth and ground props",
+      "pivot_local_m": [
+        0,
+        0,
+        0
+      ],
+      "type": "Granite_Rock",
+      "lod": 0,
+      "bounds_blender_m": [
+        [
+          -0.55142,
+          -0.42777,
+          0.012
+        ],
+        [
+          0.43784,
+          0.40698,
+          0.314
+        ]
+      ],
+      "triangles": 41,
+      "vertices": 28,
+      "materials": [
+        "Quoin",
+        "QuoinLight",
+        "WornConcrete"
+      ],
+      "objects": [
+        "Weathered rock body",
+        "Fractured rock top"
+      ]
+    }
+  ],
+  "edit_file": "Vegetation_Environment.blend",
+  "pcg": "Scatter on authored ground masks; preserve confirmed points; two-sided foliage and instancing",
+  "pcg_suggested_scale": [
+    0.72,
+    1.14
+  ]
+}

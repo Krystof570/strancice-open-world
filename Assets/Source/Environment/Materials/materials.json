@@ -1,0 +1,168 @@
+{
+  "DepotAsphalt": {
+    "publisher": "Poly Haven",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source_id": "asphalt_02",
+    "url": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0-1.0",
+    "rights": "https://polyhaven.com/license",
+    "asset_version": "2839a331f389f6ad1e30a78f24db58369d92f742",
+    "meters_per_repeat": [
+      3.000000238418579,
+      3.0
+    ],
+    "resolution_px": [
+      2048,
+      2048
+    ],
+    "processed": "2K source JPG to game PNG; color palette and normal low-bit adjustment",
+    "retrieved": "2026-12-11",
+    "channels": {
+      "Color": {
+        "file": "DepotAsphalt_Color.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+        "source_sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+        "space": "sRGB"
+      },
+      "Roughness": {
+        "file": "DepotAsphalt_Roughness.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_rough_2k.jpg",
+        "source_sha256": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c",
+        "space": "linear"
+      },
+      "NormalGL": {
+        "file": "DepotAsphalt_NormalGL.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+        "source_sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21",
+        "space": "linear"
+      }
+    }
+  },
+  "WornConcrete": {
+    "publisher": "Poly Haven",
+    "authors": [
+      "Dimitrios Savva",
+      "Rico Cilliers"
+    ],
+    "source_id": "concrete_floor_worn_001",
+    "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+    "license": "CC0-1.0",
+    "rights": "https://polyhaven.com/license",
+    "asset_version": "e3d93fd423c3db5bbc000a930cc8b9d770187ce4",
+    "meters_per_repeat": [
+      3.0,
+      3.000000238418579
+    ],
+    "resolution_px": [
+      2048,
+      2048
+    ],
+    "processed": "2K source JPG to game PNG; color palette and normal low-bit adjustment",
+    "retrieved": "2026-12-11",
+    "channels": {
+      "Color": {
+        "file": "WornConcrete_Color.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+        "source_sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+        "space": "sRGB"
+      },
+      "Roughness": {
+        "file": "WornConcrete_Roughness.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_rough_2k.jpg",
+        "source_sha256": "b904992f0d75da2c41edf832bbb838622cca076f48f7913065a152c3b640690e",
+        "space": "linear"
+      },
+      "NormalGL": {
+        "file": "WornConcrete_NormalGL.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+        "source_sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef",
+        "space": "linear"
+      }
+    }
+  },
+  "TrackGravel": {
+    "publisher": "Poly Haven",
+    "authors": [
+      "Jenelle van Heerden",
+      "Matterfield"
+    ],
+    "source_id": "gravel_floor",
+    "url": "https://polyhaven.com/a/gravel_floor",
+    "license": "CC0-1.0",
+    "rights": "https://polyhaven.com/license",
+    "asset_version": "88754f2598990c0849176de944b0745ed569b018",
+    "meters_per_repeat": [
+      2.25,
+      2.25
+    ],
+    "resolution_px": [
+      2048,
+      2048
+    ],
+    "processed": "2K source JPG to game PNG; color palette and normal low-bit adjustment",
+    "retrieved": "2026-12-11",
+    "channels": {
+      "Color": {
+        "file": "TrackGravel_Color.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor/gravel_floor_diff_2k.jpg",
+        "source_sha256": "98d19a873c896682fa1c2d5257262fde7630c8e0b5079485c7ca0a4e8738c42b",
+        "space": "sRGB"
+      },
+      "Roughness": {
+        "file": "TrackGravel_Roughness.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor/gravel_floor_rough_2k.jpg",
+        "source_sha256": "696b03f23ff3e3cdee5f48fa16b1ab15ab03df1f8f19a5e661445a054d2a1fb1",
+        "space": "linear"
+      },
+      "NormalGL": {
+        "file": "TrackGravel_NormalGL.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor/gravel_floor_nor_gl_2k.jpg",
+        "source_sha256": "a0de44a5600edf5ede9efdef18c996a1c4c4a2326842ef9cd6a3e19356fa6af7",
+        "space": "linear"
+      }
+    }
+  },
+  "TreeBark": {
+    "publisher": "Poly Haven",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source_id": "bark_brown_02",
+    "url": "https://polyhaven.com/a/bark_brown_02",
+    "license": "CC0-1.0",
+    "rights": "https://polyhaven.com/license",
+    "asset_version": "6791070915dfc329106f7427d305d13b87984763",
+    "meters_per_repeat": [
+      0.9999990463256836,
+      0.999998927116394
+    ],
+    "resolution_px": [
+      2048,
+      2048
+    ],
+    "processed": "2K source JPG to game PNG; color palette and normal low-bit adjustment",
+    "retrieved": "2026-12-11",
+    "channels": {
+      "Color": {
+        "file": "TreeBark_Color.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_diff_2k.jpg",
+        "source_sha256": "285051e34826ace29f4ab438ad35cc1201b2aae0a6157a5f3c0bf6667bbc539e",
+        "space": "sRGB"
+      },
+      "Roughness": {
+        "file": "TreeBark_Roughness.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_rough_2k.jpg",
+        "source_sha256": "adafcab150c1ca99150c77198329e251437dc00fa1f66019f75624366926996e",
+        "space": "linear"
+      },
+      "NormalGL": {
+        "file": "TreeBark_NormalGL.png",
+        "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_nor_gl_2k.jpg",
+        "source_sha256": "aaba4529c3167a7811b4dbf5b4327d054a166c2fc8ea08ebd249a2692adace41",
+        "space": "linear"
+      }
+    }
+  }
+}

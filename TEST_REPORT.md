@@ -124,3 +124,22 @@ Ověřeno v Blenderu 4.3.2 na Linuxu. Testovaný vstup mechanik a geodat je comm
 | Unreal | Ověření editorového importu, výsledného osvětlení, gameplay kolizí a zavěšení v Chaos Vehicles čeká na běžící UE 5.7. |
 
 [Předání modelů a postup reprodukce](VISUAL_HANDOFF.md)
+
+## Rozšíření prostředí V0.4.2
+
+Vstupem je `8857fcdde646d1e857df37bab84dd3d6cdd74ac2`. Kontroly používají Blender 4.3.2, nezávislý GIS skript nad daty projektu a FFprobe. Přehledy jsou v [Geo/Environment](Geo/Environment/).
+
+| Kontrola | Výsledek |
+|---|---|
+| Editovatelné soubory a FBX | Otevřeno 8 zdrojů `.blend` a zpětně načteno 76 FBX do čistých scén. Ověřené metrické jednotky, UV, relativní cesty, nenulové plochy, normály, sloty a geometrické obálky. Maximální rozdíl obálky byl 0,0123 mm. [Blender audit](Geo/Environment/blender_audit.json) |
+| Silnice | 2 245 trojúhelníků značení, oprav a trhlin přeměřeno přímo proti rovinám původního TIN. Největší numerický rozdíl 0,0012 mm. Chodník, sjezdy a travní pásy jsou ořezány vůči původnímu povrchu. Okruh zůstal dlouhý 493,65 m s největším vzorkovaným sklonem 16,79 %. |
+| Půdorysy a koleje | U 12 domů jsou skutečné vrcholy fasád z FBX do 0,004 mm od exportních půdorysů. Ty se od geometrie GPKG RÚIAN liší nejvýše o 0,61 mm kvůli zaokrouhlení. Vyhodnoceno pět půdorysných os a dva polygony nástupišť. Absolutní výška železničních prvků zůstává prázdná. [GIS audit](Geo/Environment/geo_audit.json) |
+| Vozidla | Ověřené samostatné části a jejich lokální obálky. Kabina obsahuje zachovaný zdrojový materiál tenkého skla a deklarovanou kotvu kamery. Vlak má dva podvozky, čtyři dvojkolí a čtyři díly dveří. Tyto nové díly jsou statické komponenty. |
+| Vegetace | LOD1 stromů má 22,7–25,5 % trojúhelníků LOD0. LOD0 jednotlivých stromů má přibližně 25–57 tisíc trojúhelníků. Liší se siluetou, větvením a tvarem listů. Materiály listů při převzetí zapni jako oboustranné. |
+| PNG a audio | 12 PNG v rozlišení 2 048², osm PCM24 WAV ve 48 kHz, celkem 93,45 s. Zjištěná maximální amplituda zvuku je 0,67 FS, skok na spoji tří smyček pod 0,00023 FS. [Kontrola médií](Geo/Environment/media_audit.json) |
+| Referenční a obrazová kontrola | Dva protilehlé snímky železnice a samostatná fotografie nadchodu z roku 2026 sloužily k porovnání hran, vodicích pásů, kolejových rozestupů a vzhledu přístupů. Starší uliční fotografie a ortofoto sloužily k orientaci. Po prvních náhledech proběhla úprava koruny stromů, scény v měřítku ulice a kontroly tenkého skla. [Rendery](Geo/Environment/Previews/) |
+| UE 5.7 a výkon | V aktuálním prostředí není editor ani cílový Windows build. Stav importu, výsledná průhlednost materiálu v UE, chování kolizí a propustnost zůstávají k ověření. |
+
+Součet prověřených exportů činí asi 700 550 trojúhelníků včetně všech LOD a samostatně použitelných modulů, z toho tratě 162 216, nástupiště 45 032 a 12 domů 89 476. Součet neodpovídá počtu trojúhelníků renderovaných v jednom záběru. Pokud bude potřeba snížit počet sekcí domů, začni sloučením ověřených instancí sdílených neprůhledných materiálů. Čtyři nové 2K sady při plných mipmapách odhadem využijí 53,3 MiB VRAM podle `4 × 2048² × (1 + 1 + 0,5) × 4/3` pro BC7 Color, BC5 Normal a BC4 Roughness. Odhad nezahrnuje starší textury, materiálová přepojení, GPU struktury Nanite a režii enginu.
+
+Největší soubor má 10 159 853 B. Nové zdrojové soubory mají výjimku z děděných pravidel LFS přes vlastní `.gitattributes`. Leží pod limitem 100 MiB na soubor pro běžný GitHub a převzetí těchto nových souborů nespotřebovává LFS kvótu. [Limit GitHubu](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)

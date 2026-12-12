@@ -1,0 +1,99 @@
+{
+  "accessed": "2026-12-11",
+  "base_geodata_manifest": "../Processed/geodata_manifest.json",
+  "geographic_inputs": [
+    {
+      "url": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer/exportImage?bbox=475995%2C5531915%2C478015%2C5533935&bboxSR=25833&imageSR=25833&size=1010%2C1010&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "sha256": "53fb607a6b759cea54e5b6b3452252c08990456139ab0cc23e73858fd27fe42a",
+      "bytes": 4195974,
+      "file": "dmr5g.tif",
+      "license": "CC-BY-4.0",
+      "provider": "ČÚZK"
+    },
+    {
+      "url": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=476650%2C5532640%2C477150%2C5533140&bboxSR=25833&imageSR=25833&size=2000%2C2000&format=jpg&f=image",
+      "sha256": "4e5a3ac64b0315a567824cbf59ef591a241da41ca5330a2f6d8c8e2551a76375",
+      "bytes": 1200453,
+      "file": "ortofoto.jpg",
+      "license": "CC-BY-4.0",
+      "provider": "ČÚZK"
+    },
+    {
+      "url": "https://vdp.cuzk.gov.cz/vymenny_format/soucasna/20261130_OB_538809_UKSH.xml.zip",
+      "sha256": "adb2ad0fcdcc77ae9c866d289130f1876b1b266ba7cc50bffc5c2ef8c63ec468",
+      "bytes": 1312814,
+      "file": "ruian.zip",
+      "license": "CC-BY-4.0",
+      "provider": "ČÚZK"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=14.661%2C49.937%2C14.7%2C49.963",
+      "sha256": "f810dea1752c4b4fe683f412aeb4230b595b4c3a3e186f2fcd860b87acafd476",
+      "bytes": 16242770,
+      "file": "strancice.osm",
+      "license": "ODbL-1.0",
+      "provider": "OpenStreetMap contributors"
+    }
+  ],
+  "photographs": [
+    {
+      "title": "Strančice, nádraží (1).jpg",
+      "author": "Palickap",
+      "captured": "2026-08-13",
+      "accessed": "2026-12-11",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1dra%C5%BE%C3%AD_%281%29.jpg",
+      "use": "Současné západní zhlaví, štěrk, hrany a bezpečnostní pruh.",
+      "redistributed": false,
+      "review_copy_sha256": "84eecf3070b0225e015dde658651def846cc4c6083e5f35480dfaf762fc77565"
+    },
+    {
+      "title": "Strančice, nádraží (2).jpg",
+      "author": "Palickap",
+      "captured": "2026-08-13",
+      "accessed": "2026-12-11",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1dra%C5%BE%C3%AD_%282%29.jpg",
+      "use": "Současná nástupiště a průběh kolejí, sloupy a přístřešky.",
+      "redistributed": false,
+      "review_copy_sha256": "6890eeee64482c6f227fab090c4415d1cf17384756fad16b7ac5e03824ee6c2b"
+    },
+    {
+      "title": "Strančice, nádraží, nadchod.jpg",
+      "author": "Palickap",
+      "captured": "2026-08-13",
+      "accessed": "2026-12-11",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_n%C3%A1dra%C5%BE%C3%AD%2C_nadchod.jpg",
+      "use": "Prosklená lávka a konstrukce přístupu.",
+      "redistributed": false,
+      "review_copy_sha256": "e6cf9969ee2b90662761c50683b788f2e3a49a9af6871dec4124bc10a99aa638"
+    },
+    {
+      "title": "Strančice, Revoluční, náměstí Emila Kolbena.jpg",
+      "author": "ŠJů",
+      "captured": "2015-04-22",
+      "accessed": "2026-12-11",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice%2C_Revolu%C4%8Dn%C3%AD%2C_n%C3%A1m%C4%9Bst%C3%AD_Emila_Kolbena.jpg",
+      "use": "Starší uliční dokumentace, orientace křižovatky a charakter obrub a značení.",
+      "redistributed": false,
+      "review_copy_sha256": "366ce569ef456a347588f29f13dd1a8b2f1025cad2d98a6c9a6816e4d52b743b"
+    }
+  ],
+  "material_inventory": "../../Assets/Source/Environment/Materials/materials.json",
+  "audio_inventory": "../../Assets/Source/Environment/Audio/audio.json",
+  "attribution": [
+    "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "ČÚZK · RÚIAN, DMR 5G a Ortofoto ČR · https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "limitations": [
+    "For aerial interpretation, image acquisition date was not determined; project snapshot was retrieved 2026-12-11.",
+    "RÚIAN monthly snapshot of 2026-11-30; unsurveyed structures and candidate planting are identified in the data.",
+    "The cited photographs are reference only and are not redistributed. New surfaces and meshes do not use photographs as mapped textures."
+  ]
+}
