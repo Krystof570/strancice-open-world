@@ -3,7 +3,7 @@
 Originální PC hra zasazená do Strančic. V0.4.3 v této větvi obsahuje editovatelnou mapu Strančic v měřítku 1:1 s výřezem 2 016 × 2 016 m. Aktuální cíl hry je Unreal Engine 5.9.0 na Windows.
 
 - [Otevření Blender mapy a předání do UE](Geo/CompleteWorld/README.md)
-- [Průběh V0.4.3](WORK_PROGRESS.md)
+- [Průběh V0.4.3](WORK_PROGRESS.md) a [rendery](Geo/CompleteWorld/Previews)
 - [Předání pro Codex](HANDOFF.md)
 - [Stav vývoje](PROJECT_STATE.md) a [roadmapa](ROADMAP.md)
 - [Kontrolní mapa](Geo/References/Strancice_kontrola_mapy.png) a [provedené testy](TEST_REPORT.md)

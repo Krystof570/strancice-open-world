@@ -10,7 +10,7 @@ Spusť z kořene klonu větve `work/complete-world`:
 python Tools/Blender/CompleteWorld/package_scene.py
 ```
 
-Otevři `Geo/CompleteWorld/Strancice_Complete_World.blend` v Blenderu 4.3.2 nebo novějším. Skript ověří každý z dvanácti dílů i SHA-256 složeného souboru. Kvůli relativním texturám ponech scénu v této složce. V panelu kolekcí lze samostatně skrýt terén, komunikace, nádraží, budovy, mobiliář, vegetaci a vozidla. Modely stromů sdílejí geometrii. Pro jedinečné úpravy instance použij v Blenderu **Make Instances Real**. Kamery se jmenují Pedestrian, Driver, Station, Aerial a World.
+Otevři `Geo/CompleteWorld/Strancice_Complete_World.blend` v Blenderu 4.3.2 nebo novějším. Skript ověří každý z dvanácti dílů i SHA-256 složeného souboru. Kvůli relativním texturám ponech scénu v této složce. V panelu kolekcí lze samostatně skrýt terén, komunikace, nádraží, budovy, mobiliář, vegetaci a vozidla. Modely stromů sdílejí geometrii. Pro jedinečné úpravy instance použij v Blenderu **Make Instances Real**. Kamery se jmenují Pedestrian, Driver, Station, Aerial a World. [Galerie renderů](Previews)
 
 ## Rozsah a původ
 
