@@ -1,0 +1,59 @@
+{
+  "scene": "Strančice 1:1",
+  "world_m": 2016,
+  "ruian_ids_in_reopened_blend": 959,
+  "shared_terrain_vertices": 2658,
+  "terrain_seam_max_delta_m": 0.0,
+  "resolved_external_textures": [
+    "DepotAsphalt_Color.png",
+    "DepotAsphalt_NormalGL.png",
+    "DepotAsphalt_Roughness.png",
+    "Paving_Color.png",
+    "Paving_NormalGL.png",
+    "Paving_Roughness.png",
+    "Plaster_Color.png",
+    "Plaster_NormalGL.png",
+    "Plaster_Roughness.png",
+    "RoofTile_Color.png",
+    "RoofTile_NormalGL.png",
+    "RoofTile_Roughness.png",
+    "TrackGravel_Color.png",
+    "TrackGravel_NormalGL.png",
+    "TrackGravel_Roughness.png",
+    "TreeBark_Color.png",
+    "TreeBark_NormalGL.png",
+    "TreeBark_Roughness.png",
+    "VehiclePaint_Color.png",
+    "VehiclePaint_Roughness.png",
+    "WornConcrete_Color.png",
+    "WornConcrete_NormalGL.png",
+    "WornConcrete_Roughness.png"
+  ],
+  "missing_external_textures": [],
+  "road_surface_samples": {
+    "by_layer": {
+      "Asphalt": 2374,
+      "Setts": 525,
+      "Walk": 2027,
+      "Square": 76,
+      "Ballast": 782,
+      "Track": 789
+    },
+    "min_m": {
+      "Asphalt": 0.033,
+      "Setts": 0.0969,
+      "Walk": 0.0552,
+      "Square": 0.1685,
+      "Ballast": 0.0761,
+      "Track": 0.1807
+    },
+    "penetration_examples_blender_x_ue_y_m": []
+  },
+  "cameras": [
+    "Pedestrian",
+    "Driver",
+    "Station",
+    "Aerial",
+    "World"
+  ]
+}

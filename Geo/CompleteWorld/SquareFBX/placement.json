@@ -1,0 +1,110 @@
+{
+  "target": "Unreal Engine 5.9.0",
+  "world_transform": {
+    "x": "100 * Blender x",
+    "y": "-100 * Blender y",
+    "z": "100 * Blender z"
+  },
+  "assets": [
+    {
+      "file": "Namesti_Sever.fbx",
+      "ruian_id": "27498506",
+      "ue_actor_location_cm": [
+        94273.0,
+        95317.9,
+        -1213.0
+      ],
+      "ue_actor_rotation": [
+        0,
+        0,
+        0
+      ],
+      "ue_actor_scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "visual-only",
+      "blender_metric_bounds": [
+        [
+          -12.95773,
+          -12.16417,
+          -1.8
+        ],
+        [
+          12.22828,
+          12.898,
+          13.785
+        ]
+      ],
+      "fbx_blender_roundtrip_bounds_error_m": 0.0
+    },
+    {
+      "file": "Namesti_Vychod.fbx",
+      "ruian_id": "26715023",
+      "ue_actor_location_cm": [
+        95723.2,
+        97523.2,
+        -1102.0
+      ],
+      "ue_actor_rotation": [
+        0,
+        0,
+        0
+      ],
+      "ue_actor_scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "visual-only",
+      "blender_metric_bounds": [
+        [
+          -14.85007,
+          -11.34128,
+          -1.8
+        ],
+        [
+          13.52119,
+          10.17943,
+          13.785
+        ]
+      ],
+      "fbx_blender_roundtrip_bounds_error_m": 1e-05
+    },
+    {
+      "file": "Namesti_Jih.fbx",
+      "ruian_id": "26715031",
+      "ue_actor_location_cm": [
+        95131.8,
+        99992.7,
+        -938.4
+      ],
+      "ue_actor_rotation": [
+        0,
+        0,
+        0
+      ],
+      "ue_actor_scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "visual-only",
+      "blender_metric_bounds": [
+        [
+          -31.03712,
+          -18.1422,
+          -1.8
+        ],
+        [
+          31.39514,
+          22.51579,
+          13.785
+        ]
+      ],
+      "fbx_blender_roundtrip_bounds_error_m": 1e-05
+    }
+  ],
+  "tested": "Blender FBX roundtrip only. Confirm transform, material assignment and collision isolation in Unreal."
+}

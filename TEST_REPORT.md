@@ -157,3 +157,19 @@ Největší soubor má 10 159 853 B. Nové zdrojové soubory mají výjimku z d�
 | PowerShell a projekt | PASS. Syntaktická kontrola PowerShell 7.6.8, očekávaný blok při spuštění ve Windows-nekompatibilním prostředí, platná syntaxe Pythonu a JSON s asociací 5.9. |
 | Kompilace a UE runtime | Neprovedeno. Bez UE 5.9.0, UnrealEditor, UBT, UAT, MSVC a Windows SDK. Kompatibilita C++ a pluginů v 5.9.0, Landscape commandlet, Interchange/legacy FBX, oba importy, PIE, Chaos Vehicles, Enhanced Input, World Partition, PCG, Nanite a Lumen čekají na ověření. |
 | Praktická kontrola a Win64 | Neprovedeno. FPS, frame time, RAM a VRAM nebyly měřeny. Snímky z UE, distribuční složka ani Win64 EXE nevznikly. |
+## V0.4.3 · work/complete-world · 12. prosince 2026
+
+Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Windows, Unreal Editor a Unreal Build Tool v této relaci nebyly k dispozici.
+
+| Kontrola | Výsledek |
+|---|---|
+| Geografický plán a měřítko | 959 identit RÚIAN po přípravě a 959 po novém otevření souboru. Původní CRS, Bpv a počátek byly potvrzeny. U půdorysů nebyl zjištěn průnik nad 0,04 m². [GIS audit](Geo/CompleteWorld/geo_audit.json) |
+| Šev terénu | 2 658 společných vrcholů terénních dlaždic, největší rozdíl 0 m. [Audit souboru](Geo/CompleteWorld/reopen_audit.json) |
+| Povrchy | 6 573 vzorků středů polygonů asfaltu, dlažby, chodníků, náměstí, štěrku a kolejí. Nejnižší změřený odstup vzorku asfaltu od terénu po korekci je 0,033 m. Kontrola pokrývá vybrané vzorky. |
+| Fasády a vozidla | Geografické kotvy původních detailů byly zachovány. Dům RÚIAN 14545101 má doplněných 54 segmentů soklu, nejvyšší záplata 0,69 m. Čtyři svislé paprsky u kol Lípy protly povrch a dva u Vltavy protly běhouny kolejí. [Audit sestavení](Geo/CompleteWorld/blender_audit.json) |
+| Vizuální doplnění | 362 kandidátů korun z ortofota ČÚZK a 63 ploch hran vozovek a chodníků dotažených k terénu. Tentýž audit byl zopakován po úpravách. |
+| Stávající příprava trasy | Znovu prošel zdrojový `prepare_world.py`. Výstup má 54 mesh dlaždic a kontrolní trasu 493,65 m. Jízda ve hře nebyla součástí tohoto testu. |
+| Balení | Nativní scéna má 34 929 410 B, je uložená ve dvanácti částech a po rekonstrukci se shodla po bajtech. Kontrolní SHA-256 je v [manifestu](Geo/CompleteWorld/Scene/manifest.json). |
+| FBX a WAV | Blender znovu načetl tři statické FBX náměstí s rozdílem obálek nejvýše 0,00001 m a hráče s 23 kostmi, 1 450 váženými vrcholy a výškou 1,78 m. Ohnutí levého lokte modelu pohnulo 120 váženými vrcholy. Všech osm WAV prošlo kontrolou formátu pomocí FFprobe a numerickou kontrolou spoje smyček. |
+| Finální rendery | Blender Cycles vykreslil pět pojmenovaných kamer v rozlišení 1 296 × 810. Galerie pokrývá chodce, kabinu, nádraží, centrum shora a celý široký výřez. Náhrady sedmi normal map použité pouze v náhledech uvádí [předání](Geo/CompleteWorld/README.md). [Rendery](Geo/CompleteWorld/Previews) |
+| UE 5.9.0 a Win64 | Stav je připravený zdrojový profil a výstupy pro import. Kompilace, kompatibilita v editoru, retarget, skutečný průchod, jízda a výkon nebyly ověřeny. |

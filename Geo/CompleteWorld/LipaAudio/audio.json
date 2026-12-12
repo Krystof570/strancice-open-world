@@ -1,0 +1,65 @@
+{
+  "source": "Original procedural prototype for the fictional L\u00edpa 1.6. No external samples.",
+  "format": "PCM WAV mono 48000 Hz 24 bit",
+  "duration_s": 2.4,
+  "loop_samples": [
+    0,
+    115200
+  ],
+  "integration": "Blend engine layers by RPM and load; crossfade tire layers by physical surface. Keep existing gameplay audio until UE import and audition.",
+  "clips": [
+    {
+      "file": "Lipa_Engine_Idle.wav",
+      "rpm": 825.0,
+      "load": 0.15,
+      "cabin": false,
+      "seam_ratio": 0.6477
+    },
+    {
+      "file": "Lipa_Engine_Low_Load.wav",
+      "rpm": 1700.0,
+      "load": 0.38,
+      "cabin": false,
+      "seam_ratio": 0.0873
+    },
+    {
+      "file": "Lipa_Engine_Mid_Load.wav",
+      "rpm": 3025.0,
+      "load": 0.61,
+      "cabin": false,
+      "seam_ratio": 0.1165
+    },
+    {
+      "file": "Lipa_Engine_High_Load.wav",
+      "rpm": 4925.0,
+      "load": 0.91,
+      "cabin": false,
+      "seam_ratio": 0.0066
+    },
+    {
+      "file": "Lipa_Engine_Cabin.wav",
+      "rpm": 2725.0,
+      "load": 0.51,
+      "cabin": true,
+      "seam_ratio": 0.0508
+    },
+    {
+      "file": "Lipa_Tire_Asphalt.wav",
+      "speed_km_h_reference": 65,
+      "surface": "asphalt",
+      "seam_ratio": 0.3332
+    },
+    {
+      "file": "Lipa_Tire_Wet.wav",
+      "speed_km_h_reference": 65,
+      "surface": "wet",
+      "seam_ratio": 0.066
+    },
+    {
+      "file": "Lipa_Tire_Gravel.wav",
+      "speed_km_h_reference": 65,
+      "surface": "gravel",
+      "seam_ratio": 0.5339
+    }
+  ]
+}

@@ -54,3 +54,9 @@ Konkrétní původ, datum pořízení, autorství, licence, změny a odhady jsou
 | Kotvy, zdroje, kontroly a rendery | [Geo/Environment](Geo/Environment/) | GeoJSON v EPSG:25833, katalog licencí a shrnutí automatických kontrol. Pohledy chodce, řidiče, z dronu a studiové záběry. |
 
 Původní kolekce `Assets/Source/Furniture` obsahuje veřejné prvky, které lze použít společně s novými moduly. [Podmínky importu](ENVIRONMENT_HANDOFF.md)
+
+## V0.4.3 · Complete World
+
+- [Scéna, skripty a metadata](Geo/CompleteWorld/README.md) spojují stávající geografii s 19 náhradami detailních fasád. Odvozené pláště a dlažba používají RÚIAN a ortofoto ČÚZK. Původní editovatelné modely mají vlastní licence a katalogy v této kapitole.
+- [Tři statické FBX](Geo/CompleteWorld/SquareFBX/placement.json) obsahují sever, východ a jih náměstí s původní metrickou kotvou a vizuálním doplněním. Zachovávají vizuální referenční status staveb z V0.4.1.
+- [Rig hráče](Geo/CompleteWorld/Player/rig.json) a [osm WAV Lípy](Geo/CompleteWorld/LipaAudio/audio.json) jsou originální prototypy projektu bez externích vzorků. Retarget, zvukové míchání a herní nasazení čekají na ověření.

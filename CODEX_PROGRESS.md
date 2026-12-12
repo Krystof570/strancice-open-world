@@ -24,3 +24,7 @@ Poslední ověřená revize zdrojů: `a9fc4b45b2ab5c28bcf42bf9c73989e9de26e304`.
 - Stávající kolizní vrstvy, kotvy, rozvor a Physics Asset jsou zachovány ve zdrojovém kontraktu. V editoru stále chybí důkaz správných os, kontaktu s terénem, kamery a průjezdu. Železniční výšky jsou náhledové.
 - Otevřené: první kompilace UE 5.9.0, editorové a herní testy, ověření Windows toolchainu a hardwaru, měření čtyř profilů, pět snímků z UE a ověřené spuštění Win64 Development. Reálný EXE dosud nemá cestu.
 - Přesný následující krok v dostupném Windows prostředí: ověřit skutečnou verzi a cestu UE a toolchain podle `BUILD_WINDOWS.md`, spustit `Build-Windows.ps1 -EngineRoot <skutečná cesta> -CompileOnly` a vyhodnotit `UBT-Editor.log` a `UBT-Game.log`. Po obou úspěších spustit přípravu kontrolní mapy s `-PrepareOnly -BaselineOnly -SkipWide -RunAutomation` a potom přípravu obou map s `-PrepareOnly -SkipWide -RunAutomation`. U přípravy předej skutečnou cestu k Blenderu. Teprve podle logů a praktického průchodu vytvoř Win64 balík.
+
+## V0.4.3 Complete World
+
+Výchozí větev `codex/v042-ue59` byla ověřena na `dcc5a14`. Dodávka Worku je `c28d4de19bcd519d9a0beb15aa7f6e30d5c73521`. Sloučení ponechává oba rodiče a sestavovací skript Codexu včetně kompilace obou cílů. Další krok je audit složené Blender scény a export vrstev.

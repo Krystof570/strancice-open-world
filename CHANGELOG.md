@@ -5,6 +5,12 @@
 - Převzata dodávka `8857fcd` na `codex/visual-integration`.
 - Nová vizuální mapa s filtračním pozadím, PBR, dvěma variantami stromů, referenčním mobiliářem, exteriérem Lípy 1.6 a devíti zvuky.
 - Srovnávací mapa a původní kolize zůstávají dostupné. Import a sestavení v UE čekají na kompatibilní prostředí.
+## 2026-12-12 · V0.4.3 · work/complete-world
+
+- Jednotná editovatelná metrická scéna Strančic pro centrum 500 × 500 m a mapu 2 016 × 2 016 m.
+- Opravy napojení terénu, vizuálního soklu a prosvítání terénu do povrchů. Modely V0.4.2 zůstávají k dispozici jako původní samostatné assety.
+- Nový rigovaný prototyp hráče, osm samostatných motorových a jízdních smyček, tři statické FBX náměstí a cílový profil UE 5.9.0.
+- Ověřená Blender sestava, transformace a exportní kontrola. Import, kompilace, hratelnost a výkon v UE čekají na test ve Windows.
 
 ## 2026-12-11 · Zdrojová iterace V0.3
 
