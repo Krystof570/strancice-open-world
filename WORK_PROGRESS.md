@@ -16,3 +16,5 @@ Přesný další krok v cílovém prostředí je spustit přípravu kopie geogra
 ## V0.5 · Living World Assets
 
 Větev `work/v05-living-assets` vychází z ověřeného `11d8ab3` na `codex/v043-complete-world`. Výroba je zaměřená na vizuální a zvukové assety. Herní integrace probíhá samostatně v Codexu. Přebíráme metry, X vpřed, Y doleva a Z vzhůru v Blenderu, 23kostrovou hierarchii hráče a relativní nulu Vltavy ve výšce temene kolejnice.
+- Priorita změněna na pilot chodců a osobní dopravy. Převzat a připnut vstup tras Codexu z `445779a`. Samostatné C++ jádro projelo 360 sekund testu se 16 auty a 9 chodci. Ověřen bezpečný rozestup v modelu, zastavení před překážkou, rozjezd po uvolnění a výměna chůze a čekání.
+- Další krok je zapojit stejné jádro do samostatného UE aktoru a dokončit reprodukovatelný náhled.
