@@ -1,16 +1,9 @@
 # Průběh V0.4.3
 
-Pracovní větev `work/complete-world` · cílový Unreal Engine 5.9.0 pro Windows · 12. prosince 2026.
+Větev `work/complete-world` · cílový Unreal Engine 5.9.0 pro Windows · 12. prosince 2026.
 
-## Obnovení
+- V0.4.2 začíná na `61c8efa`. Kontrolní bod obnovy je `f22663b`. Z předchozí konverzace se obnovily poznámky. Nepodařilo se obnovit původní scénu ani WAV z nedokončeného běhu.
+- Tento commit ukládá reprodukovatelnou přípravu GIS pro jeden svět. Ověřený výstup přípravy má 959 identit RÚIAN, 188 570 ploch ve vrstvách komunikací a 5 573 instancí vegetace. Počet a přesné vrstvy jsou v [GIS auditu](Geo/CompleteWorld/geo_audit.json).
+- Blender 4.3.2 je k dispozici. UE 5.9.0 a Windows build čekají na ověření. Existující integrační větev `codex/v042-ue59` má vlastní import V0.4.2 a profil 5.9.0.
 
-- Před zahájením byly obě větve na stejném commitu `61c8efa41b71b51aaabfcf6859bb280c9604de58` (V0.4.2).
-- Z předchozí konverzace se podařilo dohledat popis rozpracované scény, výškového auditu a zvuku. Ve větvi, v dostupných pracovních souborech, uložených přílohách ani v GitHub Actions se odpovídající výstupy nenašly. Používáme tedy existující assety a podklady V0.4.2.
-- Ve větvi je původní 500 m Blender export se stavebními plášti, samostatné scény fasád a V0.4.2, DMR a AOI pro oba výřezy, GeoPackage RÚIAN a OSM. Souřadnice zůstávají EPSG:25833 s výškou Bpv, viz [HANDOFF.md](HANDOFF.md).
-- Blender 4.3.2 je dostupný. UE 5.9.0 a Windows build čekají na ověření v cílovém prostředí.
-
-## Pokračování
-
-Poslední základ scény: `61c8efa`. Aktuální kontrolní bod je commit obsahující tento soubor.
-
-Přesný další krok: načíst terén a geografické vrstvy v Blenderu, spojit existující detailní fasády se zástavbou bez duplicit RÚIAN, připojit silnice, chodníky, náměstí a nádražní vrstvy v metrických kotvách a vyexportovat ověřenou scénu. V dalším milníku přidat audit a kamery, poté rig a smyčky vozu.
+Přesný další krok je spustit sestavení scény, otevřít výsledný .blend v nové instanci Blenderu, ověřit vazbu terénu, fasád, kolejí a materiálů a uložit vizuální výstupy.
