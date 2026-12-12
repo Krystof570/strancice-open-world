@@ -28,7 +28,7 @@ function Invoke-Checked([string] $Executable, [string[]] $ToolArguments) {
 }
 
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
-    throw 'Windows x64 with Unreal Engine 5.7 and the Visual Studio C++ toolchain is required.'
+    throw 'Windows x64 with Unreal Engine 5.9.0 and the Visual Studio C++ toolchain is required.'
 }
 if (-not [Environment]::Is64BitOperatingSystem) {
     throw 'Windows x64 is required.'
@@ -48,8 +48,8 @@ foreach ($file in @($project, $editor, $editorCmd, $ubt, $uat, $buildVersion, $B
     Require-File $file
 }
 $version = Get-Content -LiteralPath $buildVersion -Raw | ConvertFrom-Json
-if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 7) {
-    throw "Expected UE 5.7, found $($version.MajorVersion).$($version.MinorVersion).$($version.PatchVersion)."
+if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 9 -or $version.PatchVersion -ne 0) {
+    throw "Expected UE 5.9.0, found $($version.MajorVersion).$($version.MinorVersion).$($version.PatchVersion)."
 }
 $python = (Get-Command $PythonExe -CommandType Application).Source
 Invoke-Checked $python @('-c', 'import struct,sys; assert sys.version_info[:2] == (3,12) and struct.calcsize(''P'') == 8, ''Use Python 3.12 x64''')
