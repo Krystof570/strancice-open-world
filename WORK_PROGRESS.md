@@ -12,3 +12,7 @@ Větev `work/complete-world` · cílový Unreal Engine 5.9.0 pro Windows · 12. 
 - Kontrolní bod s tímto souborem ukládá pět dokončených renderů finální kompozice. Poslední revizi tohoto záznamu zobrazí `git log -1 -- WORK_PROGRESS.md`. [Rendery](Geo/CompleteWorld/Previews)
 
 Přesný další krok v cílovém prostředí je spustit přípravu kopie geografické úrovně v UE 5.9.0 na Windows. Začni importem tří statických FBX náměstí podle `Geo/CompleteWorld/SquareFBX/placement.json`, porovnej kotvy s původním Landscape a zkontroluj materiály a vizuální překryv. Potom otestuj pěší trasu, kolize a jízdu Lípy podle [předání](HANDOFF.md). Zaznamenej skutečný výsledek do [zprávy o testování](TEST_REPORT.md).
+
+## V0.5 · Living World Assets
+
+Větev `work/v05-living-assets` vychází z ověřeného `11d8ab3` na `codex/v043-complete-world`. Výroba je zaměřená na vizuální a zvukové assety. Herní integrace probíhá samostatně v Codexu. Přebíráme metry, X vpřed, Y doleva a Z vzhůru v Blenderu, 23kostrovou hierarchii hráče a relativní nulu Vltavy ve výšce temene kolejnice.
