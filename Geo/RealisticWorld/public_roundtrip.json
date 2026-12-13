@@ -1,0 +1,194 @@
+{
+  "blender": "4.3.2",
+  "files": [
+    {
+      "file": "Public/Public_Bridge_LOD0.fbx",
+      "triangles": 7168,
+      "meshes": 16,
+      "status": "reimported",
+      "size_bytes": 266300
+    },
+    {
+      "file": "Public/Public_Bridge_LOD1.fbx",
+      "triangles": 2628,
+      "meshes": 13,
+      "status": "reimported",
+      "size_bytes": 122396
+    },
+    {
+      "file": "Public/Public_Bus_LOD0.fbx",
+      "triangles": 13440,
+      "meshes": 98,
+      "status": "reimported",
+      "size_bytes": 653484
+    },
+    {
+      "file": "Public/Public_Bus_LOD1.fbx",
+      "triangles": 1512,
+      "meshes": 70,
+      "status": "reimported",
+      "size_bytes": 239756
+    },
+    {
+      "file": "Public/Public_Canopy_LOD0.fbx",
+      "triangles": 6320,
+      "meshes": 13,
+      "status": "reimported",
+      "size_bytes": 225052
+    },
+    {
+      "file": "Public/Public_Canopy_LOD1.fbx",
+      "triangles": 692,
+      "meshes": 9,
+      "status": "reimported",
+      "size_bytes": 54028
+    },
+    {
+      "file": "Public/Public_Catenary_LOD0.fbx",
+      "triangles": 5568,
+      "meshes": 9,
+      "status": "reimported",
+      "size_bytes": 197404
+    },
+    {
+      "file": "Public/Public_Catenary_LOD1.fbx",
+      "triangles": 1308,
+      "meshes": 8,
+      "status": "reimported",
+      "size_bytes": 74780
+    },
+    {
+      "file": "Public/Public_Cover_LOD0.fbx",
+      "triangles": 7328,
+      "meshes": 24,
+      "status": "reimported",
+      "size_bytes": 202524
+    },
+    {
+      "file": "Public/Public_Cover_LOD1.fbx",
+      "triangles": 704,
+      "meshes": 16,
+      "status": "reimported",
+      "size_bytes": 74108
+    },
+    {
+      "file": "Public/Public_Garden_LOD0.fbx",
+      "triangles": 23596,
+      "meshes": 85,
+      "status": "reimported",
+      "size_bytes": 905596
+    },
+    {
+      "file": "Public/Public_Garden_LOD1.fbx",
+      "triangles": 7820,
+      "meshes": 68,
+      "status": "reimported",
+      "size_bytes": 391276
+    },
+    {
+      "file": "Public/Public_Lamp_LOD0.fbx",
+      "triangles": 11760,
+      "meshes": 100,
+      "status": "reimported",
+      "size_bytes": 635260
+    },
+    {
+      "file": "Public/Public_Lamp_LOD1.fbx",
+      "triangles": 5600,
+      "meshes": 100,
+      "status": "reimported",
+      "size_bytes": 471660
+    },
+    {
+      "file": "Public/Public_Planter_LOD0.fbx",
+      "triangles": 3672,
+      "meshes": 12,
+      "status": "reimported",
+      "size_bytes": 145484
+    },
+    {
+      "file": "Public/Public_Planter_LOD1.fbx",
+      "triangles": 936,
+      "meshes": 12,
+      "status": "reimported",
+      "size_bytes": 74028
+    },
+    {
+      "file": "Public/Public_Shelter_LOD0.fbx",
+      "triangles": 2340,
+      "meshes": 91,
+      "status": "reimported",
+      "size_bytes": 310444
+    },
+    {
+      "file": "Public/Public_Shelter_LOD1.fbx",
+      "triangles": 2340,
+      "meshes": 91,
+      "status": "reimported",
+      "size_bytes": 310332
+    },
+    {
+      "file": "Public/Public_StationSign_LOD0.fbx",
+      "triangles": 2140,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 92140
+    },
+    {
+      "file": "Public/Public_StationSign_LOD1.fbx",
+      "triangles": 32,
+      "meshes": 2,
+      "status": "reimported",
+      "size_bytes": 19804
+    },
+    {
+      "file": "Public/Public_Bridge_Prototype.glb",
+      "triangles": 7168,
+      "meshes": 16,
+      "status": "reimported",
+      "size_bytes": 516560
+    },
+    {
+      "file": "Public/Public_Canopy_Prototype.glb",
+      "triangles": 6320,
+      "meshes": 13,
+      "status": "reimported",
+      "size_bytes": 527392
+    },
+    {
+      "file": "Public/Public_Catenary_Prototype.glb",
+      "triangles": 5568,
+      "meshes": 9,
+      "status": "reimported",
+      "size_bytes": 356564
+    },
+    {
+      "file": "Public/Public_Garden_Prototype.glb",
+      "triangles": 1388,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 57560
+    },
+    {
+      "file": "Public/Public_Lamp_Prototype.glb",
+      "triangles": 588,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 28016
+    },
+    {
+      "file": "Public/Public_Planter_Prototype.glb",
+      "triangles": 1224,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 39984
+    },
+    {
+      "file": "Public/Public_Shelter_Prototype.glb",
+      "triangles": 180,
+      "meshes": 7,
+      "status": "reimported",
+      "size_bytes": 19248
+    }
+  ]
+}

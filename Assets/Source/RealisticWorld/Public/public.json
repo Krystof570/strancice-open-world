@@ -1,0 +1,1507 @@
+{
+  "origin_en_bpv_m": [
+    475997,
+    5533933,
+    425
+  ],
+  "groups": [
+    {
+      "file": "Public_Bridge_LOD0.fbx",
+      "collection": "Public_Bridge_LOD0",
+      "asset": "Bridge",
+      "lod": 0,
+      "mesh_count": 16,
+      "anchor_ue_cm": [
+        90659.9976,
+        86120.0012,
+        -1526.05
+      ],
+      "triangles": 7168,
+      "collision": false
+    },
+    {
+      "file": "Public_Bridge_LOD1.fbx",
+      "collection": "Public_Bridge_LOD1",
+      "asset": "Bridge",
+      "lod": 1,
+      "mesh_count": 13,
+      "anchor_ue_cm": [
+        90659.9976,
+        86120.0012,
+        -1526.05
+      ],
+      "triangles": 2628,
+      "collision": false
+    },
+    {
+      "file": "Public_Bus_LOD0.fbx",
+      "collection": "Public_Bus_LOD0",
+      "asset": "Bus",
+      "lod": 0,
+      "mesh_count": 98,
+      "anchor_ue_cm": [
+        21223.5001,
+        201363.6963,
+        2478.0365
+      ],
+      "triangles": 13440,
+      "collision": false
+    },
+    {
+      "file": "Public_Bus_LOD1.fbx",
+      "collection": "Public_Bus_LOD1",
+      "asset": "Bus",
+      "lod": 1,
+      "mesh_count": 70,
+      "anchor_ue_cm": [
+        21223.5001,
+        201363.6963,
+        2478.0365
+      ],
+      "triangles": 1512,
+      "collision": false
+    },
+    {
+      "file": "Public_Canopy_LOD0.fbx",
+      "collection": "Public_Canopy_LOD0",
+      "asset": "Canopy",
+      "lod": 0,
+      "mesh_count": 13,
+      "anchor_ue_cm": [
+        96650.0,
+        85559.9976,
+        -1458.05
+      ],
+      "triangles": 6320,
+      "collision": false
+    },
+    {
+      "file": "Public_Canopy_LOD1.fbx",
+      "collection": "Public_Canopy_LOD1",
+      "asset": "Canopy",
+      "lod": 1,
+      "mesh_count": 9,
+      "anchor_ue_cm": [
+        96650.0,
+        85559.9976,
+        -1458.05
+      ],
+      "triangles": 692,
+      "collision": false
+    },
+    {
+      "file": "Public_Catenary_LOD0.fbx",
+      "collection": "Public_Catenary_LOD0",
+      "asset": "Catenary",
+      "lod": 0,
+      "mesh_count": 9,
+      "anchor_ue_cm": [
+        92800.0,
+        86300.0,
+        -1526.0
+      ],
+      "triangles": 5568,
+      "collision": false
+    },
+    {
+      "file": "Public_Catenary_LOD1.fbx",
+      "collection": "Public_Catenary_LOD1",
+      "asset": "Catenary",
+      "lod": 1,
+      "mesh_count": 8,
+      "anchor_ue_cm": [
+        92800.0,
+        86300.0,
+        -1526.0
+      ],
+      "triangles": 1308,
+      "collision": false
+    },
+    {
+      "file": "Public_Cover_LOD0.fbx",
+      "collection": "Public_Cover_LOD0",
+      "asset": "Cover",
+      "lod": 0,
+      "mesh_count": 24,
+      "anchor_ue_cm": [
+        90973.6572,
+        94873.6572,
+        -1202.7023
+      ],
+      "triangles": 7328,
+      "collision": false
+    },
+    {
+      "file": "Public_Cover_LOD1.fbx",
+      "collection": "Public_Cover_LOD1",
+      "asset": "Cover",
+      "lod": 1,
+      "mesh_count": 16,
+      "anchor_ue_cm": [
+        90973.6572,
+        94873.6572,
+        -1202.7023
+      ],
+      "triangles": 704,
+      "collision": false
+    },
+    {
+      "file": "Public_Garden_LOD0.fbx",
+      "collection": "Public_Garden_LOD0",
+      "asset": "Garden",
+      "lod": 0,
+      "mesh_count": 85,
+      "anchor_ue_cm": [
+        139825.0,
+        95583.4961,
+        -1135.9039
+      ],
+      "triangles": 23596,
+      "collision": false
+    },
+    {
+      "file": "Public_Garden_LOD1.fbx",
+      "collection": "Public_Garden_LOD1",
+      "asset": "Garden",
+      "lod": 1,
+      "mesh_count": 68,
+      "anchor_ue_cm": [
+        139825.0,
+        95583.4961,
+        -1135.9039
+      ],
+      "triangles": 7820,
+      "collision": false
+    },
+    {
+      "file": "Public_Lamp_LOD0.fbx",
+      "collection": "Public_Lamp_LOD0",
+      "asset": "Lamp",
+      "lod": 0,
+      "mesh_count": 100,
+      "anchor_ue_cm": [
+        95861.438,
+        96579.9988,
+        -1107.4005
+      ],
+      "triangles": 11760,
+      "collision": false
+    },
+    {
+      "file": "Public_Lamp_LOD1.fbx",
+      "collection": "Public_Lamp_LOD1",
+      "asset": "Lamp",
+      "lod": 1,
+      "mesh_count": 100,
+      "anchor_ue_cm": [
+        95861.438,
+        96579.9988,
+        -1107.4005
+      ],
+      "triangles": 5600,
+      "collision": false
+    },
+    {
+      "file": "Public_Planter_LOD0.fbx",
+      "collection": "Public_Planter_LOD0",
+      "asset": "Planter",
+      "lod": 0,
+      "mesh_count": 12,
+      "anchor_ue_cm": [
+        69300.0,
+        111800.0,
+        579.364
+      ],
+      "triangles": 3672,
+      "collision": false
+    },
+    {
+      "file": "Public_Planter_LOD1.fbx",
+      "collection": "Public_Planter_LOD1",
+      "asset": "Planter",
+      "lod": 1,
+      "mesh_count": 12,
+      "anchor_ue_cm": [
+        69300.0,
+        111800.0,
+        579.364
+      ],
+      "triangles": 936,
+      "collision": false
+    },
+    {
+      "file": "Public_Shelter_LOD0.fbx",
+      "collection": "Public_Shelter_LOD0",
+      "asset": "Shelter",
+      "lod": 0,
+      "mesh_count": 91,
+      "anchor_ue_cm": [
+        20676.9943,
+        201058.7036,
+        2590.303
+      ],
+      "triangles": 2340,
+      "collision": false
+    },
+    {
+      "file": "Public_Shelter_LOD1.fbx",
+      "collection": "Public_Shelter_LOD1",
+      "asset": "Shelter",
+      "lod": 1,
+      "mesh_count": 91,
+      "anchor_ue_cm": [
+        20676.9943,
+        201058.7036,
+        2590.303
+      ],
+      "triangles": 2340,
+      "collision": false
+    },
+    {
+      "file": "Public_StationSign_LOD0.fbx",
+      "collection": "Public_StationSign_LOD0",
+      "asset": "StationSign",
+      "lod": 0,
+      "mesh_count": 3,
+      "anchor_ue_cm": [
+        90709.9976,
+        86409.9976,
+        -1439.0
+      ],
+      "triangles": 2140,
+      "collision": false
+    },
+    {
+      "file": "Public_StationSign_LOD1.fbx",
+      "collection": "Public_StationSign_LOD1",
+      "asset": "StationSign",
+      "lod": 1,
+      "mesh_count": 2,
+      "anchor_ue_cm": [
+        90709.9976,
+        86409.9976,
+        -1439.0
+      ],
+      "triangles": 32,
+      "collision": false
+    }
+  ],
+  "hide_baseline_preview": [
+    "Station_Footbridge",
+    "Station_Canopy"
+  ],
+  "lights": [
+    {
+      "id": "light-0-0",
+      "ue_cm": [
+        95861.438,
+        96519.0002,
+        -662.4005
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-0-2",
+      "ue_cm": [
+        95893.988,
+        94897.1741,
+        -818.0295
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-0-4",
+      "ue_cm": [
+        94167.1753,
+        93784.8206,
+        -822.981
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-0-6",
+      "ue_cm": [
+        92919.0002,
+        93400.0,
+        -811.4362
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-0-7",
+      "ue_cm": [
+        91661.0901,
+        93521.4172,
+        -786.1279
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-0-13",
+      "ue_cm": [
+        89331.6406,
+        97281.2622,
+        -695.6311
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-0-15",
+      "ue_cm": [
+        90238.9709,
+        98735.1624,
+        -666.9019
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-0-17",
+      "ue_cm": [
+        91778.9368,
+        99510.1624,
+        -599.577
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-1-1",
+      "ue_cm": [
+        72928.3569,
+        111538.7329,
+        617.8027
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-1-3",
+      "ue_cm": [
+        71481.0303,
+        110164.8438,
+        804.8297
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-1-5",
+      "ue_cm": [
+        70321.0632,
+        109139.8438,
+        898.3478
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-1-11",
+      "ue_cm": [
+        66200.061,
+        111656.5796,
+        1189.3115
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-2-10",
+      "ue_cm": [
+        135125.0122,
+        94302.8259,
+        -753.5947
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-2-21",
+      "ue_cm": [
+        140547.29,
+        97948.8953,
+        -477.4671
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-2-23",
+      "ue_cm": [
+        141479.9316,
+        96543.4143,
+        -624.2124
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-3-2",
+      "ue_cm": [
+        119913.9771,
+        119547.168,
+        2018.5383
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-3-14",
+      "ue_cm": [
+        114086.0229,
+        122502.832,
+        2223.4333
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-4-15",
+      "ue_cm": [
+        89658.9722,
+        90573.7305,
+        -927.3664
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-4-21",
+      "ue_cm": [
+        94547.2961,
+        90348.8953,
+        -863.1665
+      ],
+      "watts": 82
+    },
+    {
+      "id": "light-5-14",
+      "ue_cm": [
+        111986.0229,
+        123582.8369,
+        2342.6426
+      ],
+      "watts": 82
+    },
+    {
+      "id": "platform light",
+      "ue_cm": [
+        95929.9988,
+        85559.9976,
+        -1160.0
+      ],
+      "watts": 32
+    },
+    {
+      "id": "platform light",
+      "ue_cm": [
+        96290.0024,
+        85559.9976,
+        -1160.0
+      ],
+      "watts": 32
+    },
+    {
+      "id": "platform light",
+      "ue_cm": [
+        96650.0,
+        85559.9976,
+        -1160.0
+      ],
+      "watts": 32
+    },
+    {
+      "id": "platform light",
+      "ue_cm": [
+        97009.9976,
+        85559.9976,
+        -1160.0
+      ],
+      "watts": 32
+    },
+    {
+      "id": "platform light",
+      "ue_cm": [
+        97370.0012,
+        85559.9976,
+        -1160.0
+      ],
+      "watts": 32
+    }
+  ],
+  "glb": [
+    {
+      "file": "Public_Bridge_Prototype.glb",
+      "mesh_count": 16,
+      "triangles": 7168
+    },
+    {
+      "file": "Public_Canopy_Prototype.glb",
+      "mesh_count": 13,
+      "triangles": 6320
+    },
+    {
+      "file": "Public_Catenary_Prototype.glb",
+      "mesh_count": 9,
+      "triangles": 5568
+    },
+    {
+      "file": "Public_Garden_Prototype.glb",
+      "mesh_count": 5,
+      "triangles": 1388
+    },
+    {
+      "file": "Public_Lamp_Prototype.glb",
+      "mesh_count": 5,
+      "triangles": 588
+    },
+    {
+      "file": "Public_Planter_Prototype.glb",
+      "mesh_count": 4,
+      "triangles": 1224
+    },
+    {
+      "file": "Public_Shelter_Prototype.glb",
+      "mesh_count": 7,
+      "triangles": 180
+    }
+  ],
+  "placements": [
+    {
+      "kind": "Bus",
+      "id": "str-bus-kunice-u-dalnice-1",
+      "anchor_ue_cm": [
+        21223.5001,
+        201363.6963,
+        2478.0365
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-kunice-u-dalnice-1-shelter",
+      "anchor_ue_cm": [
+        20676.9943,
+        201058.7036,
+        2590.303
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-kunice-u-dalnice-2",
+      "anchor_ue_cm": [
+        22625.9003,
+        198968.0054,
+        2587.1277
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-obchodni-centrum-1",
+      "anchor_ue_cm": [
+        38239.0015,
+        117808.4961,
+        1906.311
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-obchodni-centrum-1-shelter",
+      "anchor_ue_cm": [
+        38569.0002,
+        117468.5059,
+        1896.8582
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-obchodni-centrum-2",
+      "anchor_ue_cm": [
+        37133.9996,
+        131539.502,
+        2028.746
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-obchodni-centrum-2-shelter",
+      "anchor_ue_cm": [
+        36804.0009,
+        131359.4971,
+        1999.0967
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-obchodni-centrum-3",
+      "anchor_ue_cm": [
+        38521.4996,
+        129766.0034,
+        1969.2017
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-obchodni-centrum-3-shelter",
+      "anchor_ue_cm": [
+        38691.5009,
+        129585.9985,
+        1961.0992
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-skola-1",
+      "anchor_ue_cm": [
+        65453.1006,
+        112973.0957,
+        807.4646
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-skola-1-shelter",
+      "anchor_ue_cm": [
+        65643.103,
+        113363.0981,
+        806.4041
+      ],
+      "yaw_ue_deg": -90.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-zeleznicni-stanice-1",
+      "anchor_ue_cm": [
+        103234.2041,
+        78344.0002,
+        -1046.4905
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-zeleznicni-stanice-1-shelter",
+      "anchor_ue_cm": [
+        102904.1992,
+        78244.0002,
+        -1035.9833
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-zeleznicni-stanice-2",
+      "anchor_ue_cm": [
+        102547.3022,
+        84703.0029,
+        -1463.1012
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-zeleznicni-stanice-2-shelter",
+      "anchor_ue_cm": [
+        102877.2949,
+        84522.998,
+        -1459.3399
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-zeleznicni-stanice-3",
+      "anchor_ue_cm": [
+        95055.1025,
+        83545.697,
+        -1256.7383
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-zeleznicni-stanice-3-shelter",
+      "anchor_ue_cm": [
+        94725.0977,
+        83365.6982,
+        -1264.3524
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-strancice-zeleznicni-stanice-4",
+      "anchor_ue_cm": [
+        91397.699,
+        88719.0002,
+        -1393.7851
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-strancice-zeleznicni-stanice-4-shelter",
+      "anchor_ue_cm": [
+        91767.7002,
+        88608.2825,
+        -1396.2341
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-vsestary-strancicka-1",
+      "anchor_ue_cm": [
+        130050.5981,
+        27806.1005,
+        980.8075
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-vsestary-strancicka-1-shelter",
+      "anchor_ue_cm": [
+        130300.5981,
+        27626.0986,
+        980.1392
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-vsestary-strancicka-2",
+      "anchor_ue_cm": [
+        129269.104,
+        26752.3987,
+        986.5463
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-vsestary-strancicka-2-shelter",
+      "anchor_ue_cm": [
+        129599.0967,
+        26572.3999,
+        939.0671
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-vsestary-vavrov-1",
+      "anchor_ue_cm": [
+        191608.8013,
+        130094.4946,
+        -2603.862
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-vsestary-vavrov-1-shelter",
+      "anchor_ue_cm": [
+        191938.7939,
+        129914.502,
+        -2627.6978
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bus",
+      "id": "str-bus-vsestary-vavrov-2",
+      "anchor_ue_cm": [
+        192152.4048,
+        130847.3022,
+        -2564.4501
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0.24,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Shelter",
+      "id": "str-bus-vsestary-vavrov-2-shelter",
+      "anchor_ue_cm": [
+        192482.3975,
+        130747.3022,
+        -2545.9641
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 1.45,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Planter",
+      "id": "public-planter-4",
+      "anchor_ue_cm": [
+        69300.0,
+        111800.0,
+        579.364
+      ],
+      "yaw_ue_deg": -2.291831180523293,
+      "exclusion_radius_m": 0.92,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Planter",
+      "id": "public-planter-5",
+      "anchor_ue_cm": [
+        69300.0,
+        112300.0,
+        579.5151
+      ],
+      "yaw_ue_deg": -2.291831180523293,
+      "exclusion_radius_m": 0.92,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Planter",
+      "id": "public-planter-6",
+      "anchor_ue_cm": [
+        69100.0,
+        112700.0,
+        626.4343
+      ],
+      "yaw_ue_deg": -1.7188733853924696,
+      "exclusion_radius_m": 0.92,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-0",
+      "anchor_ue_cm": [
+        95861.438,
+        96579.9988,
+        -1107.4005
+      ],
+      "yaw_ue_deg": -0.0,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-2",
+      "anchor_ue_cm": [
+        95924.4873,
+        94950.0,
+        -1263.0295
+      ],
+      "yaw_ue_deg": -29.999999999999996,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-4",
+      "anchor_ue_cm": [
+        94220.0012,
+        93815.3198,
+        -1267.981
+      ],
+      "yaw_ue_deg": -59.99999999999999,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-6",
+      "anchor_ue_cm": [
+        92979.9988,
+        93400.0,
+        -1256.4362
+      ],
+      "yaw_ue_deg": -90.0,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-7",
+      "anchor_ue_cm": [
+        91720.0134,
+        93505.6274,
+        -1231.1279
+      ],
+      "yaw_ue_deg": -104.99999999999999,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-13",
+      "anchor_ue_cm": [
+        89315.8508,
+        97222.3389,
+        -1140.6311
+      ],
+      "yaw_ue_deg": -195.00000000000003,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-15",
+      "anchor_ue_cm": [
+        90195.8374,
+        98692.0288,
+        -1111.9019
+      ],
+      "yaw_ue_deg": -224.99999999999997,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-0-17",
+      "anchor_ue_cm": [
+        91720.0134,
+        99494.3726,
+        -1044.577
+      ],
+      "yaw_ue_deg": -255.0,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-0-23",
+      "anchor_ue_cm": [
+        90973.6572,
+        94873.6572,
+        -1202.7023
+      ],
+      "yaw_ue_deg": -135.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-1-1",
+      "anchor_ue_cm": [
+        72944.1467,
+        111597.6562,
+        172.8027
+      ],
+      "yaw_ue_deg": -14.999999999999998,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-1-3",
+      "anchor_ue_cm": [
+        71524.1638,
+        110207.9712,
+        359.8297
+      ],
+      "yaw_ue_deg": -45.0,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-1-5",
+      "anchor_ue_cm": [
+        70379.9866,
+        109155.6274,
+        453.3478
+      ],
+      "yaw_ue_deg": -75.00000000000001,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-1-11",
+      "anchor_ue_cm": [
+        66215.8508,
+        111597.6562,
+        744.3115
+      ],
+      "yaw_ue_deg": -164.99999999999997,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-1-23",
+      "anchor_ue_cm": [
+        69500.0,
+        110100.0,
+        546.1975
+      ],
+      "yaw_ue_deg": -90.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-1-42",
+      "anchor_ue_cm": [
+        65300.0,
+        112400.0,
+        805.4123
+      ],
+      "yaw_ue_deg": -180.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-2-10",
+      "anchor_ue_cm": [
+        135155.5176,
+        94250.0,
+        -1198.5947
+      ],
+      "yaw_ue_deg": -150.00000000000003,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-2-21",
+      "anchor_ue_cm": [
+        140504.1626,
+        97992.0288,
+        -922.467
+      ],
+      "yaw_ue_deg": -315.0,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-2-23",
+      "anchor_ue_cm": [
+        141464.1479,
+        96602.3376,
+        -1069.2123
+      ],
+      "yaw_ue_deg": -344.99999999999994,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-2-0",
+      "anchor_ue_cm": [
+        139825.0,
+        95583.4961,
+        -1135.9039
+      ],
+      "yaw_ue_deg": -90.0,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-2-1",
+      "anchor_ue_cm": [
+        139097.583,
+        94392.7063,
+        -1227.7435
+      ],
+      "yaw_ue_deg": -141.42857142857142,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-2-3",
+      "anchor_ue_cm": [
+        136848.4497,
+        94689.917,
+        -1164.9521
+      ],
+      "yaw_ue_deg": -244.28571428571428,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-2-4",
+      "anchor_ue_cm": [
+        136658.4473,
+        96580.9937,
+        -978.5858
+      ],
+      "yaw_ue_deg": -295.7142857142857,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-2-5",
+      "anchor_ue_cm": [
+        137743.9697,
+        97554.8706,
+        -909.7046
+      ],
+      "yaw_ue_deg": -347.14285714285717,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-2-6",
+      "anchor_ue_cm": [
+        138700.0,
+        95800.0,
+        -1072.171
+      ],
+      "yaw_ue_deg": -0.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-3-2",
+      "anchor_ue_cm": [
+        119944.4824,
+        119600.0,
+        1573.5382
+      ],
+      "yaw_ue_deg": -29.999999999999996,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-3-14",
+      "anchor_ue_cm": [
+        114055.5176,
+        122450.0,
+        1778.4332
+      ],
+      "yaw_ue_deg": -209.99999999999997,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-3-0",
+      "anchor_ue_cm": [
+        118600.0,
+        120900.0,
+        1739.4516
+      ],
+      "yaw_ue_deg": -90.0,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-3-1",
+      "anchor_ue_cm": [
+        117997.583,
+        119492.7002,
+        1595.5505
+      ],
+      "yaw_ue_deg": -141.42857142857142,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-3-2",
+      "anchor_ue_cm": [
+        116643.9697,
+        119145.1294,
+        1572.6501
+      ],
+      "yaw_ue_deg": -192.85714285714286,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-3-3",
+      "anchor_ue_cm": [
+        115558.4473,
+        120119.0063,
+        1538.4109
+      ],
+      "yaw_ue_deg": -244.28571428571428,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-3-4",
+      "anchor_ue_cm": [
+        115558.4473,
+        121840.9912,
+        1744.8547
+      ],
+      "yaw_ue_deg": -295.7142857142857,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-3-5",
+      "anchor_ue_cm": [
+        116643.9697,
+        122654.8706,
+        1890.2206
+      ],
+      "yaw_ue_deg": -347.14285714285717,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-3-6",
+      "anchor_ue_cm": [
+        117424.2676,
+        120475.7324,
+        1652.3438
+      ],
+      "yaw_ue_deg": -45.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-4-15",
+      "anchor_ue_cm": [
+        89615.8386,
+        90530.5969,
+        -1372.3663
+      ],
+      "yaw_ue_deg": -224.99999999999997,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-4-21",
+      "anchor_ue_cm": [
+        94504.1626,
+        90392.0288,
+        -1308.1665
+      ],
+      "yaw_ue_deg": -315.0,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-4-6",
+      "anchor_ue_cm": [
+        92524.2615,
+        88624.2615,
+        -1390.2115
+      ],
+      "yaw_ue_deg": -315.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-4-23",
+      "anchor_ue_cm": [
+        90473.6572,
+        89826.3428,
+        -1390.3351
+      ],
+      "yaw_ue_deg": -225.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Lamp",
+      "id": "light-5-14",
+      "anchor_ue_cm": [
+        111955.5176,
+        123530.0049,
+        1897.6425
+      ],
+      "yaw_ue_deg": -209.99999999999997,
+      "exclusion_radius_m": 0.32,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-5-0",
+      "anchor_ue_cm": [
+        116540.0024,
+        121830.7129,
+        1752.3529
+      ],
+      "yaw_ue_deg": -90.0,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-5-1",
+      "anchor_ue_cm": [
+        115897.583,
+        120492.7002,
+        1592.482
+      ],
+      "yaw_ue_deg": -141.42857142857142,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-5-2",
+      "anchor_ue_cm": [
+        114543.9697,
+        120145.1294,
+        1511.0794
+      ],
+      "yaw_ue_deg": -192.85714285714286,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-5-3",
+      "anchor_ue_cm": [
+        113458.4473,
+        121119.0063,
+        1595.0836
+      ],
+      "yaw_ue_deg": -244.28571428571428,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-5-4",
+      "anchor_ue_cm": [
+        113268.4448,
+        123010.083,
+        1823.9594
+      ],
+      "yaw_ue_deg": -295.7142857142857,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Garden",
+      "id": "garden-5-5",
+      "anchor_ue_cm": [
+        114327.4658,
+        123529.8706,
+        1891.6336
+      ],
+      "yaw_ue_deg": -347.14285714285717,
+      "exclusion_radius_m": 1.6,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Cover",
+      "id": "cover-5-6",
+      "anchor_ue_cm": [
+        115324.2676,
+        121475.7324,
+        1710.4507
+      ],
+      "yaw_ue_deg": -45.0,
+      "exclusion_radius_m": 0.33,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Bridge",
+      "id": "existing-footbridge-anchor",
+      "anchor_ue_cm": [
+        90659.9976,
+        86120.0012,
+        -1526.05
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Canopy",
+      "id": "existing-platform-1-canopy",
+      "anchor_ue_cm": [
+        96650.0,
+        85559.9976,
+        -1458.05
+      ],
+      "yaw_ue_deg": 2.8997394011570963,
+      "exclusion_radius_m": 0,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "StationSign",
+      "id": "station-forecourt-sign",
+      "anchor_ue_cm": [
+        90709.9976,
+        86409.9976,
+        -1439.0
+      ],
+      "yaw_ue_deg": -7.219268218648373,
+      "exclusion_radius_m": 0,
+      "visual_accuracy": "approximation"
+    },
+    {
+      "kind": "Catenary",
+      "id": "existing-three-rail-alignments",
+      "anchor_ue_cm": [
+        92800.0,
+        86300.0,
+        -1526.0
+      ],
+      "yaw_ue_deg": 0.0,
+      "exclusion_radius_m": 0,
+      "visual_accuracy": "approximation"
+    }
+  ]
+}

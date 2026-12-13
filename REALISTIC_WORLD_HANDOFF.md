@@ -7,7 +7,7 @@ Vizuální větev `work/v07-realistic-strancice`, výchozí integrace `e80af9b`.
 Z kořene repozitáře spusť přípravu zdrojového světa a render v Blenderu 4.3.2. Pokud je sestavená zdrojová scéna už přítomná, první příkaz přeskoč.
 
 ```text
-python Tools/Blender/CompleteWorld/package_scene.py --help
+python Tools/Blender/CompleteWorld/package_scene.py
 python Tools/Blender/RealisticWorld/make_surfaces.py
 blender -b -t 6 --python-exit-code 1 --python Tools/Blender/RealisticWorld/render_world.py -- --view Square
 ```
@@ -28,3 +28,16 @@ blender -b -t 6 --python-exit-code 1 --python Tools/Blender/RealisticWorld/audit
 `Streetscape.blend` po obnově otevři přímo v Blenderu. 100 exportů FBX je připravených i pro import bez Blenderu. Každý FBX má lokální pivot své 192m dlaždice. Při umístění v UE přičti přesný `anchor_ue_cm` z manifestu, jednotky 1 m → 100 cm. Materiály sdílej mezi dlaždicemi, názvy slotů zůstávají v exportu. Importuj LOD0 a LOD1 na stejný pivot. Dlaždice s identickým počtem trojúhelníků už používají úsporný model, stačí LOD0. Použij sekce dle materiálu a po ladění vzdáleností jejich HLOD. Dekorativní FBX fasád nemají vlastní kolizi.
 
 Pro opětovné vytvoření použij existující `Tools/Blender/CompleteWorld/prepare_scene.py`, potom spusť `build_streetscape.py` v Blenderu a případně znovu rozděl zdroj `restore_sources.py --split`.
+
+## Ulice, nádraží a jeden společný Blend
+
+```text
+blender -b -t 6 --python-exit-code 1 --python Tools/Blender/RealisticWorld/save_world.py
+blender -b -t 6 --python-exit-code 1 --python Tools/Blender/RealisticWorld/audit_exports.py -- Public
+```
+
+Otevři `Saved/V07/Strancice_V07.blend`. Ze zdrojových scén sestaví 1:1 zobrazení s původní geometrií a osmi pojmenovanými kamerami. Volba `-- --variant Night`, `Rain` nebo `Winter` uloží vzhledovou variantu. Rain nastavuje mokré povrchy a difuzní oblohu. Winter je mrazivá povrchová varianta. Tyto varianty neobsahují dynamické srážky ani simulaci.
+
+`Assets/Source/RealisticWorld/Public/PublicRealm.blend` je editovatelná georeferencovaná sada. Pro FBX použij `groups[].anchor_ue_cm`, GLB s příponou `_Prototype` mají vlastní metrový počátek a jsou vhodné pro opakované instance. Rozmístění najdeš v `placements`, světla v `lights`. Všechna tato umístění zaznamenej jako vizuální aproximace a dekorativní objekty importuj bez kolize. Přístřešky využívají blízkost skutečných zastávek uvedených v geodatech. Pozice ani konkrétní umístění jejich vybavení se nepoužívají jako nové zdroje geodat.
+
+Nahraď starý vizuální nadchod `Station_Footbridge` a přístřešek `Station_Canopy` podle sekce `hide_baseline_preview`. Staniční grafika využívá zděděné kotvy a referenční výšky. Trakční vedení přidává vizuální úsek nad třemi existujícími osami kolejí. Původní koleje, jejich geometrie a její rozchod 1,435 m zůstávají z předchozí etapy. Nástupiště mají zpřesněný vizuál přístřešku, hodinové a informační prvky z původní scény a nový panel. Výhybky a výšky nástupišť vyžadují podrobnější referenci.

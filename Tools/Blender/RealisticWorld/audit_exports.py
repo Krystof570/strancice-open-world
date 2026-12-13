@@ -39,7 +39,7 @@ def main():
             assert lods[0]["triangles"]>=lods[-1]["triangles"],tile["tile"]
             entries.extend(lods)
     else:
-        entries=records["groups"]
+        entries=records["groups"]+records.get("glb",[])
     results=[check(folder/entry["file"],entry) for entry in entries]
     c.dump(c.GEO/f"{args.group.lower()}_roundtrip.json",{"blender":bpy.app.version_string,"files":results})
     print(f"V07 {args.group}: {len(results)} verified exports, {sum(x['triangles'] for x in results)} triangles")

@@ -282,3 +282,9 @@ Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal En
 - V čisté scéně Blenderu 4.3.2 proběhl reimport všech 100 FBX ze 50 dlaždic. Souhlasí počty trojúhelníků, počty meshů, materiálové sloty a přítomnost UV.
 - LOD0 celé sady má 1 152 260 trojúhelníků. LOD1 má 417 276. U 19 hustších dlaždic je druhá úroveň zjednodušená, zbývající už mají úspornou variantu v obou souborech.
 - Binární zdroj `Streetscape.blend` byl obnoven z dílů s kontrolou SHA-256. Výpis reimportů obsahuje `Geo/RealisticWorld/facades_roundtrip.json`.
+
+## V0.7 · veřejný prostor
+
+- V čistém Blenderu 4.3.2 proběhl reimport 20 FBX a 7 GLB. Souhlasí počty trojúhelníků a meshů. Ověřena přítomnost materiálových slotů a UV. Výpis obsahuje `Geo/RealisticWorld/public_roundtrip.json`.
+- Pozemní mobiliář byl odfiltrován proti existujícím zpevněným silnicím, kolejišti a u větších prvků také proti chodníkům. Poklopy jsou samostatná povrchová grafika na stávajícím asfaltu bez kolize.
+- Blenderová vizualizace nenahrazuje test průjezdnosti v UE. Původní trasy a geodata zůstaly v tomto milníku beze změny.

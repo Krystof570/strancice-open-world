@@ -24,7 +24,7 @@ def new_camera(name,eye,target,lens):
 
 
 def setup_camera(name):
-    if name in {"Station","Driver"}:
+    if name=="Driver":
         return bpy.data.objects[name]
     if name=="Aerial":
         camera=bpy.data.objects["Aerial"]
@@ -32,12 +32,14 @@ def setup_camera(name):
         camera.rotation_euler=(Vector((1005,-1018,-4))-camera.location).to_track_quat("-Z","Y").to_euler()
         camera.data.ortho_scale=1090
         return camera
-    if name in {"Square","School"}:
-        x,y,tx,ty,lens=(913,-981,941,-967,32) if name=="Square" else (684,-1108,699,-1134,28)
+    if name in {"Square","School","Station"}:
+        views={"Square":(913,-981,941,-967,32),"School":(683,-1105,701,-1120,25),
+               "Station":(931,-880,916,-858,29)}
+        x,y,tx,ty,lens=views[name]
         a=c.ground(x,y,layers={"Terrain","Asphalt","Walk","Square","Setts"})
         b=c.ground(tx,ty,layers={"Terrain","Asphalt","Walk","Square","Setts"})
         assert a and b,name
-        return new_camera(name,(x,y,a[0].z+1.78),(tx,ty,b[0].z+2.35),lens)
+        return new_camera(name,(x,y,a[0].z+(2.32 if name=="Station" else 1.78)),(tx,ty,b[0].z+(4.5 if name=="Station" else 2.35)),lens)
     mapping={"Student":"spawn-student-home","Adult":"spawn-adult-home","Residential":"spawn-default-car"}
     spawns=c.read(c.ROOT/"Geo/RealLocations/spawn_points.json")["spawns"]
     s=next(row for row in spawns if row["id"]==mapping[name])
@@ -52,7 +54,7 @@ def main():
     parser.add_argument("--view",choices=VIEWS,required=True)
     parser.add_argument("--after",action="store_true")
     parser.add_argument("--variant",choices=("Day","Night","Rain","Winter"),default="Day")
-    parser.add_argument("--samples",type=int,default=26)
+    parser.add_argument("--samples",type=int,default=24)
     arg=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     sc=c.world(arg.world)
     baseline=c.signature(sc)
@@ -74,7 +76,7 @@ def main():
     suffix=arg.variant if arg.variant!="Day" else ("After" if arg.after else "Before")
     filename=f"{arg.view}_{suffix}"
     c.GEO.joinpath("Previews").mkdir(parents=True,exist_ok=True)
-    c.dump(c.GEO/"Previews"/(filename+".json"),dict(record,variant=arg.variant,resolution=[1152,648],samples=arg.samples))
+    c.dump(c.GEO/"Previews"/(filename+".json"),dict(record,variant=arg.variant,resolution=[1152,648],samples=arg.samples,denoised=False))
     print("V07",filename,baseline,flush=True)
     c.u.render(camera.name,c.GEO/"Previews"/(filename+".jpg"))
 
