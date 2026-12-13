@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strančice | Pilot dopravy</title>
+<style>
+:root{color-scheme:dark;--page:#111615;--panel:#19201e;--line:#36423d;--text:#f4f4e9;--muted:#a9b5af;--car:#bde28b;--walk:#8cccf2;--block:#ffb369}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1200px,100%);margin:0 auto;padding:clamp(18px,4vw,48px)}
+header{margin-bottom:24px}
+h1{font-size:clamp(29px,5vw,57px);font-weight:680;letter-spacing:-.05em;line-height:1.04;margin:0 0 11px}
+p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}
+.map,.control{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.map{position:relative;overflow:hidden;min-height:440px}
+canvas{display:block;width:100%;height:100%;position:absolute}
+.control{padding:18px;display:grid;gap:24px;align-content:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats strong{display:block;font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
+.stats span,.caption,output,footer{font-size:13px;color:var(--muted)}
+.actions{display:grid;gap:8px}
+.actions .buttons{display:flex;gap:8px;flex-wrap:wrap}
+button,.jump{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#222b27;color:var(--text);font:inherit;cursor:pointer}
+button:hover,.jump:hover{background:#304038}
+button:focus-visible,input:focus-visible{outline:2px solid var(--walk);outline-offset:3px}
+#toggle{background:var(--car);border-color:var(--car);color:#142010;font-weight:670}
+input{width:100%;accent-color:var(--car)}
+.legend{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+.legend span{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+#blocked{color:var(--muted);font-weight:620;font-size:14px;min-height:42px}
+#blocked[data-active="true"]{color:var(--block)}
+footer{padding-top:12px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.map{min-height:360px}.control{grid-template-columns:1fr 1fr}.stats{align-self:start}}
+@media(max-width:430px){.map{min-height:310px}.control{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Strančice · pilot dopravy</h1>
+<p>Záznam C++ simulace. Auta jedou po okruhu, chodci se drží chodníků. Prvních 40 sekund stojí na silnici překážka.</p>
+</header>
+<div class="layout">
+<section class="map" aria-label="Mapa automobilové dopravy a chodců">
+<canvas id="map" role="img" aria-label="Okruh v centru Strančic. Zelená auta, modří chodci, oranžová překážka."></canvas>
+</section>
+<section class="control" aria-label="Ovládání záznamu">
+<div class="stats">
+<div><strong id="cars">9</strong><span>aut na okruhu</span></div>
+<div><strong id="people">9</strong><span>chodců</span></div>
+</div>
+<div class="actions">
+<label class="caption" for="time">Čas simulace <output id="clock" for="time">0:00</output></label>
+<input id="time" type="range" min="0" max="150" step=".25" value="0">
+<div class="buttons"><button id="toggle" type="button">Přehrát</button><button id="rate" type="button" aria-label="Změnit rychlost přehrávání">1×</button></div>
+<div class="buttons"><button class="jump" data-time="27">Zastavení</button><button class="jump" data-time="43">Rozjezd</button></div>
+</div>
+<div>
+<ul class="legend">
+<li><span style="background:var(--car)"></span>Automobil</li>
+<li><span style="background:var(--walk)"></span>Chodec</li>
+<li><span style="background:var(--block)"></span>Překážka</li>
+</ul>
+<p id="blocked" role="status" data-active="true">Překážka na vozovce</p>
+</div>
+</section>
+</div>
+<footer>Mapové trasy © OpenStreetMap contributors · ODbL 1.0. Výškopis ČÚZK · CC BY 4.0.</footer>
+</main>
+<script>
+const data = /* PILOT_TRACE */;
+const canvas = document.getElementById("map");
+const ctx = canvas.getContext("2d");
+const slider = document.getElementById("time");
+const toggle = document.getElementById("toggle");
+const clock = document.getElementById("clock");
+const blocked = document.getElementById("blocked");
+const duration = data.frames.at(-1)[0];
+const road = data.road.concat([data.road[0]]);
+const all = road.concat(data.walk.flat());
+const west = Math.min(...all.map(([x]) => x)) - 14;
+const north = Math.min(...all.map(([,y]) => y)) - 14;
+const east = Math.max(...all.map(([x]) => x)) + 14;
+const south = Math.max(...all.map(([,y]) => y)) + 14;
+let time = 0, playing = false, drawing = false, last = 0, speedIndex = 0;
+const speeds = [1, 3, 6];
+slider.max = duration;
+function paint() {
+  const box = canvas.getBoundingClientRect();
+  const scale = Math.min(box.width / (east - west), box.height / (south - north));
+  const ratio = window.devicePixelRatio || 1;
+  const w = Math.round(box.width * ratio), h = Math.round(box.height * ratio);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.fillStyle = "#19201e";
+  ctx.fillRect(0, 0, box.width, box.height);
+  const x = e => (box.width - (east - west) * scale) / 2 + (e - west) * scale;
+  const y = s => (box.height - (south - north) * scale) / 2 + (s - north) * scale;
+  function path(points, color, width) {
+    ctx.beginPath();
+    points.forEach(([e,s], i) => i ? ctx.lineTo(x(e), y(s)) : ctx.moveTo(x(e), y(s)));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  for(let i = Math.floor(west / 25) * 25; i <= east; i += 25) { ctx.moveTo(x(i), 0); ctx.lineTo(x(i), box.height); }
+  for(let i = Math.floor(north / 25) * 25; i <= south; i += 25) { ctx.moveTo(0, y(i)); ctx.lineTo(box.width, y(i)); }
+  ctx.strokeStyle = "#2b3731";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  path(road, "#38473d", Math.max(8, scale * 5));
+  path(road, "#6a7c6d", 1.5);
+  data.walk.forEach(points => path(points, "#506d80", 2));
+  const index = Math.min(data.frames.length - 1, Math.floor(time * 4));
+  const frame = data.frames[index];
+  const next = data.frames[Math.min(index + 1, data.frames.length - 1)];
+  const blend = Math.min(1, (time - frame[0]) * 4);
+  frame.slice(2).forEach(([e,s,angle], i) => {
+    const [e2,s2,angle2] = next[i + 2];
+    ctx.save();
+    ctx.translate(x(e + (e2 - e) * blend), y(s + (s2 - s) * blend));
+    const da = Math.atan2(Math.sin(angle2 - angle), Math.cos(angle2 - angle));
+    ctx.rotate(angle + da * blend);
+    ctx.fillStyle = i < 9 ? "#bde28b" : "#8cccf2";
+    if (i < 9) {
+      ctx.fillRect(-6, -3, 12, 6);
+      ctx.fillStyle = "#31432a";
+      ctx.fillRect(2, -2, 2, 4);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+  if (frame[1]) {
+    const [e,s] = data.block;
+    ctx.beginPath();
+    ctx.arc(x(e),y(s),8.5,0,Math.PI*2);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#ffb369";
+    ctx.stroke();
+  }
+  const scaleY = box.height - 18;
+  const scaleWidth = 25 * scale;
+  ctx.fillStyle = "#b1beb6";
+  ctx.fillRect(14, scaleY, scaleWidth, 2);
+  ctx.fillRect(14, scaleY - 2, 1, 6);
+  ctx.fillRect(14 + scaleWidth, scaleY - 2, 1, 6);
+  ctx.font = "11px system-ui";
+  ctx.fillText("25 m", 20 + scaleWidth, scaleY + 4);
+  const stateText = frame[1] ? "Překážka na vozovce" : "Vozovka uvolněna";
+  if (blocked.textContent !== stateText) {
+    blocked.textContent = stateText;
+    blocked.dataset.active = Boolean(frame[1]);
+  }
+  const elapsed = Math.floor(time / 60) + ":" + String(Math.floor(time % 60)).padStart(2,"0");
+  if (clock.value !== elapsed) clock.value = elapsed;
+}
+function animate(stamp) {
+  drawing = false;
+  if (!playing) { last = 0; return; }
+  if (last) time = (time + Math.min(.15, (stamp - last) / 1000) * speeds[speedIndex]) % duration;
+  last = stamp;
+  slider.value = time;
+  paint();
+  drawing = true;
+  requestAnimationFrame(animate);
+}
+toggle.addEventListener("click", () => {
+  playing = !playing;
+  toggle.textContent = playing ? "Pozastavit" : "Přehrát";
+  if (playing && !drawing) { drawing = true; requestAnimationFrame(animate); }
+});
+slider.addEventListener("input", () => { time = Number(slider.value); paint(); });
+document.querySelectorAll(".jump").forEach(button => button.addEventListener("click", () => {
+  time = Number(button.dataset.time);
+  slider.value = time;
+  paint();
+}));
+document.getElementById("rate").addEventListener("click", event => {
+  speedIndex = (speedIndex + 1) % speeds.length;
+  event.currentTarget.textContent = speeds[speedIndex] + "×";
+});
+new ResizeObserver(paint).observe(canvas.parentElement);
+paint();
+</script>
+</body>
+</html>

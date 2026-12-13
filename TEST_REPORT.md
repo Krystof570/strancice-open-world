@@ -184,3 +184,12 @@ Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Win
 | Hráč a zvuk | PASS mimo UE. Po čerstvém Blender FBX importu shodné názvy a rodiče všech 23 kostí. Připraveno deset retargetovacích řetězců. Osm PCM16 výstupů má mono, 48 kHz a 115 200 vzorků. |
 | Nástroje pro Windows | PASS syntax PowerShell a očekávaná platformní ochrana obou skriptů na Linuxu. Ověřen JSON projektu a deklarace pluginů. Předpoklady pro runner zkontrolovány v dokumentaci GitHubu, runner nebyl registrován ani spuštěn. |
 | UE 5.9.0, výkon a hra | Neprovedeno. Chybí UE 5.9.0 a Windows toolchain. World Partition za běhu, shoda kolizí, UE FBX a IK Rig, audio mix, DX11/12, Low/Ultra a fyzika při jízdě čekají na Windows. EXE ani benchmark nevznikly. |
+
+## V0.5 · pilot chodců a dopravy · 13. prosince 2026
+
+| Kontrola | Výsledek |
+|---|---|
+| Regenerace tras | Prošlo. 333 bodů automobilové dráhy, devět pěších tras a 261 bodů chodníků. Odvozená jízdní dráha má 495,33 m. |
+| C++ jádro | Prošlo 360 sekund s 16 auty a 9 chodci. Nejmenší rozestup aut po trase byl 5,8 m. Auta před testovací překážkou zastavila, minula ji nejblíže na 3,17 m za dobu blokování a po uvolnění se rozjela. U chodců se ověřila chůze a čekání. Opakování prošlo i pod ASan a UBSan s vypnutou detekcí úniků v tomto prostředí. |
+| Přehratelný záznam | Chromium ověřilo vykreslení při 1 280 a 375 px, přehrátí, pauzu, rychlost a přeskočení na zastavení a rozjezd. Bez hlášených chyb stránky. [Záznam](Tools/LivingWorldPilot/Strancice_Pilot_Dopravy.html) |
+| Unreal | Ověřena syntaxe JSON popisu pluginu a Python instalačního skriptu. Kompilace UE adaptéru, Play In Editor a balení Win64 čekají na prostředí Windows s UE 5.9.0. [Předání](LIVING_WORLD_HANDOFF.md) |

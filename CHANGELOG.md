@@ -1,5 +1,9 @@
 # Změny
 
+## 2026-12-13 · V0.5 · pilot chodců a dopravy
+
+- Přidán samostatný pilot na 495,33 m dlouhém okruhu a devíti chodníkových trasách, nezávislý Unreal plugin a přehratelný záznam. [Předání](LIVING_WORLD_HANDOFF.md)
+
 ## V0.4 · Zdrojová integrace
 
 - Převzata dodávka `8857fcd` na `codex/visual-integration`.

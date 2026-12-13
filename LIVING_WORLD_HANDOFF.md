@@ -1,0 +1,36 @@
+# Strančice V0.5 · pilot chodců a dopravy
+
+Pracovní větev `work/v05-living-assets` vychází z `11d8ab3`. Pilot používá připnutá data Codexu z `445779a` na `codex/v05-living-world`. Běží na jednom okruhu v centru a na devíti samostatných trasách po chodnících. Rozšíření modelů, zvuků a dalších druhů dopravy je v další iteraci.
+
+## Otevření a ověření
+
+- [Přehratelný HTML záznam](Tools/LivingWorldPilot/Strancice_Pilot_Dopravy.html) otevři po stažení přímo v prohlížeči. Prvních 40 sekund je na silnici pevná překážka. Tlačítka **Zastavení** a **Rozjezd** přejdou na příslušné části záznamu. Záznam generuje stejný C++ kód, který používá UE plugin.
+- `python Tools/LivingWorldPilot/run_checks.py` ověří deterministickou regeneraci tras, zkompiluje C++ jádro a spustí simulaci. Pro sestavení na Linuxu stačí Python 3.10+ a g++. Lze zadat jiný kompatibilní překladač pomocí `CXX`.
+- `python Tools/LivingWorldPilot/run_checks.py --preview Tools/LivingWorldPilot/Strancice_Pilot_Dopravy.html` obnoví HTML záznam.
+
+## Rozhraní pro Codex
+
+| Prvek | Kontrakt |
+|---|---|
+| Vstup | `Tools/LivingWorldPilot/SourceRoutes.json` je kopie `Unreal/Content/LivingWorld/Routes.json` revize `445779a`. SHA-256 `f1032552bcb9284181c08efd78f519e084d2cd1c69d18352df9e73d20f2aa342`. |
+| Osy a jednotky | Vstup a výstupy simulace používají projektový UE směr X východ, Y jih, Z vzhůru a metry od E 475 997 m, N 5 533 933 m, H Bpv 425 m. UE adaptér násobí pozici 100 a převádí natočení z radiánů přímo do transformace. |
+| Jádro | `PilotSimulation.h` a `PilotSimulation.cpp`. `Simulation::Step` volá adaptér v kroku 0,05 s. `VehiclePose` a `PedestrianPose` vracejí pozici, směr a rychlost v m/s. |
+| Doprava | Nejvýše 16 vozů. Sledují 495,33 m dlouhý jízdní okruh, drží pořadí a rozestup, zpomalují v zatáčkách a reagují na polohu hráče u jízdní dráhy. |
+| Chodci | Devět nezávislých tras z chodníkového grafu. Chodci po trase chodí tam a zpět a na koncích čekají. Hrany přechodů se při generování vynechávají. |
+| Unreal | `Unreal/Plugins/StranciceLivingPilot` obsahuje nový samostatný runtime plugin. Aktor se aktivuje po umístění do mapy. Vozidla a postavy mají instancované zástupné modely a fungují jako vizuální prototyp bez fyzických kolizí. |
+
+Až budou k dispozici modely, lze z výstupů `Pose` řídit vlastní mesh a animaci. Jádro nepotřebuje znát třídu hráče, navigační systém ani fyziku vozidla. Na mapu umísti pouze jeden pilotní aktor. Při přechodu na systém Codexu ho z mapy odstraň, aby se populace nepřekrývaly.
+
+## První zkouška v UE 5.9.0 na Windows
+
+1. Na pracovní větvi spusť existující `Tools/Unreal/Build-Windows.ps1 -CompileOnly` a ověř oba logy UBT. Cestu k enginu předej přes `-EngineRoot`, pokud ji skript nezjistí.
+2. Připrav a otevři `/Game/Strancice/Maps/L_Strancice_CompleteWorld`. Pro rychlou kontrolu lze použít i vygenerovanou `L_Strancice_GeoTest`.
+3. V editoru umísti jeden **Strancice Living Pilot Actor**. Ve World Partition ho nastav jako trvale načtený. Alternativně v editoru zpřístupni Python a spusť `Tools/LivingWorldPilot/add_ue_actor.py`. Skript standardně otevře CompleteWorld a zapíše jeden aktor. Pro GeoTest nastav před spuštěním editoru proměnnou `STRANCICE_PILOT_LEVEL` na `/Game/Strancice/Maps/L_Strancice_GeoTest`.
+4. V Play In Editor zkontroluj směr os, dosednutí zástupných modelů, rozjezd na okruhu a zastavení před hráčem. Odejdi z jízdní dráhy a ověř rozjezd. Pak zkontroluj chodce u náměstí a nádraží. V nastavení aktoru prověř také 0 a maximální počty.
+5. Pokud příprava projektu znovu vygeneruje mapu, ověř před zabalením, že pilot v mapě zůstal. Zaznamenej chyby kompilace, chování v editoru a skutečný stav balíku do `TEST_REPORT.md`.
+
+Ověřený je samostatný běh C++ jádra. Unreal Editor ani Windows toolchain v tomto prostředí nejsou k dispozici. Jelikož je pilot vizuální, modelové rozestupy popisují vzdálenost podél trasy a nejsou měřením fyzické kolize herních vozidel.
+
+## Původ dat
+
+Polohopis © OpenStreetMap contributors pod ODbL 1.0, výškový podklad ČÚZK pod CC BY 4.0. Záznam ukazuje existující herní trasu, chodníky a simulované agenty. Zdrojová měření se v této iteraci neměnila. [Zdroje a licence](THIRD_PARTY_LICENSES.md)

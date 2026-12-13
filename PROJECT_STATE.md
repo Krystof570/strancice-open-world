@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.5 · základní pilot chodců a dopravy
+
+Větev `work/v05-living-assets` obsahuje samostatné simulované chodce a automobilový okruh v centru. Přenositelné jádro je ověřené. UE plugin je připravený na první kompilaci a Play In Editor ve Windows. [Předání Codexu](LIVING_WORLD_HANDOFF.md)
+
 ## V0.4.3 · Sestavený svět v Blenderu
 
 Aktualizace 12. prosince 2026 · větev `codex/v043-complete-world` · cílový Unreal Engine 5.9.0 na Windows.
