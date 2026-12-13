@@ -20,3 +20,10 @@ Větev `work/v05-living-assets` vychází z ověřeného `11d8ab3` na `codex/v04
 - Jádro je uložené v `e39fb63`. Aktuální kontrolní bod přidává nezávislý UE plugin a editorový skript pro umístění pilotního aktoru. Prošly přenositelné C++ testy a syntaxe Pythonu a JSON. Kompilace pluginu a Play In Editor v UE 5.9.0 čekají na Windows.
 - UE adaptér a instalační skript jsou v `48d68ed`. Větev obsahuje přehratelný záznam vyrobený z téhož C++ jádra. Chromium ověřilo vykreslení a ovládání na desktopu i v mobilním rozměru.
 - Výstupy jsou v [předání](LIVING_WORLD_HANDOFF.md) a v [záznamu testu](Tools/LivingWorldPilot/Strancice_Pilot_Dopravy.html). Poslední revizi tohoto souboru zobrazí `git log -1 -- WORK_PROGRESS.md`. Přesný další krok je první kompilace pluginu ve Windows a Play In Editor na vygenerované mapě podle předání.
+
+## V0.5 · Produkce náhradních modelů
+
+Výchozí kontrolní bod je `de2e231`. Samostatný dopravní pilot je uzavřený. Nové zdrojové soubory ukládáme do `Assets/Source/LivingWorld`. Podkladem rozhraní poškození je větev Claude v revizi `9762a54`, hlavní simulace je na větvi Codexu `codex/v05-living-world`.
+
+- Tento milník obsahuje sdílené sady laku, polymeru, textilu a pneumatik, 12 ověřených PNG 512² a jejich reprodukční skript.
+- Přesný další krok je dokončit ověření kostry, oddělených dílů, LOD a morphů prvních dvou aut v Blenderu a uložit studiové rendery.
