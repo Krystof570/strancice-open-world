@@ -1,0 +1,44 @@
+{
+  "Asphalt": {
+    "meters_per_tile": 3.8,
+    "size_px": 768,
+    "normal": "OpenGL +Y",
+    "source": "original procedural artwork"
+  },
+  "Sidewalk": {
+    "meters_per_tile": 2.4,
+    "size_px": 768,
+    "normal": "OpenGL +Y",
+    "source": "original procedural artwork"
+  },
+  "Plaster": {
+    "meters_per_tile": 3.8,
+    "size_px": 768,
+    "normal": "OpenGL +Y",
+    "source": "original procedural artwork"
+  },
+  "RoofCeramic": {
+    "meters_per_tile": 3.6,
+    "size_px": 768,
+    "normal": "OpenGL +Y",
+    "source": "original procedural artwork"
+  },
+  "RoofMetal": {
+    "meters_per_tile": 4.4,
+    "size_px": 768,
+    "normal": "OpenGL +Y",
+    "source": "original procedural artwork"
+  },
+  "RailGravel": {
+    "meters_per_tile": 3.3,
+    "size_px": 768,
+    "normal": "OpenGL +Y",
+    "source": "original procedural artwork"
+  },
+  "Grass": {
+    "meters_per_tile": 4.0,
+    "size_px": 768,
+    "normal": "OpenGL +Y",
+    "source": "original procedural artwork"
+  }
+}

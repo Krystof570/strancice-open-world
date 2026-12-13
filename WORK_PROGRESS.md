@@ -1,14 +1,14 @@
-# Průběh V0.4.3
+# WORK_PROGRESS
 
-Větev `work/complete-world` · cílový Unreal Engine 5.9.0 pro Windows · 12. prosince 2026.
+## V0.7 · work/v07-realistic-strancice
 
-- V0.4.2 začíná na `61c8efa`. Kontrolní bod obnovy je `f22663b`. Z minulého běhu se obnovily poznámky. Původní výstupní scéna a WAV nebyly v dostupných souborech.
-- `bb335a6` ukládá reprodukovatelný GIS plán s 959 identitami RÚIAN, 188 570 plochami komunikací před detailní korekcí Z a 5 573 instancemi vegetace. [GIS audit](Geo/CompleteWorld/geo_audit.json)
-- `dfe609c` ukládá prototyp hráče s 23 kostmi a osm syntetických smyček Lípy. [Hráč](Geo/CompleteWorld/Player/rig.json) · [Lípa](Geo/CompleteWorld/LipaAudio/audio.json)
-- `7269b00` ukládá profil cílového UE 5.9.0 a tři statické FBX náměstí. Umístění a meze souborů byly ověřené v Blenderu. Editorový import V0.4.2 existuje samostatně ve větvi `codex/v042-ue59`. [Umístění náměstí](Geo/CompleteWorld/SquareFBX/placement.json)
-- `7f0e7c0` uložil první sjednocenou editovatelnou scénu 1:1 s nativní geometrií. `50dff68` přidává 362 kandidátů korun z ortofota ČÚZK a 63 skupin ukončení hran zpevněných ploch až k terénu. Hotová scéna má 5 985 instancí vegetace a 9 168 scénových objektů.
-- Dvanáct binárních částí a SHA-256 manifest se složí do jednoho editovatelného .blend. Ověřeno 2 658 společných terénních vrcholů s rozdílem 0 m a 6 573 vzorků povrchů bez zjištěného pronikání vozovek do terénu. Dům RÚIAN 14545101 má doplněno 54 segmentů soklu. [Návod](Geo/CompleteWorld/README.md) · [Audit](Geo/CompleteWorld/reopen_audit.json)
+Výchozí integrace `codex/v061-complete-integration` je na commitu `e80af9b`. Obsahuje předchozí assety, dvě jezditelná kola a náhledy veřejné dopravy. Nová práce přidává vizuální vrstvy k původním datům.
 
-- Kontrolní bod s tímto souborem ukládá pět dokončených renderů finální kompozice. Poslední revizi tohoto záznamu zobrazí `git log -1 -- WORK_PROGRESS.md`. [Rendery](Geo/CompleteWorld/Previews)
+### Milník 1 · referenční scéna a povrchy
 
-Přesný další krok v cílovém prostředí je spustit přípravu kopie geografické úrovně v UE 5.9.0 na Windows. Začni importem tří statických FBX náměstí podle `Geo/CompleteWorld/SquareFBX/placement.json`, porovnej kotvy s původním Landscape a zkontroluj materiály a vizuální překryv. Potom otestuj pěší trasu, kolize a jízdu Lípy podle [předání](HANDOFF.md). Zaznamenej skutečný výsledek do [zprávy o testování](TEST_REPORT.md).
+- Osm skutečných Blender renderů výchozího stavu a JSON se shodně definovanými kamerami.
+- Sedm sdílených povrchů s původními mapami barvy, roughness a OpenGL normal. Zdroj i PNG jsou v repozitáři.
+- Kontrolní otisk 2 984 existujících georeferencovaných meshů. Zdrojový Blender svět a původní sada fasád tvoří výchozí stav této série.
+- Pokračování začíná exportem, reimportem a vrstvením fasád na stejnou scénu. Navazuje nádraží, uliční detaily a odpovídající rendery po úpravách.
+
+Přesný commit tohoto stavu vrátí `git log -1 --format=%H -- WORK_PROGRESS.md`.

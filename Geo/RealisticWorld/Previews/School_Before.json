@@ -1,0 +1,27 @@
+{
+  "camera": {
+    "position": [
+      684.0,
+      -1108.0,
+      7.910813808441162
+    ],
+    "rotation": [
+      1.56156587600708,
+      -8.40911340560524e-08,
+      -2.618314266204834
+    ],
+    "lens": 28.0,
+    "type": "PERSP",
+    "ortho": 6.0
+  },
+  "geographic_mesh": {
+    "sha256": "4aeadb79bab2f41ec9470902e0e96e807cb9b29a38a9582269b97147b862a6aa",
+    "objects": 2984
+  },
+  "variant": "Day",
+  "resolution": [
+    1152,
+    648
+  ],
+  "samples": 24
+}

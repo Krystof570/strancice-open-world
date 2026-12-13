@@ -270,3 +270,9 @@ Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal En
 | Původní interiéry | Obnoven export 7 místností, 8 samostatných dveří, 33 modulů a 63 umístění výbavy náměstí. Souběžný běh narazil na chybějící lokální kopii `SK_Lipa_16_Damage.glb`. Při ověření sjednocené větve byl zdroj dostupný a prošly všechny tři testy obsahu. |
 | Zdrojové skripty | Prošla syntaktická kontrola Pythonu a kontrola katalogu Worku. Kompletní geografická scéna se obnovila z verzovaných dílů s ověřeným SHA-256. |
 | UE 5.9.0 a Win64 | Kompilace, automatizace editoru, cook a první spuštění čekají na Windows. [Reprodukce a průchod](INTEGRATION_V061.md) |
+
+## V0.7 · výchozí záznam vizuálního auditu
+
+- Blender 4.3.2 vytvořil osm snímků výchozího světa. Metadata ukládají kameru a SHA-256 pro 2 984 původních georeferencovaných meshů.
+- Zdrojová sada procedurálních povrchů vytvořila 21 PNG v rozlišení 768 × 768.
+- Unreal Editor a Windows sestavení v této iteraci zatím neověřeny.

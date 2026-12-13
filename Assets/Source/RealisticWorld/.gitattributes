@@ -1,0 +1,5 @@
+*.blend -filter -diff -merge -text
+*.fbx -filter -diff -merge -text
+*.glb -filter -diff -merge -text
+*.png -filter -diff -merge -text
+*.jpg -filter -diff -merge -text

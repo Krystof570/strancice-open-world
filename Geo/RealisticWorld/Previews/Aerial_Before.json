@@ -1,0 +1,27 @@
+{
+  "camera": {
+    "position": [
+      1304.0,
+      -1394.0,
+      510.0
+    ],
+    "rotation": [
+      0.7516141533851624,
+      1.371410718320476e-08,
+      0.6718152165412903
+    ],
+    "lens": 42.0,
+    "type": "ORTHO",
+    "ortho": 1090.0
+  },
+  "geographic_mesh": {
+    "sha256": "4aeadb79bab2f41ec9470902e0e96e807cb9b29a38a9582269b97147b862a6aa",
+    "objects": 2984
+  },
+  "variant": "Day",
+  "resolution": [
+    1152,
+    648
+  ],
+  "samples": 24
+}
