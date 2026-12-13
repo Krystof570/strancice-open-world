@@ -1,0 +1,30 @@
+{
+  "blender": "4.3.2",
+  "bones": 23,
+  "reimported": [
+    {
+      "file": "SK_Student_15_LOD0.fbx",
+      "triangles": 35352,
+      "removed_degenerate_faces": 0,
+      "weighted_vertices": 17873,
+      "height_m": 1.789,
+      "max_weight_error": 4.470348358154297e-08
+    },
+    {
+      "file": "SK_Student_15_LOD1.fbx",
+      "triangles": 18725,
+      "removed_degenerate_faces": 3,
+      "weighted_vertices": 9547,
+      "height_m": 1.789,
+      "max_weight_error": 5.21540641784668e-08
+    },
+    {
+      "file": "SK_Student_15_LOD2.fbx",
+      "triangles": 9517,
+      "removed_degenerate_faces": 16,
+      "weighted_vertices": 4943,
+      "height_m": 1.7889,
+      "max_weight_error": 5.029141902923584e-08
+    }
+  ]
+}

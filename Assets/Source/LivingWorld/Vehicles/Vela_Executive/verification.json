@@ -1,0 +1,82 @@
+{
+  "blender": "4.3.2",
+  "status": "passed",
+  "static_traffic": "SM_Vela_Executive_Traffic.fbx",
+  "collision_hulls": 2,
+  "tested_damage_weights": [
+    0.35,
+    0.7,
+    1.0
+  ],
+  "lods": [
+    {
+      "file": "SK_Vela_Executive_LOD0.fbx",
+      "bone_count": 13,
+      "triangles": 28683,
+      "bounds_delta_m": 4.932785034217346e-06,
+      "bone_delta_m": 2.0280597407922676e-07,
+      "morph_delta_m": {
+        "dmg_door_fl": 0.08901,
+        "dmg_door_rl": 0.08681,
+        "dmg_door_rr": 0.0661,
+        "dmg_fender_rr": 0.061,
+        "dmg_hood": 0.12131,
+        "dmg_front_bumper": 0.15397,
+        "dmg_fender_fl": 0.05786,
+        "dmg_fender_fr": 0.06912,
+        "dmg_rear_bumper": 0.15439,
+        "dmg_door_fr": 0.06857,
+        "dmg_fender_rl": 0.0699,
+        "dmg_roof": 0.10448
+      },
+      "morph_weight_max_error_m": 1.6054583364122355e-07,
+      "peak_diff_from_lod0_m": 0.0
+    },
+    {
+      "file": "SK_Vela_Executive_LOD1.fbx",
+      "bone_count": 13,
+      "triangles": 15043,
+      "bounds_delta_m": 4.932785034217346e-06,
+      "bone_delta_m": 2.0280597407922676e-07,
+      "morph_delta_m": {
+        "dmg_fender_fl": 0.05786,
+        "dmg_fender_rr": 0.061,
+        "dmg_front_bumper": 0.15397,
+        "dmg_rear_bumper": 0.15439,
+        "dmg_door_fr": 0.06857,
+        "dmg_door_rr": 0.0661,
+        "dmg_fender_fr": 0.06912,
+        "dmg_roof": 0.10448,
+        "dmg_door_fl": 0.08901,
+        "dmg_door_rl": 0.08681,
+        "dmg_fender_rl": 0.0699,
+        "dmg_hood": 0.12131
+      },
+      "morph_weight_max_error_m": 1.7076539200744367e-07,
+      "peak_diff_from_lod0_m": 0.0
+    },
+    {
+      "file": "SK_Vela_Executive_LOD2.fbx",
+      "bone_count": 13,
+      "triangles": 5216,
+      "bounds_delta_m": 2.121257781982286e-06,
+      "bone_delta_m": 2.0280597407922676e-07,
+      "morph_delta_m": {
+        "dmg_fender_rl": 0.0699,
+        "dmg_hood": 0.12131,
+        "dmg_fender_rr": 0.061,
+        "dmg_door_fr": 0.06857,
+        "dmg_door_fl": 0.08901,
+        "dmg_door_rr": 0.0661,
+        "dmg_front_bumper": 0.15397,
+        "dmg_rear_bumper": 0.15439,
+        "dmg_door_rl": 0.08681,
+        "dmg_fender_fl": 0.05786,
+        "dmg_fender_fr": 0.06912,
+        "dmg_roof": 0.10448
+      },
+      "morph_weight_max_error_m": 1.6404982220580289e-07,
+      "peak_diff_from_lod0_m": 0.0
+    }
+  ]
+}

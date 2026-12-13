@@ -1,0 +1,70 @@
+{
+  "fps": 30,
+  "bones": 23,
+  "clips": [
+    {
+      "file": "Idle.fbx",
+      "frames": 96,
+      "continuous": true,
+      "movement_observed": 0.0757,
+      "use": "in-place"
+    },
+    {
+      "file": "Walk.fbx",
+      "frames": 28,
+      "continuous": true,
+      "movement_observed": 1.27946,
+      "use": "in-place"
+    },
+    {
+      "file": "Run.fbx",
+      "frames": 18,
+      "continuous": true,
+      "movement_observed": 1.91716,
+      "use": "in-place"
+    },
+    {
+      "file": "Sit.fbx",
+      "frames": 60,
+      "continuous": true,
+      "movement_observed": 0.06981,
+      "use": "local pose offset"
+    },
+    {
+      "file": "Phone.fbx",
+      "frames": 72,
+      "continuous": true,
+      "movement_observed": 0.35611,
+      "use": "in-place"
+    },
+    {
+      "file": "EnterCar.fbx",
+      "frames": 48,
+      "continuous": false,
+      "movement_observed": 5.89096,
+      "use": "local pose offset"
+    },
+    {
+      "file": "ExitCar.fbx",
+      "frames": 48,
+      "continuous": false,
+      "movement_observed": 5.87402,
+      "use": "local pose offset"
+    },
+    {
+      "file": "OpenDoor.fbx",
+      "frames": 40,
+      "continuous": false,
+      "movement_observed": 1.30116,
+      "use": "local pose offset"
+    },
+    {
+      "file": "Talk.fbx",
+      "frames": 68,
+      "continuous": true,
+      "movement_observed": 0.72131,
+      "use": "in-place"
+    }
+  ],
+  "notes": "Pose clips. The engine aligns seats, handles and the phone to sockets. Vehicle actions do not move the actor in world space."
+}

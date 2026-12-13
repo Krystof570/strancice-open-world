@@ -1,0 +1,348 @@
+{
+  "name": "Vela Executive",
+  "metres": {
+    "length": 4.83,
+    "width_body": 1.88,
+    "height": 1.441,
+    "wheelbase": 2.84,
+    "track": 1.63,
+    "tire_radius": 0.321,
+    "tire_width": 0.224
+  },
+  "origin": "ground plane, wheelbase midpoint",
+  "orientation": "Blender +X forward,+Y left,+Z up. UE +X forward,+Y right,+Z up",
+  "bones": {
+    "chassis": {
+      "blender_m": [
+        0,
+        0,
+        0
+      ],
+      "ue_cm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "front_bumper": {
+      "blender_m": [
+        2.30017,
+        0,
+        0.5129999999999999
+      ],
+      "ue_cm": [
+        230.02,
+        0,
+        51.3
+      ]
+    },
+    "rear_bumper": {
+      "blender_m": [
+        -2.31983,
+        0,
+        0.53
+      ],
+      "ue_cm": [
+        -231.98,
+        0,
+        53.0
+      ]
+    },
+    "hood": {
+      "blender_m": [
+        1.2123300000000001,
+        0,
+        0.9145815086080001
+      ],
+      "ue_cm": [
+        121.23,
+        0,
+        91.46
+      ]
+    },
+    "tailgate": {
+      "blender_m": [
+        -0.9611700000000001,
+        0,
+        1.407
+      ],
+      "ue_cm": [
+        -96.12,
+        0,
+        140.7
+      ]
+    },
+    "door_fl": {
+      "blender_m": [
+        1.28733,
+        0.8791990320187928,
+        0.72
+      ],
+      "ue_cm": [
+        128.73,
+        -87.92,
+        72.0
+      ]
+    },
+    "door_rl": {
+      "blender_m": [
+        -0.21252000000000004,
+        0.8534416136592895,
+        0.72
+      ],
+      "ue_cm": [
+        -21.25,
+        -85.34,
+        72.0
+      ]
+    },
+    "wheel_fl": {
+      "blender_m": [
+        1.42,
+        0.815,
+        0.321
+      ],
+      "ue_cm": [
+        142.0,
+        -81.5,
+        32.1
+      ]
+    },
+    "wheel_rl": {
+      "blender_m": [
+        -1.42,
+        0.815,
+        0.321
+      ],
+      "ue_cm": [
+        -142.0,
+        -81.5,
+        32.1
+      ]
+    },
+    "door_fr": {
+      "blender_m": [
+        1.28733,
+        -0.8791990320187928,
+        0.72
+      ],
+      "ue_cm": [
+        128.73,
+        87.92,
+        72.0
+      ]
+    },
+    "door_rr": {
+      "blender_m": [
+        -0.21252000000000004,
+        -0.8534416136592895,
+        0.72
+      ],
+      "ue_cm": [
+        -21.25,
+        85.34,
+        72.0
+      ]
+    },
+    "wheel_fr": {
+      "blender_m": [
+        1.42,
+        -0.815,
+        0.321
+      ],
+      "ue_cm": [
+        142.0,
+        81.5,
+        32.1
+      ]
+    },
+    "wheel_rr": {
+      "blender_m": [
+        -1.42,
+        -0.815,
+        0.321
+      ],
+      "ue_cm": [
+        -142.0,
+        81.5,
+        32.1
+      ]
+    }
+  },
+  "independently_editable": [
+    "fender_rl",
+    "door_rl",
+    "chassis",
+    "door_fl",
+    "fender_fl",
+    "wheelhouse_fl",
+    "wheelhouse_rl",
+    "fender_rr",
+    "door_rr",
+    "door_fr",
+    "fender_fr",
+    "wheelhouse_fr",
+    "wheelhouse_rr",
+    "tailgate_glass",
+    "roof",
+    "front_glass",
+    "quarter_l",
+    "door_rl_glass",
+    "door_fl_glass",
+    "quarter_r",
+    "door_rr_glass",
+    "door_fr_glass",
+    "front_wiper",
+    "tailgate",
+    "hood",
+    "front_bumper",
+    "lamp_f",
+    "rear_bumper",
+    "lamp_r",
+    "interior",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr"
+  ],
+  "default_paint": "champagne",
+  "paint_srgb": {
+    "forest": "#406c54",
+    "ink": "#314c67",
+    "champagne": "#b9a17c",
+    "maroon": "#8a3337",
+    "silver": "#9dabad",
+    "cream": "#d7d2c4",
+    "graphite": "#474c51",
+    "yellow": "#d2a534"
+  },
+  "paint_slot": "PaintBlue",
+  "damage_source_commit": "9762a549c536f128c72c803f1f8e0532b69e747e",
+  "morph_targets": [
+    "dmg_front_bumper",
+    "dmg_rear_bumper",
+    "dmg_hood",
+    "dmg_roof",
+    "dmg_door_fl",
+    "dmg_door_fr",
+    "dmg_door_rl",
+    "dmg_door_rr",
+    "dmg_fender_fl",
+    "dmg_fender_fr",
+    "dmg_fender_rl",
+    "dmg_fender_rr"
+  ],
+  "damage_slots": [
+    "GlassDark",
+    "Headlight",
+    "Taillight",
+    "Amber",
+    "PaintBlue"
+  ],
+  "collision_guide": "Collision_Guide.fbx",
+  "traffic_static": "SM_Vela_Executive_Traffic.fbx",
+  "lods": [
+    {
+      "lod": 0,
+      "fbx": "SK_Vela_Executive_LOD0.fbx",
+      "triangles": 28683,
+      "mesh_objects": 34,
+      "bounds_m": [
+        [
+          -2.56883,
+          -1.17572,
+          -0.00091
+        ],
+        [
+          2.56115,
+          1.17572,
+          1.46496
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    },
+    {
+      "lod": 1,
+      "fbx": "SK_Vela_Executive_LOD1.fbx",
+      "triangles": 15043,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.56883,
+          -1.17572,
+          0.0
+        ],
+        [
+          2.56115,
+          1.17572,
+          1.46482
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    },
+    {
+      "lod": 2,
+      "fbx": "SK_Vela_Executive_LOD2.fbx",
+      "triangles": 5216,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.48699,
+          -0.94892,
+          0.00805
+        ],
+        [
+          2.48795,
+          0.94892,
+          1.465
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    }
+  ],
+  "player_driver_eye_blender_m": [
+    0.187,
+    0.375,
+    1.211
+  ],
+  "ue_status": "not tested"
+}

@@ -1,0 +1,63 @@
+{
+  "role": "Matka",
+  "lod": [
+    {
+      "lod": 0,
+      "file": "SK_Mother_LOD0.fbx",
+      "triangles": 36980
+    },
+    {
+      "lod": 1,
+      "file": "SK_Mother_LOD1.fbx",
+      "triangles": 19604
+    },
+    {
+      "lod": 2,
+      "file": "SK_Mother_LOD2.fbx",
+      "triangles": 9994
+    }
+  ],
+  "rig_bones": {
+    "root": null,
+    "pelvis": "root",
+    "spine_01": "pelvis",
+    "spine_02": "spine_01",
+    "spine_03": "spine_02",
+    "neck_01": "spine_03",
+    "head": "neck_01",
+    "clavicle_l": "spine_03",
+    "upperarm_l": "clavicle_l",
+    "lowerarm_l": "upperarm_l",
+    "hand_l": "lowerarm_l",
+    "thigh_l": "pelvis",
+    "calf_l": "thigh_l",
+    "foot_l": "calf_l",
+    "ball_l": "foot_l",
+    "clavicle_r": "spine_03",
+    "upperarm_r": "clavicle_r",
+    "lowerarm_r": "upperarm_r",
+    "hand_r": "lowerarm_r",
+    "thigh_r": "pelvis",
+    "calf_r": "thigh_r",
+    "foot_r": "calf_r",
+    "ball_r": "foot_r"
+  },
+  "actor_scale": 1.0,
+  "editable": "Mother.blend",
+  "reference_size": "shared 1.765 m adult-sized bind pose",
+  "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+  "source_license": "CC0-1.0",
+  "source_target": "caucasian-female-old.target",
+  "actions": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Sit",
+    "Phone",
+    "EnterCar",
+    "ExitCar",
+    "OpenDoor",
+    "Talk"
+  ],
+  "player_compatibility": "same 23 bone names and parents, MakeHuman-fitted rest transforms; use IK retarget for other skeletons"
+}

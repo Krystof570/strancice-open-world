@@ -1,0 +1,39 @@
+{
+  "configuration": [
+    {
+      "car": "Head_A",
+      "module": "Vltava \u00b7 driving coach",
+      "position_ue_cm": [
+        0.0,
+        0,
+        0
+      ],
+      "yaw_ue_deg": 0.0
+    },
+    {
+      "car": "Coach_B",
+      "module": "Vltava \u00b7 passenger coach",
+      "position_ue_cm": [
+        -2251.5,
+        0,
+        0
+      ],
+      "yaw_ue_deg": 0.0
+    },
+    {
+      "car": "Head_C",
+      "module": "Vltava \u00b7 driving coach",
+      "position_ue_cm": [
+        -4503.0,
+        0,
+        0
+      ],
+      "yaw_ue_deg": 180.0
+    }
+  ],
+  "nominal_track_gauge_mm": 1435,
+  "example_coupler_clearance_m": 0.39,
+  "body_length_m": 69.97,
+  "anchor_contract": "same orientation and rail-top datum as V0.4.2 EMU_Vltava_Headcar. Use the existing Strancice rail axis and verified future track elevations.",
+  "station_placement_status": "illustrative; verify platform height and swept curve clearance in UE"
+}

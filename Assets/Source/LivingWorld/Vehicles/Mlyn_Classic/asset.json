@@ -1,0 +1,348 @@
+{
+  "name": "Mlýn Classic",
+  "metres": {
+    "length": 3.99,
+    "width_body": 1.66,
+    "height": 1.413,
+    "wheelbase": 2.44,
+    "track": 1.43,
+    "tire_radius": 0.284,
+    "tire_width": 0.168
+  },
+  "origin": "ground plane, wheelbase midpoint",
+  "orientation": "Blender +X forward,+Y left,+Z up. UE +X forward,+Y right,+Z up",
+  "bones": {
+    "chassis": {
+      "blender_m": [
+        0,
+        0,
+        0
+      ],
+      "ue_cm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "front_bumper": {
+      "blender_m": [
+        1.88101,
+        0,
+        0.459
+      ],
+      "ue_cm": [
+        188.1,
+        0,
+        45.9
+      ]
+    },
+    "rear_bumper": {
+      "blender_m": [
+        -1.89899,
+        0,
+        0.49600000000000005
+      ],
+      "ue_cm": [
+        -189.9,
+        0,
+        49.6
+      ]
+    },
+    "hood": {
+      "blender_m": [
+        0.8418899999999998,
+        0,
+        0.851880128
+      ],
+      "ue_cm": [
+        84.19,
+        0,
+        85.19
+      ]
+    },
+    "tailgate": {
+      "blender_m": [
+        -1.2488700000000001,
+        0,
+        1.379
+      ],
+      "ue_cm": [
+        -124.89,
+        0,
+        137.9
+      ]
+    },
+    "door_fl": {
+      "blender_m": [
+        0.9168899999999998,
+        0.7819955577794789,
+        0.72
+      ],
+      "ue_cm": [
+        91.69,
+        -78.2,
+        72.0
+      ]
+    },
+    "door_rl": {
+      "blender_m": [
+        -0.43091999999999997,
+        0.7609083621054079,
+        0.72
+      ],
+      "ue_cm": [
+        -43.09,
+        -76.09,
+        72.0
+      ]
+    },
+    "wheel_fl": {
+      "blender_m": [
+        1.22,
+        0.715,
+        0.284
+      ],
+      "ue_cm": [
+        122.0,
+        -71.5,
+        28.4
+      ]
+    },
+    "wheel_rl": {
+      "blender_m": [
+        -1.22,
+        0.715,
+        0.284
+      ],
+      "ue_cm": [
+        -122.0,
+        -71.5,
+        28.4
+      ]
+    },
+    "door_fr": {
+      "blender_m": [
+        0.9168899999999998,
+        -0.7819955577794789,
+        0.72
+      ],
+      "ue_cm": [
+        91.69,
+        78.2,
+        72.0
+      ]
+    },
+    "door_rr": {
+      "blender_m": [
+        -0.43091999999999997,
+        -0.7609083621054079,
+        0.72
+      ],
+      "ue_cm": [
+        -43.09,
+        76.09,
+        72.0
+      ]
+    },
+    "wheel_fr": {
+      "blender_m": [
+        1.22,
+        -0.715,
+        0.284
+      ],
+      "ue_cm": [
+        122.0,
+        71.5,
+        28.4
+      ]
+    },
+    "wheel_rr": {
+      "blender_m": [
+        -1.22,
+        -0.715,
+        0.284
+      ],
+      "ue_cm": [
+        -122.0,
+        71.5,
+        28.4
+      ]
+    }
+  },
+  "independently_editable": [
+    "fender_rl",
+    "door_rl",
+    "chassis",
+    "door_fl",
+    "fender_fl",
+    "wheelhouse_fl",
+    "wheelhouse_rl",
+    "fender_rr",
+    "door_rr",
+    "door_fr",
+    "fender_fr",
+    "wheelhouse_fr",
+    "wheelhouse_rr",
+    "tailgate_glass",
+    "roof",
+    "front_glass",
+    "quarter_l",
+    "door_rl_glass",
+    "door_fl_glass",
+    "quarter_r",
+    "door_rr_glass",
+    "door_fr_glass",
+    "front_wiper",
+    "tailgate",
+    "hood",
+    "front_bumper",
+    "lamp_f",
+    "rear_bumper",
+    "lamp_r",
+    "interior",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr"
+  ],
+  "default_paint": "maroon",
+  "paint_srgb": {
+    "forest": "#406c54",
+    "ink": "#314c67",
+    "champagne": "#b9a17c",
+    "maroon": "#8a3337",
+    "silver": "#9dabad",
+    "cream": "#d7d2c4",
+    "graphite": "#474c51",
+    "yellow": "#d2a534"
+  },
+  "paint_slot": "PaintBlue",
+  "damage_source_commit": "9762a549c536f128c72c803f1f8e0532b69e747e",
+  "morph_targets": [
+    "dmg_front_bumper",
+    "dmg_rear_bumper",
+    "dmg_hood",
+    "dmg_roof",
+    "dmg_door_fl",
+    "dmg_door_fr",
+    "dmg_door_rl",
+    "dmg_door_rr",
+    "dmg_fender_fl",
+    "dmg_fender_fr",
+    "dmg_fender_rl",
+    "dmg_fender_rr"
+  ],
+  "damage_slots": [
+    "GlassDark",
+    "Headlight",
+    "Taillight",
+    "Amber",
+    "PaintBlue"
+  ],
+  "collision_guide": "Collision_Guide.fbx",
+  "traffic_static": "SM_Mlyn_Classic_Traffic.fbx",
+  "lods": [
+    {
+      "lod": 0,
+      "fbx": "SK_Mlyn_Classic_LOD0.fbx",
+      "triangles": 28209,
+      "mesh_objects": 34,
+      "bounds_m": [
+        [
+          -2.14799,
+          -1.06746,
+          -0.001
+        ],
+        [
+          2.14198,
+          1.06746,
+          1.43696
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    },
+    {
+      "lod": 1,
+      "fbx": "SK_Mlyn_Classic_LOD1.fbx",
+      "triangles": 15089,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.14799,
+          -1.06746,
+          0.0
+        ],
+        [
+          2.14198,
+          1.06746,
+          1.43682
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    },
+    {
+      "lod": 2,
+      "fbx": "SK_Mlyn_Classic_LOD2.fbx",
+      "triangles": 5168,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.06615,
+          -0.83738,
+          0.00712
+        ],
+        [
+          2.06603,
+          0.83738,
+          1.437
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    }
+  ],
+  "player_driver_eye_blender_m": [
+    -0.031,
+    0.375,
+    1.183
+  ],
+  "ue_status": "not tested"
+}

@@ -1,0 +1,30 @@
+{
+  "blender": "4.3.2",
+  "bones": 23,
+  "reimported": [
+    {
+      "file": "SK_Teacher_LOD0.fbx",
+      "triangles": 35616,
+      "removed_degenerate_faces": 0,
+      "weighted_vertices": 18065,
+      "height_m": 1.7916,
+      "max_weight_error": 4.470348358154297e-08
+    },
+    {
+      "file": "SK_Teacher_LOD1.fbx",
+      "triangles": 18864,
+      "removed_degenerate_faces": 6,
+      "weighted_vertices": 9682,
+      "height_m": 1.7916,
+      "max_weight_error": 4.889443516731262e-08
+    },
+    {
+      "file": "SK_Teacher_LOD2.fbx",
+      "triangles": 9593,
+      "removed_degenerate_faces": 16,
+      "weighted_vertices": 5045,
+      "height_m": 1.7904,
+      "max_weight_error": 4.470348358154297e-08
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "name": "Jiskra City",
+  "metres": {
+    "length": 3.86,
+    "width_body": 1.75,
+    "height": 1.489,
+    "wheelbase": 2.5,
+    "track": 1.51,
+    "tire_radius": 0.302,
+    "tire_width": 0.195
+  },
+  "origin": "ground plane, wheelbase midpoint",
+  "orientation": "Blender +X forward,+Y left,+Z up. UE +X forward,+Y right,+Z up",
+  "bones": {
+    "chassis": {
+      "blender_m": [
+        0,
+        0,
+        0
+      ],
+      "ue_cm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "front_bumper": {
+      "blender_m": [
+        1.8161399999999999,
+        0,
+        0.435
+      ],
+      "ue_cm": [
+        181.61,
+        0,
+        43.5
+      ]
+    },
+    "rear_bumper": {
+      "blender_m": [
+        -1.8338599999999998,
+        0,
+        0.463
+      ],
+      "ue_cm": [
+        -183.39,
+        0,
+        46.3
+      ]
+    },
+    "hood": {
+      "blender_m": [
+        0.8646399999999999,
+        0,
+        0.8806485
+      ],
+      "ue_cm": [
+        86.46,
+        0,
+        88.06
+      ]
+    },
+    "tailgate": {
+      "blender_m": [
+        -1.2622200000000001,
+        0,
+        1.455
+      ],
+      "ue_cm": [
+        -126.22,
+        0,
+        145.5
+      ]
+    },
+    "door_fl": {
+      "blender_m": [
+        0.9396399999999998,
+        0.8242910890051903,
+        0.72
+      ],
+      "ue_cm": [
+        93.96,
+        -82.43,
+        72.0
+      ]
+    },
+    "door_rl": {
+      "blender_m": [
+        -0.5403999999999999,
+        0.8200913820511999,
+        0.72
+      ],
+      "ue_cm": [
+        -54.04,
+        -82.01,
+        72.0
+      ]
+    },
+    "wheel_fl": {
+      "blender_m": [
+        1.25,
+        0.755,
+        0.302
+      ],
+      "ue_cm": [
+        125.0,
+        -75.5,
+        30.2
+      ]
+    },
+    "wheel_rl": {
+      "blender_m": [
+        -1.25,
+        0.755,
+        0.302
+      ],
+      "ue_cm": [
+        -125.0,
+        -75.5,
+        30.2
+      ]
+    },
+    "door_fr": {
+      "blender_m": [
+        0.9396399999999998,
+        -0.8242910890051903,
+        0.72
+      ],
+      "ue_cm": [
+        93.96,
+        82.43,
+        72.0
+      ]
+    },
+    "door_rr": {
+      "blender_m": [
+        -0.5403999999999999,
+        -0.8200913820511999,
+        0.72
+      ],
+      "ue_cm": [
+        -54.04,
+        82.01,
+        72.0
+      ]
+    },
+    "wheel_fr": {
+      "blender_m": [
+        1.25,
+        -0.755,
+        0.302
+      ],
+      "ue_cm": [
+        125.0,
+        75.5,
+        30.2
+      ]
+    },
+    "wheel_rr": {
+      "blender_m": [
+        -1.25,
+        -0.755,
+        0.302
+      ],
+      "ue_cm": [
+        -125.0,
+        75.5,
+        30.2
+      ]
+    }
+  },
+  "independently_editable": [
+    "fender_rl",
+    "door_rl",
+    "chassis",
+    "door_fl",
+    "fender_fl",
+    "wheelhouse_fl",
+    "wheelhouse_rl",
+    "fender_rr",
+    "door_rr",
+    "door_fr",
+    "fender_fr",
+    "wheelhouse_fr",
+    "wheelhouse_rr",
+    "tailgate_glass",
+    "roof",
+    "front_glass",
+    "quarter_l",
+    "door_rl_glass",
+    "door_fl_glass",
+    "quarter_r",
+    "door_rr_glass",
+    "door_fr_glass",
+    "front_wiper",
+    "tailgate",
+    "hood",
+    "front_bumper",
+    "lamp_f",
+    "rear_bumper",
+    "lamp_r",
+    "interior",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr"
+  ],
+  "default_paint": "forest",
+  "paint_srgb": {
+    "forest": "#406c54",
+    "ink": "#314c67",
+    "champagne": "#b9a17c",
+    "maroon": "#8a3337",
+    "silver": "#9dabad",
+    "cream": "#d7d2c4",
+    "graphite": "#474c51",
+    "yellow": "#d2a534"
+  },
+  "paint_slot": "PaintBlue",
+  "damage_source_commit": "9762a549c536f128c72c803f1f8e0532b69e747e",
+  "morph_targets": [
+    "dmg_front_bumper",
+    "dmg_rear_bumper",
+    "dmg_hood",
+    "dmg_roof",
+    "dmg_door_fl",
+    "dmg_door_fr",
+    "dmg_door_rl",
+    "dmg_door_rr",
+    "dmg_fender_fl",
+    "dmg_fender_fr",
+    "dmg_fender_rl",
+    "dmg_fender_rr"
+  ],
+  "damage_slots": [
+    "GlassDark",
+    "Headlight",
+    "Taillight",
+    "Amber",
+    "PaintBlue"
+  ],
+  "collision_guide": "Collision_Guide.fbx",
+  "traffic_static": "SM_Jiskra_City_Traffic.fbx",
+  "lods": [
+    {
+      "lod": 0,
+      "fbx": "SK_Jiskra_City_LOD0.fbx",
+      "triangles": 27570,
+      "mesh_objects": 34,
+      "bounds_m": [
+        [
+          -2.08286,
+          -1.11751,
+          -0.00096
+        ],
+        [
+          2.07712,
+          1.11751,
+          1.51296
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    },
+    {
+      "lod": 1,
+      "fbx": "SK_Jiskra_City_LOD1.fbx",
+      "triangles": 14534,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.08286,
+          -1.11751,
+          0.0
+        ],
+        [
+          2.07712,
+          1.11751,
+          1.51283
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    },
+    {
+      "lod": 2,
+      "fbx": "SK_Jiskra_City_LOD2.fbx",
+      "triangles": 5168,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.00102,
+          -0.88709,
+          0.00757
+        ],
+        [
+          2.00392,
+          0.88709,
+          1.513
+        ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
+      ]
+    }
+  ],
+  "player_driver_eye_blender_m": [
+    -0.14,
+    0.375,
+    1.259
+  ],
+  "ue_status": "not tested"
+}

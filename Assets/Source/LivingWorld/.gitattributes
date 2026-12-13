@@ -1,0 +1,10 @@
+* -filter -diff -merge -text
+*.md text diff merge eol=lf
+*.json text diff merge eol=lf
+*.txt text diff merge eol=lf
+*.fbx binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.glb binary

@@ -1,0 +1,160 @@
+{
+  "id": "Vltava_Middle",
+  "size_m": [
+    19.85,
+    2.9,
+    3.763
+  ],
+  "placement_axes": "Blender +X forward,+Y left,+Z up. UE +X forward,+Y right,+Z up",
+  "seat_count": 72,
+  "pivot_ue_cm": {
+    "Door_R1_1": [
+      -484.69,
+      142.5,
+      56.2
+    ],
+    "Door_R1_2": [
+      -351.31,
+      142.5,
+      56.2
+    ],
+    "Door_L2_1": [
+      -484.69,
+      -142.5,
+      56.2
+    ],
+    "Door_L2_2": [
+      -351.31,
+      -142.5,
+      56.2
+    ],
+    "Door_R3_1": [
+      351.31,
+      142.5,
+      56.2
+    ],
+    "Door_R3_2": [
+      484.69,
+      142.5,
+      56.2
+    ],
+    "Door_L4_1": [
+      351.31,
+      -142.5,
+      56.2
+    ],
+    "Door_L4_2": [
+      484.69,
+      -142.5,
+      56.2
+    ],
+    "Bogie_B": [
+      -677.0,
+      0,
+      53.0
+    ],
+    "Wheelset_B1": [
+      -550.0,
+      0,
+      46.0
+    ],
+    "Wheelset_B2": [
+      -804.0,
+      0,
+      46.0
+    ],
+    "Bogie_A": [
+      677.0,
+      0,
+      53.0
+    ],
+    "Wheelset_A1": [
+      804.0,
+      0,
+      46.0
+    ],
+    "Wheelset_A2": [
+      550.0,
+      0,
+      46.0
+    ]
+  },
+  "door_operations": {
+    "Door_R1_1": {
+      "target": "sliding",
+      "travel_local_x_m": -0.661,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_R1_2": {
+      "target": "sliding",
+      "travel_local_x_m": 0.661,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_L2_1": {
+      "target": "sliding",
+      "travel_local_x_m": -0.661,
+      "panel_side": "left",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_L2_2": {
+      "target": "sliding",
+      "travel_local_x_m": 0.661,
+      "panel_side": "left",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_R3_1": {
+      "target": "sliding",
+      "travel_local_x_m": -0.661,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_R3_2": {
+      "target": "sliding",
+      "travel_local_x_m": 0.661,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_L4_1": {
+      "target": "sliding",
+      "travel_local_x_m": -0.661,
+      "panel_side": "left",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_L4_2": {
+      "target": "sliding",
+      "travel_local_x_m": 0.661,
+      "panel_side": "left",
+      "axis": "local Z for bus hinge"
+    }
+  },
+  "lod": [
+    {
+      "level": 0,
+      "fbx": "SM_Vltava_Middle_LOD0.fbx",
+      "triangles": 85080,
+      "parts": 25,
+      "seats": 72
+    },
+    {
+      "level": 1,
+      "fbx": "SM_Vltava_Middle_LOD1.fbx",
+      "triangles": 36304,
+      "parts": 23,
+      "seats": 72
+    },
+    {
+      "level": 2,
+      "fbx": "SM_Vltava_Middle_LOD2.fbx",
+      "triangles": 19260,
+      "parts": 23,
+      "seats": 24
+    }
+  ],
+  "origin": "top of rail",
+  "track_gauge_mm": 1435,
+  "height_source": "asset relative to top of rail. Strancice platforms need elevation verification",
+  "headcar_reference": null,
+  "blender_version": "4.3.2"
+}

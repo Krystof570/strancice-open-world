@@ -1,0 +1,54 @@
+{
+  "Clearcoat": {
+    "source": "original mathematical surface",
+    "resolution": [
+      512,
+      512
+    ],
+    "normal_format": "OpenGL +Y",
+    "colorspace": {
+      "Color": "sRGB",
+      "Roughness": "linear",
+      "NormalGL": "linear"
+    }
+  },
+  "Polymer": {
+    "source": "original mathematical surface",
+    "resolution": [
+      512,
+      512
+    ],
+    "normal_format": "OpenGL +Y",
+    "colorspace": {
+      "Color": "sRGB",
+      "Roughness": "linear",
+      "NormalGL": "linear"
+    }
+  },
+  "Textile": {
+    "source": "original mathematical surface",
+    "resolution": [
+      512,
+      512
+    ],
+    "normal_format": "OpenGL +Y",
+    "colorspace": {
+      "Color": "sRGB",
+      "Roughness": "linear",
+      "NormalGL": "linear"
+    }
+  },
+  "Tire": {
+    "source": "original mathematical surface",
+    "resolution": [
+      512,
+      512
+    ],
+    "normal_format": "OpenGL +Y",
+    "colorspace": {
+      "Color": "sRGB",
+      "Roughness": "linear",
+      "NormalGL": "linear"
+    }
+  }
+}
