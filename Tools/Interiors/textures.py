@@ -73,9 +73,9 @@ def surface(name, seed, base, *, var=.06, rough=.8, strength=1.5, joints=None, j
 
 SPECS = {
     "plaster_white": dict(seed=1, base=(226, 222, 212), var=.02, rough=.92, strength=1.0),
-    "plaster_ochre": dict(seed=2, base=(202, 170, 118), var=.035, rough=.92, strength=1.4, wear=.18),
-    "plaster_sage": dict(seed=3, base=(168, 178, 152), var=.03, rough=.92, strength=1.4, wear=.15),
-    "plaster_rose": dict(seed=4, base=(192, 150, 134), var=.03, rough=.92, strength=1.4, wear=.15),
+    "plaster_ochre": dict(seed=2, base=(202, 170, 118), var=.02, rough=.92, strength=1.4, wear=.05),
+    "plaster_sage": dict(seed=3, base=(168, 178, 152), var=.018, rough=.92, strength=1.4, wear=.04),
+    "plaster_rose": dict(seed=4, base=(192, 150, 134), var=.018, rough=.92, strength=1.4, wear=.04),
     "plinth_stone": dict(seed=5, base=(112, 106, 98), var=.09, rough=.85, strength=3.0, joints=(4, 6, .006, .5),
                          joint_color=(80, 76, 72), tile_var=.07, wear=.25),
     "roof_tile": dict(seed=6, base=(146, 68, 48), var=.07, rough=.75, strength=4.0, joints=(8, 12, .008, .5),
@@ -88,6 +88,8 @@ SPECS = {
                        joint_color=(84, 58, 36), tile_var=.06, grain=True, wear=.1),
     "floor_concrete": dict(seed=10, base=(134, 132, 126), var=.07, rough=.8, strength=1.5, wear=.35),
     "wood_furniture": dict(seed=11, base=(178, 136, 90), var=.08, rough=.5, strength=.8, grain=True),
+    "paving_cobble": dict(seed=13, base=(128, 120, 110), var=.08, rough=.82, strength=4.0, joints=(10, 10, .008, .5),
+                          joint_color=(74, 68, 60), tile_var=.09, wear=.2),
     "fabric_blue": dict(seed=12, base=(72, 94, 128), var=.07, rough=.97, strength=2.0),
 }
 

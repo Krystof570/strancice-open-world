@@ -43,7 +43,7 @@
     1.0
    ],
    "triangles": 72,
-   "bytes": 76236
+   "bytes": 72228
   },
   "wardrobe": {
    "size_m": [
@@ -321,7 +321,7 @@
    "triangles_instanced": 1412,
    "interaction_points": 13,
    "reachable_area_m2": 34.1,
-   "bytes": 404648
+   "bytes": 399612
   },
   "student_home": {
    "objects": 44,
@@ -329,7 +329,7 @@
    "triangles_instanced": 3248,
    "interaction_points": 24,
    "reachable_area_m2": 38.9,
-   "bytes": 615236
+   "bytes": 611228
   },
   "adult_flat": {
    "objects": 30,
@@ -337,7 +337,7 @@
    "triangles_instanced": 2072,
    "interaction_points": 17,
    "reachable_area_m2": 24.2,
-   "bytes": 526868
+   "bytes": 522852
   },
   "workplace": {
    "objects": 28,
