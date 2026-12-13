@@ -25,6 +25,7 @@ private:
 
 	TSharedRef<SWidget> MakeMainPanel(bool bPaused);
 	TSharedRef<SWidget> MakeLifePanel();
+	TSharedRef<SWidget> MakePhonePanel();
 	TSharedRef<SWidget> MakeSettingsPanel();
 	TSharedRef<SWidget> MakeKeyBindingRow(FName Id, const FText& Label);
 };

@@ -15,6 +15,7 @@ const TArray<FStranciceKeyBinding>& UStranciceGameUserSettings::KeyBindings()
 		{TEXT("Vehicle"), TEXT("Nastoupit / vystoupit"), EKeys::F},
 		{TEXT("Camera"), TEXT("Přepnout kameru"), EKeys::V},
 		{TEXT("Map"), TEXT("Zvětšit mapu"), EKeys::M},
+		{TEXT("Phone"), TEXT("Telefon"), EKeys::P},
 	};
 	return Bindings;
 }

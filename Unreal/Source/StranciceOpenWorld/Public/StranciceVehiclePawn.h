@@ -7,6 +7,7 @@
 class UAudioComponent;
 class UCameraComponent;
 class UMaterialInterface;
+class UMaterialInstanceDynamic;
 class UPhysicsAsset;
 class USkeletalMesh;
 class USoundWave;
@@ -50,6 +51,7 @@ public:
 	void RestoreLifeCondition(const TMap<FString, int32>& Condition);
 	int32 GetLifeRepairCost() const;
 	void RepairLifeCondition();
+	void SetLifeParkedPose(const FTransform& Pose);
 
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
@@ -67,6 +69,8 @@ private:
 	void ApplyLifeVisuals();
 	TMap<FString, int32> LifeRepairPrices;
 	TMap<FString, int32> LifeCondition;
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> LifeGlass;
 	double LastLifeImpact = -10.;
 
 	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")

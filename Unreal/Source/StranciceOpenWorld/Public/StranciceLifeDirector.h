@@ -7,10 +7,12 @@
 
 class AStranciceCharacter;
 class AStranciceVehiclePawn;
+class ADirectionalLight;
 class UActorComponent;
 class UStaticMeshComponent;
 class UStranciceLifeSave;
 class FJsonObject;
+struct FStreamableHandle;
 
 UCLASS()
 class AStranciceLifeDirector : public AActor
@@ -26,10 +28,15 @@ public:
     bool IsPlaying() const { return State != nullptr; }
     double WorldMinute() const;
     FText Status() const;
+    FText PhoneSummary() const;
+    TArray<TPair<FString, FString>> JobChoices() const;
+    bool ChangeJob(const FString& Job, FText& Message);
+    bool EndPartnership(FText& Message);
+    bool MoveOut(FText& Message);
+    bool Eat(FText& Message);
     FText Interaction(const AStranciceCharacter& Character) const;
     bool Interact(AStranciceCharacter& Character, FText& Message);
     void RecordDrive(AStranciceVehiclePawn& Vehicle);
-    void ReportObservedUnlicensedDrive(AStranciceVehiclePawn& Vehicle);
 
 protected:
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -61,15 +68,25 @@ private:
 
     bool LoadInput();
     void AdvanceClock();
-    void AdvanceTo(int32 Minute);
+    void AssessDriver();
+    void UpdateDaylight();
+    void AdvanceTo(double Minute);
     void ApplyEvent(const FString& Event, float Scale = 1.f);
     TSharedPtr<FJsonObject> Scenario() const;
     FString Home() const;
+    bool AcceptDuty(const FString& Duty, int32& CompletedDay);
+    TSharedPtr<FJsonObject> FindSpawn(const FString& Id) const;
+    bool SetWorkplace(const FString& Job);
+    void PlaceAdultCar();
     const FRoom* NearbyRoom(const FVector& Position) const;
     const FPoint* NearbyPoint(const FVector& Position) const;
     bool Enter(AStranciceCharacter& Character, const FRoom& Room, const FVector* HomeSpawn, FText& Message);
+    bool StreamRoom(AStranciceCharacter& Character, const FRoom& Room);
     bool Leave(AStranciceCharacter& Character, FText& Message);
     void ClearRoom();
     void OpenDoor(const FString& Id);
     bool DoAction(const FPoint& Point, FText& Message);
+    TWeakObjectPtr<ADirectionalLight> Sun;
+    TSharedPtr<FStreamableHandle> RoomStream;
+    int32 WitnessSeconds = 0;
 };

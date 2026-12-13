@@ -102,6 +102,7 @@ public:
     static constexpr double StepSeconds = .1;
     Simulation(Route Loop, std::vector<Commute> Commutes, Route Parking, Configuration Settings);
     void Step(Point Observer, const std::vector<Obstacle>& External);
+    void SetWorldMinute(double Minute) { WorldMinute = Minute; }
     const std::vector<Person>& People() const { return Residents; }
     const std::vector<Car>& Cars() const { return Traffic; }
     const Route& Road() const { return Loop; }
@@ -111,6 +112,7 @@ private:
     bool Blocked(Point Position, Point Heading, double LookAhead, double Radius,
                  const std::vector<Obstacle>& Objects) const;
     double Wrapped(double Metres) const;
+    double MinuteOfDay() const;
     unsigned Random();
     void StepPerson(std::size_t Index, Point Observer, const std::vector<Obstacle>& External);
     void StepCar(std::size_t Index, Point Observer, const std::vector<Obstacle>& External,
@@ -125,5 +127,6 @@ private:
     unsigned Ticks = 0;
     int BayOwner = -1;
     double BayAt = 0;
+    double WorldMinute = -1.;
 };
 }

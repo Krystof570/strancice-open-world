@@ -3,11 +3,15 @@
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/DirectionalLightComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/AssetManager.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/StreamableManager.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -19,6 +23,8 @@
 #include "Serialization/JsonSerializer.h"
 #include "StranciceCharacter.h"
 #include "StranciceLifeSave.h"
+#include "StranciceInformationPoint.h"
+#include "StrancicePlayerController.h"
 #include "StranciceVehiclePawn.h"
 #include "TimerManager.h"
 
@@ -107,6 +113,12 @@ FString RoomFile(const FString& Room)
 {
     return FString::Printf(TEXT("Assets/StranciceLife/Interiors/%s/%s.json"), *Room, *Room);
 }
+
+FSoftObjectPath RoomAsset(const FString& Room, const FString& Suffix)
+{
+    const FString Name = Room + TEXT("_") + Suffix;
+    return FSoftObjectPath(FString::Printf(TEXT("/Game/Strancice/Life/Rooms/%s/%s.%s"), *Room, *Name, *Name));
+}
 }
 
 AStranciceLifeDirector::AStranciceLifeDirector()
@@ -165,6 +177,17 @@ bool AStranciceLifeDirector::HasSave() const
     return UGameplayStatics::DoesSaveGameExist(LifeSlot, 0);
 }
 
+TSharedPtr<FJsonObject> AStranciceLifeDirector::FindSpawn(const FString& Id) const
+{
+    for (const auto& Value : Input.FindRef(TEXT("spawns"))->GetArrayField(TEXT("spawns")))
+    {
+        const auto Spawn = Value->AsObject();
+        if (TextValue(Spawn, TEXT("id")) == Id)
+            return Spawn;
+    }
+    return nullptr;
+}
+
 bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString& Id, bool bContinue, FText& Message)
 {
     if (!LoadInput())
@@ -179,7 +202,8 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         Message = FText::FromString(TEXT("Uloženou hru nelze načíst."));
         return false;
     }
-    if (!bContinue) NewState->Scenario = Id;
+    const bool bStationArrival = Id == TEXT("free_life_station");
+    if (!bContinue) NewState->Scenario = bStationArrival ? TEXT("free_life") : Id;
     UStranciceLifeSave* OldState = State;
     State = NewState;
     const auto Config = Scenario();
@@ -202,19 +226,22 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
     for (const auto& Value : Input[TEXT("spawns")]->GetArrayField(TEXT("spawns")))
     {
         const auto Spawn = Value->AsObject();
+        if (TextValue(Spawn, TEXT("kind")) != TEXT("character")) continue;
         const FString ScenarioId = TextValue(Spawn, TEXT("scenario"));
         const FString RoomId = ScenarioId == TEXT("student_15") ? TEXT("student_home")
             : ScenarioId == TEXT("adult_30") ? TEXT("adult_flat") : FString();
         if (!RoomId.IsEmpty())
+        {
+            const auto Place = RoomId == TEXT("adult_flat") && State->bMovedOut
+                ? FindSpawn(TEXT("spawn-free-life")) : Spawn;
             Rooms.Add({RoomId, FString(), TextValue(Input.FindRef(RoomId), TEXT("title")),
-                       ReadVector(Spawn->GetArrayField(TEXT("ue_cm"))), static_cast<float>(Spawn->GetNumberField(TEXT("yaw_ue_deg")))});
+                       ReadVector(Place->GetArrayField(TEXT("ue_cm"))), static_cast<float>(Place->GetNumberField(TEXT("yaw_ue_deg")))});
+        }
     }
-    const auto Job = Child(Child(Input.FindRef(TEXT("jobs")), TEXT("jobs")), State->Job);
-    for (const TCHAR* RoomId : {TEXT("classroom"), TEXT("grocery"), TEXT("waiting_room"), TEXT("workplace"), TEXT("garage")})
+    for (const TCHAR* RoomId : {TEXT("classroom"), TEXT("grocery"), TEXT("waiting_room"), TEXT("garage")})
     {
         const auto Room = Input.FindRef(RoomId);
-        const FString Location = FString(RoomId) == TEXT("workplace") ? TextValue(Job, TEXT("location_id"))
-                                                                         : TextValue(Room, TEXT("location_id"));
+        const FString Location = TextValue(Room, TEXT("location_id"));
         if (Location.IsEmpty()) continue;
         for (const auto& Value : Input[TEXT("anchors")]->GetArrayField(TEXT("anchors")))
         {
@@ -227,6 +254,7 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
             }
         }
     }
+    SetWorkplace(State->Job);
     bool bPlaced = false;
     const FString Requested = bContinue ? State->Interior : Home();
     const FRoom* Room = Rooms.FindByPredicate([&](const FRoom& Entry) { return Entry.Id == Requested; });
@@ -236,11 +264,8 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         bool bHaveHomeSpawn = false;
         if (!bContinue && Requested == Home())
         {
-            const auto& Spawns = Input[TEXT("spawns")]->GetArrayField(TEXT("spawns"));
-            for (const auto& Value : Spawns)
+            if (const auto Spawn = FindSpawn(TextValue(Config, TEXT("spawn"))))
             {
-                const auto Spawn = Value->AsObject();
-                if (TextValue(Spawn, TEXT("id")) != TextValue(Config, TEXT("spawn"))) continue;
                 if (const auto Inside = Child(Spawn, TEXT("interior")))
                 {
                     HomeSpawn = RoomUnits(ReadVector(Inside->GetArrayField(TEXT("local_pos_m"))));
@@ -259,10 +284,9 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
             bPlaced = FindOutdoorFoot(Character, State->FootPosition.GetLocation(), State->FootPosition.Rotator().Yaw);
         if (!bPlaced)
         {
-            for (const auto& Value : Input[TEXT("spawns")]->GetArrayField(TEXT("spawns")))
+            const FString SpawnId = bStationArrival ? TEXT("spawn-station-arrival") : TextValue(Config, TEXT("spawn"));
+            if (const auto Spawn = FindSpawn(SpawnId))
             {
-                const auto Spawn = Value->AsObject();
-                if (TextValue(Spawn, TEXT("id")) != TextValue(Config, TEXT("spawn"))) continue;
                 auto Position = ReadVector(Spawn->GetArrayField(TEXT("ue_cm")));
                 const float Yaw = Spawn->GetNumberField(TEXT("yaw_ue_deg"));
                 bPlaced = FindOutdoorFoot(Character, Position, Yaw);
@@ -272,7 +296,6 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
                     Position.Z = Spawn->GetNumberField(TEXT("capsule_center_ue_z_cm"));
                     bPlaced = MoveLifePawn(Character, Position, Yaw);
                 }
-                break;
             }
         }
     }
@@ -291,8 +314,14 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
     {
         TMap<FString, int32> Prices;
         if (const auto Parts = Child(Input.FindRef(TEXT("damage")), TEXT("parts")))
+        {
             for (const auto& Part : Parts->Values)
-                Prices.Add(Part.Key, Part.Value->AsObject()->GetIntegerField(TEXT("repair_full_czk_game")));
+            {
+                double Price = 0;
+                if (Part.Value->AsObject()->TryGetNumberField(TEXT("repair_full_czk_game"), Price))
+                    Prices.Add(Part.Key, FMath::Max(0, FMath::RoundToInt(Price)));
+            }
+        }
         PlayerCar->ConfigureLifeDamage(Prices);
         if (!bContinue) PlayerCar->RepairLifeCondition();
     }
@@ -302,6 +331,17 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         PlayerCar->RestoreLifeCondition(State->VehicleCondition);
     }
     GetWorldTimerManager().SetTimer(TimeTimer, this, &AStranciceLifeDirector::AdvanceClock, 1.f, true);
+    if (!bContinue && State->Scenario == TEXT("adult_30"))
+    {
+        FTimerHandle PendingCar;
+        GetWorldTimerManager().SetTimer(PendingCar, this, &AStranciceLifeDirector::PlaceAdultCar, 2.f, false);
+    }
+    for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
+    {
+        Sun = *It;
+        break;
+    }
+    UpdateDaylight();
     Save(&Character);
     Message = FText::FromString(TEXT("Životní scénář připraven."));
     return true;
@@ -310,6 +350,7 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
 void AStranciceLifeDirector::EndPlay(const EEndPlayReason::Type Reason)
 {
     GetWorldTimerManager().ClearTimer(TimeTimer);
+    if (RoomStream) RoomStream->CancelHandle();
     Super::EndPlay(Reason);
 }
 
@@ -331,16 +372,20 @@ double AStranciceLifeDirector::WorldMinute() const { return State ? State->Minut
 
 void AStranciceLifeDirector::AdvanceClock()
 {
-    State->Minute += .05; // Three game minutes per real minute.
-    const int32 Today = Strancice::Life::Day(static_cast<int32>(State->Minute));
-    if (Today <= State->LastSettledDay + 1) return;
-    AdvanceTo(static_cast<int32>(State->Minute));
+    AdvanceTo(State->Minute + .05); // Three game minutes per real minute.
+    AssessDriver();
+    UpdateDaylight();
 }
 
-void AStranciceLifeDirector::AdvanceTo(int32 Minute)
+void AStranciceLifeDirector::AdvanceTo(double Minute)
 {
-    if (!State) return;
-    const int32 Today = Strancice::Life::Day(Minute);
+    if (!State || Minute <= State->Minute) return;
+    const double Elapsed = Minute - State->Minute;
+    State->Satiety = FMath::Max(0.f, State->Satiety - static_cast<float>(Elapsed * .07));
+    State->Energy = FMath::Max(0.f, State->Energy - static_cast<float>(Elapsed * .065));
+    State->Minute = Minute;
+    const int32 Today = Strancice::Life::Day(static_cast<int32>(Minute));
+    if (Today <= State->LastSettledDay + 1) return;
     const auto Config = Scenario();
     for (int32 Day = State->LastSettledDay + 1; Day < Today; ++Day)
     {
@@ -348,26 +393,41 @@ void AStranciceLifeDirector::AdvanceTo(int32 Minute)
             ApplyEvent(TEXT("skipped_school"));
         if (State->Scenario == TEXT("student_15") && Day % 7 == 6)
             State->Money += Child(Input.FindRef(TEXT("economy")), TEXT("allowance"))->GetIntegerField(TEXT("czk_week"));
-        if (!State->Job.IsEmpty() && Day % 7 < 5 && State->PaidWorkDay != Day)
+        const auto Job = Child(Child(Input.FindRef(TEXT("jobs")), TEXT("jobs")), State->Job);
+        const auto Shift = Child(Job, TEXT("shift"));
+        if (Shift && State->PaidWorkDay != Day && Shift->GetArrayField(TEXT("days")).ContainsByPredicate(
+            [Day](const auto& Value) { return Value->AsString() == DayName(Day); }))
             ApplyEvent(TEXT("missed_work"));
-        const auto Dutes = Input.FindRef(TEXT("family_duties"));
-        for (const auto& Entry : Dutes->GetArrayField(TEXT("duties")))
+        if ((Day + 1) % 30 == 0)
+        {
+            const auto Household = Child(Child(Input.FindRef(TEXT("households")), TEXT("households")),
+                TextValue(Config, TEXT("household")));
+            if (Household)
+            {
+                double Rent = 0, Utilities = 0;
+                Household->TryGetNumberField(TEXT("rent_czk_month"), Rent);
+                Household->TryGetNumberField(TEXT("utilities_czk_month"), Utilities);
+                State->Money -= FMath::RoundToInt(Rent + Utilities);
+            }
+        }
+        const auto Duties = Input.FindRef(TEXT("family_duties"));
+        for (const auto& Entry : Duties->GetArrayField(TEXT("duties")))
         {
             const auto Duty = Entry->AsObject();
             const FString Id = TextValue(Duty, TEXT("id"));
-            if (TextValue(Duty, TEXT("scenario")) != State->Scenario
-                || (Id != TEXT("duty-homework") && Id != TEXT("duty-shopping")))
-                continue;
+            if (TextValue(Duty, TEXT("scenario")) != State->Scenario) continue;
             const auto& Days = Duty->GetArrayField(TEXT("days"));
             if (!Days.ContainsByPredicate([Day](const auto& V) { return V->AsString() == DayName(Day); })) continue;
-            if ((Id == TEXT("duty-homework") ? State->HomeworkDay : State->ShoppingDay) == Day) continue;
+            const int32 Completed = Id == TEXT("duty-homework") ? State->HomeworkDay
+                : Id == TEXT("duty-shopping") ? State->ShoppingDutyDay
+                : Id == TEXT("duty-bins") ? State->BinsDutyDay : State->HouseholdDutyDay;
+            if (Completed == Day) continue;
             auto& Relation = State->Relationships.FindOrAdd(TextValue(Duty, TEXT("npc")));
             Relation.Trust = FMath::Clamp(Relation.Trust + Duty->GetNumberField(TEXT("penalty_trust")), 0., 100.);
             Relation.Memories.AddUnique(TEXT("missed_") + Id);
         }
         State->LastSettledDay = Day;
     }
-    State->Minute = FMath::Max(State->Minute, static_cast<double>(Minute));
 }
 
 void AStranciceLifeDirector::ApplyEvent(const FString& Event, float Scale)
@@ -409,13 +469,51 @@ void AStranciceLifeDirector::RecordDrive(AStranciceVehiclePawn& Vehicle)
         PlayerCar = &Vehicle;
 }
 
-void AStranciceLifeDirector::ReportObservedUnlicensedDrive(AStranciceVehiclePawn& Vehicle)
+void AStranciceLifeDirector::AssessDriver()
 {
-    if (State && Scenario() && !Scenario()->GetBoolField(TEXT("driving_licence"))
-        && PlayerCar.Get() == &Vehicle && !State->Flags.Contains(TEXT("police_stop")))
+    const auto Config = Scenario();
+    auto* Vehicle = PlayerCar.Get();
+    if (!Config || Config->GetBoolField(TEXT("driving_licence")) || !Vehicle
+        || !Cast<APlayerController>(Vehicle->GetController()) || Vehicle->GetSpeedKmh() < 3.f
+        || State->Flags.Contains(TEXT("police_stop")))
+    {
+        WitnessSeconds = 0;
+        return;
+    }
+    bool bObserved = false;
+    const FVector Target = Vehicle->GetActorLocation() + FVector(0, 0, 90);
+    for (TActorIterator<AStranciceInformationPoint> It(GetWorld()); It; ++It)
+    {
+        if (!It->ActorHasTag(TEXT("LifePoliceWitness"))) continue;
+        const FVector Eyes = It->GetActorLocation() + FVector(0, 0, 165);
+        if (FVector::DistSquared(Eyes, Target) > FMath::Square(3300.)) continue;
+        FHitResult Hit;
+        const FCollisionQueryParams Query(SCENE_QUERY_STAT(StranciceLifeWitness), true, *It);
+        bObserved = !GetWorld()->LineTraceSingleByChannel(Hit, Eyes, Target, ECC_Visibility, Query)
+            || Hit.GetActor() == Vehicle;
+        if (bObserved) break;
+    }
+    WitnessSeconds = bObserved ? WitnessSeconds + 1 : 0;
+    if (WitnessSeconds >= 3)
     {
         ApplyEvent(TEXT("driving_without_licence_detected"));
+        Vehicle->ClearDriveInput();
         Save(nullptr);
+    }
+}
+
+void AStranciceLifeDirector::UpdateDaylight()
+{
+    auto* Light = Sun.Get();
+    if (!Light || !State) return;
+    const double Fraction = FMath::Fmod(State->Minute, 1440.) / 1440.;
+    const double Elevation = 58. * FMath::Sin((Fraction - .25) * 2. * UE_PI);
+    const double Daylight = FMath::Clamp((Elevation + 5.) / 24., 0., 1.);
+    Light->SetActorRotation(FRotator(-Elevation, Fraction * 360. - 90., 0.));
+    if (auto* Component = Cast<UDirectionalLightComponent>(Light->GetLightComponent()))
+    {
+        Component->SetIntensity(FMath::Lerp(.12, 38000., Daylight));
+        Component->SetLightColor(FLinearColor(1.f, FMath::Lerp(.57, .95, Daylight), FMath::Lerp(.42, .90, Daylight)));
     }
 }
 
@@ -446,7 +544,8 @@ const AStranciceLifeDirector::FPoint* AStranciceLifeDirector::NearbyPoint(const 
         // Restrict the pilot to actions wired to game state.
         if (Point.Action != TEXT("enter_exit") && Point.Action != TEXT("study") && Point.Action != TEXT("customer")
             && Point.Action != TEXT("sleep") && Point.Action != TEXT("work") && Point.Action != TEXT("repair")
-            && Point.Action != TEXT("sit") && Point.Action != TEXT("read"))
+            && Point.Action != TEXT("sit") && Point.Action != TEXT("read")
+            && !(Point.Action == TEXT("use") && Point.Id.StartsWith(TEXT("table_")) && ActiveRoom == Home()))
             continue;
         const double Distance = FVector::DistSquared2D(Point.Location, Position);
         if (Distance < Dist)
@@ -474,9 +573,7 @@ bool AStranciceLifeDirector::Enter(AStranciceCharacter& Character, const FRoom& 
     const auto Definition = Input.FindRef(Room.Id);
     const auto LoadMesh = [&Room](const FString& Suffix)
     {
-        const FString Name = Room.Id + TEXT("_") + Suffix;
-        const FString Path = FString::Printf(TEXT("/Game/Strancice/Life/Rooms/%s/%s.%s"), *Room.Id, *Name, *Name);
-        return Cast<UStaticMesh>(FSoftObjectPath(Path).TryLoad());
+        return Cast<UStaticMesh>(RoomAsset(Room.Id, Suffix).TryLoad());
     };
     UStaticMesh* Shell = LoadMesh(TEXT("shell"));
     UStaticMesh* Decor = LoadMesh(TEXT("decor"));
@@ -652,6 +749,7 @@ FText AStranciceLifeDirector::Interaction(const AStranciceCharacter& Character) 
         if (Point->Action == TEXT("sleep")) return FText::FromString(TEXT("Spát do rána"));
         if (Point->Action == TEXT("repair")) return FText::FromString(TEXT("Opravit auto"));
         if (Point->Action == TEXT("work")) return FText::FromString(TEXT("Pracovat u stolu"));
+        if (Point->Action == TEXT("use")) return FText::FromString(TEXT("Splnit domácí povinnost"));
         return FText::FromString(TEXT("Použít místo"));
     }
     if (ActiveRoom.IsEmpty())
@@ -683,8 +781,8 @@ bool AStranciceLifeDirector::Interact(AStranciceCharacter& Character, FText& Mes
     }
     if (const auto* Room = NearbyRoom(Position))
     {
-        if (Enter(Character, *Room, nullptr, Message)) Save(&Character);
-        if (Message.IsEmpty()) Message = FText::FromString(TEXT("Interiér není připravený. Vytvoř plný balík V0.6."));
+        Message = FText::FromString(StreamRoom(Character, *Room) ? TEXT("Načítám interiér…")
+            : TEXT("Interiér není připravený. Vytvoř plný balík V0.6."));
         return true;
     }
 
@@ -706,6 +804,41 @@ bool AStranciceLifeDirector::Interact(AStranciceCharacter& Character, FText& Mes
     return false;
 }
 
+bool AStranciceLifeDirector::StreamRoom(AStranciceCharacter& Character, const FRoom& Room)
+{
+    if (RoomStream) return true;
+    const auto Definition = Input.FindRef(Room.Id);
+    if (!Definition) return false;
+    TArray<FSoftObjectPath> Paths{RoomAsset(Room.Id, TEXT("shell")), RoomAsset(Room.Id, TEXT("decor"))};
+    for (const auto& Value : Definition->GetArrayField(TEXT("interaction_points")))
+    {
+        const auto Point = Value->AsObject();
+        const FString Id = TextValue(Point, TEXT("id"));
+        if (TextValue(Point, TEXT("action")) == TEXT("enter_exit") && Id.StartsWith(TEXT("door_")))
+            Paths.Add(RoomAsset(Room.Id, Id + TEXT("_leaf")));
+    }
+    const FRoom Destination = Room;
+    const TWeakObjectPtr<AStranciceCharacter> PendingCharacter(&Character);
+    RoomStream = UAssetManager::GetStreamableManager().RequestAsyncLoad(Paths,
+        FStreamableDelegate::CreateWeakLambda(this, [this, Destination, PendingCharacter]()
+        {
+            auto* Player = PendingCharacter.Get();
+            if (State && Player && Player->GetController() && ActiveRoom.IsEmpty()
+                && FVector::DistSquared2D(Player->GetActorLocation(), Destination.Anchor) <= FMath::Square(550.))
+            {
+                FText Message;
+                const bool bEntered = Enter(*Player, Destination, nullptr, Message);
+                if (bEntered) Save(Player);
+                if (Message.IsEmpty() && !bEntered)
+                    Message = FText::FromString(TEXT("Dveře nebo interiér se nepodařilo načíst."));
+                if (auto* Controller = Cast<AStrancicePlayerController>(Player->GetController()))
+                    Controller->LifeRoomReady(bEntered, Message);
+            }
+            RoomStream.Reset();
+        }));
+    return RoomStream.IsValid();
+}
+
 bool AStranciceLifeDirector::DoAction(const FPoint& Point, FText& Message)
 {
     using namespace Strancice::Life;
@@ -716,6 +849,7 @@ bool AStranciceLifeDirector::DoAction(const FPoint& Point, FText& Message)
     if (Point.Action == TEXT("sleep") && ActiveRoom == Home())
     {
         AdvanceTo((Today + 1) * MinutesPerDay + 7 * 60);
+        State->Energy = 100.f;
         Message = FText::FromString(TEXT("Odpočinek do 07:00 následujícího dne."));
         return true;
     }
@@ -771,15 +905,23 @@ bool AStranciceLifeDirector::DoAction(const FPoint& Point, FText& Message)
         State->Money -= Price;
         State->Inventory.FindOrAdd(Product)++;
         State->ShoppingDay = Today;
+        AcceptDuty(TEXT("duty-shopping"), State->ShoppingDutyDay);
         ApplyEvent(TEXT("bought_goods"));
         Message = FText::FromString(FString::Printf(TEXT("Koupen rohlík za %d Kč."), Price));
         return true;
     }
     if (Point.Action == TEXT("work") && ActiveRoom == TEXT("student_home"))
     {
-        State->HomeworkDay = Today;
-        Message = FText::FromString(TEXT("Domácí úkol hotový."));
-        return true;
+        const bool bDone = AcceptDuty(TEXT("duty-homework"), State->HomeworkDay);
+        Message = FText::FromString(bDone ? TEXT("Domácí úkol hotový.") : TEXT("Úkol je hotový, po termínu nebo dnes není zadaný."));
+        return bDone;
+    }
+    if (Point.Action == TEXT("use") && Point.Id.StartsWith(TEXT("table_")) && ActiveRoom == Home())
+    {
+        const bool bDone = State->Scenario == TEXT("student_15") ? AcceptDuty(TEXT("duty-bins"), State->BinsDutyDay)
+            : AcceptDuty(TEXT("duty-household"), State->HouseholdDutyDay);
+        Message = FText::FromString(bDone ? TEXT("Domácí povinnost splněna.") : TEXT("Dnes tu není včasná domácí povinnost."));
+        return bDone;
     }
     if (Point.Action == TEXT("work") && ActiveRoom == TEXT("workplace"))
     {
@@ -855,4 +997,227 @@ FText AStranciceLifeDirector::Status() const
     }
     return FText::FromString(FString::Printf(TEXT("Den %d · %02d:%02d · %d Kč%s"), Today + 1, Now / 60, Now % 60,
                                             State->Money, *Destination));
+}
+
+FText AStranciceLifeDirector::PhoneSummary() const
+{
+    if (!State) return FText::GetEmpty();
+    FString Display = Status().ToString();
+    Display += FString::Printf(TEXT("\nSytost %d %% · energie %d %%"), FMath::RoundToInt(State->Satiety),
+                               FMath::RoundToInt(State->Energy));
+    if (State->Flags.Contains(TEXT("parents_called")))
+        Display += TEXT("\n\nZpráva od rodičů · Ozvi se, volali nám z kontroly.");
+    const auto NPCs = Child(Input.FindRef(TEXT("npcs")), TEXT("npcs"));
+    const auto Reactions = Input.FindRef(TEXT("npc_reactions"));
+    const auto Config = Scenario();
+    TArray<FString> Contacts;
+    State->Relationships.GetKeys(Contacts);
+    Contacts.Sort();
+    Display += TEXT("\n\nKontakty a vzpomínky");
+    for (const FString& Id : Contacts)
+    {
+        const auto NPC = Child(NPCs, Id);
+        const auto* Relation = State->Relationships.Find(Id);
+        if (!NPC || !Relation) continue;
+        const FString Name = TextValue(NPC, TEXT("name"));
+        Display += FString::Printf(TEXT("\n%s · důvěra %d, nálada %d"), Name.IsEmpty() ? *Id : *Name,
+            FMath::RoundToInt(Relation->Trust), FMath::RoundToInt(Relation->Mood));
+        if (Relation->Memories.IsEmpty()) continue;
+        for (const auto& Entry : Reactions->GetArrayField(TEXT("reactions")))
+        {
+            const auto Rule = Entry->AsObject();
+            if (TextValue(Rule, TEXT("event")) == Relation->Memories.Last()
+                && TextValue(Rule, TEXT("role")) == TextValue(NPC, TEXT("role"))
+                && Relation->Trust >= Rule->GetNumberField(TEXT("trust_at_least")))
+            {
+                Display += TEXT("\n  „") + TextValue(Rule, TEXT("line")) + TEXT("“");
+                break;
+            }
+        }
+    }
+
+    const TCHAR* Today = DayName(Strancice::Life::Day(static_cast<int32>(State->Minute)));
+    const FString SchoolId = TextValue(Config, TEXT("school"));
+    if (!SchoolId.IsEmpty())
+    {
+        const auto Lessons = Child(Child(Child(Input.FindRef(TEXT("school_schedule")), TEXT("schools")), SchoolId), TEXT("lessons"));
+        const TArray<TSharedPtr<FJsonValue>>* TodayLessons = nullptr;
+        if (Lessons && Lessons->TryGetArrayField(Today, TodayLessons) && !TodayLessons->IsEmpty())
+        {
+            Display += TEXT("\n\nDnešní rozvrh");
+            for (const auto& Value : *TodayLessons)
+            {
+                const auto Lesson = Value->AsObject();
+                Display += TEXT("\n") + TextValue(Lesson, TEXT("start")) + TEXT("  ") + TextValue(Lesson, TEXT("subject"));
+            }
+        }
+    }
+    const auto Job = Child(Child(Input.FindRef(TEXT("jobs")), TEXT("jobs")), State->Job);
+    if (const auto Shift = Child(Job, TEXT("shift")))
+        Display += TEXT("\n\nPráce · ") + TextValue(Job, TEXT("title")) + TEXT("\nSměna ")
+            + TextValue(Shift, TEXT("start")) + TEXT("–") + TextValue(Shift, TEXT("end"));
+    if (!State->Inventory.IsEmpty())
+    {
+        Display += TEXT("\n\nNákupy");
+        for (const auto& Item : State->Inventory)
+            Display += FString::Printf(TEXT("\n%s × %d"), *Item.Key, Item.Value);
+    }
+    if (const auto* Vehicle = PlayerCar.Get())
+    {
+        const auto& Condition = Vehicle->GetLifeCondition();
+        Display += FString::Printf(TEXT("\n\nLípa 1.6 · motor %d %% · brzdy %d %%\nOdhad opravy %d Kč"),
+            Condition.FindRef(TEXT("engine")), Condition.FindRef(TEXT("brakes")), Vehicle->GetLifeRepairCost());
+    }
+    return FText::FromString(Display);
+}
+
+bool AStranciceLifeDirector::SetWorkplace(const FString& JobId)
+{
+    const auto Job = Child(Child(Input.FindRef(TEXT("jobs")), TEXT("jobs")), JobId);
+    if (!Job) return false;
+    const FString Location = TextValue(Job, TEXT("location_id"));
+    for (const auto& Value : Input.FindRef(TEXT("anchors"))->GetArrayField(TEXT("anchors")))
+    {
+        const auto Anchor = Value->AsObject();
+        if (TextValue(Anchor, TEXT("location_id")) != Location || TextValue(Anchor, TEXT("kind")) != TEXT("entrance"))
+            continue;
+        Rooms.RemoveAll([](const FRoom& R) { return R.Id == TEXT("workplace"); });
+        Rooms.Add({TEXT("workplace"), Location, TextValue(Job, TEXT("title")),
+                   ReadVector(Anchor->GetArrayField(TEXT("ue_cm"))), static_cast<float>(Anchor->GetNumberField(TEXT("yaw_ue_deg")))});
+        State->Job = JobId;
+        return true;
+    }
+    return false;
+}
+
+TArray<TPair<FString, FString>> AStranciceLifeDirector::JobChoices() const
+{
+    TArray<TPair<FString, FString>> Choices;
+    if (!State || State->Scenario != TEXT("adult_30")) return Choices;
+    const auto Jobs = Child(Input.FindRef(TEXT("jobs")), TEXT("jobs"));
+    for (const auto& Pair : Jobs->Values)
+    {
+        if (State->Job == Pair.Key) continue;
+        const FString Location = TextValue(Pair.Value->AsObject(), TEXT("location_id"));
+        const bool bHasEntrance = Input.FindRef(TEXT("anchors"))->GetArrayField(TEXT("anchors")).ContainsByPredicate(
+            [&Location](const auto& Value) {
+                const auto Anchor = Value->AsObject();
+                return TextValue(Anchor, TEXT("location_id")) == Location && TextValue(Anchor, TEXT("kind")) == TEXT("entrance");
+            });
+        if (bHasEntrance) Choices.Emplace(Pair.Key, TextValue(Pair.Value->AsObject(), TEXT("title")));
+    }
+    Choices.Sort([](const auto& A, const auto& B) { return A.Key < B.Key; });
+    return Choices;
+}
+
+bool AStranciceLifeDirector::ChangeJob(const FString& Job, FText& Message)
+{
+    const bool bAvailable = JobChoices().ContainsByPredicate([&Job](const auto& Choice) { return Choice.Key == Job; });
+    if (!bAvailable || ActiveRoom == TEXT("workplace") || !SetWorkplace(Job))
+    {
+        Message = FText::FromString(TEXT("Práci lze změnit mimo pracoviště, pokud má nové místo přístup."));
+        return false;
+    }
+    Message = FText::FromString(TEXT("Práce změněna. Telefon ukazuje novou směnu."));
+    return true;
+}
+
+bool AStranciceLifeDirector::EndPartnership(FText& Message)
+{
+    if (!State || State->Scenario != TEXT("adult_30") || !Scenario()->GetBoolField(TEXT("romance_enabled"))
+        || State->Flags.Contains(TEXT("single")))
+    {
+        Message = FText::FromString(TEXT("Nemáš partnerský vztah, který by šlo ukončit."));
+        return false;
+    }
+    ApplyEvent(TEXT("ended_partnership"));
+    Message = FText::FromString(TEXT("Vztah skončil. Reakce se objeví ve zprávách."));
+    return true;
+}
+
+bool AStranciceLifeDirector::MoveOut(FText& Message)
+{
+    if (!State || State->Scenario != TEXT("adult_30") || State->bMovedOut || !ActiveRoom.IsEmpty())
+    {
+        Message = FText::FromString(TEXT("Změnu fiktivního bydlení lze provést jednou a pouze venku."));
+        return false;
+    }
+    FRoom* Apartment = Rooms.FindByPredicate([](const FRoom& R) { return R.Id == TEXT("adult_flat"); });
+    const auto Alternate = FindSpawn(TEXT("spawn-free-life"));
+    const auto Household = Child(Child(Input.FindRef(TEXT("households")), TEXT("households")),
+        TextValue(Scenario(), TEXT("household")));
+    const auto Terms = Child(Household, TEXT("moving_out"));
+    if (!Apartment || !Alternate || !Terms || !Terms->GetBoolField(TEXT("allowed"))) return false;
+    const int32 Deposit = Terms->GetIntegerField(TEXT("deposit_months")) * Household->GetIntegerField(TEXT("rent_czk_month"));
+    if (Deposit < 0 || State->Money < Deposit)
+    {
+        Message = FText::FromString(FString::Printf(TEXT("Kauce za fiktivní byt je %d Kč."), Deposit));
+        return false;
+    }
+    State->Money -= Deposit;
+    State->bMovedOut = true;
+    if (!State->Flags.Contains(TEXT("single"))) ApplyEvent(TEXT("ended_partnership"));
+    Apartment->Anchor = ReadVector(Alternate->GetArrayField(TEXT("ue_cm")));
+    Apartment->Yaw = Alternate->GetNumberField(TEXT("yaw_ue_deg"));
+    Message = FText::FromString(TEXT("Bydlení přesunuto k veřejnému startovnímu bodu na náměstí. Interiér je fiktivní."));
+    return true;
+}
+
+bool AStranciceLifeDirector::Eat(FText& Message)
+{
+    if (!State) return false;
+    TArray<FString> Products;
+    State->Inventory.GetKeys(Products);
+    Products.Sort();
+    const auto Items = Child(Input.FindRef(TEXT("shopping")), TEXT("items"));
+    for (const FString& Product : Products)
+    {
+        auto* Count = State->Inventory.Find(Product);
+        const auto Item = Child(Items, Product);
+        if (!Count || *Count < 1 || !Item || Item->GetNumberField(TEXT("satiety")) <= 0) continue;
+        State->Satiety = FMath::Min(100.f, State->Satiety + static_cast<float>(Item->GetNumberField(TEXT("satiety"))));
+        if (--*Count == 0) State->Inventory.Remove(Product);
+        Message = FText::FromString(TEXT("Použito z inventáře · ") + Product);
+        return true;
+    }
+    Message = FText::FromString(TEXT("V inventáři není jídlo."));
+    return false;
+}
+
+bool AStranciceLifeDirector::AcceptDuty(const FString& Id, int32& CompletedDay)
+{
+    const int32 Absolute = static_cast<int32>(State->Minute);
+    const int32 Today = Strancice::Life::Day(Absolute);
+    if (CompletedDay == Today) return false;
+    for (const auto& Entry : Input.FindRef(TEXT("family_duties"))->GetArrayField(TEXT("duties")))
+    {
+        const auto Duty = Entry->AsObject();
+        if (TextValue(Duty, TEXT("id")) != Id || TextValue(Duty, TEXT("scenario")) != State->Scenario) continue;
+        if (!Duty->GetArrayField(TEXT("days")).ContainsByPredicate(
+            [Today](const auto& V) { return V->AsString() == DayName(Today); })
+            || Strancice::Life::MinuteOfDay(Absolute) > LifeMinute(TextValue(Duty, TEXT("deadline"))))
+            return false;
+        CompletedDay = Today;
+        auto& Relation = State->Relationships.FindOrAdd(TextValue(Duty, TEXT("npc")));
+        Relation.Trust = FMath::Clamp(Relation.Trust + Duty->GetNumberField(TEXT("reward_trust")), 0., 100.);
+        if (Relation.Memories.Num() == 16) Relation.Memories.RemoveAt(0);
+        Relation.Memories.Add(TEXT("completed_") + Id);
+        return true;
+    }
+    return false;
+}
+
+void AStranciceLifeDirector::PlaceAdultCar()
+{
+    auto* Vehicle = PlayerCar.Get();
+    const auto Spawn = FindSpawn(TEXT("spawn-default-car"));
+    if (!Vehicle || Vehicle->GetController() || !Spawn || !State || State->Scenario != TEXT("adult_30")) return;
+    const FVector Position = ReadVector(Spawn->GetArrayField(TEXT("ue_cm")));
+    FHitResult Floor;
+    const FCollisionQueryParams Query(SCENE_QUERY_STAT(StranciceAdultCar), true, Vehicle);
+    if (!GetWorld()->LineTraceSingleByChannel(Floor, Position + FVector(0,0,180), Position - FVector(0,0,240),
+        ECC_Visibility, Query) || Floor.Normal.Z < .7) return;
+    const float Yaw = Spawn->GetNumberField(TEXT("yaw_ue_deg"));
+    Vehicle->SetLifeParkedPose(FTransform(FRotator(0, Yaw, 0), Floor.ImpactPoint + FVector(0,0,9)));
+    Save(nullptr);
 }

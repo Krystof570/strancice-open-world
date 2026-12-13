@@ -19,6 +19,7 @@ enum class EStranciceScreen : uint8
 	None,
 	Main,
 	LifeSelection,
+	Phone,
 	Pause,
 	Settings
 };
@@ -56,6 +57,12 @@ public:
 	void StartLife(const FString& Scenario, bool bContinue = false);
 	void SaveLife();
 	FText LifeStatus() const;
+	FText LifePhone() const;
+	TArray<TPair<FString, FString>> LifeJobChoices() const;
+	void TakeLifeAction(const FString& Action);
+	void LifeNotice(const FText& Message);
+	double LifeWorldMinute() const;
+	void LifeRoomReady(bool bEntered, const FText& Message);
 	FText GetMenuNotice() const { return MenuNotice; }
 
 private:
@@ -106,6 +113,7 @@ private:
 	void ToggleVehicle();
 	void ToggleView();
 	void ToggleMap();
+	void OpenLifePhone();
 	void PauseGame();
 	void ClearDriveInput();
 	void SendDriveInput();

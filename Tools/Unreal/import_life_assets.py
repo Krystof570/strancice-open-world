@@ -8,11 +8,42 @@ import unreal
 
 from editor_asset_import import fbx_options, import_asset
 from import_visual import slot_name
-from strancice_materials import save_asset
-from visual_materials import Palette
+from strancice_materials import create_asset, load_asset, save_asset
+from visual_materials import GRAPH, PROP, Palette, connect, finish, node
 
 SOURCE = Path(__file__).resolve().parents[2] / "Assets/StranciceLife"
 DESTINATION = "/Game/Strancice/Life"
+
+
+def life_glass():
+    folder = f"{DESTINATION}/Materials"
+    source = SOURCE / "Damage/glass_cracks.png"
+    mask = import_asset(source, f"{folder}/Textures", source.stem, unreal.Texture2D)
+    mask.set_editor_property("srgb", False)
+    mask.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+    save_asset(mask)
+    material = load_asset(folder, "M_LifeDriverGlass", unreal.Material)
+    if material is not None:
+        return material
+    material = create_asset("M_LifeDriverGlass", unreal.Material, unreal.MaterialFactoryNew(), folder)
+    material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    material.set_editor_property("two_sided", True)
+    tint = node(material, unreal.MaterialExpressionConstant3Vector, (-450, -100),
+                constant=unreal.LinearColor(.42, .61, .65, 1))
+    sample = node(material, unreal.MaterialExpressionTextureSample, (-690, 130), texture=mask,
+                  sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    amount = node(material, unreal.MaterialExpressionScalarParameter, (-690, 430),
+                  parameter_name="LifeCrackAmount", default_value=0.)
+    crack = node(material, unreal.MaterialExpressionMultiply, (-350, 240))
+    opacity = node(material, unreal.MaterialExpressionAdd, (-130, 170), const_b=.15)
+    connect(sample, crack, "A", "R")
+    connect(amount, crack, "B")
+    connect(crack, opacity, "A")
+    finish(tint, PROP.MP_BASE_COLOR)
+    finish(opacity, PROP.MP_OPACITY)
+    GRAPH.recompile_material(material)
+    save_asset(material)
+    return material
 
 
 def hex_color(values):
@@ -42,6 +73,11 @@ def import_life(staged, actors, visual):
             material = palette.material(name)
             if data["palette"][name]["translucent"]:
                 material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+                if not unreal.EditorAssetLibrary.get_metadata_tag(material, "LifeOpacity"):
+                    alpha = data["palette"][name]["color"][3]
+                    finish(node(material, unreal.MaterialExpressionConstant, (-200, 720), r=alpha), PROP.MP_OPACITY)
+                    GRAPH.recompile_material(material)
+                    unreal.EditorAssetLibrary.set_metadata_tag(material, "LifeOpacity", "1")
                 save_asset(material)
             asset.set_material(index, material)
         if collision and not unreal.StranciceMeshImportLibrary.configure_static_collision(asset, True):

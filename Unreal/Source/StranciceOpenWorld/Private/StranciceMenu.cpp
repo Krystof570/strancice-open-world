@@ -53,7 +53,8 @@ void SStranciceMenu::Show(EStranciceScreen InScreen)
 	BindingNotice = FText::GetEmpty();
 	const bool bSettings = InScreen == EStranciceScreen::Settings;
 	const TSharedRef<SWidget> Panel = bSettings ? MakeSettingsPanel()
-		: InScreen == EStranciceScreen::LifeSelection ? MakeLifePanel() : MakeMainPanel(InScreen == EStranciceScreen::Pause);
+		: InScreen == EStranciceScreen::LifeSelection ? MakeLifePanel()
+		: InScreen == EStranciceScreen::Phone ? MakePhonePanel() : MakeMainPanel(InScreen == EStranciceScreen::Pause);
 	ChildSlot
 	[
 		SNew(SOverlay)
@@ -171,6 +172,7 @@ TSharedRef<SWidget> SStranciceMenu::MakeLifePanel()
 	ScenarioButton(LOCTEXT("LifeStudent", "Student · 15 let"), TEXT("student_15"), false);
 	ScenarioButton(LOCTEXT("LifeAdult", "Dospělý · 30 let"), TEXT("adult_30"), false);
 	ScenarioButton(LOCTEXT("LifeFree", "Free Life"), TEXT("free_life"), false);
+	ScenarioButton(LOCTEXT("LifeFreeStation", "Free Life · příjezd na nádraží"), TEXT("free_life_station"), false);
 	Panel->AddSlot().AutoHeight()
 	[
 		MenuButton(LOCTEXT("LifeBack", "Zpět"), FOnClicked::CreateLambda([Owner = Controller]()
@@ -182,6 +184,69 @@ TSharedRef<SWidget> SStranciceMenu::MakeLifePanel()
 	if (Controller.IsValid() && !Controller->GetMenuNotice().IsEmpty())
 		Panel->AddSlot().AutoHeight().Padding(0, 8, 0, 0)[MenuText(Controller->GetMenuNotice(), 12, MenuInk)];
 	return Panel;
+}
+
+TSharedRef<SWidget> SStranciceMenu::MakePhonePanel()
+{
+	TSharedRef<SVerticalBox> Apps = SNew(SVerticalBox);
+	Apps->AddSlot().AutoHeight()
+	[
+		SNew(STextBlock).AutoWrapText(true).ColorAndOpacity(MenuInk)
+		.Text(Controller.IsValid() ? Controller->LifePhone() : FText::GetEmpty())
+	];
+	const auto ActionButton = [&](const FText& Name, const FString& Id)
+	{
+		Apps->AddSlot().AutoHeight().Padding(0, 5, 0, 0)
+		[
+			MenuButton(Name, FOnClicked::CreateLambda([Owner = Controller, Id]()
+			{
+				if (auto* Player = Owner.Get()) Player->TakeLifeAction(Id);
+				return FReply::Handled();
+			}))
+		];
+	};
+	if (Controller.IsValid())
+	{
+		ActionButton(LOCTEXT("LifeConsume", "Najíst se z inventáře"), TEXT("eat"));
+		const auto Jobs = Controller->LifeJobChoices();
+		for (const auto& Job : Jobs)
+			ActionButton(FText::FromString(TEXT("Změnit práci · ") + Job.Value), TEXT("job:") + Job.Key);
+		if (!Jobs.IsEmpty())
+		{
+			ActionButton(LOCTEXT("LifePartnership", "Ukončit partnerský vztah"), TEXT("break_up"));
+			ActionButton(LOCTEXT("LifeMove", "Odstěhovat se · zaplatit kauci"), TEXT("move"));
+		}
+		if (!Controller->GetMenuNotice().IsEmpty())
+			Apps->AddSlot().AutoHeight().Padding(0, 7, 0, 0)[MenuText(Controller->GetMenuNotice(), 12, MenuInk)];
+	}
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+		[MenuText(LOCTEXT("PhoneTitle", "Telefon"), 22, MenuInk, true)]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+		[
+			SNew(SBox).MaxDesiredHeight(420)
+			[
+				SNew(SScrollBox)
+				+ SScrollBox::Slot()
+				[Apps]
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			MenuButton(LOCTEXT("PhoneSettings", "Nastavení"), FOnClicked::CreateLambda([Owner = Controller]()
+			{
+				if (auto* Player = Owner.Get()) Player->OpenSettings();
+				return FReply::Handled();
+			}))
+		]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			MenuButton(LOCTEXT("PhoneClose", "Zavřít"), FOnClicked::CreateLambda([Owner = Controller]()
+			{
+				if (auto* Player = Owner.Get()) Player->ResumeGame();
+				return FReply::Handled();
+			}))
+		];
 }
 
 TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
@@ -481,7 +546,7 @@ FReply SStranciceMenu::OnPreviewKeyDown(const FGeometry& Geometry, const FKeyEve
 			Player->CloseSettings();
 			return FReply::Handled();
 		}
-		if (Player->GetScreen() == EStranciceScreen::Pause)
+		if (Player->GetScreen() == EStranciceScreen::Pause || Player->GetScreen() == EStranciceScreen::Phone)
 		{
 			Player->ResumeGame();
 			return FReply::Handled();

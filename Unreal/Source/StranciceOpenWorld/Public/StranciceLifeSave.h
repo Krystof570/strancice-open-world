@@ -24,6 +24,8 @@ public:
     UPROPERTY(SaveGame) FString Scenario;
     UPROPERTY(SaveGame) FString Job;
     UPROPERTY(SaveGame) int32 Money = 0;
+    UPROPERTY(SaveGame) float Satiety = 100.f;
+    UPROPERTY(SaveGame) float Energy = 100.f;
     UPROPERTY(SaveGame) double Minute = 7 * 60 + 50;
     UPROPERTY(SaveGame) int32 AwaySince = -1;
     UPROPERTY(SaveGame) int32 AttendedDay = -1;
@@ -31,6 +33,9 @@ public:
     UPROPERTY(SaveGame) int32 LastSettledDay = -1;
     UPROPERTY(SaveGame) int32 HomeworkDay = -1;
     UPROPERTY(SaveGame) int32 ShoppingDay = -1;
+    UPROPERTY(SaveGame) int32 ShoppingDutyDay = -1;
+    UPROPERTY(SaveGame) int32 HouseholdDutyDay = -1;
+    UPROPERTY(SaveGame) int32 BinsDutyDay = -1;
     UPROPERTY(SaveGame) int32 ReturnedDay = -1;
     UPROPERTY(SaveGame) TMap<FString, int32> Inventory;
     UPROPERTY(SaveGame) TMap<FString, FStranciceRelationship> Relationships;
@@ -39,6 +44,7 @@ public:
     UPROPERTY(SaveGame) FTransform FootPosition;
     UPROPERTY(SaveGame) FTransform Outside;
     UPROPERTY(SaveGame) bool bVehicleRecorded = false;
+    UPROPERTY(SaveGame) bool bMovedOut = false;
     UPROPERTY(SaveGame) FTransform VehiclePosition;
     UPROPERTY(SaveGame) TMap<FString, int32> VehicleCondition;
 };

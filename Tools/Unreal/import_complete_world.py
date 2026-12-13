@@ -11,7 +11,7 @@ import import_shells
 from editor_asset_import import fbx_options, import_asset
 from import_prototype_vehicle import import_vehicle, skeletal_mesh_options
 from import_visual import VisualAssets, check_bounds, slot_name
-from import_life_assets import import_life
+from import_life_assets import import_life, life_glass
 from prepare_playable import GeneratedActors, MAPS, TAG, spawn_points, spawn_splines
 from strancice_materials import save_asset
 from visual_materials import MAPPED, Palette
@@ -174,6 +174,11 @@ def main():
     save_asset(minimap)
     spawn_splines(world["splines"], actors)
     spawn_points(world["placements"], actors)
+    witnesses = next(row for row in world["placements"] if row["name"] == "Info_Namesti")
+    witness = actors.upsert("V06_SquareWitness", unreal.StranciceInformationPoint, witnesses["location_cm"])
+    witness.set_editor_property("tags", ["StranciceGeneratedPlayable", "LifePoliceWitness"])
+    witness.set_editor_property("point_name", "Fiktivní policejní dohled")
+    witness.set_editor_property("description", "Herní kontrolní bod. Událost vyžaduje viditelné jedoucí vozidlo.")
     car = actors.current["Car"]
     try:
         visual.apply_vehicle(car, prototype, damage_source=ROOT / "Assets/StranciceLife/Damage/SK_Lipa_16_Damage.fbx")
@@ -181,6 +186,9 @@ def main():
         unreal.log_warning(f"V0.6 damage mesh failed checks, using the established Lípa mesh: {error}")
         visual.apply_vehicle(car, prototype)
     visual.environment.place_cabin(actors, car)
+    eye = visual.environment.manifest["driver_eye_cm"]
+    if not car.configure_cabin_view(unreal.Vector(*eye), life_glass()):
+        raise RuntimeError("The installed Lípa mesh does not have a compatible glass slot")
     import_life(saved / "Life", actors, visual)
     visual.place_audio(actors)
     player_and_audio(staged, actors, car)

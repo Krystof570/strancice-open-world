@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Life/LifeRules.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "Sound/SoundWave.h"
 #include "StranciceVehicleAnimInstance.h"
@@ -453,6 +454,9 @@ void AStranciceVehiclePawn::ConfigureLifeDamage(const TMap<FString, int32>& Pric
     {
         GetMesh()->SetNotifyRigidBodyCollision(true);
         GetMesh()->OnComponentHit.AddUniqueDynamic(this, &AStranciceVehiclePawn::OnLifeImpact);
+        const int32 Slot = GetMesh()->GetMaterialIndex(TEXT("GlassDark"));
+        if (Slot != INDEX_NONE && !LifeGlass)
+            LifeGlass = GetMesh()->CreateDynamicMaterialInstance(Slot);
     }
 }
 
@@ -476,6 +480,12 @@ void AStranciceVehiclePawn::RepairLifeCondition()
 {
     for (auto& Pair : LifeCondition) Pair.Value = 100;
     ApplyLifeVisuals();
+}
+
+void AStranciceVehiclePawn::SetLifeParkedPose(const FTransform& Pose)
+{
+    InitialParkedPose = Pose;
+    ResetToParkedPose();
 }
 
 void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UPrimitiveComponent*,
@@ -542,4 +552,20 @@ void AStranciceVehiclePawn::ApplyLifeVisuals()
     for (const auto& Pair : LifeCondition)
         if (Pair.Key.StartsWith(TEXT("dmg_")))
             GetMesh()->SetMorphTarget(FName(*Pair.Key), (100.f - Pair.Value) / 100.f);
+    if (LifeGlass)
+        LifeGlass->SetScalarParameterValue(TEXT("LifeCrackAmount"),
+            FMath::GetMappedRangeValueClamped(FVector2D(60., 0.), FVector2D(0., .82),
+                static_cast<double>(LifeCondition.FindRef(TEXT("glass")))));
+    if (LifeCondition.Contains(TEXT("wheels")) && LifeCondition.Contains(TEXT("suspension")))
+    {
+        auto* Movement = GetWheeledMovement();
+        const float WheelHealth = LifeCondition.FindRef(TEXT("wheels")) / 100.f;
+        const float SpringHealth = LifeCondition.FindRef(TEXT("suspension")) / 100.f;
+        for (int32 Index = 0; Index < Movement->WheelSetups.Num(); ++Index)
+        {
+            Movement->SetWheelFrictionMultiplier(Index, FMath::Lerp(.55f, 1.f, WheelHealth));
+            Movement->SetSuspensionParams(310.f * FMath::Lerp(.55f, 1.f, SpringHealth),
+                .68f, 55.f * FMath::Lerp(.55f, 1.f, SpringHealth), 11.f, 12.f, Index);
+        }
+    }
 }

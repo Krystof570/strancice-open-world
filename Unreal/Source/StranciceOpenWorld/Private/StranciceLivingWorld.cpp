@@ -17,6 +17,7 @@
 #include "Misc/Paths.h"
 #include "Serialization/JsonSerializer.h"
 #include "StranciceVehiclePawn.h"
+#include "StrancicePlayerController.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -248,6 +249,8 @@ void AStranciceLivingWorld::UpdateSimulation()
         if (const auto* Car = Vehicle.Get(); Car && Car != Pawn)
             External.push_back({FromUE(Car->GetActorLocation()), 1.65});
     }
+    if (const auto* LifePlayer = Cast<AStrancicePlayerController>(Controller))
+        Simulation->SetWorldMinute(LifePlayer->LifeWorldMinute());
     Simulation->Step(Position, External);
     UpdatePresentation();
 }

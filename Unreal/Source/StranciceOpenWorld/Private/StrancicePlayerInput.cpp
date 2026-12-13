@@ -48,6 +48,7 @@ void AStrancicePlayerController::SetupInputComponent()
 	BindButton(TEXT("Vehicle"), &AStrancicePlayerController::ToggleVehicle);
 	BindButton(TEXT("Camera"), &AStrancicePlayerController::ToggleView);
 	BindButton(TEXT("Map"), &AStrancicePlayerController::ToggleMap);
+	BindButton(TEXT("Phone"), &AStrancicePlayerController::OpenLifePhone);
 	BindButton(TEXT("Pause"), &AStrancicePlayerController::PauseGame);
 
 	RebuildMappings();

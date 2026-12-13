@@ -212,6 +212,12 @@ double Simulation::Wrapped(double Metres) const
     return std::fmod(Metres + Loop.Length(), Loop.Length());
 }
 
+double Simulation::MinuteOfDay() const
+{
+    const double Minute = WorldMinute >= 0. ? WorldMinute : Settings.StartMinute + Ticks * StepSeconds / 60.;
+    return std::fmod(Minute, 1440.);
+}
+
 bool Simulation::Blocked(Point Position, Point Heading, double LookAhead, double Radius,
                          const std::vector<Obstacle>& Objects) const
 {
@@ -238,7 +244,7 @@ void Simulation::StepPerson(std::size_t Index, Point Observer, const std::vector
     Walker.CrossingRequested = false;
     if (!Walker.Active) { Walker.Speed = 0; return; }
     const auto& Trip = Commutes[Walker.Trip];
-    const double Minute = std::fmod(Settings.StartMinute + Ticks * StepSeconds / 60., 1440.);
+    const double Minute = MinuteOfDay();
     const bool Return = Minute >= Trip.ReturnMinute || Minute < Trip.DepartureMinute;
     const auto* Path = Walker.Backward ? &Trip.Inbound : &Trip.Outbound;
     if (Walker.Along >= Path->Length() - .001 && Return != Walker.Backward)
@@ -355,7 +361,7 @@ void Simulation::StepCar(std::size_t Index, Point Observer, const std::vector<Ob
         return;
     }
 
-    const double Minute = std::fmod(Settings.StartMinute + Ticks * StepSeconds / 60., 1440.);
+    const double Minute = MinuteOfDay();
     const bool QuietTime = Minute < 360. || Minute >= 1320.;
     const bool QuietInactive = QuietTime && Index % 2 != 0;
     if (QuietInactive) { Driver.Active = false; Driver.Speed = 0; return; }

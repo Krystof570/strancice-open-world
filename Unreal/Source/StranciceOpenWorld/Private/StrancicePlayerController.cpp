@@ -61,7 +61,8 @@ void AStrancicePlayerController::BeginPlay()
 	Super::BeginPlay();
 	if (IsLocalController())
 	{
-		if (GetWorld()->GetMapName().EndsWith(TEXT("L_Strancice_CompleteWorld")))
+		if (GetWorld()->GetMapName().EndsWith(TEXT("L_Strancice_CompleteWorld"))
+			&& !FParse::Param(FCommandLine::Get(), TEXT("NoLife")))
 			LifeDirector = GetWorld()->SpawnActor<AStranciceLifeDirector>();
 		if (UStranciceGameUserSettings* Settings = GetStranciceSettings())
 		{
@@ -217,7 +218,8 @@ void AStrancicePlayerController::CloseSettings()
 	{
 		Settings->SaveSettings();
 	}
-	SetScreen(PreviousScreen == EStranciceScreen::Main ? EStranciceScreen::Main : EStranciceScreen::Pause);
+	SetScreen(PreviousScreen == EStranciceScreen::Main || PreviousScreen == EStranciceScreen::Phone
+		? PreviousScreen : EStranciceScreen::Pause);
 }
 
 void AStrancicePlayerController::ResumeGame()
@@ -271,6 +273,55 @@ void AStrancicePlayerController::SaveLife()
 FText AStrancicePlayerController::LifeStatus() const
 {
 	return LifeDirector ? LifeDirector->Status() : FText::GetEmpty();
+}
+
+FText AStrancicePlayerController::LifePhone() const
+{
+	return LifeDirector ? LifeDirector->PhoneSummary() : FText::GetEmpty();
+}
+
+TArray<TPair<FString, FString>> AStrancicePlayerController::LifeJobChoices() const
+{
+	return LifeDirector ? LifeDirector->JobChoices() : TArray<TPair<FString, FString>>{};
+}
+
+void AStrancicePlayerController::TakeLifeAction(const FString& Action)
+{
+	if (!LifeDirector || Screen != EStranciceScreen::Phone) return;
+	bool bChanged = false;
+	if (Action == TEXT("eat")) bChanged = LifeDirector->Eat(MenuNotice);
+	else if (Action == TEXT("move")) bChanged = LifeDirector->MoveOut(MenuNotice);
+	else if (Action == TEXT("break_up")) bChanged = LifeDirector->EndPartnership(MenuNotice);
+	else if (Action.StartsWith(TEXT("job:"))) bChanged = LifeDirector->ChangeJob(Action.Mid(4), MenuNotice);
+	if (bChanged)
+	{
+		const auto* Character = Cast<AStranciceCharacter>(GetPawn());
+		LifeDirector->Save(Character ? Character : FootPawn.Get());
+	}
+	SetScreen(EStranciceScreen::Phone);
+}
+
+void AStrancicePlayerController::LifeNotice(const FText& Message) { SetNotice(Message); }
+
+double AStrancicePlayerController::LifeWorldMinute() const
+{
+	return LifeDirector ? LifeDirector->WorldMinute() : -1.;
+}
+
+void AStrancicePlayerController::OpenLifePhone()
+{
+	if (Screen == EStranciceScreen::None && LifeDirector && LifeDirector->IsPlaying())
+	{
+		MenuNotice = FText::GetEmpty();
+		SetScreen(EStranciceScreen::Phone);
+	}
+}
+
+void AStrancicePlayerController::LifeRoomReady(bool bEntered, const FText& Message)
+{
+	if (const auto* Character = Cast<AStranciceCharacter>(GetPawn()); Character && bEntered)
+		LastSafeOnFoot = Character->GetActorTransform();
+	if (!Message.IsEmpty()) SetNotice(Message);
 }
 
 void AStrancicePlayerController::ExitGame()
