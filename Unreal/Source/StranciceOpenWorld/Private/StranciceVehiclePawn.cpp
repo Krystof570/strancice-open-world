@@ -364,7 +364,9 @@ bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
 
 	auto* Mesh = GetMesh();
 	auto* Movement = GetWheeledMovement();
-	Mesh->EmptyOverrideMaterials();
+	const int32 PreviousMaterials = Mesh->GetNumMaterials();
+	for (int32 Index = 0; Index < PreviousMaterials; ++Index)
+		Mesh->SetMaterial(Index, nullptr);
 	Mesh->SetSkeletalMeshAsset(Body);
 	Mesh->SetPhysicsAsset(Physics, true);
 	LifeGlass = nullptr;
@@ -655,7 +657,7 @@ UChaosWheeledVehicleMovementComponent* AStranciceVehiclePawn::GetWheeledMovement
 
 void AStranciceVehiclePawn::ConfigureLifeDamage(const TMap<FString, int32>& Prices)
 {
-    LifeRepairPrices = Prices;
+    if (&LifeRepairPrices != &Prices) LifeRepairPrices = Prices;
     for (const auto& Pair : Prices)
         if (!LifeCondition.Contains(Pair.Key)) LifeCondition.Add(Pair.Key, 100);
     if (!Prices.IsEmpty())
