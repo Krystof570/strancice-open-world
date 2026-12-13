@@ -1,0 +1,45 @@
+{
+  "blender": "4.3.2",
+  "status": "passed",
+  "static_traffic": "SM_Mlyn_Classic_Traffic.fbx",
+  "collision_hulls": 2,
+  "lods": [
+    {
+      "file": "SK_Mlyn_Classic_LOD0.fbx",
+      "bone_count": 13,
+      "triangles": 28209,
+      "bounds_delta_m": 4.939575195095358e-06,
+      "bone_delta_m": 1.6858739404357614e-07,
+      "morph_delta_m": {
+        "dmg_fender_fr": 0.07475,
+        "dmg_fender_rr": 0.07129,
+        "dmg_roof": 0.10439,
+        "dmg_door_fr": 0.07839,
+        "dmg_door_rl": 0.09061,
+        "dmg_front_bumper": 0.14399,
+        "dmg_fender_fl": 0.07241,
+        "dmg_fender_rl": 0.07416,
+        "dmg_hood": 0.12091,
+        "dmg_door_fl": 0.07466,
+        "dmg_door_rr": 0.08263,
+        "dmg_rear_bumper": 0.15047
+      }
+    },
+    {
+      "file": "SK_Mlyn_Classic_LOD1.fbx",
+      "bone_count": 13,
+      "triangles": 15089,
+      "bounds_delta_m": 4.939575195095358e-06,
+      "bone_delta_m": 1.6858739404357614e-07,
+      "morph_delta_m": {}
+    },
+    {
+      "file": "SK_Mlyn_Classic_LOD2.fbx",
+      "bone_count": 13,
+      "triangles": 5168,
+      "bounds_delta_m": 5.2372169494496745e-06,
+      "bone_delta_m": 1.6858739404357614e-07,
+      "morph_delta_m": {}
+    }
+  ]
+}

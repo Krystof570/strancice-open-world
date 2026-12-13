@@ -1,0 +1,45 @@
+{
+  "blender": "4.3.2",
+  "status": "passed",
+  "static_traffic": "SM_Morava_Touring_Traffic.fbx",
+  "collision_hulls": 2,
+  "lods": [
+    {
+      "file": "SK_Morava_Touring_LOD0.fbx",
+      "bone_count": 13,
+      "triangles": 28912,
+      "bounds_delta_m": 5.2169036863780605e-06,
+      "bone_delta_m": 1.95360172463215e-07,
+      "morph_delta_m": {
+        "dmg_door_fr": 0.08551,
+        "dmg_fender_rl": 0.068,
+        "dmg_fender_rr": 0.06298,
+        "dmg_hood": 0.12198,
+        "dmg_door_fl": 0.08388,
+        "dmg_door_rl": 0.0911,
+        "dmg_door_rr": 0.07981,
+        "dmg_rear_bumper": 0.1546,
+        "dmg_fender_fl": 0.06359,
+        "dmg_fender_fr": 0.06737,
+        "dmg_front_bumper": 0.1547,
+        "dmg_roof": 0.10408
+      }
+    },
+    {
+      "file": "SK_Morava_Touring_LOD1.fbx",
+      "bone_count": 13,
+      "triangles": 15188,
+      "bounds_delta_m": 5.2169036863780605e-06,
+      "bone_delta_m": 1.95360172463215e-07,
+      "morph_delta_m": {}
+    },
+    {
+      "file": "SK_Morava_Touring_LOD2.fbx",
+      "bone_count": 13,
+      "triangles": 5216,
+      "bounds_delta_m": 4.094562530476686e-06,
+      "bone_delta_m": 1.95360172463215e-07,
+      "morph_delta_m": {}
+    }
+  ]
+}

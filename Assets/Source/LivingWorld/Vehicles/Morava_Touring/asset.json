@@ -1,0 +1,306 @@
+{
+  "name": "Morava Touring",
+  "metres": {
+    "length": 4.66,
+    "width_body": 1.852,
+    "height": 1.472,
+    "wheelbase": 2.76,
+    "track": 1.61,
+    "tire_radius": 0.327,
+    "tire_width": 0.218
+  },
+  "origin": "ground plane, wheelbase midpoint",
+  "orientation": "Blender +X forward,+Y left,+Z up. UE +X forward,+Y right,+Z up",
+  "bones": {
+    "chassis": {
+      "blender_m": [
+        0,
+        0,
+        0
+      ],
+      "ue_cm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "front_bumper": {
+      "blender_m": [
+        2.2153400000000003,
+        0,
+        0.48500000000000004
+      ],
+      "ue_cm": [
+        221.53,
+        0,
+        48.5
+      ]
+    },
+    "rear_bumper": {
+      "blender_m": [
+        -2.23466,
+        0,
+        0.532
+      ],
+      "ue_cm": [
+        -223.47,
+        0,
+        53.2
+      ]
+    },
+    "hood": {
+      "blender_m": [
+        1.165,
+        0,
+        0.916678085632
+      ],
+      "ue_cm": [
+        116.5,
+        0,
+        91.67
+      ]
+    },
+    "tailgate": {
+      "blender_m": [
+        -1.72886,
+        0,
+        1.438
+      ],
+      "ue_cm": [
+        -172.89,
+        0,
+        143.8
+      ]
+    },
+    "door_fl": {
+      "blender_m": [
+        1.24,
+        0.8638710130357923,
+        0.72
+      ],
+      "ue_cm": [
+        124.0,
+        -86.39,
+        72.0
+      ]
+    },
+    "door_rl": {
+      "blender_m": [
+        -0.58483,
+        0.8635144278589192,
+        0.72
+      ],
+      "ue_cm": [
+        -58.48,
+        -86.35,
+        72.0
+      ]
+    },
+    "wheel_fl": {
+      "blender_m": [
+        1.38,
+        0.805,
+        0.327
+      ],
+      "ue_cm": [
+        138.0,
+        -80.5,
+        32.7
+      ]
+    },
+    "wheel_rl": {
+      "blender_m": [
+        -1.38,
+        0.805,
+        0.327
+      ],
+      "ue_cm": [
+        -138.0,
+        -80.5,
+        32.7
+      ]
+    },
+    "door_fr": {
+      "blender_m": [
+        1.24,
+        -0.8638710130357923,
+        0.72
+      ],
+      "ue_cm": [
+        124.0,
+        86.39,
+        72.0
+      ]
+    },
+    "door_rr": {
+      "blender_m": [
+        -0.58483,
+        -0.8635144278589192,
+        0.72
+      ],
+      "ue_cm": [
+        -58.48,
+        86.35,
+        72.0
+      ]
+    },
+    "wheel_fr": {
+      "blender_m": [
+        1.38,
+        -0.805,
+        0.327
+      ],
+      "ue_cm": [
+        138.0,
+        80.5,
+        32.7
+      ]
+    },
+    "wheel_rr": {
+      "blender_m": [
+        -1.38,
+        -0.805,
+        0.327
+      ],
+      "ue_cm": [
+        -138.0,
+        80.5,
+        32.7
+      ]
+    }
+  },
+  "independently_editable": [
+    "fender_rl",
+    "door_rl",
+    "chassis",
+    "door_fl",
+    "fender_fl",
+    "wheelhouse_fl",
+    "wheelhouse_rl",
+    "fender_rr",
+    "door_rr",
+    "door_fr",
+    "fender_fr",
+    "wheelhouse_fr",
+    "wheelhouse_rr",
+    "tailgate_glass",
+    "roof",
+    "front_glass",
+    "quarter_l",
+    "door_rl_glass",
+    "door_fl_glass",
+    "quarter_r",
+    "door_rr_glass",
+    "door_fr_glass",
+    "front_wiper",
+    "tailgate",
+    "hood",
+    "front_bumper",
+    "lamp_f",
+    "rear_bumper",
+    "lamp_r",
+    "interior",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr"
+  ],
+  "default_paint": "ink",
+  "paint_srgb": {
+    "forest": "#406c54",
+    "ink": "#314c67",
+    "champagne": "#b9a17c",
+    "maroon": "#8a3337",
+    "silver": "#9dabad",
+    "cream": "#d7d2c4",
+    "graphite": "#474c51",
+    "yellow": "#d2a534"
+  },
+  "paint_slot": "PaintBlue",
+  "damage_source_commit": "9762a549c536f128c72c803f1f8e0532b69e747e",
+  "morph_targets": [
+    "dmg_front_bumper",
+    "dmg_rear_bumper",
+    "dmg_hood",
+    "dmg_roof",
+    "dmg_door_fl",
+    "dmg_door_fr",
+    "dmg_door_rl",
+    "dmg_door_rr",
+    "dmg_fender_fl",
+    "dmg_fender_fr",
+    "dmg_fender_rl",
+    "dmg_fender_rr"
+  ],
+  "damage_slots": [
+    "GlassDark",
+    "Headlight",
+    "Taillight",
+    "Amber",
+    "PaintBlue"
+  ],
+  "collision_guide": "Collision_Guide.fbx",
+  "traffic_static": "SM_Morava_Touring_Traffic.fbx",
+  "lods": [
+    {
+      "lod": 0,
+      "fbx": "SK_Morava_Touring_LOD0.fbx",
+      "triangles": 28912,
+      "mesh_objects": 34,
+      "bounds_m": [
+        [
+          -2.48366,
+          -1.1622,
+          -0.0009
+        ],
+        [
+          2.47632,
+          1.1622,
+          1.52304
+        ]
+      ]
+    },
+    {
+      "lod": 1,
+      "fbx": "SK_Morava_Touring_LOD1.fbx",
+      "triangles": 15188,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.48366,
+          -1.1622,
+          0.0
+        ],
+        [
+          2.47632,
+          1.1622,
+          1.49582
+        ]
+      ]
+    },
+    {
+      "lod": 2,
+      "fbx": "SK_Morava_Touring_LOD2.fbx",
+      "triangles": 5216,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.40182,
+          -0.93646,
+          0.0082
+        ],
+        [
+          2.40036,
+          0.93646,
+          1.496
+        ]
+      ]
+    }
+  ],
+  "player_driver_eye_blender_m": [
+    -0.185,
+    0.375,
+    1.242
+  ],
+  "ue_status": "not tested"
+}

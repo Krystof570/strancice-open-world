@@ -27,3 +27,9 @@ Výchozí kontrolní bod je `de2e231`. Samostatný dopravní pilot je uzavřený
 
 - Tento milník obsahuje sdílené sady laku, polymeru, textilu a pneumatik, 12 ověřených PNG 512² a jejich reprodukční skript.
 - Přesný další krok je dokončit ověření kostry, oddělených dílů, LOD a morphů prvních dvou aut v Blenderu a uložit studiové rendery.
+
+### Civilní auta
+
+- Po materiálovém milníku `d5bc384` přibyly Jiskra City, Morava Touring, Vela Executive, Boreal Cross, Atlas Cargo a Mlýn Classic. Každý vůz má editovatelnou scénu, tři skeletální LOD, statickou variantu pro dopravu a dva kolizní podklady.
+- Blender znovu načetl všech 30 FBX a v každém LOD0 ověřil všech 12 morphů podle kontraktu poškození. Uloženo devět studiových pohledů. [Modely a kontroly](Assets/Source/LivingWorld/Vehicles) · [Rendery](Assets/Source/LivingWorld/Previews)
+- Přesný další krok je ověřit FBX obyvatel a animační smyčky. U aut jako první v UE ověř import Jiskry, materiálová ID a změnu tvaru předního nárazníku.

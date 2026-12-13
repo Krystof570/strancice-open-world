@@ -34,3 +34,16 @@ Ověřený je samostatný běh C++ jádra. Unreal Editor ani Windows toolchain v
 ## Původ dat
 
 Polohopis © OpenStreetMap contributors pod ODbL 1.0, výškový podklad ČÚZK pod CC BY 4.0. Záznam ukazuje existující herní trasu, chodníky a simulované agenty. Zdrojová měření se v této iteraci neměnila. [Zdroje a licence](THIRD_PARTY_LICENSES.md)
+
+## Civilní vozidla V0.5
+
+| Účel | Zdroj a postup |
+|---|---|
+| Auta v HISM dopravě | Ze [složky vozidla](Assets/Source/LivingWorld/Vehicles) importuj `SM_<ID>_Traffic.fbx` jako statický mesh se společným pivotem uprostřed rozvoru na zemi. Rozměr podvozku a šířku nastav podle `asset.json`. |
+| Auto hráče a interakce | Importuj `SK_<ID>_LOD0.fbx` s morph targets. Připoj LOD1 a LOD2 k téže kostře daného auta. Všechny vozy sdílejí 13 názvů kostí a hierarchii. Rozvory a kloubové pozice se liší. Kola už mají pivoty na ose. Dveře, kapota a zadní víko mají vlastní kosti. |
+| Kolize a dveře | `Collision_Guide.fbx` má dvě konvexní obálky pro přestavbu v PhysicsAsset. Rotace dveří a kola, rozměry kolize, polohy sedadel a kontakt s vozovkou vyzkoušej v PIE. |
+| Osy | Metr v Blenderu odpovídá 100 cm v UE. +X vpřed, +Y vlevo v Blenderu a +Y vpravo v UE, +Z vzhůru. Výsledný import porovnej s hodnotami `ue_cm` v `asset.json` dříve, než začneš měnit měřítko. |
+| Materiály | `PaintBlue` je stabilní název slotu i pro ostatní barvy. Použij sdílený materiál s parametrem barvy. Barvy v `asset.json` jsou sRGB. `GlassDark`, `Headlight`, `Taillight` a `Amber` odpovídají výstupům poškození a příslušným světlům. PBR mapy jsou v [Materials](Assets/Source/LivingWorld/Materials). |
+| Poškození | Dvanáct názvů morphů odpovídá `damage.json` z revize `9762a54` větve Claude. Geometricky fungují v LOD0. LOD1 a LOD2 přecházejí na nedeformovanou siluetu. Pro vozidlo hráče drž LOD0, dokud nebude ověřeno chování přechodů. Masku prasklin skla, střídání intenzity světel a hodnoty deformace řídí hra. |
+
+Druhy jsou třídveřový městský hatchback Jiskra City, kombi Morava Touring, sedan Vela Executive, SUV Boreal Cross, užitkový Atlas Cargo a starší Mlýn Classic. Zadní dveřní kosti u Jiskry zachovávají kompatibilní hierarchii i při třídveřové siluetě. Nativní scény obsahují části se závislostmi, jednotlivá LOD a kamery. Reprodukční příkaz je `blender -b --python Tools/Blender/LivingAssets/build_cars.py`. Viz [Blender kontrola](TEST_REPORT.md) a [rendery](Assets/Source/LivingWorld/Previews).

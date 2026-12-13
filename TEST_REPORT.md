@@ -193,3 +193,15 @@ Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Win
 | C++ jádro | Prošlo 360 sekund s 16 auty a 9 chodci. Nejmenší rozestup aut po trase byl 5,8 m. Auta před testovací překážkou zastavila, minula ji nejblíže na 3,17 m za dobu blokování a po uvolnění se rozjela. U chodců se ověřila chůze a čekání. Opakování prošlo i pod ASan a UBSan s vypnutou detekcí úniků v tomto prostředí. |
 | Přehratelný záznam | Chromium ověřilo vykreslení při 1 280 a 375 px, přehrátí, pauzu, rychlost a přeskočení na zastavení a rozjezd. Bez hlášených chyb stránky. [Záznam](Tools/LivingWorldPilot/Strancice_Pilot_Dopravy.html) |
 | Unreal | Ověřena syntaxe JSON popisu pluginu a Python instalačního skriptu. Kompilace UE adaptéru, Play In Editor a balení Win64 čekají na prostředí Windows s UE 5.9.0. [Předání](LIVING_WORLD_HANDOFF.md) |
+
+## V0.5 · civilní auta
+
+Blender 4.3.2 otevřel všech šest nativních scén a zpětně načetl 30 FBX v prázdných scénách. Každý skeletální LOD má 13 kostí. V LOD0 se všech 12 morphů v každém autě po exportu našlo a posunulo vrcholy. Skript ověřuje UV, sloty, váhy, polohy kostí, geometrii pokročilých LOD, jeden statický mesh a dvě konvexní obálky na vůz. [Protokoly jednotlivých vozidel](Assets/Source/LivingWorld/Vehicles) · [Kontrolní skript](Tools/Blender/LivingAssets/review_cars.py)
+
+| Export | Trojúhelníky na vůz |
+|---|---:|
+| LOD0 | 27 570–28 983 |
+| LOD1 | 14 501–15 255 |
+| LOD2 | 5 168–5 244 |
+
+Blender Cycles vyrenderoval exteriér všech šesti aut, druhý pohled na dva vozy a interiér kombi. Import kostry, morphů, PBR a kolizí v UE 5.9.0 i výkon s provozem čekají na ověření. [Studiové rendery](Assets/Source/LivingWorld/Previews)

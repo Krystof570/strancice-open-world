@@ -1,0 +1,306 @@
+{
+  "name": "Atlas Cargo",
+  "metres": {
+    "length": 4.91,
+    "width_body": 1.98,
+    "height": 1.979,
+    "wheelbase": 3.1,
+    "track": 1.72,
+    "tire_radius": 0.336,
+    "tire_width": 0.224
+  },
+  "origin": "ground plane, wheelbase midpoint",
+  "orientation": "Blender +X forward,+Y left,+Z up. UE +X forward,+Y right,+Z up",
+  "bones": {
+    "chassis": {
+      "blender_m": [
+        0,
+        0,
+        0
+      ],
+      "ue_cm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "front_bumper": {
+      "blender_m": [
+        2.34009,
+        0,
+        0.6439999999999999
+      ],
+      "ue_cm": [
+        234.01,
+        0,
+        64.4
+      ]
+    },
+    "rear_bumper": {
+      "blender_m": [
+        -2.35991,
+        0,
+        0.8049999999999999
+      ],
+      "ue_cm": [
+        -235.99,
+        0,
+        80.5
+      ]
+    },
+    "hood": {
+      "blender_m": [
+        1.45336,
+        0,
+        1.0953750260480002
+      ],
+      "ue_cm": [
+        145.34,
+        0,
+        109.54
+      ]
+    },
+    "tailgate": {
+      "blender_m": [
+        -2.0180100000000003,
+        0,
+        1.945
+      ],
+      "ue_cm": [
+        -201.8,
+        0,
+        194.5
+      ]
+    },
+    "door_fl": {
+      "blender_m": [
+        1.52836,
+        0.9045220107041736,
+        0.72
+      ],
+      "ue_cm": [
+        152.84,
+        -90.45,
+        72.0
+      ]
+    },
+    "door_rl": {
+      "blender_m": [
+        -0.5941100000000001,
+        0.9339788671488,
+        0.72
+      ],
+      "ue_cm": [
+        -59.41,
+        -93.4,
+        72.0
+      ]
+    },
+    "wheel_fl": {
+      "blender_m": [
+        1.55,
+        0.86,
+        0.336
+      ],
+      "ue_cm": [
+        155.0,
+        -86.0,
+        33.6
+      ]
+    },
+    "wheel_rl": {
+      "blender_m": [
+        -1.55,
+        0.86,
+        0.336
+      ],
+      "ue_cm": [
+        -155.0,
+        -86.0,
+        33.6
+      ]
+    },
+    "door_fr": {
+      "blender_m": [
+        1.52836,
+        -0.9045220107041736,
+        0.72
+      ],
+      "ue_cm": [
+        152.84,
+        90.45,
+        72.0
+      ]
+    },
+    "door_rr": {
+      "blender_m": [
+        -0.5941100000000001,
+        -0.9339788671488,
+        0.72
+      ],
+      "ue_cm": [
+        -59.41,
+        93.4,
+        72.0
+      ]
+    },
+    "wheel_fr": {
+      "blender_m": [
+        1.55,
+        -0.86,
+        0.336
+      ],
+      "ue_cm": [
+        155.0,
+        86.0,
+        33.6
+      ]
+    },
+    "wheel_rr": {
+      "blender_m": [
+        -1.55,
+        -0.86,
+        0.336
+      ],
+      "ue_cm": [
+        -155.0,
+        86.0,
+        33.6
+      ]
+    }
+  },
+  "independently_editable": [
+    "fender_rl",
+    "door_rl",
+    "chassis",
+    "door_fl",
+    "fender_fl",
+    "wheelhouse_fl",
+    "wheelhouse_rl",
+    "fender_rr",
+    "door_rr",
+    "door_fr",
+    "fender_fr",
+    "wheelhouse_fr",
+    "wheelhouse_rr",
+    "tailgate_glass",
+    "roof",
+    "front_glass",
+    "quarter_l",
+    "door_rl_glass",
+    "door_fl_glass",
+    "quarter_r",
+    "door_rr_glass",
+    "door_fr_glass",
+    "front_wiper",
+    "tailgate",
+    "hood",
+    "front_bumper",
+    "lamp_f",
+    "rear_bumper",
+    "lamp_r",
+    "interior",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr"
+  ],
+  "default_paint": "cream",
+  "paint_srgb": {
+    "forest": "#406c54",
+    "ink": "#314c67",
+    "champagne": "#b9a17c",
+    "maroon": "#8a3337",
+    "silver": "#9dabad",
+    "cream": "#d7d2c4",
+    "graphite": "#474c51",
+    "yellow": "#d2a534"
+  },
+  "paint_slot": "PaintBlue",
+  "damage_source_commit": "9762a549c536f128c72c803f1f8e0532b69e747e",
+  "morph_targets": [
+    "dmg_front_bumper",
+    "dmg_rear_bumper",
+    "dmg_hood",
+    "dmg_roof",
+    "dmg_door_fl",
+    "dmg_door_fr",
+    "dmg_door_rl",
+    "dmg_door_rr",
+    "dmg_fender_fl",
+    "dmg_fender_fr",
+    "dmg_fender_rl",
+    "dmg_fender_rr"
+  ],
+  "damage_slots": [
+    "GlassDark",
+    "Headlight",
+    "Taillight",
+    "Amber",
+    "PaintBlue"
+  ],
+  "collision_guide": "Collision_Guide.fbx",
+  "traffic_static": "SM_Atlas_Cargo_Traffic.fbx",
+  "lods": [
+    {
+      "lod": 0,
+      "fbx": "SK_Atlas_Cargo_LOD0.fbx",
+      "triangles": 27777,
+      "mesh_objects": 34,
+      "bounds_m": [
+        [
+          -2.60891,
+          -1.20788,
+          -0.00088
+        ],
+        [
+          2.60106,
+          1.20788,
+          2.01396
+        ]
+      ]
+    },
+    {
+      "lod": 1,
+      "fbx": "SK_Atlas_Cargo_LOD1.fbx",
+      "triangles": 14501,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.60891,
+          -1.20788,
+          0.0
+        ],
+        [
+          2.60106,
+          1.20788,
+          2.01382
+        ]
+      ]
+    },
+    {
+      "lod": 2,
+      "fbx": "SK_Atlas_Cargo_LOD2.fbx",
+      "triangles": 5244,
+      "mesh_objects": 33,
+      "bounds_m": [
+        [
+          -2.52707,
+          -0.99608,
+          0.00842
+        ],
+        [
+          2.52511,
+          0.99608,
+          2.014
+        ]
+      ]
+    }
+  ],
+  "player_driver_eye_blender_m": [
+    -0.194,
+    0.375,
+    1.749
+  ],
+  "ue_status": "not tested"
+}

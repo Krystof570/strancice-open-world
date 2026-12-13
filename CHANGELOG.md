@@ -1,5 +1,9 @@
 # Změny
 
+## 2026-12-13 · V0.5 · civilní vozidla
+
+- Přidáno šest editovatelných aut, FBX tří LOD, statické varianty pro provoz, kolizní obálky a morphy podle kontraktu poškození. [Modely](Assets/Source/LivingWorld/Vehicles)
+
 ## 2026-12-13 · V0.5 · pilot chodců a dopravy
 
 - Přidán samostatný pilot na 495,33 m dlouhém okruhu a devíti chodníkových trasách, nezávislý Unreal plugin a přehratelný záznam. [Předání](LIVING_WORLD_HANDOFF.md)
