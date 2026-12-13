@@ -1,0 +1,397 @@
+{
+ "id": "waiting_room",
+ "title": "Nádražní čekárna (fiktivní dispozice)",
+ "location_id": "str-nadrazi",
+ "layout_status": "fiktivni",
+ "size_m": [
+  8.0,
+  6.0,
+  3.4
+ ],
+ "local_axes": "X délka, Y hloubka, Z nahoru; počátek v JZ rohu vnitřku",
+ "glb_note": "GLB je v konvenci glTF (Y nahoru); souřadnice níže jsou Z-up jako v Blenderu",
+ "openings": {
+  "S": [
+   [
+    4.0,
+    1.4,
+    "door"
+   ],
+   [
+    1.5,
+    1.2,
+    "window"
+   ],
+   [
+    6.5,
+    1.2,
+    "window"
+   ]
+  ],
+  "N": [
+   [
+    4.0,
+    1.4,
+    "door"
+   ]
+  ]
+ },
+ "partitions": [],
+ "placements": [
+  {
+   "id": "bench_00",
+   "module": "bench",
+   "pos": [
+    0.45,
+    2.0,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "bench_01",
+   "module": "bench",
+   "pos": [
+    0.45,
+    4.0,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "bench_02",
+   "module": "bench",
+   "pos": [
+    7.55,
+    2.0,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "bench_03",
+   "module": "bench",
+   "pos": [
+    7.55,
+    4.0,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "ticket_machine_04",
+   "module": "ticket_machine",
+   "pos": [
+    1.4,
+    5.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "info_board_05",
+   "module": "info_board",
+   "pos": [
+    6.4,
+    5.93,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "plant_06",
+   "module": "plant",
+   "pos": [
+    7.5,
+    5.4,
+    0
+   ],
+   "yaw_deg": 0
+  }
+ ],
+ "interaction_points": [
+  {
+   "id": "door_S0",
+   "action": "enter_exit",
+   "pos": [
+    4.0,
+    -0.075,
+    0
+   ]
+  },
+  {
+   "id": "door_N0",
+   "action": "enter_exit",
+   "pos": [
+    4.0,
+    6.075,
+    0
+   ]
+  },
+  {
+   "id": "bench_00.sit",
+   "action": "sit",
+   "pos": [
+    0.45,
+    1.55,
+    0.45
+   ]
+  },
+  {
+   "id": "bench_00.approach",
+   "action": "approach",
+   "pos": [
+    1.15,
+    2.0,
+    0
+   ]
+  },
+  {
+   "id": "bench_01.sit",
+   "action": "sit",
+   "pos": [
+    0.45,
+    3.55,
+    0.45
+   ]
+  },
+  {
+   "id": "bench_01.approach",
+   "action": "approach",
+   "pos": [
+    1.15,
+    4.0,
+    0
+   ]
+  },
+  {
+   "id": "bench_02.sit",
+   "action": "sit",
+   "pos": [
+    7.55,
+    2.45,
+    0.45
+   ]
+  },
+  {
+   "id": "bench_02.approach",
+   "action": "approach",
+   "pos": [
+    6.85,
+    2.0,
+    0
+   ]
+  },
+  {
+   "id": "bench_03.sit",
+   "action": "sit",
+   "pos": [
+    7.55,
+    4.45,
+    0.45
+   ]
+  },
+  {
+   "id": "bench_03.approach",
+   "action": "approach",
+   "pos": [
+    6.85,
+    4.0,
+    0
+   ]
+  },
+  {
+   "id": "ticket_machine_04.buy_ticket",
+   "action": "buy_ticket",
+   "pos": [
+    1.4,
+    4.85,
+    0
+   ]
+  },
+  {
+   "id": "info_board_05.read",
+   "action": "read",
+   "pos": [
+    6.4,
+    5.13,
+    0
+   ]
+  },
+  {
+   "id": "plant_06.water",
+   "action": "water",
+   "pos": [
+    7.5,
+    4.85,
+    0
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "name": "window_S1",
+   "center": [
+    1.5,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.2,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_S2",
+   "center": [
+    6.5,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.2,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "bench_00",
+   "center": [
+    0.45,
+    2.0,
+    0.425
+   ],
+   "size": [
+    0.55,
+    1.8,
+    0.85
+   ]
+  },
+  {
+   "name": "bench_01",
+   "center": [
+    0.45,
+    4.0,
+    0.425
+   ],
+   "size": [
+    0.55,
+    1.8,
+    0.85
+   ]
+  },
+  {
+   "name": "bench_02",
+   "center": [
+    7.55,
+    2.0,
+    0.425
+   ],
+   "size": [
+    0.55,
+    1.8,
+    0.85
+   ]
+  },
+  {
+   "name": "bench_03",
+   "center": [
+    7.55,
+    4.0,
+    0.425
+   ],
+   "size": [
+    0.55,
+    1.8,
+    0.85
+   ]
+  },
+  {
+   "name": "ticket_machine_04",
+   "center": [
+    1.4,
+    5.6,
+    0.9
+   ],
+   "size": [
+    0.8,
+    0.6,
+    1.8
+   ]
+  },
+  {
+   "name": "plant_06",
+   "center": [
+    7.5,
+    5.4,
+    0.5
+   ],
+   "size": [
+    0.4,
+    0.4,
+    1.0
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    2.0,
+    1.5,
+    3.4
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    2.0,
+    4.5,
+    3.4
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    6.0,
+    1.5,
+    3.4
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    6.0,
+    4.5,
+    3.4
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  }
+ ],
+ "collision_note": "návrh: UCX kvádry z 'colliders' + stěny/podlaha jako complex-as-simple",
+ "lod": "celá místnost LOD0; z exteriéru ji nenačítat (level streaming / sublevel)"
+}

@@ -1,0 +1,1097 @@
+{
+ "id": "classroom",
+ "title": "Reprezentativní fiktivní učebna",
+ "location_id": "str-zs-emila-kolbena",
+ "layout_status": "fiktivni",
+ "size_m": [
+  9.0,
+  7.0,
+  3.2
+ ],
+ "local_axes": "X délka, Y hloubka, Z nahoru; počátek v JZ rohu vnitřku",
+ "glb_note": "GLB je v konvenci glTF (Y nahoru); souřadnice níže jsou Z-up jako v Blenderu",
+ "openings": {
+  "W": [
+   [
+    1.2,
+    0.9,
+    "door"
+   ]
+  ],
+  "S": [
+   [
+    2.0,
+    1.6,
+    "window"
+   ],
+   [
+    4.5,
+    1.6,
+    "window"
+   ],
+   [
+    7.0,
+    1.6,
+    "window"
+   ]
+  ]
+ },
+ "partitions": [],
+ "placements": [
+  {
+   "id": "blackboard_00",
+   "module": "blackboard",
+   "pos": [
+    8.9,
+    3.5,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "office_desk_01",
+   "module": "office_desk",
+   "pos": [
+    7.4,
+    5.5,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_02",
+   "module": "chair",
+   "pos": [
+    8.1,
+    5.5,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_03",
+   "module": "school_desk",
+   "pos": [
+    2.4,
+    1.5,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_04",
+   "module": "school_desk",
+   "pos": [
+    2.4,
+    2.8,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_05",
+   "module": "school_desk",
+   "pos": [
+    2.4,
+    4.3,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_06",
+   "module": "school_desk",
+   "pos": [
+    2.4,
+    5.6,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_07",
+   "module": "school_desk",
+   "pos": [
+    3.9,
+    1.5,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_08",
+   "module": "school_desk",
+   "pos": [
+    3.9,
+    2.8,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_09",
+   "module": "school_desk",
+   "pos": [
+    3.9,
+    4.3,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_10",
+   "module": "school_desk",
+   "pos": [
+    3.9,
+    5.6,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_11",
+   "module": "school_desk",
+   "pos": [
+    5.4,
+    1.5,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_12",
+   "module": "school_desk",
+   "pos": [
+    5.4,
+    2.8,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_13",
+   "module": "school_desk",
+   "pos": [
+    5.4,
+    4.3,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "school_desk_14",
+   "module": "school_desk",
+   "pos": [
+    5.4,
+    5.6,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "chair_15",
+   "module": "chair",
+   "pos": [
+    1.9,
+    1.5,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_16",
+   "module": "chair",
+   "pos": [
+    1.9,
+    2.8,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_17",
+   "module": "chair",
+   "pos": [
+    1.9,
+    4.3,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_18",
+   "module": "chair",
+   "pos": [
+    1.9,
+    5.6,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_19",
+   "module": "chair",
+   "pos": [
+    3.4,
+    1.5,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_20",
+   "module": "chair",
+   "pos": [
+    3.4,
+    2.8,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_21",
+   "module": "chair",
+   "pos": [
+    3.4,
+    4.3,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_22",
+   "module": "chair",
+   "pos": [
+    3.4,
+    5.6,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_23",
+   "module": "chair",
+   "pos": [
+    4.9,
+    1.5,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_24",
+   "module": "chair",
+   "pos": [
+    4.9,
+    2.8,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_25",
+   "module": "chair",
+   "pos": [
+    4.9,
+    4.3,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_26",
+   "module": "chair",
+   "pos": [
+    4.9,
+    5.6,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "wardrobe_27",
+   "module": "wardrobe",
+   "pos": [
+    0.7,
+    6.65,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "plant_28",
+   "module": "plant",
+   "pos": [
+    8.5,
+    0.5,
+    0
+   ],
+   "yaw_deg": 0
+  }
+ ],
+ "interaction_points": [
+  {
+   "id": "door_W0",
+   "action": "enter_exit",
+   "pos": [
+    -0.075,
+    1.2,
+    0
+   ]
+  },
+  {
+   "id": "blackboard_00.teach",
+   "action": "teach",
+   "pos": [
+    8.1,
+    3.5,
+    0
+   ]
+  },
+  {
+   "id": "office_desk_01.work",
+   "action": "work",
+   "pos": [
+    8.05,
+    5.5,
+    0
+   ]
+  },
+  {
+   "id": "chair_02.sit",
+   "action": "sit",
+   "pos": [
+    8.1,
+    5.5,
+    0.46
+   ]
+  },
+  {
+   "id": "school_desk_03.study",
+   "action": "study",
+   "pos": [
+    2.95,
+    1.5,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_04.study",
+   "action": "study",
+   "pos": [
+    2.95,
+    2.8,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_05.study",
+   "action": "study",
+   "pos": [
+    2.95,
+    4.3,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_06.study",
+   "action": "study",
+   "pos": [
+    2.95,
+    5.6,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_07.study",
+   "action": "study",
+   "pos": [
+    4.45,
+    1.5,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_08.study",
+   "action": "study",
+   "pos": [
+    4.45,
+    2.8,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_09.study",
+   "action": "study",
+   "pos": [
+    4.45,
+    4.3,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_10.study",
+   "action": "study",
+   "pos": [
+    4.45,
+    5.6,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_11.study",
+   "action": "study",
+   "pos": [
+    5.95,
+    1.5,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_12.study",
+   "action": "study",
+   "pos": [
+    5.95,
+    2.8,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_13.study",
+   "action": "study",
+   "pos": [
+    5.95,
+    4.3,
+    0
+   ]
+  },
+  {
+   "id": "school_desk_14.study",
+   "action": "study",
+   "pos": [
+    5.95,
+    5.6,
+    0
+   ]
+  },
+  {
+   "id": "chair_15.sit",
+   "action": "sit",
+   "pos": [
+    1.9,
+    1.5,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_16.sit",
+   "action": "sit",
+   "pos": [
+    1.9,
+    2.8,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_17.sit",
+   "action": "sit",
+   "pos": [
+    1.9,
+    4.3,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_18.sit",
+   "action": "sit",
+   "pos": [
+    1.9,
+    5.6,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_19.sit",
+   "action": "sit",
+   "pos": [
+    3.4,
+    1.5,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_20.sit",
+   "action": "sit",
+   "pos": [
+    3.4,
+    2.8,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_21.sit",
+   "action": "sit",
+   "pos": [
+    3.4,
+    4.3,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_22.sit",
+   "action": "sit",
+   "pos": [
+    3.4,
+    5.6,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_23.sit",
+   "action": "sit",
+   "pos": [
+    4.9,
+    1.5,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_24.sit",
+   "action": "sit",
+   "pos": [
+    4.9,
+    2.8,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_25.sit",
+   "action": "sit",
+   "pos": [
+    4.9,
+    4.3,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_26.sit",
+   "action": "sit",
+   "pos": [
+    4.9,
+    5.6,
+    0.46
+   ]
+  },
+  {
+   "id": "wardrobe_27.open",
+   "action": "open",
+   "pos": [
+    0.7,
+    5.9,
+    0
+   ]
+  },
+  {
+   "id": "plant_28.water",
+   "action": "water",
+   "pos": [
+    8.5,
+    -0.05,
+    0
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "name": "window_S0",
+   "center": [
+    2.0,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.6,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_S1",
+   "center": [
+    4.5,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.6,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_S2",
+   "center": [
+    7.0,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.6,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "office_desk_01",
+   "center": [
+    7.4,
+    5.5,
+    0.375
+   ],
+   "size": [
+    0.7,
+    1.4,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_02",
+   "center": [
+    8.1,
+    5.5,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "school_desk_03",
+   "center": [
+    2.4,
+    1.5,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_04",
+   "center": [
+    2.4,
+    2.8,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_05",
+   "center": [
+    2.4,
+    4.3,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_06",
+   "center": [
+    2.4,
+    5.6,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_07",
+   "center": [
+    3.9,
+    1.5,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_08",
+   "center": [
+    3.9,
+    2.8,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_09",
+   "center": [
+    3.9,
+    4.3,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_10",
+   "center": [
+    3.9,
+    5.6,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_11",
+   "center": [
+    5.4,
+    1.5,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_12",
+   "center": [
+    5.4,
+    2.8,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_13",
+   "center": [
+    5.4,
+    4.3,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "school_desk_14",
+   "center": [
+    5.4,
+    5.6,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_15",
+   "center": [
+    1.9,
+    1.5,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_16",
+   "center": [
+    1.9,
+    2.8,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_17",
+   "center": [
+    1.9,
+    4.3,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_18",
+   "center": [
+    1.9,
+    5.6,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_19",
+   "center": [
+    3.4,
+    1.5,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_20",
+   "center": [
+    3.4,
+    2.8,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_21",
+   "center": [
+    3.4,
+    4.3,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_22",
+   "center": [
+    3.4,
+    5.6,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_23",
+   "center": [
+    4.9,
+    1.5,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_24",
+   "center": [
+    4.9,
+    2.8,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_25",
+   "center": [
+    4.9,
+    4.3,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_26",
+   "center": [
+    4.9,
+    5.6,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "wardrobe_27",
+   "center": [
+    0.7,
+    6.65,
+    1.05
+   ],
+   "size": [
+    1.2,
+    0.6,
+    2.1
+   ]
+  },
+  {
+   "name": "plant_28",
+   "center": [
+    8.5,
+    0.5,
+    0.5
+   ],
+   "size": [
+    0.4,
+    0.4,
+    1.0
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    1.5,
+    1.75,
+    3.2
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    1.5,
+    5.25,
+    3.2
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    4.5,
+    1.75,
+    3.2
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    4.5,
+    5.25,
+    3.2
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    7.5,
+    1.75,
+    3.2
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    7.5,
+    5.25,
+    3.2
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  }
+ ],
+ "collision_note": "návrh: UCX kvádry z 'colliders' + stěny/podlaha jako complex-as-simple",
+ "lod": "celá místnost LOD0; z exteriéru ji nenačítat (level streaming / sublevel)"
+}

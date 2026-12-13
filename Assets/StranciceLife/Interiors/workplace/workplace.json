@@ -1,0 +1,552 @@
+{
+ "id": "workplace",
+ "title": "Pracoviště – malá kancelář (fiktivní)",
+ "location_id": null,
+ "layout_status": "fiktivni",
+ "size_m": [
+  8.0,
+  6.0,
+  2.9
+ ],
+ "local_axes": "X délka, Y hloubka, Z nahoru; počátek v JZ rohu vnitřku",
+ "glb_note": "GLB je v konvenci glTF (Y nahoru); souřadnice níže jsou Z-up jako v Blenderu",
+ "openings": {
+  "S": [
+   [
+    1.0,
+    1.0,
+    "door"
+   ],
+   [
+    4.0,
+    1.8,
+    "window"
+   ],
+   [
+    6.5,
+    1.4,
+    "window"
+   ]
+  ],
+  "N": [
+   [
+    2.0,
+    1.4,
+    "window"
+   ],
+   [
+    6.0,
+    1.4,
+    "window"
+   ]
+  ]
+ },
+ "partitions": [],
+ "placements": [
+  {
+   "id": "office_desk_00",
+   "module": "office_desk",
+   "pos": [
+    2.6,
+    2.4,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "chair_01",
+   "module": "chair",
+   "pos": [
+    2.6,
+    1.7,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "office_desk_02",
+   "module": "office_desk",
+   "pos": [
+    5.4,
+    2.4,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "chair_03",
+   "module": "chair",
+   "pos": [
+    5.4,
+    1.7,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "office_desk_04",
+   "module": "office_desk",
+   "pos": [
+    2.6,
+    4.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "chair_05",
+   "module": "chair",
+   "pos": [
+    2.6,
+    3.9,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "office_desk_06",
+   "module": "office_desk",
+   "pos": [
+    5.4,
+    4.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "chair_07",
+   "module": "chair",
+   "pos": [
+    5.4,
+    3.9,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "wardrobe_08",
+   "module": "wardrobe",
+   "pos": [
+    7.6,
+    4.0,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "kitchen_counter_09",
+   "module": "kitchen_counter",
+   "pos": [
+    0.35,
+    3.6,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "info_board_10",
+   "module": "info_board",
+   "pos": [
+    4.0,
+    5.93,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "plant_11",
+   "module": "plant",
+   "pos": [
+    7.5,
+    0.5,
+    0
+   ],
+   "yaw_deg": 0
+  }
+ ],
+ "interaction_points": [
+  {
+   "id": "door_S0",
+   "action": "enter_exit",
+   "pos": [
+    1.0,
+    -0.075,
+    0
+   ]
+  },
+  {
+   "id": "office_desk_00.work",
+   "action": "work",
+   "pos": [
+    2.6,
+    1.75,
+    0
+   ]
+  },
+  {
+   "id": "chair_01.sit",
+   "action": "sit",
+   "pos": [
+    2.6,
+    1.7,
+    0.46
+   ]
+  },
+  {
+   "id": "office_desk_02.work",
+   "action": "work",
+   "pos": [
+    5.4,
+    1.75,
+    0
+   ]
+  },
+  {
+   "id": "chair_03.sit",
+   "action": "sit",
+   "pos": [
+    5.4,
+    1.7,
+    0.46
+   ]
+  },
+  {
+   "id": "office_desk_04.work",
+   "action": "work",
+   "pos": [
+    2.6,
+    3.95,
+    0
+   ]
+  },
+  {
+   "id": "chair_05.sit",
+   "action": "sit",
+   "pos": [
+    2.6,
+    3.9,
+    0.46
+   ]
+  },
+  {
+   "id": "office_desk_06.work",
+   "action": "work",
+   "pos": [
+    5.4,
+    3.95,
+    0
+   ]
+  },
+  {
+   "id": "chair_07.sit",
+   "action": "sit",
+   "pos": [
+    5.4,
+    3.9,
+    0.46
+   ]
+  },
+  {
+   "id": "wardrobe_08.open",
+   "action": "open",
+   "pos": [
+    6.85,
+    4.0,
+    0
+   ]
+  },
+  {
+   "id": "kitchen_counter_09.cook",
+   "action": "cook",
+   "pos": [
+    1.05,
+    3.0,
+    0
+   ]
+  },
+  {
+   "id": "kitchen_counter_09.wash",
+   "action": "wash",
+   "pos": [
+    1.05,
+    4.2,
+    0
+   ]
+  },
+  {
+   "id": "info_board_10.read",
+   "action": "read",
+   "pos": [
+    4.0,
+    5.13,
+    0
+   ]
+  },
+  {
+   "id": "plant_11.water",
+   "action": "water",
+   "pos": [
+    7.5,
+    -0.05,
+    0
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "name": "window_S1",
+   "center": [
+    4.0,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.8,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_S2",
+   "center": [
+    6.5,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.4,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_N0",
+   "center": [
+    2.0,
+    6.075,
+    1.55
+   ],
+   "size": [
+    1.4,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_N1",
+   "center": [
+    6.0,
+    6.075,
+    1.55
+   ],
+   "size": [
+    1.4,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "office_desk_00",
+   "center": [
+    2.6,
+    2.4,
+    0.375
+   ],
+   "size": [
+    1.4,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_01",
+   "center": [
+    2.6,
+    1.7,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "office_desk_02",
+   "center": [
+    5.4,
+    2.4,
+    0.375
+   ],
+   "size": [
+    1.4,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_03",
+   "center": [
+    5.4,
+    1.7,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "office_desk_04",
+   "center": [
+    2.6,
+    4.6,
+    0.375
+   ],
+   "size": [
+    1.4,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_05",
+   "center": [
+    2.6,
+    3.9,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "office_desk_06",
+   "center": [
+    5.4,
+    4.6,
+    0.375
+   ],
+   "size": [
+    1.4,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_07",
+   "center": [
+    5.4,
+    3.9,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "wardrobe_08",
+   "center": [
+    7.6,
+    4.0,
+    1.05
+   ],
+   "size": [
+    0.6,
+    1.2,
+    2.1
+   ]
+  },
+  {
+   "name": "kitchen_counter_09",
+   "center": [
+    0.35,
+    3.6,
+    0.45
+   ],
+   "size": [
+    0.62,
+    2.4,
+    0.9
+   ]
+  },
+  {
+   "name": "plant_11",
+   "center": [
+    7.5,
+    0.5,
+    0.5
+   ],
+   "size": [
+    0.4,
+    0.4,
+    1.0
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    2.0,
+    1.5,
+    2.9
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    2.0,
+    4.5,
+    2.9
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    6.0,
+    1.5,
+    2.9
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    6.0,
+    4.5,
+    2.9
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  }
+ ],
+ "collision_note": "návrh: UCX kvádry z 'colliders' + stěny/podlaha jako complex-as-simple",
+ "lod": "celá místnost LOD0; z exteriéru ji nenačítat (level streaming / sublevel)"
+}

@@ -1,0 +1,920 @@
+{
+ "id": "student_home",
+ "title": "Rodinný dům studenta (fiktivní)",
+ "location_id": null,
+ "layout_status": "fiktivni",
+ "size_m": [
+  10.0,
+  8.0,
+  2.7
+ ],
+ "local_axes": "X délka, Y hloubka, Z nahoru; počátek v JZ rohu vnitřku",
+ "glb_note": "GLB je v konvenci glTF (Y nahoru); souřadnice níže jsou Z-up jako v Blenderu",
+ "openings": {
+  "S": [
+   [
+    1.2,
+    1.0,
+    "door"
+   ],
+   [
+    3.8,
+    1.6,
+    "window"
+   ],
+   [
+    8.0,
+    1.4,
+    "window"
+   ]
+  ],
+  "N": [
+   [
+    2.0,
+    1.4,
+    "window"
+   ],
+   [
+    8.0,
+    1.4,
+    "window"
+   ]
+  ],
+  "E": [
+   [
+    2.0,
+    1.2,
+    "window"
+   ]
+  ]
+ },
+ "partitions": [
+  [
+   6.0,
+   0,
+   6.0,
+   8.0,
+   [
+    2.0,
+    5.6
+   ]
+  ],
+  [
+   6.0,
+   4.4,
+   10.0,
+   4.4,
+   []
+  ],
+  [
+   0,
+   5.0,
+   6.0,
+   5.0,
+   [
+    4.9
+   ]
+  ]
+ ],
+ "placements": [
+  {
+   "id": "sofa_00",
+   "module": "sofa",
+   "pos": [
+    3.3,
+    2.2,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "tv_unit_01",
+   "module": "tv_unit",
+   "pos": [
+    3.3,
+    0.35,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "table_02",
+   "module": "table",
+   "pos": [
+    1.3,
+    3.2,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_03",
+   "module": "chair",
+   "pos": [
+    0.5,
+    3.2,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "chair_04",
+   "module": "chair",
+   "pos": [
+    2.05,
+    3.2,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "kitchen_counter_05",
+   "module": "kitchen_counter",
+   "pos": [
+    2.0,
+    4.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "fridge_06",
+   "module": "fridge",
+   "pos": [
+    3.6,
+    4.55,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "bed_single_07",
+   "module": "bed_single",
+   "pos": [
+    9.3,
+    6.8,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "wardrobe_08",
+   "module": "wardrobe",
+   "pos": [
+    6.45,
+    7.0,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "office_desk_09",
+   "module": "office_desk",
+   "pos": [
+    8.0,
+    4.85,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "chair_10",
+   "module": "chair",
+   "pos": [
+    8.0,
+    5.55,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "backpack_11",
+   "module": "backpack",
+   "pos": [
+    9.0,
+    4.8,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "bed_double_12",
+   "module": "bed_double",
+   "pos": [
+    8.6,
+    2.6,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "wardrobe_13",
+   "module": "wardrobe",
+   "pos": [
+    7.2,
+    0.4,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "toilet_14",
+   "module": "toilet",
+   "pos": [
+    0.5,
+    7.4,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "washbasin_15",
+   "module": "washbasin",
+   "pos": [
+    1.6,
+    7.7,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shower_16",
+   "module": "shower",
+   "pos": [
+    2.9,
+    7.5,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_wall_17",
+   "module": "shelf_wall",
+   "pos": [
+    5.65,
+    6.6,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "plant_18",
+   "module": "plant",
+   "pos": [
+    5.5,
+    0.5,
+    0
+   ],
+   "yaw_deg": 0
+  }
+ ],
+ "interaction_points": [
+  {
+   "id": "door_S0",
+   "action": "enter_exit",
+   "pos": [
+    1.2,
+    -0.075,
+    0
+   ]
+  },
+  {
+   "id": "sofa_00.sit",
+   "action": "sit",
+   "pos": [
+    2.85,
+    2.15,
+    0.45
+   ]
+  },
+  {
+   "id": "sofa_00.approach",
+   "action": "approach",
+   "pos": [
+    3.3,
+    1.35,
+    0
+   ]
+  },
+  {
+   "id": "tv_unit_01.watch",
+   "action": "watch",
+   "pos": [
+    3.3,
+    1.95,
+    0
+   ]
+  },
+  {
+   "id": "table_02.use",
+   "action": "use",
+   "pos": [
+    2.0,
+    3.2,
+    0
+   ]
+  },
+  {
+   "id": "chair_03.sit",
+   "action": "sit",
+   "pos": [
+    0.5,
+    3.2,
+    0.46
+   ]
+  },
+  {
+   "id": "chair_04.sit",
+   "action": "sit",
+   "pos": [
+    2.05,
+    3.2,
+    0.46
+   ]
+  },
+  {
+   "id": "kitchen_counter_05.cook",
+   "action": "cook",
+   "pos": [
+    1.4,
+    3.9,
+    0
+   ]
+  },
+  {
+   "id": "kitchen_counter_05.wash",
+   "action": "wash",
+   "pos": [
+    2.6,
+    3.9,
+    0
+   ]
+  },
+  {
+   "id": "fridge_06.open",
+   "action": "open",
+   "pos": [
+    3.6,
+    3.8,
+    0
+   ]
+  },
+  {
+   "id": "bed_single_07.sleep",
+   "action": "sleep",
+   "pos": [
+    9.3,
+    6.8,
+    0.55
+   ]
+  },
+  {
+   "id": "bed_single_07.approach",
+   "action": "approach",
+   "pos": [
+    8.45,
+    6.8,
+    0
+   ]
+  },
+  {
+   "id": "wardrobe_08.open",
+   "action": "open",
+   "pos": [
+    7.2,
+    7.0,
+    0
+   ]
+  },
+  {
+   "id": "office_desk_09.work",
+   "action": "work",
+   "pos": [
+    8.0,
+    5.5,
+    0
+   ]
+  },
+  {
+   "id": "chair_10.sit",
+   "action": "sit",
+   "pos": [
+    8.0,
+    5.55,
+    0.46
+   ]
+  },
+  {
+   "id": "backpack_11.pick_up",
+   "action": "pick_up",
+   "pos": [
+    9.0,
+    4.4,
+    0
+   ]
+  },
+  {
+   "id": "bed_double_12.sleep",
+   "action": "sleep",
+   "pos": [
+    8.6,
+    2.6,
+    0.55
+   ]
+  },
+  {
+   "id": "bed_double_12.approach",
+   "action": "approach",
+   "pos": [
+    8.6,
+    3.75,
+    0
+   ]
+  },
+  {
+   "id": "wardrobe_13.open",
+   "action": "open",
+   "pos": [
+    7.2,
+    1.15,
+    0
+   ]
+  },
+  {
+   "id": "toilet_14.use",
+   "action": "use",
+   "pos": [
+    0.5,
+    6.8,
+    0
+   ]
+  },
+  {
+   "id": "washbasin_15.wash",
+   "action": "wash",
+   "pos": [
+    1.6,
+    7.1,
+    0
+   ]
+  },
+  {
+   "id": "shower_16.shower",
+   "action": "shower",
+   "pos": [
+    2.9,
+    7.4,
+    0
+   ]
+  },
+  {
+   "id": "shelf_wall_17.browse",
+   "action": "browse",
+   "pos": [
+    4.9,
+    6.6,
+    0
+   ]
+  },
+  {
+   "id": "plant_18.water",
+   "action": "water",
+   "pos": [
+    5.5,
+    -0.05,
+    0
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "name": "window_S1",
+   "center": [
+    3.8,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.6,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_S2",
+   "center": [
+    8.0,
+    -0.075,
+    1.55
+   ],
+   "size": [
+    1.4,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_N0",
+   "center": [
+    2.0,
+    8.075,
+    1.55
+   ],
+   "size": [
+    1.4,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_N1",
+   "center": [
+    8.0,
+    8.075,
+    1.55
+   ],
+   "size": [
+    1.4,
+    0.1,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "window_E0",
+   "center": [
+    10.075,
+    2.0,
+    1.55
+   ],
+   "size": [
+    0.1,
+    1.2,
+    1.3000000000000003
+   ]
+  },
+  {
+   "name": "sofa_00",
+   "center": [
+    3.3,
+    2.2,
+    0.425
+   ],
+   "size": [
+    2.0,
+    0.9,
+    0.85
+   ]
+  },
+  {
+   "name": "tv_unit_01",
+   "center": [
+    3.3,
+    0.35,
+    0.25
+   ],
+   "size": [
+    1.4,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "name": "table_02",
+   "center": [
+    1.3,
+    3.2,
+    0.375
+   ],
+   "size": [
+    0.8,
+    1.4,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_03",
+   "center": [
+    0.5,
+    3.2,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "chair_04",
+   "center": [
+    2.05,
+    3.2,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "kitchen_counter_05",
+   "center": [
+    2.0,
+    4.6,
+    0.45
+   ],
+   "size": [
+    2.4,
+    0.62,
+    0.9
+   ]
+  },
+  {
+   "name": "fridge_06",
+   "center": [
+    3.6,
+    4.55,
+    0.925
+   ],
+   "size": [
+    0.65,
+    0.65,
+    1.85
+   ]
+  },
+  {
+   "name": "bed_single_07",
+   "center": [
+    9.3,
+    6.8,
+    0.275
+   ],
+   "size": [
+    1.0,
+    2.1,
+    0.55
+   ]
+  },
+  {
+   "name": "wardrobe_08",
+   "center": [
+    6.45,
+    7.0,
+    1.05
+   ],
+   "size": [
+    0.6,
+    1.2,
+    2.1
+   ]
+  },
+  {
+   "name": "office_desk_09",
+   "center": [
+    8.0,
+    4.85,
+    0.375
+   ],
+   "size": [
+    1.4,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "name": "chair_10",
+   "center": [
+    8.0,
+    5.55,
+    0.45
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "bed_double_12",
+   "center": [
+    8.6,
+    2.6,
+    0.275
+   ],
+   "size": [
+    2.1,
+    1.6,
+    0.55
+   ]
+  },
+  {
+   "name": "wardrobe_13",
+   "center": [
+    7.2,
+    0.4,
+    1.05
+   ],
+   "size": [
+    1.2,
+    0.6,
+    2.1
+   ]
+  },
+  {
+   "name": "toilet_14",
+   "center": [
+    0.5,
+    7.4,
+    0.4
+   ],
+   "size": [
+    0.4,
+    0.65,
+    0.8
+   ]
+  },
+  {
+   "name": "washbasin_15",
+   "center": [
+    1.6,
+    7.7,
+    0.45
+   ],
+   "size": [
+    0.6,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "shower_16",
+   "center": [
+    2.9,
+    7.95,
+    1.0
+   ],
+   "size": [
+    0.9,
+    0.05,
+    2.0
+   ]
+  },
+  {
+   "name": "shelf_wall_17",
+   "center": [
+    5.65,
+    6.6,
+    1.0
+   ],
+   "size": [
+    0.45,
+    1.25,
+    2.0
+   ]
+  },
+  {
+   "name": "plant_18",
+   "center": [
+    5.5,
+    0.5,
+    0.5
+   ],
+   "size": [
+    0.4,
+    0.4,
+    1.0
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    1.67,
+    1.33,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    1.67,
+    4.0,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    1.67,
+    6.67,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    5.0,
+    1.33,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    5.0,
+    4.0,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    5.0,
+    6.67,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    8.33,
+    1.33,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    8.33,
+    4.0,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    8.33,
+    6.67,
+    2.7
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  }
+ ],
+ "collision_note": "návrh: UCX kvádry z 'colliders' + stěny/podlaha jako complex-as-simple",
+ "lod": "celá místnost LOD0; z exteriéru ji nenačítat (level streaming / sublevel)"
+}
