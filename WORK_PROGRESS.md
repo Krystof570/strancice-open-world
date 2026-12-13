@@ -48,3 +48,10 @@ Výchozí kontrolní bod je `de2e231`. Samostatný dopravní pilot je uzavřený
 
 - Po postavách v `d013778` přibývá regionální autobus Pomezí, nový řídicí a vložený vůz Vltava, sestava tří vozů, městské a horské kolo, školní batoh, mobil a klíč. Převzaté výstupy mají nativní Blender scény, ověřené FBX a rendery. [Katalog](Assets/Source/LivingWorld/catalog.json)
 - Další krok V0.5.1 je doplnit modulární fasády pro zástavbu s existujícími půdorysy RÚIAN a připravit lehké GLB pro web.
+
+## V0.5.1 · webové modely a fasády
+
+Vstupem je `930bd73`. Výstupy V0.5 se obnovily z pracovního prostředí a navázaly commity `d013778` a `91c0718`.
+
+- Přidáno jedenáct GLB pro web, šest aut pro okolní provoz a pět doplňků. Praktická kontrola znovu načetla všechny exporty v Blenderu. [Webové soubory](Assets/Source/LivingWorld/Web)
+- Fasádní knihovna a georeferencované ukázky se připravují nad shodnými záběry Claude. Přesný další krok je ověřit geometrii modulů a dokončit snímky před a po na obou výchozích stanovištích.

@@ -1,5 +1,9 @@
 # Změny
 
+## 2026-12-13 · V0.5.1 · vizuální assety
+
+- Přidáno jedenáct samostatných GLB pro webové použití.
+
 ## 2026-12-13 · V0.5 · civilní vozidla
 
 - Přidáno šest editovatelných aut, FBX tří LOD, statické varianty pro provoz, kolizní obálky a morphy podle kontraktu poškození. [Modely](Assets/Source/LivingWorld/Vehicles)

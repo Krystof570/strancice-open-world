@@ -8,6 +8,7 @@ Editovatelné modely a zdroje pro výměnu dočasných objektů v simulaci živ�
 | [Obyvatelé](People) | Jedenáct postav a devět klipů na společné kostře. |
 | [Autobus a vlak](Transit) | Autobus Pomezí, řídicí a vložený vůz Vltavy a příklad sestavení soupravy. |
 | [Vybavení](Props) | Městské kolo, horské kolo, školní batoh, mobil a automobilový klíč. |
+| [GLB pro web](Web/web.json) | Šest statických aut a pět doplňků s vloženými texturami. |
 | [Zvuky](Audio/audio.json) | Původní jednorázové zvuky a smyčky v PCM16 48 kHz. |
 | [Materiály](Materials/materials.json) | Sdílené PNG pro barvu, roughness a OpenGL normály. |
 | [Rendery](Previews) | Studiové snímky vytvořené z nativních modelů v Blender Cycles. |

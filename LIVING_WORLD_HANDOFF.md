@@ -76,3 +76,7 @@ Vzhled, oblečení a choreografie jsou navrženy pro tento projekt. Anatomie, UV
 | Doplňky | Kola mají nezávislé osy obou kol a samostatný kloub řízení a klik. Mobil, batoh a klíč mají metrické lokální pivoty pro socket. `asset.json` popisuje pozice a jednotlivé FBX. |
 
 Pro transportní dveře, kolečka, sedadla a kabiny mají zdrojové scény editovatelné objekty. Pro slabší počítač vynucuj nižší LOD v dálce a neskládej úplnou kabinu ze samostatných herních aktorů mimo dosah interakce. [Doprava](Assets/Source/LivingWorld/Transit) · [Doplňky](Assets/Source/LivingWorld/Props) · [Katalog](Assets/Source/LivingWorld/catalog.json)
+
+## GLB pro případnou webovou verzi
+
+Šest ambientních aut vychází z jednoobjektových FBX pro HISM. Pět doplňků vychází z LOD1. Soubory `Web/*.glb` jsou statické, obsahují materiály a vložené textury s maximálním rozměrem 128 px. Importuj přes glTF 2.0 s metry, +Y vzhůru a −Z vpřed. Pivots a názvy dílů doplňků vycházejí z odpovídajícího FBX. Dveřní rig a poškození vozidla přebírej ze skeletálního FBX. [Manifest GLB](Assets/Source/LivingWorld/Web/web.json)

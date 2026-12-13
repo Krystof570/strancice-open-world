@@ -1,0 +1,126 @@
+{
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "Atlas_Cargo",
+      "file": "Atlas_Cargo.glb",
+      "source": "Vehicles/Atlas_Cargo/SM_Atlas_Cargo_Traffic.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "ambient traffic",
+      "bytes": 316548,
+      "maximum_texture_px": 128,
+      "triangles": 5244,
+      "reimport_bbox_delta_m": 2.384185791015625e-07
+    },
+    {
+      "id": "Boreal_Cross",
+      "file": "Boreal_Cross.glb",
+      "source": "Vehicles/Boreal_Cross/SM_Boreal_Cross_Traffic.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "ambient traffic",
+      "bytes": 315940,
+      "maximum_texture_px": 128,
+      "triangles": 5216,
+      "reimport_bbox_delta_m": 1.7881393432617188e-07
+    },
+    {
+      "id": "Jiskra_City",
+      "file": "Jiskra_City.glb",
+      "source": "Vehicles/Jiskra_City/SM_Jiskra_City_Traffic.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "ambient traffic",
+      "bytes": 313732,
+      "maximum_texture_px": 128,
+      "triangles": 5168,
+      "reimport_bbox_delta_m": 1.7881393432617188e-07
+    },
+    {
+      "id": "Mlyn_Classic",
+      "file": "Mlyn_Classic.glb",
+      "source": "Vehicles/Mlyn_Classic/SM_Mlyn_Classic_Traffic.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "ambient traffic",
+      "bytes": 313348,
+      "maximum_texture_px": 128,
+      "triangles": 5168,
+      "reimport_bbox_delta_m": 1.7881393432617188e-07
+    },
+    {
+      "id": "Morava_Touring",
+      "file": "Morava_Touring.glb",
+      "source": "Vehicles/Morava_Touring/SM_Morava_Touring_Traffic.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "ambient traffic",
+      "bytes": 315800,
+      "maximum_texture_px": 128,
+      "triangles": 5216,
+      "reimport_bbox_delta_m": 2.384185791015625e-07
+    },
+    {
+      "id": "Vela_Executive",
+      "file": "Vela_Executive.glb",
+      "source": "Vehicles/Vela_Executive/SM_Vela_Executive_Traffic.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "ambient traffic",
+      "bytes": 318184,
+      "maximum_texture_px": 128,
+      "triangles": 5216,
+      "reimport_bbox_delta_m": 2.384185791015625e-07
+    },
+    {
+      "id": "Car_Key",
+      "file": "Car_Key.glb",
+      "source": "Props/Car_Key/SM_Car_Key_LOD1.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "prop",
+      "bytes": 68264,
+      "maximum_texture_px": 128,
+      "triangles": 216,
+      "reimport_bbox_delta_m": 3.725290298461914e-09
+    },
+    {
+      "id": "City_Bike",
+      "file": "City_Bike.glb",
+      "source": "Props/City_Bike/SM_City_Bike_LOD1.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "prop",
+      "bytes": 274636,
+      "maximum_texture_px": 128,
+      "triangles": 4384,
+      "reimport_bbox_delta_m": 5.960464477539063e-08
+    },
+    {
+      "id": "Mobile_Phone",
+      "file": "Mobile_Phone.glb",
+      "source": "Props/Mobile_Phone/SM_Mobile_Phone_LOD1.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "prop",
+      "bytes": 67704,
+      "maximum_texture_px": 128,
+      "triangles": 876,
+      "reimport_bbox_delta_m": 7.450580596923828e-09
+    },
+    {
+      "id": "Mountain_Bike",
+      "file": "Mountain_Bike.glb",
+      "source": "Props/Mountain_Bike/SM_Mountain_Bike_LOD1.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "prop",
+      "bytes": 242300,
+      "maximum_texture_px": 128,
+      "triangles": 3756,
+      "reimport_bbox_delta_m": 2.9802322387695312e-08
+    },
+    {
+      "id": "School_Backpack",
+      "file": "School_Backpack.glb",
+      "source": "Props/School_Backpack/SM_School_Backpack_LOD1.fbx",
+      "format": "glTF 2.0 binary, +Y up, -Z forward",
+      "role": "prop",
+      "bytes": 83060,
+      "maximum_texture_px": 128,
+      "triangles": 560,
+      "reimport_bbox_delta_m": 1.4901161193847656e-08
+    }
+  ]
+}

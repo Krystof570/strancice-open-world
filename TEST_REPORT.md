@@ -219,3 +219,7 @@ Blender 4.3.2 zpětně načetl 33 FBX postav a devět animačních FBX. U model�
 Blender zpětně načetl devět FBX autobusu a dvojice železničních vozů. Ověřil díly, UV, interiéry, pivoty a rozměry. Souprava se otevřela jako tři instance a kontrolní kolej má rozchod 1 435 mm. Nižší LOD omezuje detaily interiéru a počet sedadel. Patnáct FBX doplňků prošlo zpětným importem s kontrolou geometrie, UV, pivotů a obálek. Rendery zobrazují sestavu, autobus, kabiny, sedadla a samostatné předměty. [Doprava](Assets/Source/LivingWorld/Transit) · [Doplňky](Assets/Source/LivingWorld/Props)
 
 Funkce dveří a nástupu, pohyb po trati, kolize a výkon projektu čekají na ověření v Unreal Engine 5.9.0.
+
+## V0.5.1 · GLB
+
+Blender zpětně otevřel všech 11 GLB a porovnal počet objektů, UV a obálky se zdrojovým FBX. Rozměrová odchylka každého modelu je menší než 1 mm. Výkon a vzhled v samostatné webové hře čekají na ověření. [Výsledky](Assets/Source/LivingWorld/Web/web.json)
