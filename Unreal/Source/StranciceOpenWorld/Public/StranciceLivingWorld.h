@@ -6,7 +6,9 @@
 #include "StranciceLivingWorld.generated.h"
 
 class AStranciceVehiclePawn;
+class AStrancicePlayerVisual;
 class UInstancedStaticMeshComponent;
+class USkeletalMeshComponent;
 namespace Strancice::Living { class Simulation; }
 
 UCLASS(Config=Game)
@@ -26,6 +28,7 @@ private:
     void UpdateSimulation();
     void UpdatePresentation();
     bool ReadPilotRoutes();
+    void PrepareResidents(AStrancicePlayerVisual& Art);
 
     UPROPERTY(Config, EditAnywhere, Category="Strancice|Living World")
     bool bEnablePedestrians = true;
@@ -57,6 +60,10 @@ private:
     UPROPERTY()
     TObjectPtr<UInstancedStaticMeshComponent> Heads;
 
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<USkeletalMeshComponent>> Residents;
+    TArray<FName> ResidentClips;
+    TWeakObjectPtr<AStrancicePlayerVisual> ResidentArt;
     TArray<TWeakObjectPtr<AStranciceVehiclePawn>> PlayerVehicles;
     TUniquePtr<Strancice::Living::Simulation> Simulation;
     FTimerHandle SimulationTimer;

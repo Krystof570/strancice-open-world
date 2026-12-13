@@ -35,16 +35,21 @@ bool WithinOpeningHours(int Now, int Start, int End)
 
 WeatherState LocalWeather(double AbsoluteMinute)
 {
-    const WeatherState States[] = {{Weather::Clear, .006, 1.}, {Weather::Cloud, .015, .57}, {Weather::Mist, .051, .64}};
+    const WeatherState States[] = {
+        {Weather::Clear, .006, 1., .08, 0.}, {Weather::Cloud, .015, .57, .15, 0.},
+        {Weather::Mist, .051, .64, .06, 0.}, {Weather::Rain, .028, .48, .21, .22},
+        {Weather::Thunder, .037, .31, .29, .41}
+    };
     if (!std::isfinite(AbsoluteMinute) || AbsoluteMinute < 0)
         return States[0];
-    const double Cycle = std::fmod(AbsoluteMinute, 1080.);
+    const double Cycle = std::fmod(AbsoluteMinute, 1800.);
     const auto Index = static_cast<int>(Cycle / 360.);
     const auto& A = States[Index];
-    const auto& B = States[(Index + 1) % 3];
+    const auto& B = States[(Index + 1) % 5];
     const double T = std::clamp((Cycle - Index * 360. - 320.) / 40., 0., 1.);
     const double Blend = T * T * (3. - 2. * T);
-    return {T < .5 ? A.Kind : B.Kind, A.Fog + (B.Fog - A.Fog) * Blend,
-            A.Sunlight + (B.Sunlight - A.Sunlight) * Blend};
+    const auto Mix = [Blend](double From, double To) { return From + (To - From) * Blend; };
+    return {T < .5 ? A.Kind : B.Kind, Mix(A.Fog, B.Fog), Mix(A.Sunlight, B.Sunlight),
+            Mix(A.Wind, B.Wind), Mix(A.Rain, B.Rain)};
 }
 }

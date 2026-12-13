@@ -23,6 +23,12 @@ public:
     UFUNCTION(BlueprintPure, Category = "Strancice|Audio")
     bool HasCompleteAudio() const;
 
+    UFUNCTION(BlueprintCallable, Category = "Strancice|Audio")
+    void ConfigureLivingBank(const TMap<FName, USoundWave*>& Sounds);
+
+    USoundWave* FindCue(FName Name) const { return LivingBank.FindRef(Name); }
+    void PlayCue(FName Name, const FVector& Position, float Gain = 1.f);
+    void UpdateLifeMix(bool bNight, float Wind, float Rain, bool bThunder);
     void PlayFootstep(const FHitResult& Floor, float SpeedCmPerSecond);
 
 protected:
@@ -33,6 +39,15 @@ private:
     TObjectPtr<UAudioComponent> OutdoorLoop;
 
     UPROPERTY()
+    TObjectPtr<UAudioComponent> WindLoop;
+
+    UPROPERTY()
+    TObjectPtr<UAudioComponent> RainLoop;
+
+    UPROPERTY()
+    TMap<FName, TObjectPtr<USoundWave>> LivingBank;
+
+    UPROPERTY()
     TObjectPtr<USoundWave> Ambience;
 
     UPROPERTY()
@@ -40,10 +55,14 @@ private:
 
     UPROPERTY()
     TArray<TObjectPtr<USoundWave>> Gravel;
+    UPROPERTY()
+    TArray<TObjectPtr<USoundWave>> Grass;
 
     UPROPERTY(Transient)
     TObjectPtr<USoundAttenuation> FootstepAttenuation;
 
     int32 PreviousAsphalt = INDEX_NONE;
     int32 PreviousGravel = INDEX_NONE;
+    int32 PreviousGrass = INDEX_NONE;
+    bool bStorm = false;
 };

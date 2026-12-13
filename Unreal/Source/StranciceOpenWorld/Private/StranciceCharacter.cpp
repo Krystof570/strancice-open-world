@@ -1,5 +1,7 @@
 #include "StranciceCharacter.h"
 
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSingleNodeInstance.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -99,14 +101,19 @@ void AStranciceCharacter::BeginPlay()
 	Super::BeginPlay();
 	for (TActorIterator<AStrancicePlayerVisual> It(GetWorld()); It; ++It)
 	{
-		if (It->Body && It->RetargetedAnimation)
+		if (It->ResidentMeshes.Contains(TEXT("Player_30")) && It->ResidentClips.Contains(TEXT("Idle")))
+		{
+			ResidentArt = *It;
+			SetResidentProfile(TEXT("Player_30"));
+		}
+		else if (It->Body && It->RetargetedAnimation)
 		{
 			GetMesh()->SetSkeletalMeshAsset(It->Body);
 			GetMesh()->SetAnimInstanceClass(It->RetargetedAnimation);
 			GetMesh()->SetRelativeLocation(FVector(0, 0, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
 			GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			break;
 		}
+		break;
 	}
 	SetFirstPerson(bFirstPerson);
 	PreviousFootLocation = GetActorLocation();
@@ -123,6 +130,25 @@ void AStranciceCharacter::Tick(float DeltaSeconds)
 	const float Speed = GetVelocity().Size2D();
 	const bool bOnGround = GetCharacterMovement()->IsMovingOnGround();
 	UpdateFootsteps(Speed, bOnGround);
+	if (const auto* Art = ResidentArt.Get())
+	{
+		if (GetWorld()->GetTimeSeconds() < ResidentActionUntil && Speed < 60.f) return;
+		const FName Clip = Speed < 30.f ? TEXT("Idle") : Speed < 255.f ? TEXT("Walk") : TEXT("Run");
+		if (Clip != ResidentClip)
+		{
+			if (auto* Sequence = Art->ResidentClips.FindRef(Clip).Get())
+			{
+				GetMesh()->PlayAnimation(Sequence, true);
+				ResidentClip = Clip;
+			}
+		}
+		if (auto* Instance = GetMesh()->GetSingleNodeInstance())
+		{
+			const float ReferenceSpeed = Clip == TEXT("Walk") ? 140.f : 390.f;
+			Instance->SetPlayRate(Clip == TEXT("Idle") ? 1.f : FMath::Clamp(Speed / ReferenceSpeed, .6f, 1.65f));
+		}
+		return;
+	}
 	const float Weight = FMath::Clamp(Speed / RunSpeed, 0.0f, 1.0f);
 	StepPhase = FMath::Fmod(StepPhase + DeltaSeconds * FMath::Lerp(6.0f, 13.0f, Weight), 2.0f * UE_PI);
 	const float Swing = bOnGround ? FMath::Sin(StepPhase) * 32.0f * Weight : 13.0f;
@@ -132,6 +158,37 @@ void AStranciceCharacter::Tick(float DeltaSeconds)
 		Arms[Side]->SetRelativeRotation(FRotator(Swing * Sign * 0.7f, 0, Sign * 7.0f));
 		Legs[Side]->SetRelativeRotation(FRotator(-Swing * Sign, 0, 0));
 	}
+}
+
+void AStranciceCharacter::SetResidentProfile(FName Id)
+{
+	const auto* Art = ResidentArt.Get();
+	if (!Art) return;
+	auto* Body = Art->ResidentMeshes.FindRef(Id).Get();
+	if (!Body) return;
+	GetMesh()->SetSkeletalMeshAsset(Body);
+	GetMesh()->SetRelativeLocation(FVector(0, 0, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+	const float* Scale = Art->ResidentScales.Find(Id);
+	GetMesh()->SetRelativeScale3D(FVector(Scale ? *Scale : 1.f));
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+	PlayResidentAction(TEXT("Idle"), true);
+	SetFirstPerson(bFirstPerson);
+}
+
+float AStranciceCharacter::PlayResidentAction(FName Clip, bool bLoop, float HoldPoseAt)
+{
+	const auto* Art = ResidentArt.Get();
+	auto* Sequence = Art ? Art->ResidentClips.FindRef(Clip).Get() : nullptr;
+	if (!Sequence) return 0.f;
+	const float Length = Sequence->GetPlayLength();
+	GetMesh()->PlayAnimation(Sequence, bLoop);
+	ResidentClip = Clip;
+	ResidentActionUntil = GetWorld()->GetTimeSeconds() + Length;
+	if (HoldPoseAt >= 0.f)
+		if (auto* Instance = GetMesh()->GetSingleNodeInstance())
+			Instance->SetPosition(FMath::Min(HoldPoseAt, Length), false);
+	return Length;
 }
 
 void AStranciceCharacter::UpdateFootsteps(float Speed, bool bOnGround)

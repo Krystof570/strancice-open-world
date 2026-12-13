@@ -18,6 +18,7 @@ class UStaticMeshComponent;
 class USpringArmComponent;
 class UChaosWheeledVehicleMovementComponent;
 class UPrimitiveComponent;
+class AStranciceWorldAudio;
 
 USTRUCT()
 struct FStranciceFleetModel
@@ -109,6 +110,11 @@ private:
 	FName FleetModel = TEXT("Lipa_16");
 	FVector Dimensions = FVector(415, 176, 145);
 	double DoorOpenedAt = -10.;
+	double NextDriveCue = 0.;
+	float PreviousThrottle = 0.f;
+	TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
+	UPROPERTY(Transient) TObjectPtr<USoundWave> LipaIdleLoop;
+	UPROPERTY(Transient) TObjectPtr<USoundWave> LipaAsphaltLoop;
 	TMap<FString, int32> LifeRepairPrices;
 	TMap<FString, int32> LifeCondition;
 	UPROPERTY(Transient)

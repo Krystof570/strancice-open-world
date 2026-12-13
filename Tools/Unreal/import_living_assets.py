@@ -151,6 +151,54 @@ class LivingAssets:
             result[part] = mesh, row["ue_cm"]
         return result
 
+    def people(self, art):
+        residents = {}
+        scales = {}
+        skeleton = None
+        ordered = sorted(self.catalog["people"], key=lambda row: (row["id"] != "Player_30", row["id"]))
+        for row in ordered:
+            name = row["id"]
+            manifest = SOURCE / row["manifest"]
+            data = read(manifest)
+            body = self.skeletal(manifest.parent, data["lod"], f"People/{name}", skeleton=skeleton)
+            expected = {bone: parent or "None" for bone, parent in data["rig_bones"].items()}
+            if not unreal.StranciceMeshImportLibrary.validate_character_rig(body, expected):
+                raise RuntimeError(f"{name}: imported character hierarchy differs from the Work rig")
+            assigned = body.get_editor_property("skeleton")
+            if skeleton and assigned.get_path_name() != skeleton.get_path_name():
+                raise RuntimeError(f"{name}: FBX did not bind to the shared Player_30 skeleton")
+            skeleton = assigned
+            residents[name] = body
+            scales[name] = data["actor_scale"]
+
+        clips = {}
+        for filename in self.catalog["animations"]["files"]:
+            source = SOURCE / filename
+            options = skeletal_mesh_options()
+            options.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_ANIMATION)
+            options.set_editor_property("import_mesh", False)
+            options.set_editor_property("import_animations", True)
+            options.set_editor_property("create_physics_asset", False)
+            options.set_editor_property("skeleton", skeleton)
+            options.get_editor_property("anim_sequence_import_data").set_editor_property("use_default_sample_rate", True)
+            clip = import_asset(source, f"{DESTINATION}/People/Animation", source.stem, unreal.AnimSequence, options)
+            save_asset(clip)
+            clips[source.stem] = clip
+        art.set_editor_property("resident_meshes", residents)
+        art.set_editor_property("resident_scales", scales)
+        art.set_editor_property("resident_clips", clips)
+
+    def audio(self, actor):
+        manifest = SOURCE / self.catalog["audio"]["manifest"]
+        clips = {}
+        for row in read(manifest)["files"]:
+            source = manifest.parent / row["file"]
+            clip = import_asset(source, f"{DESTINATION}/Audio", source.stem, unreal.SoundWave)
+            clip.set_editor_property("looping", row["playback"] == "loop")
+            save_asset(clip)
+            clips[source.stem] = clip
+        actor.configure_living_bank(clips)
+
     def facades(self, actors, visual, buildings):
         path = SOURCE / self.catalog["architecture"]["manifest"]
         facade = read(path)

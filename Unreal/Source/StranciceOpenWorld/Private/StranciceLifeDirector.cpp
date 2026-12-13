@@ -33,6 +33,7 @@
 #include "StranciceInformationPoint.h"
 #include "StrancicePlayerController.h"
 #include "StranciceVehiclePawn.h"
+#include "StranciceWorldAudio.h"
 #include "TimerManager.h"
 
 namespace
@@ -324,6 +325,7 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         Message = FText::FromString(TEXT("Startovní místo nebo interiér se nepodařilo načíst."));
         return false;
     }
+    Character.SetResidentProfile(State->Scenario == TEXT("student_15") ? TEXT("Student_15") : TEXT("Player_30"));
     for (TActorIterator<AStranciceVehiclePawn> It(GetWorld()); It; ++It)
     {
         PlayerCar = *It;
@@ -370,6 +372,11 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
     for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
     {
         Sun = *It;
+        break;
+    }
+    for (TActorIterator<AStranciceWorldAudio> It(GetWorld()); It; ++It)
+    {
+        WorldAudio = *It;
         break;
     }
     for (TActorIterator<AExponentialHeightFog> It(GetWorld()); It; ++It)
@@ -601,6 +608,8 @@ void AStranciceLifeDirector::UpdateDaylight()
                 Component->SetIntensity(StreetIntensity);
     if (auto* Car = PlayerCar.Get())
         Car->SetLifeHeadlights(bEffects && Elevation < 4.);
+    if (auto* Audio = WorldAudio.Get())
+        Audio->UpdateLifeMix(Elevation < 0., Weather.Wind, Weather.Rain, Weather.Kind == Strancice::Life::Weather::Thunder);
 }
 
 const AStranciceLifeDirector::FRoom* AStranciceLifeDirector::NearbyRoom(const FVector& Position) const
@@ -857,6 +866,8 @@ bool AStranciceLifeDirector::Interact(AStranciceCharacter& Character, FText& Mes
         if (!Point) return false;
         if (Point->Action == TEXT("enter_exit"))
         {
+            Character.PlayResidentAction(TEXT("OpenDoor"));
+            if (auto* Audio = WorldAudio.Get()) Audio->PlayCue(TEXT("Door_Open"), Point->Location, .35f);
             if (DoorLeaves.Contains(Point->Id) && !OpenDoors.Contains(Point->Id))
             {
                 OpenDoor(Point->Id);
@@ -866,7 +877,12 @@ bool AStranciceLifeDirector::Interact(AStranciceCharacter& Character, FText& Mes
             if (Leave(Character, Message)) Save(&Character);
             return true;
         }
-        if (DoAction(*Point, Message)) Save(&Character);
+        const bool bCompleted = DoAction(*Point, Message);
+        if (Point->Action == TEXT("sit") || (bCompleted && Point->Action == TEXT("study")))
+            Character.PlayResidentAction(TEXT("Sit"), true);
+        else if (bCompleted && (Point->Action == TEXT("customer") || Point->Action == TEXT("work")))
+            Character.PlayResidentAction(TEXT("Talk"), true);
+        if (bCompleted) Save(&Character);
         return true;
     }
     if (const auto* Room = NearbyRoom(Position))
@@ -1096,8 +1112,15 @@ FText AStranciceLifeDirector::PhoneSummary() const
     Display += FString::Printf(TEXT("\nSytost %d %% · energie %d %%"), FMath::RoundToInt(State->Satiety),
                                FMath::RoundToInt(State->Energy));
     const auto Weather = Strancice::Life::LocalWeather(State->Minute).Kind;
-    const TCHAR* Conditions = Weather == Strancice::Life::Weather::Mist ? TEXT("mlha")
-        : Weather == Strancice::Life::Weather::Cloud ? TEXT("oblačno") : TEXT("jasno");
+    const TCHAR* Conditions = TEXT("jasno");
+    switch (Weather)
+    {
+        case Strancice::Life::Weather::Mist: Conditions = TEXT("mlha"); break;
+        case Strancice::Life::Weather::Cloud: Conditions = TEXT("oblačno"); break;
+        case Strancice::Life::Weather::Rain: Conditions = TEXT("déšť"); break;
+        case Strancice::Life::Weather::Thunder: Conditions = TEXT("bouřka"); break;
+        default: break;
+    }
     Display += FString::Printf(TEXT("\nPočasí · %s"), Conditions);
     if (State->WantedUntil > State->Minute)
         Display += TEXT("\nHerní kontrola · aktivní výzva k zastavení");

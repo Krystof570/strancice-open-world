@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Engine/TimerHandle.h"
 #include "GameFramework/PlayerController.h"
 #include "StrancicePlayerController.generated.h"
 
@@ -90,6 +91,7 @@ private:
 	TWeakObjectPtr<AStranciceVehiclePawn> NearbyVehicle;
 	TWeakObjectPtr<AStranciceInformationPoint> NearbyInformation;
 	TWeakObjectPtr<AStranciceInformationPoint> OpenInformation;
+	FTimerHandle VehicleEntryTimer;
 
 	TOptional<FTransform> LastSafeOnFoot;
 	FVector2D VehicleAxes = FVector2D::ZeroVector;
@@ -121,6 +123,7 @@ private:
 	void SendDriveInput();
 	void RefreshNearby();
 	void EnterVehicle(AStranciceVehiclePawn& Vehicle);
+	void FinishVehicleEntry(AStranciceVehiclePawn& Vehicle);
 	void ExitVehicle(AStranciceVehiclePawn& Vehicle);
 	void RecoverFootPawn();
 	void SetNotice(const FText& InNotice);

@@ -56,3 +56,7 @@ První skutečné ověření vyžaduje Windows s UE 5.9.0. Po `-CompileOnly` a l
 ## V0.6.1 · převzetí Worku
 
 Vzdálená větev už obsahovala `138586c`, který přenesl produkční dodávku `60db676` nad `e64706d`. Kontrola potvrdila shodu katalogu, podkladů a zdrojových nástrojů. Nový import napojuje statické varianty šesti aut na stávající okruh Codexu a osazuje šest fasád přesně na existující kotvy RÚIAN. Ověření katalogu prošlo pro 284 odkazů a 27 kontrolních součtů WAV. Kolize a běh mapy čekají na UE.
+
+Commit `a2bd6d4` přidal konfiguraci vozů Chaos ze šesti skeletů, dvě kolizní obálky pro každý model, import LOD s kontrolou morphů a výměnu zaparkovaného vozu přes telefon. Uložený stav rozlišuje poškození jednotlivých modelů a načítá i původní záznamy Lípy. Čerstvý audit v Blenderu prošel pro 18 automobilových LOD, 33 LOD postav, devět animačních klipů a dvě obálky každého vozu.
+
+Další milník připojil modely hráče a chodců, devět připravených akcí a zvukovou banku s motorovými, interakčními a povětrnostními událostmi. Telefon používá pózu při pozastavení hry. Dosednutí bot při animaci a přesný úchop kliky a sedadla se musí ověřit v UE.

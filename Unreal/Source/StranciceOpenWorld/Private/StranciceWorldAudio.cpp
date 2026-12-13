@@ -13,6 +13,14 @@ AStranciceWorldAudio::AStranciceWorldAudio()
     SetRootComponent(OutdoorLoop);
     OutdoorLoop->bAutoActivate = false;
     OutdoorLoop->bAllowSpatialization = false;
+    WindLoop = CreateDefaultSubobject<UAudioComponent>(TEXT("WindLoop"));
+    RainLoop = CreateDefaultSubobject<UAudioComponent>(TEXT("RainLoop"));
+    for (UAudioComponent* Audio : {WindLoop.Get(), RainLoop.Get()})
+    {
+        Audio->SetupAttachment(GetRootComponent());
+        Audio->bAutoActivate = false;
+        Audio->bAllowSpatialization = false;
+    }
 }
 
 void AStranciceWorldAudio::Configure(USoundWave* InAmbience, const TArray<USoundWave*>& InAsphalt,
@@ -34,14 +42,73 @@ void AStranciceWorldAudio::Configure(USoundWave* InAmbience, const TArray<USound
 
 bool AStranciceWorldAudio::HasCompleteAudio() const
 {
-    const auto FourMonoClips = [](const TArray<TObjectPtr<USoundWave>>& Clips)
+    const int32 Count = LivingBank.IsEmpty() ? 4 : 3;
+    const auto MonoClips = [Count](const TArray<TObjectPtr<USoundWave>>& Clips)
     {
-        return Clips.Num() == 4 && !Clips.ContainsByPredicate([](const TObjectPtr<USoundWave>& Clip)
+        return Clips.Num() == Count && !Clips.ContainsByPredicate([](const TObjectPtr<USoundWave>& Clip)
         {
             return !Clip || Clip->NumChannels != 1;
         });
     };
-    return Ambience && Ambience->NumChannels == 2 && FourMonoClips(Asphalt) && FourMonoClips(Gravel);
+    return Ambience && Ambience->NumChannels == 2 && MonoClips(Asphalt) && MonoClips(Gravel);
+}
+
+void AStranciceWorldAudio::ConfigureLivingBank(const TMap<FName, USoundWave*>& Sounds)
+{
+    Modify();
+    LivingBank.Reset();
+    for (const auto& Pair : Sounds)
+        if (Pair.Value) LivingBank.Add(Pair.Key, Pair.Value);
+    const auto Steps = [this](const TCHAR* Surface, TArray<TObjectPtr<USoundWave>>& Set)
+    {
+        TArray<TObjectPtr<USoundWave>> Clips;
+        for (int32 Index = 1; Index <= 3; ++Index)
+            if (auto* Sound = FindCue(*FString::Printf(TEXT("Step_%s_%02d"), Surface, Index)))
+                Clips.Add(Sound);
+        if (Clips.Num() == 3) Set = MoveTemp(Clips);
+    };
+    Steps(TEXT("Asphalt"), Asphalt);
+    Steps(TEXT("Gravel"), Gravel);
+    Steps(TEXT("Grass"), Grass);
+    if (USoundWave* Day = FindCue(TEXT("Village_Day"))) Ambience = Day;
+}
+
+void AStranciceWorldAudio::PlayCue(FName Name, const FVector& Position, float Gain)
+{
+    auto* Wave = FindCue(Name);
+    if (!Wave || Wave->bLooping) return;
+    UGameplayStatics::PlaySoundAtLocation(this, Wave, Position, FRotator::ZeroRotator,
+        Gain, 1.f, 0.f, FootstepAttenuation);
+}
+
+void AStranciceWorldAudio::UpdateLifeMix(bool bNight, float Wind, float Rain, bool bThunder)
+{
+    if (LivingBank.IsEmpty()) return;
+    if (auto* Village = FindCue(bNight ? TEXT("Village_Night") : TEXT("Village_Day")))
+        if (OutdoorLoop->Sound != Village)
+        {
+            OutdoorLoop->SetSound(Village);
+            OutdoorLoop->FadeIn(1.7f, .35f);
+        }
+    const auto WeatherLoop = [this](UAudioComponent& Audio, FName Name, float Gain)
+    {
+        if (Gain < .015f)
+        {
+            if (Audio.IsPlaying()) Audio.FadeOut(.75f, 0.f);
+        }
+        else if (Audio.IsPlaying()) Audio.SetVolumeMultiplier(Gain);
+        else if (auto* Wave = FindCue(Name))
+        {
+            Audio.SetSound(Wave);
+            Audio.FadeIn(1.f, Gain);
+        }
+    };
+    WeatherLoop(*WindLoop, TEXT("Wind_Verge"), Wind);
+    WeatherLoop(*RainLoop, TEXT("Rain_Steady"), Rain);
+    if (bThunder && !bStorm)
+        if (auto* Thunder = FindCue(TEXT("Thunder_Distant")))
+            UGameplayStatics::PlaySound2D(this, Thunder, .34f);
+    bStorm = bThunder;
 }
 
 void AStranciceWorldAudio::BeginPlay()
@@ -72,13 +139,14 @@ void AStranciceWorldAudio::PlayFootstep(const FHitResult& Floor, float SpeedCmPe
         || Surface->ActorHasTag(TEXT("StranciceSurface.Setts"))
         || Surface->ActorHasTag(TEXT("StranciceSurface.Walk"))
         || Surface->ActorHasTag(TEXT("StranciceSurface.Curb"));
-    const TArray<TObjectPtr<USoundWave>>& Clips = bPaved ? Asphalt : Gravel;
+    const bool bGrass = !bPaved && !Grass.IsEmpty() && Surface->ActorHasTag(TEXT("StranciceSurface.Terrain"));
+    const TArray<TObjectPtr<USoundWave>>& Clips = bPaved ? Asphalt : bGrass ? Grass : Gravel;
     if (Clips.IsEmpty())
     {
         return;
     }
 
-    int32& Previous = bPaved ? PreviousAsphalt : PreviousGravel;
+    int32& Previous = bPaved ? PreviousAsphalt : bGrass ? PreviousGrass : PreviousGravel;
     int32 Index = FMath::RandHelper(Clips.Num());
     if (Index == Previous && Clips.Num() > 1)
     {

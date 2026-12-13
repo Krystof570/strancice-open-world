@@ -19,6 +19,7 @@
 #include "StranciceLifeDirector.h"
 #include "StranciceMenu.h"
 #include "StranciceVehiclePawn.h"
+#include "TimerManager.h"
 
 namespace
 {
@@ -79,6 +80,7 @@ void AStrancicePlayerController::BeginPlay()
 
 void AStrancicePlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	GetWorldTimerManager().ClearTimer(VehicleEntryTimer);
 	if (Menu.IsValid())
 	{
 		if (UGameViewportClient* Viewport = GetWorld() ? GetWorld()->GetGameViewport() : nullptr)
@@ -327,6 +329,8 @@ void AStrancicePlayerController::OpenLifePhone()
 {
 	if (Screen == EStranciceScreen::None && LifeDirector && LifeDirector->IsPlaying())
 	{
+		if (auto* Character = Cast<AStranciceCharacter>(GetPawn()))
+			Character->PlayResidentAction(TEXT("Phone"), true, .55f);
 		MenuNotice = FText::GetEmpty();
 		SetScreen(EStranciceScreen::Phone);
 	}
@@ -414,6 +418,28 @@ void AStrancicePlayerController::EnterVehicle(AStranciceVehiclePawn& Vehicle)
 		SetNotice(NSLOCTEXT("Strancice", "CannotEnter", "Nastoupit lze do stojícího volného vozu."));
 		return;
 	}
+	if (GetWorldTimerManager().IsTimerActive(VehicleEntryTimer)) return;
+	Vehicle.PlayDriverDoor();
+	const float Length = Character->PlayResidentAction(TEXT("EnterCar"));
+	if (Length > 0.f)
+	{
+		const TWeakObjectPtr<AStranciceVehiclePawn> Target(&Vehicle);
+		GetWorldTimerManager().SetTimer(VehicleEntryTimer, FTimerDelegate::CreateWeakLambda(this, [this, Target]()
+		{
+			if (auto* Car = Target.Get()) FinishVehicleEntry(*Car);
+		}), Length * .78f, false);
+	}
+	else FinishVehicleEntry(Vehicle);
+}
+
+void AStrancicePlayerController::FinishVehicleEntry(AStranciceVehiclePawn& Vehicle)
+{
+	auto* Character = Cast<AStranciceCharacter>(GetPawn());
+	if (Screen != EStranciceScreen::None || !Character || Vehicle.GetController()
+		|| Vehicle.GetSpeedKmh() > StranciceEntrySpeedKmh
+		|| FVector::DistSquared(Character->GetActorLocation(), Vehicle.GetActorLocation())
+			> FMath::Square(StranciceVehicleReach))
+		return;
 	if (Character->GetCharacterMovement()->CurrentFloor.IsWalkableFloor())
 	{
 		LastSafeOnFoot = Character->GetActorTransform();
@@ -432,7 +458,6 @@ void AStrancicePlayerController::EnterVehicle(AStranciceVehiclePawn& Vehicle)
 		return;
 	}
 	if (LifeDirector) LifeDirector->RecordDrive(Vehicle);
-	Vehicle.PlayDriverDoor();
 	SetControlRotation(FRotator(-8.0, Vehicle.GetActorRotation().Yaw, 0.0));
 	ClearDriveInput();
 }
@@ -459,6 +484,7 @@ void AStrancicePlayerController::ExitVehicle(AStranciceVehiclePawn& Vehicle)
 	Character->SetActorLocationAndRotation(Position, Yaw, false, nullptr, ETeleportType::TeleportPhysics);
 	Character->SetSeated(false);
 	Possess(Character);
+	Character->PlayResidentAction(TEXT("ExitCar"));
 	FootPawn.Reset();
 	SetControlRotation(FRotator(-8, Yaw.Yaw, 0));
 }

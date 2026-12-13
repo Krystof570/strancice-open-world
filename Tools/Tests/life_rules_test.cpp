@@ -25,10 +25,13 @@ int main()
     assert(LocalWeather(0).Kind == Weather::Clear);
     assert(LocalWeather(360.).Kind == Weather::Cloud);
     assert(LocalWeather(720.).Kind == Weather::Mist);
-    assert(LocalWeather(1080.).Kind == Weather::Clear);
+    assert(LocalWeather(1080.).Kind == Weather::Rain);
+    assert(LocalWeather(1440.).Kind == Weather::Thunder);
+    assert(LocalWeather(1800.).Kind == Weather::Clear);
     const auto Transition = LocalWeather(340.);
     assert(Transition.Fog > LocalWeather(320.).Fog && Transition.Fog < LocalWeather(360.).Fog);
     assert(std::abs(LocalWeather(359.999).Sunlight - LocalWeather(360.).Sunlight) < .0001);
-    assert(std::abs(LocalWeather(1079.999).Fog - LocalWeather(1080.).Fog) < .0001);
+    assert(std::abs(LocalWeather(1799.999).Fog - LocalWeather(1800.).Fog) < .0001);
+    assert(LocalWeather(1440.).Rain > LocalWeather(1080.).Rain && LocalWeather(720.).Rain == 0.);
     std::cout << "PASS absolute calendar, midnight curfew, shopping hours, impact, repair and weather rules\n";
 }

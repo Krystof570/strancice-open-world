@@ -1,7 +1,10 @@
 #include "StranciceLivingWorld.h"
 
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSingleNodeInstance.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Dom/JsonObject.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/Engine.h"
@@ -217,6 +220,7 @@ void AStranciceLivingWorld::BeginPlay()
 
     for (TActorIterator<AStrancicePlayerVisual> It(GetWorld()); It; ++It)
     {
+        PrepareResidents(**It);
         if (It->TrafficMeshes.Num() != Styles) continue;
         for (int32 Index = 0; Index < Styles; ++Index)
         {
@@ -243,6 +247,37 @@ void AStranciceLivingWorld::BeginPlay()
     Colour(*Heads, FLinearColor(.51f, .37f, .30f));
     GetWorldTimerManager().SetTimer(SimulationTimer, this, &AStranciceLivingWorld::UpdateSimulation,
                                    Strancice::Living::Simulation::StepSeconds, true);
+}
+
+void AStranciceLivingWorld::PrepareResidents(AStrancicePlayerVisual& Art)
+{
+    const FName Profiles[] = {TEXT("Walker_01"), TEXT("Walker_02"), TEXT("Walker_03"), TEXT("Mother"),
+        TEXT("Father"), TEXT("Partner"), TEXT("Teacher"), TEXT("Shopkeeper"), TEXT("Police")};
+    if (!Residents.IsEmpty() || !Art.ResidentClips.FindRef(TEXT("Idle")) || !Art.ResidentClips.FindRef(TEXT("Walk")))
+        return;
+    for (const FName Role : Profiles)
+        if (!Art.ResidentMeshes.FindRef(Role)) return;
+    ResidentArt = &Art;
+    for (const auto& Walker : Simulation->People())
+    {
+        const int32 Index = (Residents.Num() + Walker.Style) % UE_ARRAY_COUNT(Profiles);
+        const FName Role = Profiles[Index];
+        auto* Component = NewObject<USkeletalMeshComponent>(this);
+        Component->SetupAttachment(GetRootComponent());
+        Component->SetSkeletalMeshAsset(Art.ResidentMeshes.FindRef(Role));
+        const float* Scale = Art.ResidentScales.Find(Role);
+        Component->SetRelativeScale3D(FVector(Scale ? *Scale : 1.f));
+        Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Component->SetCastShadow(false);
+        Component->SetVisibility(false);
+        Component->SetCanEverAffectNavigation(false);
+        Component->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+        Component->bEnableUpdateRateOptimizations = true;
+        AddInstanceComponent(Component);
+        Component->RegisterComponent();
+        Residents.Add(Component);
+        ResidentClips.Add(NAME_None);
+    }
 }
 
 void AStranciceLivingWorld::EndPlay(const EEndPlayReason::Type Reason)
@@ -273,15 +308,37 @@ void AStranciceLivingWorld::UpdatePresentation()
 {
     TArray<FTransform> People[Styles], Traffic[Styles], Faces;
     int32 ActivePeople = 0, ActiveCars = 0;
+    int32 Index = 0;
+    const auto* Art = ResidentArt.Get();
     for (const auto& Walker : Simulation->People())
     {
+        ActivePeople += Walker.Active ? 1 : 0;
+        if (Art && Residents.IsValidIndex(Index))
+        {
+            auto* Component = Residents[Index].Get();
+            if (Component->IsVisible() != Walker.Active) Component->SetVisibility(Walker.Active);
+            if (Walker.Active)
+            {
+                const FTransform Pose = Transform(Walker.Position, Walker.Forward, 0., FVector::OneVector, true);
+                Component->SetWorldLocationAndRotation(Pose.GetLocation(), Pose.GetRotation());
+                const FName Clip = Walker.Speed > .1 ? TEXT("Walk") : TEXT("Idle");
+                if (ResidentClips[Index] != Clip)
+                {
+                    Component->PlayAnimation(Art->ResidentClips.FindRef(Clip), true);
+                    ResidentClips[Index] = Clip;
+                }
+                if (auto* Animation = Component->GetSingleNodeInstance())
+                    Animation->SetPlayRate(Clip == TEXT("Walk") ? FMath::Clamp(Walker.Speed / 1.4, .65, 1.45) : 1.);
+            }
+            ++Index;
+            continue;
+        }
         const double Sway = Walker.Speed > 0 ? 2.8 * FMath::Sin(Walker.Along * 9.) : 0.;
         const float Height = .90f + .038f * Walker.Style;
         People[Walker.Style].Add(Transform(Walker.Position, Walker.Forward, 78 * Height + Sway,
                                            FVector(.34, .40, 1.44) * Height, Walker.Active));
         Faces.Add(Transform(Walker.Position, Walker.Forward, 157 * Height + Sway,
                             FVector(.25, .23, .27) * Height, Walker.Active));
-        ActivePeople += Walker.Active ? 1 : 0;
     }
     for (const auto& Car : Simulation->Cars())
     {

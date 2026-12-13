@@ -11,6 +11,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Life/LifeRules.h"
@@ -19,6 +20,8 @@
 #include "Sound/SoundWave.h"
 #include "StranciceVehicleAnimInstance.h"
 #include "StranciceVehicleWheel.h"
+#include "StranciceWorldAudio.h"
+#include "TimerManager.h"
 #include "UObject/SoftObjectPtr.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -192,6 +195,13 @@ void AStranciceVehiclePawn::BeginPlay()
 	LipaModel.RearWheel = GetWheeledMovement()->WheelSetups[2].WheelClass;
 	LipaModel.WheelCenters.Append(WheelCenters, UE_ARRAY_COUNT(WheelCenters));
 	LipaModel.DriverEye = CabinCamera->GetRelativeLocation();
+	LipaIdleLoop = Cast<USoundWave>(LayerAudio[0]->Sound);
+	LipaAsphaltLoop = Cast<USoundWave>(LayerAudio[5]->Sound);
+	for (TActorIterator<AStranciceWorldAudio> It(GetWorld()); It; ++It)
+	{
+		WorldAudio = *It;
+		break;
+	}
 	GetWheeledMovement()->SetParked(GetController() == nullptr);
 }
 
@@ -199,6 +209,7 @@ void AStranciceVehiclePawn::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 	GetWheeledMovement()->SetParked(false);
+	if (auto* Audio = WorldAudio.Get()) Audio->PlayCue(TEXT("Car_Start"), GetActorLocation(), .44f);
 	if (LayerAudio[0]->Sound)
 	{
 		for (UAudioComponent* Layer : LayerAudio)
@@ -360,6 +371,13 @@ bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
 	Movement->RecreatePhysicsState();
 	Movement->SetParked(true);
 	if (CabinGlass) ConfigureCabinView(Model->DriverEye, CabinGlass);
+	if (const auto* Audio = WorldAudio.Get())
+	{
+		if (auto* Loop = Id == TEXT("Lipa_16") ? LipaIdleLoop.Get() : Audio->FindCue(TEXT("Car_Idle")))
+			LayerAudio[0]->SetSound(Loop);
+		if (auto* Loop = Id == TEXT("Lipa_16") ? LipaAsphaltLoop.Get() : Audio->FindCue(TEXT("Car_Asphalt_Roll")))
+			LayerAudio[5]->SetSound(Loop);
+	}
 	LifeCondition.Reset();
 	ConfigureLifeDamage(LifeRepairPrices);
 	ApplyLifeVisuals();
@@ -376,11 +394,20 @@ bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
 void AStranciceVehiclePawn::PlayDriverDoor()
 {
 	DoorOpenedAt = GetWorld()->GetTimeSeconds();
+	if (auto* Audio = WorldAudio.Get())
+	{
+		Audio->PlayCue(TEXT("Door_Open"), GetActorLocation(), .5f);
+		FTimerHandle CloseCue;
+		GetWorldTimerManager().SetTimer(CloseCue, FTimerDelegate::CreateWeakLambda(this, [this]()
+		{
+			if (auto* Sound = WorldAudio.Get()) Sound->PlayCue(TEXT("Door_Close"), GetActorLocation(), .45f);
+		}), 1.1f, false);
+	}
 }
 
 float AStranciceVehiclePawn::DriverDoorAngle() const
 {
-	const double Time = (GetWorld()->GetTimeSeconds() - DoorOpenedAt) / 1.2;
+	const double Time = GetWorld() ? (GetWorld()->GetTimeSeconds() - DoorOpenedAt) / 1.2 : -1.;
 	return Time >= 0. && Time < 1. ? -66.f * FMath::Sin(UE_PI * Time) : 0.f;
 }
 
@@ -396,6 +423,18 @@ void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrak
 	Movement->SetBrakeInput(FMath::Clamp(-Throttle, 0.0f, 1.0f) * FMath::Lerp(.30f, 1.f, Condition(TEXT("brakes"))));
 	Movement->SetSteeringInput(FMath::Clamp(Steering, -1.0f, 1.0f) * FMath::Lerp(.55f, 1.f, Condition(TEXT("wheels"))));
 	Movement->SetHandbrakeInput(bHandbrake);
+	if (auto* Audio = WorldAudio.Get(); Audio && GetController() && NextDriveCue < GetWorld()->GetTimeSeconds())
+	{
+		FName Cue;
+		if (Throttle > .7f && PreviousThrottle <= .7f) Cue = TEXT("Car_Acceleration");
+		else if (Throttle < -.6f && PreviousThrottle >= -.6f && GetSpeedKmh() > 26.f) Cue = TEXT("Car_Brake");
+		if (!Cue.IsNone())
+		{
+			Audio->PlayCue(Cue, GetActorLocation(), .32f);
+			NextDriveCue = GetWorld()->GetTimeSeconds() + 4.;
+		}
+	}
+	PreviousThrottle = Throttle;
 }
 
 void AStranciceVehiclePawn::ClearDriveInput()
@@ -613,6 +652,8 @@ void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UP
     const int32 Loss = Strancice::Life::DamageLoss(DeltaKmh);
     if (Loss == 0 || Now - LastLifeImpact < .25) return;
     LastLifeImpact = Now;
+    if (auto* Audio = WorldAudio.Get())
+        Audio->PlayCue(Loss >= 42 ? TEXT("Body_Impact_Hard") : TEXT("Body_Impact_Soft"), Hit.ImpactPoint, .68f);
     const FVector Local = GetActorTransform().InverseTransformPosition(Hit.ImpactPoint)
         * FVector(415, 176, 145) / Dimensions;
     const auto Damage = [this, DeltaKmh](const FString& Part, double Weight)

@@ -5,6 +5,7 @@
 #include "StranciceCharacter.generated.h"
 
 class AStranciceWorldAudio;
+class AStrancicePlayerVisual;
 class UCameraComponent;
 class USpringArmComponent;
 class UStaticMeshComponent;
@@ -23,6 +24,8 @@ public:
 	void ToggleWalk();
 	void ToggleView();
 	void SetSeated(bool bSeated);
+	void SetResidentProfile(FName Id);
+	float PlayResidentAction(FName Clip, bool bLoop = false, float HoldPoseAt = -1.f);
 
 protected:
 	virtual void BeginPlay() override;
@@ -47,6 +50,9 @@ private:
 	TArray<TObjectPtr<USceneComponent>> Legs;
 
 	TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
+	TWeakObjectPtr<AStrancicePlayerVisual> ResidentArt;
+	FName ResidentClip;
+	double ResidentActionUntil = 0.;
 	FVector PreviousFootLocation = FVector::ZeroVector;
 	float FootDistanceCm = 0.0f;
 

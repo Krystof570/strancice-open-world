@@ -161,6 +161,8 @@ def main():
     level = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not level.load_level(LEVEL):
         raise RuntimeError(f"Generate {LEVEL} with the terrain commandlet first")
+    world_context = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    unreal.SystemLibrary.execute_console_command(world_context, "Interchange.FeatureFlags.Import.FBX 0")
     staged = saved / "CompleteWorld"
     data = read(staged / "world.json")
     world = read(saved / "Geo/world_import.json")
@@ -200,6 +202,8 @@ def main():
     living.facades(actors, visual, data["buildings"])
     living.static_parts("FacadeKit")
     living.fleet(car)
+    living.people(art)
+    living.audio(actors.current["Visual_WorldAudio"])
     actors.remove_stale()
     if not level.save_current_level() or not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("Unable to save the complete map and its external actors")

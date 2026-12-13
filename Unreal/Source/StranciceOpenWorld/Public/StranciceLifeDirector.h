@@ -7,6 +7,7 @@
 
 class AStranciceCharacter;
 class AStranciceVehiclePawn;
+class AStranciceWorldAudio;
 class ADirectionalLight;
 class AExponentialHeightFog;
 class APointLight;
@@ -91,6 +92,7 @@ private:
     void OpenDoor(const FString& Id);
     bool DoAction(const FPoint& Point, FText& Message);
     TWeakObjectPtr<ADirectionalLight> Sun;
+    TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
     TWeakObjectPtr<AExponentialHeightFog> Fog;
     TArray<TWeakObjectPtr<APointLight>> StreetLights;
     TSharedPtr<FStreamableHandle> RoomStream;
