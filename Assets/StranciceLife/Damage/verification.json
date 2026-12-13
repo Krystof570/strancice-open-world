@@ -1,0 +1,57 @@
+{
+ "errors": [],
+ "bones": 5,
+ "morphs": {
+  "front_bumper": {
+   "max_m": 0.216,
+   "vertices": 3363
+  },
+  "rear_bumper": {
+   "max_m": 0.187,
+   "vertices": 2702
+  },
+  "hood": {
+   "max_m": 0.115,
+   "vertices": 3649
+  },
+  "roof": {
+   "max_m": 0.128,
+   "vertices": 1352
+  },
+  "door_fl": {
+   "max_m": 0.129,
+   "vertices": 769
+  },
+  "door_fr": {
+   "max_m": 0.136,
+   "vertices": 771
+  },
+  "door_rl": {
+   "max_m": 0.112,
+   "vertices": 952
+  },
+  "door_rr": {
+   "max_m": 0.144,
+   "vertices": 950
+  },
+  "fender_fl": {
+   "max_m": 0.097,
+   "vertices": 1903
+  },
+  "fender_fr": {
+   "max_m": 0.098,
+   "vertices": 1903
+  },
+  "fender_rl": {
+   "max_m": 0.085,
+   "vertices": 1747
+  },
+  "fender_rr": {
+   "max_m": 0.094,
+   "vertices": 1667
+  }
+ },
+ "fbx_bytes": 1386316,
+ "glb_bytes": 6250072,
+ "unreal_import": "neovereno"
+}
