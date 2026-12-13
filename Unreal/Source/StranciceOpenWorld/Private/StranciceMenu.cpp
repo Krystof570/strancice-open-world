@@ -222,6 +222,8 @@ TSharedRef<SWidget> SStranciceMenu::MakePhonePanel()
 		const auto Jobs = Controller->LifeJobChoices();
 		for (const auto& Job : Jobs)
 			ActionButton(FText::FromString(TEXT("Změnit práci · ") + Job.Value), TEXT("job:") + Job.Key);
+		for (const auto& Car : Controller->LifeVehicleChoices())
+			ActionButton(FText::FromString(TEXT("Přistavit vůz · ") + Car.Value), TEXT("car:") + Car.Key);
 		if (!Jobs.IsEmpty())
 		{
 			ActionButton(LOCTEXT("LifePartnership", "Ukončit partnerský vztah"), TEXT("break_up"));

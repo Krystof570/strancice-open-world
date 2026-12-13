@@ -195,9 +195,11 @@ def main():
     import_life(saved / "Life", actors, visual)
     visual.place_audio(actors)
     art = player_and_audio(staged, actors, car)
-    living = LivingAssets()
+    living = LivingAssets(saved / "LivingAssets")
     art.set_editor_property("traffic_meshes", living.traffic())
     living.facades(actors, visual, data["buildings"])
+    living.static_parts("FacadeKit")
+    living.fleet(car)
     actors.remove_stale()
     if not level.save_current_level() or not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("Unable to save the complete map and its external actors")

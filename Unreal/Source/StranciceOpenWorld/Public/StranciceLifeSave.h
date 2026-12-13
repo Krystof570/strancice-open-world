@@ -14,6 +14,14 @@ struct FStranciceRelationship
     UPROPERTY(SaveGame) TArray<FString> Memories;
 };
 
+USTRUCT()
+struct FStranciceFleetCondition
+{
+    GENERATED_BODY()
+
+    UPROPERTY(SaveGame) TMap<FString, int32> Parts;
+};
+
 UCLASS()
 class UStranciceLifeSave : public USaveGame
 {
@@ -50,4 +58,6 @@ public:
     UPROPERTY(SaveGame) bool bMovedOut = false;
     UPROPERTY(SaveGame) FTransform VehiclePosition;
     UPROPERTY(SaveGame) TMap<FString, int32> VehicleCondition;
+    UPROPERTY(SaveGame) FName VehicleModel = TEXT("Lipa_16");
+    UPROPERTY(SaveGame) TMap<FName, FStranciceFleetCondition> FleetConditions;
 };

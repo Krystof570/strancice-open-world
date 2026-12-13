@@ -18,4 +18,11 @@ public:
 
     UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
     static bool ValidateCharacterRig(USkeletalMesh* Mesh, const TMap<FName, FName>& BoneParents);
+
+    UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+    static bool ConfigureFleetCollision(USkeletalMesh* Mesh, const TArray<FVector>& ChassisHull,
+        const TArray<FVector>& CabinHull);
+
+    UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+    static bool ValidateFleetMorphs(USkeletalMesh* Mesh, const TArray<FName>& Names, int32 NumLODs);
 };

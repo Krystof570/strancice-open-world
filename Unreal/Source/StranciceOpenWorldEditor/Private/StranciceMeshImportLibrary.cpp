@@ -1,8 +1,11 @@
 #include "StranciceMeshImportLibrary.h"
 
+#include "Animation/MorphTarget.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
 #include "PhysicsEngine/BodySetup.h"
+#include "PhysicsEngine/PhysicsAsset.h"
+#include "PhysicsEngine/SkeletalBodySetup.h"
 #include "ReferenceSkeleton.h"
 
 bool UStranciceMeshImportLibrary::ConfigureStaticCollision(UStaticMesh* Mesh, bool bDoubleSided)
@@ -74,6 +77,51 @@ bool UStranciceMeshImportLibrary::ValidateCharacterRig(USkeletalMesh* Mesh, cons
         {
             return false;
         }
+    }
+    return true;
+}
+
+bool UStranciceMeshImportLibrary::ConfigureFleetCollision(USkeletalMesh* Mesh, const TArray<FVector>& ChassisHull,
+    const TArray<FVector>& CabinHull)
+{
+    const FName Chassis(TEXT("chassis"));
+    UPhysicsAsset* Physics = Mesh ? Mesh->GetPhysicsAsset() : nullptr;
+    if (!Physics || Mesh->GetRefSkeleton().FindBoneIndex(Chassis) == INDEX_NONE
+        || ChassisHull.Num() < 4 || CabinHull.Num() < 4)
+        return false;
+
+    Physics->Modify();
+    auto* Body = NewObject<USkeletalBodySetup>(Physics, NAME_None, RF_Transactional);
+    Body->BoneName = Chassis;
+    Body->PhysicsType = PhysType_Simulated;
+    Body->CollisionTraceFlag = CTF_UseSimpleAsComplex;
+    for (const TArray<FVector>* Hull : {&ChassisHull, &CabinHull})
+    {
+        FKConvexElem& Convex = Body->AggGeom.ConvexElems.AddDefaulted_GetRef();
+        Convex.VertexData = *Hull;
+        Convex.UpdateElemBox();
+    }
+    Body->InvalidatePhysicsData();
+    Body->CreatePhysicsMeshes();
+    if (!Body->bCreatedPhysicsMeshes || Body->bFailedToCreatePhysicsMeshes)
+        return false;
+    Physics->SkeletalBodySetups.Reset();
+    Physics->SkeletalBodySetups.Add(Body);
+    Physics->ConstraintSetup.Reset();
+    Physics->UpdateBodySetupIndexMap();
+    Physics->UpdateBoundsBodiesArray();
+    Physics->MarkPackageDirty();
+    return true;
+}
+
+bool UStranciceMeshImportLibrary::ValidateFleetMorphs(USkeletalMesh* Mesh, const TArray<FName>& Names, int32 NumLODs)
+{
+    if (!Mesh || Mesh->GetLODNum() != NumLODs) return false;
+    for (const FName Name : Names)
+    {
+        const UMorphTarget* Target = Mesh->FindMorphTarget(Name);
+        for (int32 Lod = 0; Lod < NumLODs; ++Lod)
+            if (!Target || !Target->HasDataForLOD(Lod)) return false;
     }
     return true;
 }

@@ -185,6 +185,13 @@ void AStranciceVehiclePawn::BeginPlay()
 		return;
 	}
 	InitialParkedPose = GetActorTransform();
+	LipaModel.Title = TEXT("Lípa 1.6");
+	LipaModel.Body = GetMesh()->GetSkeletalMeshAsset();
+	LipaModel.Physics = GetMesh()->GetPhysicsAsset();
+	LipaModel.FrontWheel = GetWheeledMovement()->WheelSetups[0].WheelClass;
+	LipaModel.RearWheel = GetWheeledMovement()->WheelSetups[2].WheelClass;
+	LipaModel.WheelCenters.Append(WheelCenters, UE_ARRAY_COUNT(WheelCenters));
+	LipaModel.DriverEye = CabinCamera->GetRelativeLocation();
 	GetWheeledMovement()->SetParked(GetController() == nullptr);
 }
 
@@ -293,6 +300,90 @@ bool AStranciceVehiclePawn::ConfigureVehicleLoops(const TArray<USoundWave*>& Sou
 	return true;
 }
 
+bool AStranciceVehiclePawn::RegisterFleetModel(FName Id, const FString& Title, USkeletalMesh* Body,
+	TSubclassOf<UChaosVehicleWheel> FrontWheel, TSubclassOf<UChaosVehicleWheel> RearWheel,
+	const TArray<FVector>& Centers, FVector Bounds, FVector Eye)
+{
+	if (Id.IsNone() || Id == TEXT("Lipa_16") || Title.IsEmpty() || !Body || !Body->GetPhysicsAsset()
+		|| !FrontWheel || !RearWheel || Centers.Num() != UE_ARRAY_COUNT(WheelBones)
+		|| Bounds.GetMin() <= 0. || Bounds.ContainsNaN() || Eye.ContainsNaN())
+		return false;
+	for (int32 Index = 0; Index < Centers.Num(); ++Index)
+	{
+		const int32 Bone = Body->GetRefSkeleton().FindBoneIndex(WheelBones[Index]);
+		if (Bone == INDEX_NONE || !Body->GetComposedRefPoseMatrix(Bone).GetOrigin().Equals(Centers[Index], 1.0))
+			return false;
+	}
+	const FMatrix Chassis = Body->GetComposedRefPoseMatrix(ChassisBone);
+	if (!Chassis.GetOrigin().IsNearlyZero(1.0) || !Chassis.GetScaledAxis(EAxis::X).Equals(FVector::ForwardVector, .01)
+		|| !Chassis.GetScaledAxis(EAxis::Y).Equals(FVector::RightVector, .01)
+		|| !Chassis.GetScaledAxis(EAxis::Z).Equals(FVector::UpVector, .01))
+		return false;
+	Modify();
+	auto& Model = FleetModels.FindOrAdd(Id);
+	Model.Title = Title;
+	Model.Body = Body;
+	Model.Physics = Body->GetPhysicsAsset();
+	Model.FrontWheel = FrontWheel;
+	Model.RearWheel = RearWheel;
+	Model.WheelCenters = Centers;
+	Model.Dimensions = Bounds;
+	Model.DriverEye = Eye;
+	return true;
+}
+
+FString AStranciceVehiclePawn::GetFleetTitle() const
+{
+	const auto* Model = FleetModels.Find(FleetModel);
+	return Model ? Model->Title : TEXT("Lípa 1.6");
+}
+
+bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
+{
+	if (Id == FleetModel) return true;
+	const auto* Model = Id == TEXT("Lipa_16") ? &LipaModel : FleetModels.Find(Id);
+	if (!Model || !Model->Body || !Model->Physics || GetController() || GetSpeedKmh() > SafeExitMaximumKmh)
+		return false;
+
+	auto* Mesh = GetMesh();
+	auto* Movement = GetWheeledMovement();
+	Mesh->EmptyOverrideMaterials();
+	Mesh->SetSkeletalMeshAsset(Model->Body);
+	Mesh->SetPhysicsAsset(Model->Physics, true);
+	LifeGlass = nullptr;
+	FleetModel = Id;
+	Dimensions = Model->Dimensions;
+	Movement->ChassisWidth = Dimensions.Y;
+	Movement->ChassisHeight = Dimensions.Z;
+	for (int32 Index = 0; Index < Movement->WheelSetups.Num(); ++Index)
+		Movement->WheelSetups[Index].WheelClass = Index < 2 ? Model->FrontWheel : Model->RearWheel;
+	Movement->RecreatePhysicsState();
+	Movement->SetParked(true);
+	if (CabinGlass) ConfigureCabinView(Model->DriverEye, CabinGlass);
+	LifeCondition.Reset();
+	ConfigureLifeDamage(LifeRepairPrices);
+	ApplyLifeVisuals();
+
+	for (int32 Index = 0; Index < LifeHeadlights.Num(); ++Index)
+	{
+		const double Side = Index == 0 ? -1 : 1;
+		LifeHeadlights[Index]->SetRelativeLocation(
+			FVector(Dimensions.X * .49, Side * Dimensions.Y * .35, Dimensions.Z * .37));
+	}
+	return true;
+}
+
+void AStranciceVehiclePawn::PlayDriverDoor()
+{
+	DoorOpenedAt = GetWorld()->GetTimeSeconds();
+}
+
+float AStranciceVehiclePawn::DriverDoorAngle() const
+{
+	const double Time = (GetWorld()->GetTimeSeconds() - DoorOpenedAt) / 1.2;
+	return Time >= 0. && Time < 1. ? -66.f * FMath::Sin(UE_PI * Time) : 0.f;
+}
+
 void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrake)
 {
 	auto* Movement = GetWheeledMovement();
@@ -353,6 +444,7 @@ bool AStranciceVehiclePawn::ConfigureCabinView(FVector EyeOnChassis, UMaterialIn
 	CabinCamera->SetRelativeLocation(EyeOnChassis);
 	GetMesh()->Modify();
 	GetMesh()->SetMaterial(GlassIndex, Glass);
+	CabinGlass = Glass;
 	bHasCabinView = true;
 	return true;
 }
@@ -397,8 +489,10 @@ bool AStranciceVehiclePawn::HasUsableVehicleSetup() const
 
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(WheelBones); ++Index)
 	{
+		const auto* Model = FleetModels.Find(FleetModel);
+		const FVector Expected = Model ? Model->WheelCenters[Index] : WheelCenters[Index];
 		const int32 BoneIndex = GetMesh()->GetBoneIndex(WheelBones[Index]);
-		if (BoneIndex == INDEX_NONE || !SkeletalMesh->GetComposedRefPoseMatrix(BoneIndex).GetOrigin().Equals(WheelCenters[Index], 1.0))
+		if (BoneIndex == INDEX_NONE || !SkeletalMesh->GetComposedRefPoseMatrix(BoneIndex).GetOrigin().Equals(Expected, 1.0))
 		{
 			return false;
 		}
@@ -425,8 +519,8 @@ bool AStranciceVehiclePawn::FindSafeExit(float CapsuleRadius, float CapsuleHalfH
 	const FCollisionObjectQueryParams FloorObjects(ECC_WorldStatic);
 	const FRotator Yaw(0.0, GetActorRotation().Yaw, 0.0);
 	const FVector Origin = GetActorLocation();
-	const double SideDistance = 114.0 + CapsuleRadius;
-	const double EndDistance = 236.0 + CapsuleRadius;
+	const double SideDistance = Dimensions.Y * .5 + 26.0 + CapsuleRadius;
+	const double EndDistance = Dimensions.X * .5 + 28.5 + CapsuleRadius;
 	const FVector LocalCandidates[] = {
 		FVector(22, -SideDistance, 0), FVector(22, SideDistance, 0),
 		FVector(-86, -SideDistance, 0), FVector(-86, SideDistance, 0),
@@ -519,7 +613,8 @@ void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UP
     const int32 Loss = Strancice::Life::DamageLoss(DeltaKmh);
     if (Loss == 0 || Now - LastLifeImpact < .25) return;
     LastLifeImpact = Now;
-    const FVector Local = GetActorTransform().InverseTransformPosition(Hit.ImpactPoint);
+    const FVector Local = GetActorTransform().InverseTransformPosition(Hit.ImpactPoint)
+        * FVector(415, 176, 145) / Dimensions;
     const auto Damage = [this, DeltaKmh](const FString& Part, double Weight)
     {
         if (int32* Condition = LifeCondition.Find(Part))

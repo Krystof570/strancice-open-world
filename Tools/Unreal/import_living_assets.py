@@ -1,11 +1,14 @@
 """Import Work assets into the full map without adding another simulation."""
 
+import hashlib
+
 import unreal
 
 from editor_asset_import import fbx_options, import_asset
+from import_prototype_vehicle import skeletal_mesh_options
 from import_visual import slot_name
 from living_asset_source import SOURCE, read
-from strancice_materials import save_asset
+from strancice_materials import load_asset, save_asset
 from visual_materials import Palette
 
 DESTINATION = "/Game/Strancice/LivingAssets"
@@ -19,8 +22,10 @@ MATERIALS = {
 
 
 class LivingAssets:
-    def __init__(self):
+    def __init__(self, staged):
         self.catalog = read(SOURCE / "catalog.json")
+        self.staged = staged
+        self.parts = read(staged / "parts.json")
         textures = {group: {"files": {part: f"Materials/{group}_{part}.png"
                     for part in ("Color", "Roughness", "NormalGL")}}
                     for group in ("Clearcoat", "Polymer", "Textile", "Tire")}
@@ -55,6 +60,96 @@ class LivingAssets:
                                data["paint_srgb"][data["default_paint"]])
             meshes.append(mesh)
         return meshes
+
+    def skeletal(self, directory, levels, group, skeleton=None, morphs=False, paint=None):
+        source = directory / levels[0]["file"]
+        options = skeletal_mesh_options()
+        options.set_editor_property("create_physics_asset", morphs)
+        options.set_editor_property("import_materials", True)
+        if skeleton:
+            options.set_editor_property("skeleton", skeleton)
+        options.get_editor_property("skeletal_mesh_import_data").set_editor_property("import_morph_targets", morphs)
+        mesh = import_asset(source, f"{DESTINATION}/{group}", source.stem, unreal.SkeletalMesh, options)
+        slots = list(mesh.get_editor_property("materials"))
+        for slot in slots:
+            material = self.material(slot_name(slot), paint)
+            if material:
+                slot.set_editor_property("material_interface", material)
+        mesh.set_editor_property("materials", slots)
+        editor = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+        for index, row in enumerate(levels[1:], 1):
+            self.import_lod(editor, mesh, directory / row["file"], index)
+        save_asset(mesh.get_editor_property("skeleton"))
+        save_asset(mesh)
+        return mesh
+
+    @staticmethod
+    def import_lod(editor, mesh, source, index):
+        tag = f"LivingSourceLOD{index}"
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        if unreal.EditorAssetLibrary.get_metadata_tag(mesh, tag) == digest:
+            return
+        if editor.import_lod(mesh, index, str(source)) != index:
+            raise RuntimeError(f"Unable to import LOD {index} from {source}")
+        unreal.EditorAssetLibrary.set_metadata_tag(mesh, tag, digest)
+
+    @staticmethod
+    def wheel_class(vehicle, axle, metres):
+        folder = f"{DESTINATION}/Vehicles/{vehicle}/Wheels"
+        name = f"BP_{vehicle}_{axle}"
+        asset = load_asset(folder, name, unreal.Blueprint)
+        if asset is None:
+            factory = unreal.BlueprintFactory()
+            parent = (unreal.StranciceVehicleFrontWheel if axle == "Front" else unreal.StranciceVehicleRearWheel)
+            factory.set_editor_property("parent_class", parent.static_class())
+            asset = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.Blueprint, factory)
+        wheel_class = unreal.EditorAssetLibrary.load_blueprint_class(f"{folder}/{name}")
+        wheel = unreal.get_default_object(wheel_class)
+        wheel.modify()
+        wheel.set_editor_property("wheel_radius", 100 * metres["tire_radius"])
+        wheel.set_editor_property("wheel_width", 100 * metres["tire_width"])
+        if axle == "Front":
+            wheel.set_editor_property("max_steer_angle", 36.)
+        save_asset(asset)
+        return wheel_class
+
+    def fleet(self, car):
+        for row in self.catalog["vehicles"]:
+            name = row["id"]
+            manifest = SOURCE / row["manifest"]
+            data = read(manifest)
+            lods = [{"file": lod["fbx"]} for lod in data["lods"]]
+            body = self.skeletal(manifest.parent, lods, f"Vehicles/{name}", morphs=True,
+                                 paint=data["paint_srgb"][data["default_paint"]])
+            library = unreal.StranciceMeshImportLibrary
+            if not library.validate_fleet_morphs(body, data["morph_targets"], len(lods)):
+                raise RuntimeError(f"{name}: the engine did not preserve all morph targets on every LOD")
+            hulls = [[unreal.Vector(*point) for point in hull] for hull in self.parts["hulls"][name]]
+            if not library.configure_fleet_collision(body, *hulls):
+                raise RuntimeError(f"{name}: could not build the two authored Chaos hulls")
+            save_asset(body.get_editor_property("physics_asset"))
+            metres = data["metres"]
+            centers = [unreal.Vector(*data["bones"][bone]["ue_cm"]) for bone in
+                       ("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr")]
+            dimensions = unreal.Vector(*(100 * metres[axis] for axis in ("length", "width_body", "height")))
+            x, y, z = data["player_driver_eye_blender_m"]
+            if not car.register_fleet_model(name, row["title"], body, self.wheel_class(name, "Front", metres),
+                                            self.wheel_class(name, "Rear", metres), centers, dimensions,
+                                            unreal.Vector(100*x, -100*y, 100*z)):
+                raise RuntimeError(f"{name}: Chaos wheel positions or chassis axes differ from the authored FBX")
+
+    def static_parts(self, name):
+        editor = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+        levels = self.parts["parts"][name]
+        result = {}
+        for part, row in levels[0].items():
+            mesh = self.static(self.staged / name / row["file"], f"Parts/{name}")
+            for index, level in enumerate(levels[1:], 1):
+                if part in level:
+                    self.import_lod(editor, mesh, self.staged / name / level[part]["file"], index)
+            save_asset(mesh)
+            result[part] = mesh, row["ue_cm"]
+        return result
 
     def facades(self, actors, visual, buildings):
         path = SOURCE / self.catalog["architecture"]["manifest"]

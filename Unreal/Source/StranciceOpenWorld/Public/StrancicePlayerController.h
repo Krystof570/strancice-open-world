@@ -59,6 +59,7 @@ public:
 	FText LifeStatus() const;
 	FText LifePhone() const;
 	TArray<TPair<FString, FString>> LifeJobChoices() const;
+	TArray<TPair<FString, FString>> LifeVehicleChoices() const;
 	void TakeLifeAction(const FString& Action);
 	void LifeNotice(const FText& Message);
 	double LifeWorldMinute() const;

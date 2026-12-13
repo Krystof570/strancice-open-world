@@ -32,6 +32,8 @@ public:
     FText Status() const;
     FText PhoneSummary() const;
     TArray<TPair<FString, FString>> JobChoices() const;
+    TArray<TPair<FString, FString>> VehicleChoices() const;
+    bool ChangeVehicle(FName Model, FText& Message);
     bool ChangeJob(const FString& Job, FText& Message);
     bool EndPartnership(FText& Message);
     bool MoveOut(FText& Message);

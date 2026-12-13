@@ -342,12 +342,21 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
             }
         }
         PlayerCar->ConfigureLifeDamage(Prices);
-        if (!bContinue) PlayerCar->RepairLifeCondition();
+        if (!bContinue)
+        {
+            PlayerCar->SelectFleetModel(TEXT("Lipa_16"));
+            PlayerCar->RepairLifeCondition();
+        }
     }
     if (bContinue && State->bVehicleRecorded && PlayerCar.IsValid())
     {
+        PlayerCar->SelectFleetModel(State->VehicleModel);
         PlayerCar->SetActorTransform(State->VehiclePosition, false, nullptr, ETeleportType::TeleportPhysics);
-        PlayerCar->RestoreLifeCondition(State->VehicleCondition);
+        const FName Model = PlayerCar->GetFleetModel();
+        if (const auto* Saved = State->FleetConditions.Find(Model))
+            PlayerCar->RestoreLifeCondition(Saved->Parts);
+        else if (Model == State->VehicleModel)
+            PlayerCar->RestoreLifeCondition(State->VehicleCondition);
     }
     GetWorldTimerManager().SetTimer(TimeTimer, this, &AStranciceLifeDirector::AdvanceClock, 1.f, true);
     float TimeRate = 1.f;
@@ -397,6 +406,8 @@ bool AStranciceLifeDirector::Save(const AStranciceCharacter* Character)
     {
         State->VehiclePosition = Vehicle->GetActorTransform();
         State->VehicleCondition = Vehicle->GetLifeCondition();
+        State->VehicleModel = Vehicle->GetFleetModel();
+        State->FleetConditions.FindOrAdd(State->VehicleModel).Parts = State->VehicleCondition;
         State->bVehicleRecorded = true;
     }
     return UGameplayStatics::SaveGameToSlot(State, LifeSlot, 0);
@@ -1151,10 +1162,50 @@ FText AStranciceLifeDirector::PhoneSummary() const
     if (const auto* Vehicle = PlayerCar.Get())
     {
         const auto& Condition = Vehicle->GetLifeCondition();
-        Display += FString::Printf(TEXT("\n\nLípa 1.6 · motor %d %% · brzdy %d %%\nOdhad opravy %d Kč"),
-            Condition.FindRef(TEXT("engine")), Condition.FindRef(TEXT("brakes")), Vehicle->GetLifeRepairCost());
+        Display += FString::Printf(TEXT("\n\n%s · motor %d %% · brzdy %d %%\nOdhad opravy %d Kč"),
+            *Vehicle->GetFleetTitle(), Condition.FindRef(TEXT("engine")), Condition.FindRef(TEXT("brakes")),
+            Vehicle->GetLifeRepairCost());
     }
     return FText::FromString(Display);
+}
+
+TArray<TPair<FString, FString>> AStranciceLifeDirector::VehicleChoices() const
+{
+    TArray<TPair<FString, FString>> Choices;
+    const auto* Vehicle = PlayerCar.Get();
+    const auto* Character = Cast<AStranciceCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+    if (!State || !Vehicle || !Character || !ActiveRoom.IsEmpty() || Vehicle->GetController()
+        || FVector::DistSquared(Character->GetActorLocation(), Vehicle->GetActorLocation()) > FMath::Square(420.))
+        return Choices;
+    if (Vehicle->GetFleetModel() != TEXT("Lipa_16"))
+        Choices.Emplace(TEXT("Lipa_16"), TEXT("Lípa 1.6"));
+    for (const auto& Pair : Vehicle->GetFleetModels())
+        if (Pair.Key != Vehicle->GetFleetModel())
+            Choices.Emplace(Pair.Key.ToString(), Pair.Value.Title);
+    Choices.Sort([](const auto& A, const auto& B) { return A.Key < B.Key; });
+    return Choices;
+}
+
+bool AStranciceLifeDirector::ChangeVehicle(FName Model, FText& Message)
+{
+    const bool bAvailable = VehicleChoices().ContainsByPredicate([Model](const auto& Choice) {
+        return FName(*Choice.Key) == Model;
+    });
+    if (!bAvailable)
+    {
+        Message = FText::FromString(TEXT("Vůz lze vybrat jen pěšky u zaparkovaného auta."));
+        return false;
+    }
+    State->FleetConditions.FindOrAdd(PlayerCar->GetFleetModel()).Parts = PlayerCar->GetLifeCondition();
+    if (!PlayerCar->SelectFleetModel(Model))
+    {
+        Message = FText::FromString(TEXT("Zvolený vůz zatím nelze připravit."));
+        return false;
+    }
+    if (const auto* Saved = State->FleetConditions.Find(Model))
+        PlayerCar->RestoreLifeCondition(Saved->Parts);
+    Message = FText::FromString(PlayerCar->GetFleetTitle());
+    return true;
 }
 
 bool AStranciceLifeDirector::SetWorkplace(const FString& JobId)

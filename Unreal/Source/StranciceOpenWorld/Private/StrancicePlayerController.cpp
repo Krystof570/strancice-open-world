@@ -294,6 +294,11 @@ TArray<TPair<FString, FString>> AStrancicePlayerController::LifeJobChoices() con
 	return LifeDirector ? LifeDirector->JobChoices() : TArray<TPair<FString, FString>>{};
 }
 
+TArray<TPair<FString, FString>> AStrancicePlayerController::LifeVehicleChoices() const
+{
+	return LifeDirector ? LifeDirector->VehicleChoices() : TArray<TPair<FString, FString>>{};
+}
+
 void AStrancicePlayerController::TakeLifeAction(const FString& Action)
 {
 	if (!LifeDirector || Screen != EStranciceScreen::Phone) return;
@@ -302,6 +307,7 @@ void AStrancicePlayerController::TakeLifeAction(const FString& Action)
 	else if (Action == TEXT("move")) bChanged = LifeDirector->MoveOut(MenuNotice);
 	else if (Action == TEXT("break_up")) bChanged = LifeDirector->EndPartnership(MenuNotice);
 	else if (Action.StartsWith(TEXT("job:"))) bChanged = LifeDirector->ChangeJob(Action.Mid(4), MenuNotice);
+	else if (Action.StartsWith(TEXT("car:"))) bChanged = LifeDirector->ChangeVehicle(FName(*Action.Mid(4)), MenuNotice);
 	if (bChanged)
 	{
 		const auto* Character = Cast<AStranciceCharacter>(GetPawn());
@@ -403,7 +409,6 @@ void AStrancicePlayerController::EnterVehicle(AStranciceVehiclePawn& Vehicle)
 		SetNotice(NSLOCTEXT("Strancice", "VehicleUnavailable", "Vozidlo není připravené k jízdě."));
 		return;
 	}
-	if (LifeDirector) LifeDirector->RecordDrive(Vehicle);
 	if (!Character || Vehicle.GetController() || Vehicle.GetSpeedKmh() > StranciceEntrySpeedKmh)
 	{
 		SetNotice(NSLOCTEXT("Strancice", "CannotEnter", "Nastoupit lze do stojícího volného vozu."));
@@ -426,6 +431,8 @@ void AStrancicePlayerController::EnterVehicle(AStranciceVehiclePawn& Vehicle)
 		Possess(Character);
 		return;
 	}
+	if (LifeDirector) LifeDirector->RecordDrive(Vehicle);
+	Vehicle.PlayDriverDoor();
 	SetControlRotation(FRotator(-8.0, Vehicle.GetActorRotation().Yaw, 0.0));
 	ClearDriveInput();
 }
@@ -446,6 +453,7 @@ void AStrancicePlayerController::ExitVehicle(AStranciceVehiclePawn& Vehicle)
 	}
 
 	ClearDriveInput();
+	Vehicle.PlayDriverDoor();
 	Driving.Reset();
 	const FRotator Yaw(0, Vehicle.GetActorRotation().Yaw, 0);
 	Character->SetActorLocationAndRotation(Position, Yaw, false, nullptr, ETeleportType::TeleportPhysics);

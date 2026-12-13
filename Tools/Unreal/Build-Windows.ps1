@@ -163,6 +163,8 @@ if ($includeComplete) {
     Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'prepare_complete_content.py'), '--out', $complete)
     Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
         (Join-Path $PSScriptRoot 'export_life_assets.py'), '--', '--out', (Join-Path $saved 'Life')))
+    Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
+        (Join-Path $PSScriptRoot 'export_living_parts.py'), '--', '--out', (Join-Path $saved 'LivingAssets')))
 }
 
 Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=detail', "-GeoRoot=$geoRoot", '-NullRHI',

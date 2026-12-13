@@ -34,6 +34,10 @@ namespace
 			{
 				return;
 			}
+			const float DoorAngle = Vehicle->DriverDoorAngle();
+			if (!FMath::IsNearlyZero(DoorAngle))
+				WheelPoses.Add({TEXT("door_fl"), FQuat(FVector::UpVector, FMath::DegreesToRadians(DoorAngle)),
+					FVector::ZeroVector});
 
 			const auto* Movement = Cast<UChaosWheeledVehicleMovementComponent>(Vehicle->GetVehicleMovementComponent());
 			if (!Movement || !Movement->HasValidPhysicsState())
@@ -65,6 +69,7 @@ namespace
 			for (const FWheelPose& Wheel : WheelPoses)
 			{
 				const int32 MeshBone = Bones.GetPoseBoneIndexForBoneName(Wheel.BoneName);
+				if (MeshBone == INDEX_NONE) continue;
 				const FCompactPoseBoneIndex Bone = Bones.MakeCompactPoseIndex(FMeshPoseBoneIndex(MeshBone));
 				if (!Output.Pose.IsValidIndex(Bone))
 				{
