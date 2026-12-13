@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.5-pilot",
+  "FriendlyName": "Strancice Living Pilot",
+  "Description": "Opt-in traffic and pedestrian pilot for the Strancice centre.",
+  "Category": "Gameplay",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "StranciceLivingPilot", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
