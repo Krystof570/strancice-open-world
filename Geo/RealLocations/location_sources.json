@@ -1,0 +1,212 @@
+{
+ "accessed": "2026-12-12",
+ "sources": [
+  {
+   "id": "src-001",
+   "url": "https://en.firmy.cz/company/13150502-billa-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-002",
+   "url": "https://www.openstreetmap.org/copyright",
+   "publisher": "OpenStreetMap contributors",
+   "type": "open_data",
+   "accessed": "2026-12-12",
+   "license_note": "ODbL 1.0; snímek Geo/Processed/strancice_osm.gpkg"
+  },
+  {
+   "id": "src-003",
+   "url": "https://www.firmy.cz/detail/14021393-potraviny-bala-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-004",
+   "url": "https://www.firmy.cz/detail/13553070-kamil-potraviny-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-005",
+   "url": "https://en.firmy.cz/company/13920285-pekarstvi-a-cukrarna-benea-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-006",
+   "url": "https://www.zivefirmy.cz/benea-strancice_f1551528",
+   "publisher": "zivefirmy.cz",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-007",
+   "url": "https://en.firmy.cz/company/13082402-restaurace-u-milotu-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-008",
+   "url": "https://en.firmy.cz/company/13110491-cukrarna-u-moucku-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-009",
+   "url": "https://en.firmy.cz/company/13653107-kebab-strancice-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-010",
+   "url": "https://www.firmy.cz/Restauracni-a-pohostinske-sluzby/kraj-stredocesky/praha-vychod/4208-strancice",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-011",
+   "url": "https://www.zivefirmy.cz/tabak-valmont-strancice_f1618032",
+   "publisher": "zivefirmy.cz",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-012",
+   "url": "https://en.firmy.cz/company/12796432-oovl-l-u-bileho-lva-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-013",
+   "url": "https://www.firmy.cz/detail/389369-ordinace-praktickeho-lekare-v-budove-ou-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-014",
+   "url": "https://www.firmy.cz/detail/13594825-mddr-eliska-balakova-stomatologicka-ordinace-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-015",
+   "url": "https://www.firmy.cz/detail/354022-strancice-obecni-urad-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-016",
+   "url": "https://www.zivefirmy.cz/ceska-posta-strancice_f356385",
+   "publisher": "zivefirmy.cz",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-017",
+   "url": "https://en.firmy.cz/company/2361260-mistni-knihovna-strancice-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-018",
+   "url": "https://www.firmy.cz/detail/359481-zakladni-skola-emila-kolbena-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-019",
+   "url": "https://www.firmy.cz/detail/435433-materska-skola-strancice-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-020",
+   "url": "https://www.firmy.cz/Instituce-a-urady/kraj-stredocesky/praha-vychod/4208-strancice",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-021",
+   "url": "https://www.zivefirmy.cz/autoservis-voboril_f1798250",
+   "publisher": "zivefirmy.cz",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-022",
+   "url": "https://www.firmy.cz/detail/2010196-pneuservis-jasek-strancice.html",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-023",
+   "url": "https://www.firmy.cz/Obchody-a-obchudky/kraj-stredocesky/praha-vychod/4208-strancice",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-024",
+   "url": "https://en.firmy.cz/Trades-and-services/kraj-stredocesky/praha-vychod/4208-strancice",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  },
+  {
+   "id": "src-025",
+   "url": "https://www.firmy.cz/kraj-stredocesky/praha-vychod/4208-strancice",
+   "publisher": "firmy.cz (Seznam.cz)",
+   "type": "business_directory",
+   "accessed": "2026-12-12",
+   "license_note": "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek."
+  }
+ ],
+ "not_obtained": [
+  "Adresní místa RÚIAN (adresy pocházejí z katalogů).",
+  "Oficiální web strancice.cz a data ze školy (z prostředí nedostupné / nenačtené).",
+  "Jízdní řády a služby stanice (ČD/PID).",
+  "Další stránky výpisu firmy.cz (robots), seznam podniků proto není úplný.",
+  "Terénní ověření a fotografie vstupů."
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "schema_version": 1,
+ "crs": "EPSG:25833 + Bpv",
+ "missing_textures": 0,
+ "yaw_convention": "UE: 0° = +X (východ), kladně k +Y (jih)",
+ "spawns": [
+  {
+   "id": "spawn-student-home",
+   "kind": "character",
+   "scenario": "student_15",
+   "location_id": null,
+   "context": "Ulice před fiktivním domovem; záměrně bez vazby na konkrétní dům a jeho obyvatele.",
+   "epsg25833": {
+    "e": 477378.19,
+    "n": 5532974.51
+   },
+   "wgs84": {
+    "lat": 49.948699,
+    "lon": 14.684684
+   },
+   "height": {
+    "surface_bpv_m": 414.281,
+    "dmr_bpv_m": 414.281,
+    "source": "paprsek na vizuální scénu CompleteWorld",
+    "status": "ceka_na_kontrolu_v_enginu"
+   },
+   "blender_m": [
+    1381.186,
+    -958.492,
+    -10.719
+   ],
+   "ue_cm": [
+    138118.6,
+    95849.2,
+    -1071.9
+   ],
+   "capsule_center_ue_z_cm": -979.9,
+   "yaw_ue_deg": 15.8,
+   "camera": {
+    "ue_cm": [
+     137781.9,
+     95753.7,
+     -851.9
+    ],
+    "blender_m": [
+     1377.819,
+     -957.537,
+     -8.519
+    ],
+    "yaw_ue_deg": 15.8,
+    "pitch_deg": -14.4
+   },
+   "checks": {
+    "surface_object": "DMR_335_100",
+    "horizontal_clearance_m": 5.31,
+    "nearest_building_m": 10.97,
+    "nearest_rail_m": 61.39,
+    "collision_safety": "ceka_na_kontrolu_v_enginu"
+   },
+   "interior": {
+    "file": "Assets/StranciceLife/Interiors/student_home/student_home.glb",
+    "local_pos_m": [
+     8.3,
+     6.8,
+     0
+    ],
+    "note": "vedle postele"
+   }
+  },
+  {
+   "id": "spawn-adult-home",
+   "kind": "character",
+   "scenario": "adult_30",
+   "location_id": null,
+   "context": "Ulice před fiktivním bytem; bez vazby na skutečné obyvatele.",
+   "epsg25833": {
+    "e": 477167.22,
+    "n": 5532723.94
+   },
+   "wgs84": {
+    "lat": 49.946437,
+    "lon": 14.681758
+   },
+   "height": {
+    "surface_bpv_m": 441.735,
+    "dmr_bpv_m": 441.729,
+    "source": "paprsek na vizuální scénu CompleteWorld",
+    "status": "ceka_na_kontrolu_v_enginu"
+   },
+   "blender_m": [
+    1170.216,
+    -1209.056,
+    16.735
+   ],
+   "ue_cm": [
+    117021.6,
+    120905.6,
+    1673.5
+   ],
+   "capsule_center_ue_z_cm": 1765.5,
+   "yaw_ue_deg": -26.9,
+   "camera": {
+    "ue_cm": [
+     116709.5,
+     121064.0,
+     1893.5
+    ],
+    "blender_m": [
+     1167.095,
+     -1210.64,
+     18.935
+    ],
+    "yaw_ue_deg": -26.9,
+    "pitch_deg": -14.4
+   },
+   "checks": {
+    "surface_object": "DMR_335_228",
+    "horizontal_clearance_m": 5.61,
+    "nearest_building_m": 5.98,
+    "nearest_rail_m": 294.12,
+    "collision_safety": "ceka_na_kontrolu_v_enginu"
+   },
+   "interior": {
+    "file": "Assets/StranciceLife/Interiors/adult_flat/adult_flat.glb",
+    "local_pos_m": [
+     5.75,
+     5.35,
+     0
+    ],
+    "note": "vedle postele"
+   }
+  },
+  {
+   "id": "spawn-default-car",
+   "kind": "vehicle",
+   "scenario": "adult_30",
+   "location_id": null,
+   "context": "Výchozí Lípa 1.6 u kraje vozovky poblíž domova dospělého.",
+   "epsg25833": {
+    "e": 477145.99,
+    "n": 5532714.32
+   },
+   "wgs84": {
+    "lat": 49.94635,
+    "lon": 14.681463
+   },
+   "height": {
+    "surface_bpv_m": 442.418,
+    "dmr_bpv_m": 442.215,
+    "source": "paprsek na vizuální scénu CompleteWorld",
+    "status": "ceka_na_kontrolu_v_enginu"
+   },
+   "blender_m": [
+    1148.988,
+    -1218.68,
+    17.418
+   ],
+   "ue_cm": [
+    114898.8,
+    121868.0,
+    1741.8
+   ],
+   "capsule_center_ue_z_cm": null,
+   "yaw_ue_deg": -27.3,
+   "camera": {
+    "ue_cm": [
+     114365.8,
+     122143.5,
+     2001.8
+    ],
+    "blender_m": [
+     1143.658,
+     -1221.435,
+     20.018
+    ],
+    "yaw_ue_deg": -27.3,
+    "pitch_deg": -12.2
+   },
+   "checks": {
+    "surface_object": "SM_Asphalt_03_03_Centrum",
+    "horizontal_clearance_m": 3.57,
+    "nearest_building_m": 8.1,
+    "nearest_rail_m": 305.58,
+    "collision_safety": "ceka_na_kontrolu_v_enginu"
+   },
+   "interior": null
+  },
+  {
+   "id": "spawn-free-life",
+   "kind": "character",
+   "scenario": "free_life",
+   "location_id": null,
+   "context": "Veřejný prostor na náměstí Emila Kolbena.",
+   "epsg25833": {
+    "e": 476912.95,
+    "n": 5532952.15
+   },
+   "wgs84": {
+    "lat": 49.94848,
+    "lon": 14.6782
+   },
+   "height": {
+    "surface_bpv_m": 413.834,
+    "dmr_bpv_m": 413.625,
+    "source": "paprsek na vizuální scénu CompleteWorld",
+    "status": "ceka_na_kontrolu_v_enginu"
+   },
+   "blender_m": [
+    915.947,
+    -980.847,
+    -11.166
+   ],
+   "ue_cm": [
+    91594.7,
+    98084.7,
+    -1116.6
+   ],
+   "capsule_center_ue_z_cm": -1024.6,
+   "yaw_ue_deg": -63.5,
+   "camera": {
+    "ue_cm": [
+     91438.4,
+     98397.9,
+     -896.6
+    ],
+    "blender_m": [
+     914.384,
+     -983.979,
+     -8.966
+    ],
+    "yaw_ue_deg": -63.5,
+    "pitch_deg": -14.4
+   },
+   "checks": {
+    "surface_object": "SM_Walk_02_01_Centrum",
+    "horizontal_clearance_m": 6.65,
+    "nearest_building_m": 6.53,
+    "nearest_rail_m": 102.17,
+    "collision_safety": "ceka_na_kontrolu_v_enginu"
+   },
+   "interior": null
+  },
+  {
+   "id": "spawn-station-arrival",
+   "kind": "character",
+   "scenario": "any",
+   "location_id": "str-nadrazi",
+   "context": "Příchod vlakem: před budovou nádraží.",
+   "epsg25833": {
+    "e": 476883.81,
+    "n": 5533032.21
+   },
+   "wgs84": {
+    "lat": 49.949199,
+    "lon": 14.677789
+   },
+   "height": {
+    "surface_bpv_m": 410.947,
+    "dmr_bpv_m": 410.927,
+    "source": "paprsek na vizuální scénu CompleteWorld",
+    "status": "ceka_na_kontrolu_v_enginu"
+   },
+   "blender_m": [
+    886.806,
+    -900.79,
+    -14.053
+   ],
+   "ue_cm": [
+    88680.6,
+    90079.0,
+    -1405.3
+   ],
+   "capsule_center_ue_z_cm": -1313.3,
+   "yaw_ue_deg": 58.0,
+   "camera": {
+    "ue_cm": [
+     88533.8,
+     89844.3,
+     -1197.9
+    ],
+    "blender_m": [
+     885.338,
+     -898.443,
+     -11.979
+    ],
+    "yaw_ue_deg": 58.0,
+    "pitch_deg": -15.6
+   },
+   "checks": {
+    "surface_object": "DMR_082_100",
+    "horizontal_clearance_m": 3.23,
+    "nearest_building_m": 3.04,
+    "nearest_rail_m": 22.78,
+    "collision_safety": "ceka_na_kontrolu_v_enginu"
+   },
+   "interior": null
+  }
+ ]
+}

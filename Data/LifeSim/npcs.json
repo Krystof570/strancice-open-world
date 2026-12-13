@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "npcs": {
+  "npc-mother": {
+   "role": "parent",
+   "trust": 70,
+   "temper": 0.9
+  },
+  "npc-father": {
+   "role": "parent",
+   "trust": 65,
+   "temper": 1.1
+  },
+  "npc-friend": {
+   "role": "friend",
+   "trust": 60,
+   "temper": 0.6
+  },
+  "npc-teacher": {
+   "role": "teacher",
+   "trust": 55,
+   "temper": 0.8
+  },
+  "npc-partner": {
+   "role": "partner",
+   "trust": 75,
+   "temper": 1.0
+  },
+  "npc-boss": {
+   "role": "employer",
+   "trust": 55,
+   "temper": 1.0
+  },
+  "npc-police": {
+   "role": "police",
+   "trust": 50,
+   "temper": 0.7
+  },
+  "npc-mechanic": {
+   "role": "service",
+   "trust": 50,
+   "temper": 0.5
+  }
+ }
+}

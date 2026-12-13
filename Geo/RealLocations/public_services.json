@@ -1,0 +1,2413 @@
+{
+ "schema_version": 1,
+ "generated_from": "Tools/RealLocations/build_locations.py",
+ "crs": "EPSG:25833 (E, N), výšky Bpv EPSG:8357",
+ "origin_e_n_h": [
+  475997,
+  5533933,
+  425
+ ],
+ "accessed": "2026-12-12",
+ "attribution": [
+  "© OpenStreetMap contributors (ODbL 1.0)",
+  "© ČÚZK (CC BY 4.0)",
+  "údaje o podnicích: firmy.cz, zivefirmy.cz (viz location_sources.json)"
+ ],
+ "confidence_scale": {
+  "high": "otevřená autoritativní data nebo dva shodné zdroje",
+  "medium": "jeden veřejný zdroj",
+  "low": "odvozený nebo rozporný údaj",
+  "unverified": "neověřeno"
+ },
+ "locations": [
+  {
+   "id": "str-bus-kunice-u-dalnice-1",
+   "name": "Zastávka Kunice, U Dálnice",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.939164,
+    "lon": 14.668456,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476209.24,
+    "n": 5531919.36
+   },
+   "elevation": {
+    "bpv_m": 449.106,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    212.235,
+    -2013.637,
+    24.106
+   ],
+   "ue_cm": [
+    21223.5,
+    201363.7,
+    2410.6
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "3694805402"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-kunice-u-dalnice-2",
+   "name": "Zastávka Kunice, U Dálnice",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.93938,
+    "lon": 14.668638,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476222.46,
+    "n": 5531943.32
+   },
+   "elevation": {
+    "bpv_m": 450.006,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    225.459,
+    -1989.68,
+    25.006
+   ],
+   "ue_cm": [
+    22545.9,
+    198968.0,
+    2500.6
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "3694805403"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-obchodni-centrum-1",
+   "name": "Zastávka Strančice, obchodní centrum",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.946685,
+    "lon": 14.670776,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476379.39,
+    "n": 5532754.91
+   },
+   "elevation": {
+    "bpv_m": 444.066,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    382.39,
+    -1178.085,
+    19.066
+   ],
+   "ue_cm": [
+    38239.0,
+    117808.5,
+    1906.6
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "7196905841"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-obchodni-centrum-2",
+   "name": "Zastávka Strančice, obchodní centrum",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.94545,
+    "lon": 14.67063,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476368.34,
+    "n": 5532617.6
+   },
+   "elevation": {
+    "bpv_m": 445.241,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    371.34,
+    -1315.395,
+    20.241
+   ],
+   "ue_cm": [
+    37134.0,
+    131539.5,
+    2024.1
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "8840641692"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-obchodni-centrum-3",
+   "name": "Zastávka Strančice, obchodní centrum",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.94561,
+    "lon": 14.6708,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476380.61,
+    "n": 5532635.34
+   },
+   "elevation": {
+    "bpv_m": 444.997,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    383.615,
+    -1297.66,
+    19.997
+   ],
+   "ue_cm": [
+    38361.5,
+    129766.0,
+    1999.7
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "8840641693"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-skola-1",
+   "name": "Zastávka Strančice, škola",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.947131,
+    "lon": 14.674566,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476651.53,
+    "n": 5532803.27
+   },
+   "elevation": {
+    "bpv_m": 433.081,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    654.531,
+    -1129.731,
+    8.081
+   ],
+   "ue_cm": [
+    65453.1,
+    112973.1,
+    808.1
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "3694805404"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-zeleznicni-stanice-1",
+   "name": "Zastávka Strančice, železniční stanice",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.950253,
+    "lon": 14.679811,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 477029.34,
+    "n": 5533148.76
+   },
+   "elevation": {
+    "bpv_m": 414.478,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1032.342,
+    -784.24,
+    -10.522
+   ],
+   "ue_cm": [
+    103234.2,
+    78424.0,
+    -1052.2
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "12147378825"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-zeleznicni-stanice-2",
+   "name": "Zastávka Strančice, železniční stanice",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.949688,
+    "lon": 14.679719,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 477022.47,
+    "n": 5533085.97
+   },
+   "elevation": {
+    "bpv_m": 410.368,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1025.473,
+    -847.03,
+    -14.632
+   ],
+   "ue_cm": [
+    102547.3,
+    84703.0,
+    -1463.2
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "12147378826"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-zeleznicni-stanice-3",
+   "name": "Zastávka Strančice, železniční stanice",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.949789,
+    "lon": 14.678674,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476947.55,
+    "n": 5533097.54
+   },
+   "elevation": {
+    "bpv_m": 412.223,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    950.551,
+    -835.457,
+    -12.777
+   ],
+   "ue_cm": [
+    95055.1,
+    83545.7,
+    -1277.7
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "3694805407"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-strancice-zeleznicni-stanice-4",
+   "name": "Zastávka Strančice, železniční stanice",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.949323,
+    "lon": 14.678167,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 476910.98,
+    "n": 5533045.81
+   },
+   "elevation": {
+    "bpv_m": 411.068,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    913.977,
+    -887.19,
+    -13.932
+   ],
+   "ue_cm": [
+    91397.7,
+    88719.0,
+    -1393.2
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "7481932730"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-vsestary-strancicka-1",
+   "name": "Zastávka Všestary, Strančická",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.954816,
+    "lon": 14.683508,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 477296.71,
+    "n": 5533654.94
+   },
+   "elevation": {
+    "bpv_m": 434.711,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1299.706,
+    -278.061,
+    9.711
+   ],
+   "ue_cm": [
+    129970.6,
+    27806.1,
+    971.1
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "7196905839"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-vsestary-strancicka-2",
+   "name": "Zastávka Všestary, Strančická",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.95491,
+    "lon": 14.683409,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 477289.69,
+    "n": 5533665.48
+   },
+   "elevation": {
+    "bpv_m": 434.71,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1292.691,
+    -267.524,
+    9.71
+   ],
+   "ue_cm": [
+    129269.1,
+    26752.4,
+    971.0
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "7196905840"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-vsestary-vavrov-1",
+   "name": "Zastávka Všestary, Vávrov",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.945639,
+    "lon": 14.692159,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 477913.09,
+    "n": 5532632.05
+   },
+   "elevation": {
+    "bpv_m": 399.01,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1916.088,
+    -1300.945,
+    -25.99
+   ],
+   "ue_cm": [
+    191608.8,
+    130094.5,
+    -2599.0
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "2432097298"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-bus-vsestary-vavrov-2",
+   "name": "Zastávka Všestary, Vávrov",
+   "category": "transit_bus",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.945572,
+    "lon": 14.692235,
+    "confidence": "high",
+    "source": "OSM uzel highway=bus_stop"
+   },
+   "epsg25833": {
+    "e": 477918.52,
+    "n": 5532624.53
+   },
+   "elevation": {
+    "bpv_m": 399.262,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1921.524,
+    -1308.473,
+    -25.738
+   ],
+   "ue_cm": [
+    192152.4,
+    130847.3,
+    -2573.8
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "node",
+    "id": "7231338922"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "počkat na autobus",
+     "nastoupit"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Linky a jízdní řády nebyly ověřeny.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-byvaly-zidovsky-hrbitov",
+   "name": "Bývalý židovský hřbitov",
+   "category": "public_space",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.947147,
+    "lon": 14.665534,
+    "confidence": "high",
+    "source": "plocha OSM landuse=cemetery"
+   },
+   "epsg25833": {
+    "e": 476003.59,
+    "n": 5532807.87
+   },
+   "elevation": {
+    "bpv_m": 439.632,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    6.587,
+    -1125.127,
+    14.632
+   ],
+   "ue_cm": [
+    658.7,
+    112512.7,
+    1463.2
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "way",
+    "id": "345586483"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Pietní místo: ve hře bez akčních interakcí a bez jmen z náhrobků.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-knihovna",
+   "name": "Místní knihovna Strančice",
+   "category": "library",
+   "address": {
+    "value": "Revoluční 383, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.949154,
+    "lon": 14.678182,
+    "confidence": "high",
+    "source": "katalog + OSM (odchylka 21.4 m)"
+   },
+   "epsg25833": {
+    "e": 476911.95,
+    "n": 5533027.07
+   },
+   "elevation": {
+    "bpv_m": 411.383,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    914.951,
+    -905.929,
+    -13.617
+   ],
+   "ue_cm": [
+    91495.1,
+    90592.9,
+    -1361.7
+   ],
+   "building": {
+    "ruian_id": "14548020",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": {
+    "type": "node",
+    "id": "3718216835"
+   },
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476907.13,
+    "n": 5533002.75,
+    "h_bpv_m": 412.539,
+    "outward_normal_en": [
+     -0.82,
+     -0.573
+    ],
+    "ue_cm": [
+     91013.1,
+     93024.9,
+     -1246.1
+    ],
+    "facing_ue_yaw_deg": -35.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "knihovna"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "půjčit knihu",
+     "učit se"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-017",
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-lekarna",
+   "name": "Lékárna U bílého lva (OOVL)",
+   "category": "pharmacy",
+   "address": {
+    "value": "náves Četníka J. Bojase 541, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948208,
+    "lon": 14.678105,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476905.97,
+    "n": 5532921.92
+   },
+   "elevation": {
+    "bpv_m": 415.003,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    908.974,
+    -1011.085,
+    -9.997
+   ],
+   "ue_cm": [
+    90897.4,
+    101108.5,
+    -999.7
+   ],
+   "building": {
+    "ruian_id": "79506712",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476902.46,
+    "n": 5532924.91,
+    "h_bpv_m": 414.901,
+    "outward_normal_en": [
+     -0.988,
+     -0.152
+    ],
+    "ue_cm": [
+     90546.4,
+     100809.0,
+     -1009.9
+    ],
+    "facing_ue_yaw_deg": -8.8,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "tue": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "wed": [
+      [
+       "12:00",
+       "18:00"
+      ]
+     ],
+     "thu": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "fri": [
+      [
+       "08:00",
+       "16:00"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "léky",
+    "půjčovna kojeneckých potřeb"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "vyzvednout léky"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "skladník/ce"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-012"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "business",
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-materska-skola",
+   "name": "Mateřská škola Strančice",
+   "category": "kindergarten",
+   "address": {
+    "value": "Ke Školce 235, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.947984,
+    "lon": 14.685682,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 477449.47,
+    "n": 5532894.7
+   },
+   "elevation": {
+    "bpv_m": 419.6,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1452.473,
+    -1038.3,
+    -5.4
+   ],
+   "ue_cm": [
+    145247.3,
+    103830.0,
+    -540.0
+   ],
+   "building": {
+    "ruian_id": "14546574",
+    "method": "nearest_footprint",
+    "distance_m": 2.03,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 477421.41,
+    "n": 5532908.26,
+    "h_bpv_m": 419.221,
+    "outward_normal_en": [
+     0.32,
+     0.947
+    ],
+    "ue_cm": [
+     142440.8,
+     102474.3,
+     -577.9
+    ],
+    "facing_ue_yaw_deg": 108.7,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "tue": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "wed": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "thu": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "fri": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "mateřská škola"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "vyzvednout sourozence/dítě"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "učitel/ka MŠ"
+    ]
+   },
+   "website": "www.msstrancice.cz",
+   "note": null,
+   "sources": [
+    "src-019"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-nadrazi",
+   "name": "Železniční stanice Strančice",
+   "category": "transit_rail",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.949514,
+    "lon": 14.677998,
+    "confidence": "high",
+    "source": "OSM uzel railway=station"
+   },
+   "epsg25833": {
+    "e": 476898.92,
+    "n": 5533067.15
+   },
+   "elevation": {
+    "bpv_m": 409.631,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    901.915,
+    -865.847,
+    -15.369
+   ],
+   "ue_cm": [
+    90191.5,
+    86584.7,
+    -1536.9
+   ],
+   "building": {
+    "ruian_id": "14544679",
+    "method": "manual_landmark",
+    "distance_m": 21.18,
+    "confidence": "high"
+   },
+   "osm": {
+    "type": "node",
+    "id": "24589182"
+   },
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476882.48,
+    "n": 5533034.33,
+    "h_bpv_m": 410.957,
+    "outward_normal_en": [
+     0.036,
+     -0.999
+    ],
+    "ue_cm": [
+     88547.5,
+     89866.9,
+     -1404.3
+    ],
+    "facing_ue_yaw_deg": -92.1,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "vlaky"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "koupit jízdenku",
+     "počkat na vlak",
+     "odjet vlakem"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "pokladní (herní návrh)"
+    ]
+   },
+   "website": null,
+   "note": "Budova dle footprints.json. Provoz pokladny a čekárny neověřen.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-obecni-urad",
+   "name": "Obecní úřad Strančice",
+   "category": "townhall",
+   "address": {
+    "value": "Revoluční 383, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.949152,
+    "lon": 14.678181,
+    "confidence": "high",
+    "source": "katalog + OSM (odchylka 8.3 m)"
+   },
+   "epsg25833": {
+    "e": 476911.88,
+    "n": 5533026.85
+   },
+   "elevation": {
+    "bpv_m": 411.413,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    914.878,
+    -906.151,
+    -13.587
+   ],
+   "ue_cm": [
+    91487.8,
+    90615.1,
+    -1358.7
+   ],
+   "building": {
+    "ruian_id": "14548020",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": {
+    "type": "node",
+    "id": "3718216836"
+   },
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476907.13,
+    "n": 5533002.75,
+    "h_bpv_m": 412.539,
+    "outward_normal_en": [
+     -0.82,
+     -0.573
+    ],
+    "ue_cm": [
+     91013.1,
+     93024.9,
+     -1246.1
+    ],
+    "facing_ue_yaw_deg": -35.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "07:00",
+       "11:30"
+      ],
+      [
+       "12:30",
+       "18:00"
+      ]
+     ],
+     "tue": [],
+     "wed": [
+      [
+       "07:00",
+       "11:30"
+      ],
+      [
+       "12:30",
+       "17:00"
+      ]
+     ],
+     "thu": [],
+     "fri": [],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "úřad",
+    "Czech POINT",
+    "úřední deska"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "vyřídit doklady",
+     "zaplatit poplatek"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "referent/ka (herní návrh)"
+    ]
+   },
+   "website": "www.strancice.cz",
+   "note": null,
+   "sources": [
+    "src-015",
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-posta",
+   "name": "Česká pošta Strančice",
+   "category": "post",
+   "address": {
+    "value": "Revoluční 383, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.949153,
+    "lon": 14.678176,
+    "confidence": "high",
+    "source": "katalog + OSM (odchylka 5.6 m)"
+   },
+   "epsg25833": {
+    "e": 476911.52,
+    "n": 5533026.96
+   },
+   "elevation": {
+    "bpv_m": 411.393,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    914.52,
+    -906.039,
+    -13.607
+   ],
+   "ue_cm": [
+    91452.0,
+    90603.9,
+    -1360.7
+   ],
+   "building": {
+    "ruian_id": "14548020",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": {
+    "type": "node",
+    "id": "3718216834"
+   },
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476907.13,
+    "n": 5533002.75,
+    "h_bpv_m": 412.539,
+    "outward_normal_en": [
+     -0.82,
+     -0.573
+    ],
+    "ue_cm": [
+     91013.1,
+     93024.9,
+     -1246.1
+    ],
+    "facing_ue_yaw_deg": -35.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "10:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "18:00"
+      ]
+     ],
+     "tue": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "16:00"
+      ]
+     ],
+     "wed": [
+      [
+       "10:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "18:00"
+      ]
+     ],
+     "thu": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "16:00"
+      ]
+     ],
+     "fri": [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "16:00"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "pošta"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "poslat dopis",
+     "vyzvednout zásilku"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "doručovatel/ka"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-016",
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-prakticky-lekar",
+   "name": "Ordinace praktického lékaře (budova OÚ)",
+   "category": "health",
+   "address": {
+    "value": "Revoluční 383, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.949152,
+    "lon": 14.678181,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476911.88,
+    "n": 5533026.85
+   },
+   "elevation": {
+    "bpv_m": 411.413,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    914.878,
+    -906.151,
+    -13.587
+   ],
+   "ue_cm": [
+    91487.8,
+    90615.1,
+    -1358.7
+   ],
+   "building": {
+    "ruian_id": "14548020",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476907.13,
+    "n": 5533002.75,
+    "h_bpv_m": 412.539,
+    "outward_normal_en": [
+     -0.82,
+     -0.573
+    ],
+    "ue_cm": [
+     91013.1,
+     93024.9,
+     -1246.1
+    ],
+    "facing_ue_yaw_deg": -35.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": {
+     "mon": [
+      [
+       "11:00",
+       "16:00"
+      ]
+     ],
+     "tue": [
+      [
+       "08:00",
+       "13:00"
+      ]
+     ],
+     "wed": [
+      [
+       "13:00",
+       "18:00"
+      ]
+     ],
+     "thu": [
+      [
+       "08:00",
+       "13:00"
+      ]
+     ],
+     "fri": [
+      [
+       "08:00",
+       "13:00"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
+   },
+   "services": [
+    "praktický lékař pro dospělé",
+    "odběry",
+    "EKG",
+    "očkování"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "jít na prohlídku",
+     "získat neschopenku (herní návrh)"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-013"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-stomatologie",
+   "name": "Stomatologická ordinace",
+   "category": "health",
+   "address": {
+    "value": "Revoluční 383, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.949152,
+    "lon": 14.678181,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476911.88,
+    "n": 5533026.85
+   },
+   "elevation": {
+    "bpv_m": 411.413,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    914.878,
+    -906.151,
+    -13.587
+   ],
+   "ue_cm": [
+    91487.8,
+    90615.1,
+    -1358.7
+   ],
+   "building": {
+    "ruian_id": "14548020",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476907.13,
+    "n": 5533002.75,
+    "h_bpv_m": 412.539,
+    "outward_normal_en": [
+     -0.82,
+     -0.573
+    ],
+    "ue_cm": [
+     91013.1,
+     93024.9,
+     -1246.1
+    ],
+    "facing_ue_yaw_deg": -35.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "zubní ošetření",
+    "dentální hygiena"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "jít k zubaři"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Jméno poskytovatele z názvu ordinace se do herních dat nepřebírá. Kopie stránky ze dne 2026-10-27.",
+   "sources": [
+    "src-014"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-strancicky-hrbitov",
+   "name": "Strančický hřbitov",
+   "category": "public_space",
+   "address": {
+    "value": null,
+    "confidence": "unverified"
+   },
+   "wgs84": {
+    "lat": 49.944458,
+    "lon": 14.686229,
+    "confidence": "high",
+    "source": "plocha OSM landuse=cemetery"
+   },
+   "epsg25833": {
+    "e": 477487.08,
+    "n": 5532502.52
+   },
+   "elevation": {
+    "bpv_m": 450.777,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1490.079,
+    -1430.48,
+    25.777
+   ],
+   "ue_cm": [
+    149007.9,
+    143048.0,
+    2577.7
+   ],
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": {
+    "type": "way",
+    "id": "244321954"
+   },
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Pietní místo: ve hře bez akčních interakcí a bez jmen z náhrobků.",
+   "sources": [
+    "src-002"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-tj-sokol",
+   "name": "TJ Sokol Strančice — sokolovna",
+   "category": "sport",
+   "address": {
+    "value": "Sokolská 38, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.948933,
+    "lon": 14.677135,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476836.73,
+    "n": 5533002.82
+   },
+   "elevation": {
+    "bpv_m": 415.239,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    839.73,
+    -930.177,
+    -9.761
+   ],
+   "ue_cm": [
+    83973.0,
+    93017.7,
+    -976.1
+   ],
+   "building": {
+    "ruian_id": "14544661",
+    "method": "manual_landmark",
+    "distance_m": 0.0,
+    "confidence": "high"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476851.92,
+    "n": 5533014.63,
+    "h_bpv_m": 414.501,
+    "outward_normal_en": [
+     -0.0,
+     -0.0
+    ],
+    "ue_cm": [
+     85491.9,
+     91836.9,
+     -1049.9
+    ],
+    "facing_ue_yaw_deg": -0.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "tělocvična",
+    "spolková činnost"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "jít na trénink",
+     "kulturní akce"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "trenér/ka (brigáda)"
+    ]
+   },
+   "website": null,
+   "note": "Sokolovna (budova) dle landmarks.json / OSM 86126644.",
+   "sources": [
+    "src-020"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-zs-emila-kolbena",
+   "name": "Základní škola Emila Kolbena",
+   "category": "school",
+   "address": {
+    "value": "Revoluční 170, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.947003,
+    "lon": 14.674982,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476681.34,
+    "n": 5532788.91
+   },
+   "elevation": {
+    "bpv_m": 431.693,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    684.336,
+    -1144.093,
+    6.693
+   ],
+   "ue_cm": [
+    68433.6,
+    114409.3,
+    669.3
+   ],
+   "building": {
+    "ruian_id": "14545942",
+    "method": "manual_landmark",
+    "distance_m": 0.0,
+    "confidence": "high"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476692.06,
+    "n": 5532817.7,
+    "h_bpv_m": 430.35,
+    "outward_normal_en": [
+     -0.54,
+     0.842
+    ],
+    "ue_cm": [
+     69506.0,
+     111530.3,
+     535.0
+    ],
+    "facing_ue_yaw_deg": 57.3,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "základní škola",
+    "jídelna",
+    "družina",
+    "klub"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "jít na vyučování",
+     "oběd v jídelně"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "učitel/ka",
+     "školník",
+     "kuchař/ka"
+    ]
+   },
+   "website": "www.skolastrancice.cz",
+   "note": "Rozvrh ve hře je fiktivní. Budova dle Geo/config/landmarks.json.",
+   "sources": [
+    "src-018"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": true,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-zs-vsestary",
+   "name": "Základní škola Všestary",
+   "category": "school",
+   "address": {
+    "value": "Hrdinů 175, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.95192,
+    "lon": 14.683372,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 477285.59,
+    "n": 5533333.02
+   },
+   "elevation": {
+    "bpv_m": 426.664,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1288.595,
+    -599.984,
+    1.664
+   ],
+   "ue_cm": [
+    128859.5,
+    59998.4,
+    166.4
+   ],
+   "building": {
+    "ruian_id": "14545993",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 477313.19,
+    "n": 5533370.82,
+    "h_bpv_m": 424.76,
+    "outward_normal_en": [
+     -0.707,
+     0.707
+    ],
+    "ue_cm": [
+     131619.0,
+     56218.3,
+     -24.0
+    ],
+    "facing_ue_yaw_deg": 45.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "základní škola"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-020"
+   ],
+   "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  }
+ ]
+}

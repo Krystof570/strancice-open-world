@@ -1,0 +1,76 @@
+"""Dispozice sedmi interiérů. Lokální souřadnice: počátek v JZ rohu, X podél délky, Y do hloubky, metry.
+
+Všechny dispozice jsou FIKTIVNÍ (neověřené). Domácnosti nejsou spojeny se skutečnými obyvateli ani domy.
+Stěny: 'S' y=0, 'N' y=d, 'W' x=0, 'E' x=w; otvory (offset středu podél stěny, šířka, typ).
+Příčky: (x0, y0, x1, y1, [dveře jako offset od začátku]).
+Umístění: (modul, x, y, otočení ve stupních).
+"""
+
+ROOMS = {
+    "grocery": dict(
+        title="Malé potraviny (skutečná adresa, fiktivní dispozice)", location="str-potraviny-bala",
+        w=12.0, d=9.0, h=3.0, floor="floor_tile", wall="plaster_white",
+        openings={"S": [(2.0, 1.2, "door"), (5.5, 2.4, "shopwindow"), (9.0, 2.4, "shopwindow")]}, partitions=[],
+        items=[("checkout", 4.3, 2.0, 0), ("shelf_gondola", 4.0, 4.6, 0), ("shelf_gondola", 5.25, 4.6, 0),
+               ("shelf_gondola", 7.9, 4.6, 0), ("shelf_gondola", 9.15, 4.6, 0), ("shelf_wall", 1.6, 8.6, 0),
+               ("shelf_wall", 2.85, 8.6, 0), ("shelf_wall", 4.1, 8.6, 0), ("shelf_wall", 5.35, 8.6, 0),
+               ("cooler", 8.2, 8.45, 0), ("cooler", 9.45, 8.45, 0), ("cooler", 10.7, 8.45, 0),
+               ("shelf_wall", 11.6, 2.8, -90), ("shelf_wall", 11.6, 4.05, -90), ("plant", .5, .6, 0)]),
+    "classroom": dict(
+        title="Reprezentativní fiktivní učebna", location="str-zs-emila-kolbena",
+        w=9.0, d=7.0, h=3.2, floor="floor_wood", wall="plaster_white",
+        openings={"W": [(1.2, .9, "door")], "S": [(2.0, 1.6, "window"), (4.5, 1.6, "window"), (7.0, 1.6, "window")]},
+        partitions=[],
+        items=[("blackboard", 8.9, 3.5, -90), ("office_desk", 7.4, 5.5, 90), ("chair", 8.1, 5.5, -90),
+               *[("school_desk", x, y, -90) for x in (2.4, 3.9, 5.4) for y in (1.5, 2.8, 4.3, 5.6)],
+               *[("chair", x - .5, y, 90) for x in (2.4, 3.9, 5.4) for y in (1.5, 2.8, 4.3, 5.6)],
+               ("wardrobe", .7, 6.65, 0), ("plant", 8.5, .5, 0)]),
+    "waiting_room": dict(
+        title="Nádražní čekárna (fiktivní dispozice)", location="str-nadrazi",
+        w=8.0, d=6.0, h=3.4, floor="floor_tile", wall="plaster_ochre",
+        openings={"S": [(4.0, 1.4, "door"), (1.5, 1.2, "window"), (6.5, 1.2, "window")],
+                  "N": [(4.0, 1.4, "door")]}, partitions=[],
+        items=[("bench", .45, 2.0, 90), ("bench", .45, 4.0, 90), ("bench", 7.55, 2.0, -90), ("bench", 7.55, 4.0, -90),
+               ("ticket_machine", 1.4, 5.6, 0), ("info_board", 6.4, 5.93, 0), ("plant", 7.5, 5.4, 0)]),
+    "student_home": dict(
+        title="Rodinný dům studenta (fiktivní)", location=None,
+        w=10.0, d=8.0, h=2.7, floor="floor_wood", wall="plaster_white",
+        openings={"S": [(1.2, 1.0, "door"), (3.8, 1.6, "window"), (8.0, 1.4, "window")],
+                  "N": [(2.0, 1.4, "window"), (8.0, 1.4, "window")], "E": [(2.0, 1.2, "window")]},
+        partitions=[(6.0, 0, 6.0, 8.0, [2.0, 5.6]), (6.0, 4.4, 10.0, 4.4, []),
+                    (0, 5.0, 6.0, 5.0, [4.9])],
+        items=[("sofa", 3.3, 2.2, 0), ("tv_unit", 3.3, .35, 180), ("table", 1.3, 3.2, 90), ("chair", .5, 3.2, 90),
+               ("chair", 2.05, 3.2, -90), ("kitchen_counter", 2.0, 4.6, 0), ("fridge", 3.6, 4.55, 0),
+               ("bed_single", 9.3, 6.8, 0), ("wardrobe", 6.45, 7.0, 90), ("office_desk", 8.0, 4.85, 180),
+               ("chair", 8.0, 5.55, 0), ("backpack", 9.0, 4.8, 0),
+               ("bed_double", 8.6, 2.6, -90), ("wardrobe", 7.2, .4, 180),
+               ("toilet", .5, 7.4, 0), ("washbasin", 1.6, 7.7, 0), ("shower", 2.9, 7.5, 0),
+               ("shelf_wall", 5.65, 6.6, -90), ("plant", 5.5, .5, 0)]),
+    "adult_flat": dict(
+        title="Byt dospělého hráče 2+kk (fiktivní)", location=None,
+        w=8.0, d=6.5, h=2.7, floor="floor_wood", wall="plaster_sage",
+        openings={"S": [(1.0, .9, "door"), (3.4, 1.6, "window")], "N": [(2.2, 1.4, "window"), (6.8, 1.2, "window")]},
+        partitions=[(5.0, 0, 5.0, 6.5, [2.0, 4.6]), (5.0, 3.2, 8.0, 3.2, [])],
+        items=[("kitchen_counter", 1.6, 6.15, 0), ("fridge", 3.3, 6.1, 0), ("table", 1.3, 4.3, 0),
+               ("chair", 1.0, 3.55, 180), ("chair", 1.7, 5.0, 0), ("sofa", 3.2, 2.5, 0), ("tv_unit", 3.2, .3, 180),
+               ("bed_double", 6.9, 5.35, 0), ("wardrobe", 6.4, 3.55, 180),
+               ("shower", 7.45, .55, 180), ("toilet", 6.2, .5, 180), ("washbasin", 7.7, 2.2, -90),
+               ("plant", 4.5, 6.0, 0)]),
+    "workplace": dict(
+        title="Pracoviště – malá kancelář (fiktivní)", location=None,
+        w=8.0, d=6.0, h=2.9, floor="floor_tile", wall="plaster_white",
+        openings={"S": [(1.0, 1.0, "door"), (4.0, 1.8, "window"), (6.5, 1.4, "window")],
+                  "N": [(2.0, 1.4, "window"), (6.0, 1.4, "window")]}, partitions=[],
+        items=[("office_desk", 2.6, 2.4, 0), ("chair", 2.6, 1.7, 180), ("office_desk", 5.4, 2.4, 0),
+               ("chair", 5.4, 1.7, 180), ("office_desk", 2.6, 4.6, 0), ("chair", 2.6, 3.9, 180),
+               ("office_desk", 5.4, 4.6, 0), ("chair", 5.4, 3.9, 180), ("wardrobe", 7.6, 4.0, -90),
+               ("kitchen_counter", .35, 3.6, 90), ("info_board", 4.0, 5.93, 0), ("plant", 7.5, .5, 0)]),
+    "garage": dict(
+        title="Jednoduchý autoservis (fiktivní dispozice)", location="str-autoservis-voboril",
+        w=10.0, d=8.0, h=4.0, floor="floor_concrete", wall="brick",
+        openings={"S": [(4.0, 3.2, "gate"), (8.5, .9, "door")], "E": [(5.5, 1.4, "window")],
+                  "W": [(5.5, 1.4, "window")]}, partitions=[],
+        items=[("car_lift", 4.0, 4.0, 0), ("workbench", 2.0, 7.55, 0), ("workbench", 4.3, 7.55, 0),
+               ("tyre_stack", 7.0, 7.5, 0), ("tyre_stack", 7.8, 7.5, 0), ("shelf_wall", 9.65, 3.0, -90),
+               ("office_desk", 8.8, 6.0, -90), ("chair", 8.1, 6.0, 90)]),
+}

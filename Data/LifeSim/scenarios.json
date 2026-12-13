@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "scenarios": {
+  "student_15": {
+   "age": 15,
+   "household": "household-student",
+   "spawn": "spawn-student-home",
+   "money_czk": 300,
+   "driving_licence": false,
+   "romance_enabled": false,
+   "school": "school-9a",
+   "job": null,
+   "curfew": "21:30",
+   "transport": [
+    "walk",
+    "bike",
+    "bus",
+    "train"
+   ]
+  },
+  "adult_30": {
+   "age": 30,
+   "household": "household-adult",
+   "spawn": "spawn-adult-home",
+   "money_czk": 25000,
+   "driving_licence": true,
+   "romance_enabled": true,
+   "school": null,
+   "job": "job-shop-assistant",
+   "curfew": null,
+   "transport": [
+    "walk",
+    "bike",
+    "bus",
+    "train",
+    "car"
+   ]
+  },
+  "free_life": {
+   "age": 25,
+   "household": null,
+   "spawn": "spawn-free-life",
+   "money_czk": 10000,
+   "driving_licence": true,
+   "romance_enabled": true,
+   "school": null,
+   "job": null,
+   "curfew": null,
+   "transport": [
+    "walk",
+    "bike",
+    "bus",
+    "train",
+    "car"
+   ]
+  }
+ }
+}

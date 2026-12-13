@@ -1,0 +1,356 @@
+{
+ "vehicle": "Lipa_16",
+ "status": "datovy navrh + morph targety; fyziku integruje Codex (Chaos se nemeni)",
+ "prices": "orientační herní hodnoty, ne ceník servisu",
+ "levels": [
+  {
+   "health_min": 75,
+   "name": "bez poškození / škrábance",
+   "morph_weight": 0.0
+  },
+  {
+   "health_min": 50,
+   "name": "promáčknuté",
+   "morph_weight": 0.35
+  },
+  {
+   "health_min": 25,
+   "name": "silně poškozené",
+   "morph_weight": 0.7
+  },
+  {
+   "health_min": 0,
+   "name": "zničené",
+   "morph_weight": 1.0
+  }
+ ],
+ "damage_from_impact": {
+  "formula": "ztráta = clamp((delta_v_kmh - 8) * 2.2 * váha_zóny, 0, 100)",
+  "zone_weight": "1.0 pro zasaženou část, 0.35 pro sousední"
+ },
+ "parts": {
+  "front_bumper": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "morph",
+   "morph_targets": [
+    "dmg_front_bumper"
+   ],
+   "handling_at_zero": {
+    "drag_coefficient_mult": 1.08
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 9000,
+   "detach": {
+    "allowed": true,
+    "health_below": 10,
+    "status": "vyžaduje oddělit díl do vlastního meshe – neuděláno"
+   }
+  },
+  "rear_bumper": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "morph",
+   "morph_targets": [
+    "dmg_rear_bumper"
+   ],
+   "handling_at_zero": {
+    "drag_coefficient_mult": 1.03
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 8000,
+   "detach": {
+    "allowed": true,
+    "health_below": 10,
+    "status": "vyžaduje oddělit díl do vlastního meshe – neuděláno"
+   }
+  },
+  "hood": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "morph",
+   "morph_targets": [
+    "dmg_hood"
+   ],
+   "handling_at_zero": {
+    "drag_coefficient_mult": 1.1,
+    "engine_cooling_mult": 0.9
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 12000,
+   "detach": {
+    "allowed": true,
+    "health_below": 10,
+    "status": "vyžaduje oddělit díl do vlastního meshe – neuděláno"
+   }
+  },
+  "doors": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "morph",
+   "morph_targets": [
+    "dmg_door_fl",
+    "dmg_door_fr",
+    "dmg_door_rl",
+    "dmg_door_rr"
+   ],
+   "handling_at_zero": {},
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 14000,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   }
+  },
+  "fenders": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "morph",
+   "morph_targets": [
+    "dmg_fender_fl",
+    "dmg_fender_fr",
+    "dmg_fender_rl",
+    "dmg_fender_rr"
+   ],
+   "handling_at_zero": {},
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 7000,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   }
+  },
+  "roof": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "morph",
+   "morph_targets": [
+    "dmg_roof"
+   ],
+   "handling_at_zero": {},
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 22000,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   }
+  },
+  "glass": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "material",
+   "morph_targets": [],
+   "handling_at_zero": {
+    "driver_visibility_mult": 0.55
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 6000,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   },
+   "material_variants": {
+    "slot": "GlassDark",
+    "below_60": "cracked (alfa maska z Textures/glass_cracks.png)",
+    "below_20": "shattered (zvýšit krytí masky)"
+   }
+  },
+  "lights": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "material",
+   "morph_targets": [],
+   "handling_at_zero": {
+    "headlight_intensity_mult": 0.0
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 4500,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   },
+   "material_variants": {
+    "slots": [
+     "Headlight",
+     "Taillight",
+     "Amber"
+    ],
+    "below_40": "vypnout emisi, ztmavit"
+   }
+  },
+  "wheels": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "runtime_transform",
+   "morph_targets": [],
+   "handling_at_zero": {
+    "grip_mult": 0.55,
+    "steering_pull_deg": 4.0,
+    "max_speed_mult": 0.45
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 3500,
+   "detach": {
+    "allowed": true,
+    "health_below": 10,
+    "status": "vyžaduje oddělit díl do vlastního meshe – neuděláno"
+   }
+  },
+  "engine": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "vfx",
+   "morph_targets": [],
+   "handling_at_zero": {
+    "engine_torque_mult": 0.15,
+    "max_speed_mult": 0.35
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 45000,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   },
+   "vfx": {
+    "below_40": "pára",
+    "below_15": "kouř"
+   }
+  },
+  "brakes": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "none",
+   "morph_targets": [],
+   "handling_at_zero": {
+    "brake_torque_mult": 0.3
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 8000,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   }
+  },
+  "suspension": {
+   "health": {
+    "min": 0,
+    "max": 100,
+    "start": 100
+   },
+   "visual": "runtime_transform",
+   "morph_targets": [],
+   "handling_at_zero": {
+    "spring_rate_mult": 0.6,
+    "damping_mult": 0.4,
+    "steering_pull_deg": 2.5
+   },
+   "handling_rule": "multiplikátor = lerp(hodnota_při_0, 1, health/100); úhly = hodnota*(1-health/100)",
+   "repair_full_czk_game": 15000,
+   "detach": {
+    "allowed": false,
+    "health_below": null,
+    "status": "ne"
+   }
+  },
+  "paint": {
+   "note": "kovovost a drsnost laku podle průměrného stavu karoserie",
+   "parameters_at_zero": {
+    "slot": "PaintBlue",
+    "roughness": 0.7,
+    "metallic": 0.25,
+    "scratch_mask": 1.0
+   }
+  }
+ },
+ "morph_vertex_counts": {
+  "front_bumper": 1062,
+  "rear_bumper": 872,
+  "hood": 1522,
+  "roof": 534,
+  "door_fl": 256,
+  "door_fr": 256,
+  "door_rl": 309,
+  "door_rr": 309,
+  "fender_fl": 527,
+  "fender_fr": 527,
+  "fender_rl": 485,
+  "fender_rr": 461
+ },
+ "source": {
+  "file": "Assets/Source/Vehicles/Lipa_16/Lipa_16.blend",
+  "bones": {
+   "chassis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wheel_fl": [
+    1.29,
+    0.79,
+    0.34
+   ],
+   "wheel_fr": [
+    1.29,
+    -0.79,
+    0.34
+   ],
+   "wheel_rl": [
+    -1.29,
+    0.79,
+    0.34
+   ],
+   "wheel_rr": [
+    -1.29,
+    -0.79,
+    0.34
+   ]
+  },
+  "vertices_before": 13334,
+  "vertices_after": 19160,
+  "dimensions_m": [
+   4.4515,
+   2.091,
+   1.4925
+  ]
+ }
+}

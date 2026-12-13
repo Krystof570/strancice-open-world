@@ -40,3 +40,7 @@ Přesný další krok je na licencovaném Windows stroji spustit `Test-WindowsRe
 Výchozí bod je `11d8ab33a584131c0afd2d1d6451d2fa6a2a1720`. Na `codex/v05-living-world` byl uložen export ověřeného okruhu a pěší sítě. Commit `2451b51` přidal přenositelnou simulaci v C++ a její zdrojové napojení do UE. Priorita byla zúžena na základ chodců a automobilové dopravy bez placených služeb.
 
 Ověřeno mimo engine: regenerace GIS dat, 340 pěších uzlů, pět přechodů, jeden parkovací příjezd, dostupnost všech tří harmonogramů a deterministické přehrání 900 kroků. Další krok je kompilace obou projektových cílů v UE 5.9.0, následovaná praktickou kontrolou v lehkém centru s `-LivingWorld -LivingWorldDebug` a ve velké mapě. Veřejná doprava, osvětlení a počasí čekají na další iteraci.
+
+## V0.6 · převzetí dodávky
+
+Větev `codex/v06-life-simulation` spojuje `dccd8c7` a dodávku `9762a54`. Původní kód chodců, dopravy, řízení a sestavení zůstal při sloučení zachován. Společná testovací zpráva obsahuje i původní výsledky Clauda. Další krok je zapojení scénářů a fiktivních interiérů přímo do hry.

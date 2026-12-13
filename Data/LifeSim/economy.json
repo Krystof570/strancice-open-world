@@ -1,0 +1,18 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "allowance": {
+  "scenario": "student_15",
+  "czk_week": 200
+ },
+ "expenses_czk": {
+  "bus_ticket": 30,
+  "train_ticket_prague": 46,
+  "lunch_school": 45,
+  "lunch_restaurant": 185,
+  "fuel_liter": 39,
+  "phone_month": 450,
+  "food_day_adult": 250
+ },
+ "note": "herní hodnoty, ne aktuální tarify ani ceny podniků"
+}

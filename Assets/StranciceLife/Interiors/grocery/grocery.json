@@ -1,0 +1,738 @@
+{
+ "id": "grocery",
+ "title": "Malé potraviny (skutečná adresa, fiktivní dispozice)",
+ "location_id": "str-potraviny-bala",
+ "layout_status": "fiktivni",
+ "size_m": [
+  12.0,
+  9.0,
+  3.0
+ ],
+ "local_axes": "X délka, Y hloubka, Z nahoru; počátek v JZ rohu vnitřku",
+ "glb_note": "GLB je v konvenci glTF (Y nahoru); souřadnice níže jsou Z-up jako v Blenderu",
+ "openings": {
+  "S": [
+   [
+    2.0,
+    1.2,
+    "door"
+   ],
+   [
+    5.5,
+    2.4,
+    "shopwindow"
+   ],
+   [
+    9.0,
+    2.4,
+    "shopwindow"
+   ]
+  ]
+ },
+ "partitions": [],
+ "placements": [
+  {
+   "id": "checkout_00",
+   "module": "checkout",
+   "pos": [
+    4.3,
+    2.0,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_gondola_01",
+   "module": "shelf_gondola",
+   "pos": [
+    4.0,
+    4.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_gondola_02",
+   "module": "shelf_gondola",
+   "pos": [
+    5.25,
+    4.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_gondola_03",
+   "module": "shelf_gondola",
+   "pos": [
+    7.9,
+    4.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_gondola_04",
+   "module": "shelf_gondola",
+   "pos": [
+    9.15,
+    4.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_wall_05",
+   "module": "shelf_wall",
+   "pos": [
+    1.6,
+    8.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_wall_06",
+   "module": "shelf_wall",
+   "pos": [
+    2.85,
+    8.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_wall_07",
+   "module": "shelf_wall",
+   "pos": [
+    4.1,
+    8.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_wall_08",
+   "module": "shelf_wall",
+   "pos": [
+    5.35,
+    8.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "cooler_09",
+   "module": "cooler",
+   "pos": [
+    8.2,
+    8.45,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "cooler_10",
+   "module": "cooler",
+   "pos": [
+    9.45,
+    8.45,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "cooler_11",
+   "module": "cooler",
+   "pos": [
+    10.7,
+    8.45,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "shelf_wall_12",
+   "module": "shelf_wall",
+   "pos": [
+    11.6,
+    2.8,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "shelf_wall_13",
+   "module": "shelf_wall",
+   "pos": [
+    11.6,
+    4.05,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "plant_14",
+   "module": "plant",
+   "pos": [
+    0.5,
+    0.6,
+    0
+   ],
+   "yaw_deg": 0
+  }
+ ],
+ "interaction_points": [
+  {
+   "id": "door_S0",
+   "action": "enter_exit",
+   "pos": [
+    2.0,
+    -0.075,
+    0
+   ]
+  },
+  {
+   "id": "checkout_00.cashier",
+   "action": "cashier",
+   "pos": [
+    4.3,
+    2.7,
+    0
+   ]
+  },
+  {
+   "id": "checkout_00.customer",
+   "action": "customer",
+   "pos": [
+    4.3,
+    1.25,
+    0
+   ]
+  },
+  {
+   "id": "checkout_00.scan",
+   "action": "scan",
+   "pos": [
+    4.0,
+    2.0,
+    0.93
+   ]
+  },
+  {
+   "id": "shelf_gondola_01.browse_a",
+   "action": "browse_a",
+   "pos": [
+    4.0,
+    3.8,
+    0
+   ]
+  },
+  {
+   "id": "shelf_gondola_01.browse_b",
+   "action": "browse_b",
+   "pos": [
+    4.0,
+    5.4,
+    0
+   ]
+  },
+  {
+   "id": "shelf_gondola_02.browse_a",
+   "action": "browse_a",
+   "pos": [
+    5.25,
+    3.8,
+    0
+   ]
+  },
+  {
+   "id": "shelf_gondola_02.browse_b",
+   "action": "browse_b",
+   "pos": [
+    5.25,
+    5.4,
+    0
+   ]
+  },
+  {
+   "id": "shelf_gondola_03.browse_a",
+   "action": "browse_a",
+   "pos": [
+    7.9,
+    3.8,
+    0
+   ]
+  },
+  {
+   "id": "shelf_gondola_03.browse_b",
+   "action": "browse_b",
+   "pos": [
+    7.9,
+    5.4,
+    0
+   ]
+  },
+  {
+   "id": "shelf_gondola_04.browse_a",
+   "action": "browse_a",
+   "pos": [
+    9.15,
+    3.8,
+    0
+   ]
+  },
+  {
+   "id": "shelf_gondola_04.browse_b",
+   "action": "browse_b",
+   "pos": [
+    9.15,
+    5.4,
+    0
+   ]
+  },
+  {
+   "id": "shelf_wall_05.browse",
+   "action": "browse",
+   "pos": [
+    1.6,
+    7.85,
+    0
+   ]
+  },
+  {
+   "id": "shelf_wall_06.browse",
+   "action": "browse",
+   "pos": [
+    2.85,
+    7.85,
+    0
+   ]
+  },
+  {
+   "id": "shelf_wall_07.browse",
+   "action": "browse",
+   "pos": [
+    4.1,
+    7.85,
+    0
+   ]
+  },
+  {
+   "id": "shelf_wall_08.browse",
+   "action": "browse",
+   "pos": [
+    5.35,
+    7.85,
+    0
+   ]
+  },
+  {
+   "id": "cooler_09.open",
+   "action": "open",
+   "pos": [
+    8.2,
+    7.6,
+    0
+   ]
+  },
+  {
+   "id": "cooler_10.open",
+   "action": "open",
+   "pos": [
+    9.45,
+    7.6,
+    0
+   ]
+  },
+  {
+   "id": "cooler_11.open",
+   "action": "open",
+   "pos": [
+    10.7,
+    7.6,
+    0
+   ]
+  },
+  {
+   "id": "shelf_wall_12.browse",
+   "action": "browse",
+   "pos": [
+    10.85,
+    2.8,
+    0
+   ]
+  },
+  {
+   "id": "shelf_wall_13.browse",
+   "action": "browse",
+   "pos": [
+    10.85,
+    4.05,
+    0
+   ]
+  },
+  {
+   "id": "plant_14.water",
+   "action": "water",
+   "pos": [
+    0.5,
+    0.05,
+    0
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "name": "shopwindow_S1",
+   "center": [
+    5.5,
+    -0.075,
+    1.425
+   ],
+   "size": [
+    2.4,
+    0.1,
+    1.95
+   ]
+  },
+  {
+   "name": "shopwindow_S2",
+   "center": [
+    9.0,
+    -0.075,
+    1.425
+   ],
+   "size": [
+    2.4,
+    0.1,
+    1.95
+   ]
+  },
+  {
+   "name": "checkout_00",
+   "center": [
+    4.3,
+    2.0,
+    0.45
+   ],
+   "size": [
+    1.8,
+    0.7,
+    0.9
+   ]
+  },
+  {
+   "name": "shelf_gondola_01",
+   "center": [
+    4.0,
+    4.6,
+    0.8
+   ],
+   "size": [
+    1.25,
+    0.8,
+    1.6
+   ]
+  },
+  {
+   "name": "shelf_gondola_02",
+   "center": [
+    5.25,
+    4.6,
+    0.8
+   ],
+   "size": [
+    1.25,
+    0.8,
+    1.6
+   ]
+  },
+  {
+   "name": "shelf_gondola_03",
+   "center": [
+    7.9,
+    4.6,
+    0.8
+   ],
+   "size": [
+    1.25,
+    0.8,
+    1.6
+   ]
+  },
+  {
+   "name": "shelf_gondola_04",
+   "center": [
+    9.15,
+    4.6,
+    0.8
+   ],
+   "size": [
+    1.25,
+    0.8,
+    1.6
+   ]
+  },
+  {
+   "name": "shelf_wall_05",
+   "center": [
+    1.6,
+    8.6,
+    1.0
+   ],
+   "size": [
+    1.25,
+    0.45,
+    2.0
+   ]
+  },
+  {
+   "name": "shelf_wall_06",
+   "center": [
+    2.85,
+    8.6,
+    1.0
+   ],
+   "size": [
+    1.25,
+    0.45,
+    2.0
+   ]
+  },
+  {
+   "name": "shelf_wall_07",
+   "center": [
+    4.1,
+    8.6,
+    1.0
+   ],
+   "size": [
+    1.25,
+    0.45,
+    2.0
+   ]
+  },
+  {
+   "name": "shelf_wall_08",
+   "center": [
+    5.35,
+    8.6,
+    1.0
+   ],
+   "size": [
+    1.25,
+    0.45,
+    2.0
+   ]
+  },
+  {
+   "name": "cooler_09",
+   "center": [
+    8.2,
+    8.45,
+    1.0
+   ],
+   "size": [
+    1.25,
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "name": "cooler_10",
+   "center": [
+    9.45,
+    8.45,
+    1.0
+   ],
+   "size": [
+    1.25,
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "name": "cooler_11",
+   "center": [
+    10.7,
+    8.45,
+    1.0
+   ],
+   "size": [
+    1.25,
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "name": "shelf_wall_12",
+   "center": [
+    11.6,
+    2.8,
+    1.0
+   ],
+   "size": [
+    0.45,
+    1.25,
+    2.0
+   ]
+  },
+  {
+   "name": "shelf_wall_13",
+   "center": [
+    11.6,
+    4.05,
+    1.0
+   ],
+   "size": [
+    0.45,
+    1.25,
+    2.0
+   ]
+  },
+  {
+   "name": "plant_14",
+   "center": [
+    0.5,
+    0.6,
+    0.5
+   ],
+   "size": [
+    0.4,
+    0.4,
+    1.0
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    2.0,
+    1.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    2.0,
+    4.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    2.0,
+    7.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    6.0,
+    1.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    6.0,
+    4.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    6.0,
+    7.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    10.0,
+    1.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    10.0,
+    4.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  },
+  {
+   "pos": [
+    10.0,
+    7.5,
+    3.0
+   ],
+   "type": "area",
+   "size_m": [
+    0.94,
+    0.24
+   ],
+   "suggested_lumen": 3000,
+   "kelvin": 4000
+  }
+ ],
+ "collision_note": "návrh: UCX kvádry z 'colliders' + stěny/podlaha jako complex-as-simple",
+ "lod": "celá místnost LOD0; z exteriéru ji nenačítat (level streaming / sublevel)"
+}

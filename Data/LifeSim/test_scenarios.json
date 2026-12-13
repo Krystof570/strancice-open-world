@@ -1,0 +1,240 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "tests": [
+  {
+   "id": "student_late_home",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "arrive_home",
+     "day": "tue",
+     "time": "22:40"
+    }
+   ],
+   "expect": {
+    "trust.npc-mother": [
+     "<",
+     70
+    ],
+    "memories.npc-mother": [
+     "==",
+     1
+    ],
+    "money": [
+     "==",
+     300
+    ]
+   }
+  },
+  {
+   "id": "student_skips_school",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "school_day",
+     "day": "mon",
+     "arrival": null
+    }
+   ],
+   "expect": {
+    "trust.npc-teacher": [
+     "<",
+     55
+    ],
+    "trust.npc-father": [
+     "<",
+     65
+    ]
+   }
+  },
+  {
+   "id": "player_damages_car",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "crash",
+     "part": "front_bumper",
+     "delta_v_kmh": 38
+    }
+   ],
+   "expect": {
+    "car.front_bumper": [
+     "<",
+     100
+    ],
+    "repair_due": [
+     ">",
+     0
+    ]
+   }
+  },
+  {
+   "id": "student_unlicensed_crash",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "crash",
+     "part": "hood",
+     "delta_v_kmh": 30,
+     "detected": true
+    }
+   ],
+   "expect": {
+    "flags": [
+     "contains",
+     "grounded"
+    ],
+    "trust.npc-mother": [
+     "<",
+     40
+    ]
+   }
+  },
+  {
+   "id": "adult_misses_work",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "work_day",
+     "day": "thu",
+     "arrival": null
+    }
+   ],
+   "expect": {
+    "trust.npc-boss": [
+     "<",
+     55
+    ],
+    "earned": [
+     "==",
+     0
+    ]
+   }
+  },
+  {
+   "id": "adult_ends_partnership",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "break_up"
+    }
+   ],
+   "expect": {
+    "flags": [
+     "contains",
+     "single"
+    ],
+    "trust.npc-partner": [
+     "<",
+     25
+    ]
+   }
+  },
+  {
+   "id": "shop_real_store",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "buy",
+     "shop": "str-billa",
+     "item": "chléb",
+     "day": "mon",
+     "time": "10:00"
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     24955
+    ],
+    "last_result": [
+     "==",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "shop_closed",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "buy",
+     "shop": "str-billa",
+     "item": "chléb",
+     "day": "mon",
+     "time": "22:00"
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     25000
+    ],
+    "last_result": [
+     "==",
+     "closed"
+    ]
+   }
+  },
+  {
+   "id": "student_age_restricted",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "buy",
+     "shop": "str-billa",
+     "item": "pivo",
+     "day": "mon",
+     "time": "15:00"
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     300
+    ],
+    "last_result": [
+     "==",
+     "age_restricted"
+    ]
+   }
+  },
+  {
+   "id": "public_transport",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "ride",
+     "mode": "train",
+     "stop": "str-nadrazi"
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     254
+    ],
+    "last_result": [
+     "==",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "student_no_romance",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "break_up"
+    }
+   ],
+   "expect": {
+    "last_result": [
+     "==",
+     "not_available"
+    ]
+   }
+  }
+ ]
+}

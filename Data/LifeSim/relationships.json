@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "model": {
+  "trust": {
+   "min": 0,
+   "max": 100,
+   "slow": true
+  },
+  "mood": {
+   "min": -100,
+   "max": 100,
+   "half_life_hours": 12
+  },
+  "memory": {
+   "fields": [
+    "event",
+    "time",
+    "weight"
+   ],
+   "half_life_days": 30,
+   "forget_below": 0.5
+  },
+  "repeat_multiplier": {
+   "per_recent_memory": 0.35,
+   "max": 2.5
+  },
+  "thresholds": {
+   "grounded_below": 45,
+   "breakup_risk_below": 25,
+   "fired_below": 20
+  }
+ },
+ "partner_breakup": {
+  "initiated_by_player": true,
+  "effects": {
+   "mood": -40,
+   "trust": -60
+  },
+  "result": [
+   "vztah ukončen",
+   "hráč může zůstat sám nebo se odstěhovat",
+   "partner si pamatuje důvod"
+  ],
+  "requires": "romance_enabled (nikdy u student_15)"
+ }
+}

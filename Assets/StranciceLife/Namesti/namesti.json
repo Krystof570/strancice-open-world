@@ -1,0 +1,1459 @@
+{
+ "status": "herni vizualni navrh; neodpovida overenemu mobiliari namesti",
+ "frame": "Blender m vuci pocatku E475997 N5533933 H425 (Bpv); UE cm = (100x,-100y,100z)",
+ "kit": {
+  "bollard": {
+   "file": "SM_bollard.glb",
+   "bounds_min": [
+    -0.072,
+    -0.072,
+    0.0
+   ],
+   "bounds_max": [
+    0.072,
+    0.072,
+    0.9
+   ],
+   "triangles": 88,
+   "materials": [
+    "metal_dark",
+    "zinc"
+   ],
+   "collision": "kapsle/kvádr",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "litter_bin": {
+   "file": "SM_litter_bin.glb",
+   "bounds_min": [
+    -0.25,
+    -0.25,
+    0.0
+   ],
+   "bounds_max": [
+    0.25,
+    0.25,
+    0.91
+   ],
+   "triangles": 148,
+   "materials": [
+    "metal_dark",
+    "zinc"
+   ],
+   "collision": "kapsle/kvádr",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "planter": {
+   "file": "SM_planter.glb",
+   "bounds_min": [
+    -0.6,
+    -0.25,
+    0.0
+   ],
+   "bounds_max": [
+    0.6,
+    0.25,
+    0.69
+   ],
+   "triangles": 332,
+   "materials": [
+    "plinth_stone",
+    "frame_brown",
+    "leaf",
+    "red",
+    "yellow",
+    "cream"
+   ],
+   "collision": "kapsle/kvádr",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "bike_rack": {
+   "file": "SM_bike_rack.glb",
+   "bounds_min": [
+    -1.022,
+    -0.322,
+    0.0
+   ],
+   "bounds_max": [
+    1.022,
+    0.322,
+    0.772
+   ],
+   "triangles": 420,
+   "materials": [
+    "zinc"
+   ],
+   "collision": "kapsle/kvádr",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "cafe_set": {
+   "file": "SM_cafe_set.glb",
+   "bounds_min": [
+    -1.15,
+    -1.15,
+    0.0
+   ],
+   "bounds_max": [
+    1.15,
+    1.15,
+    2.4
+   ],
+   "triangles": 328,
+   "materials": [
+    "metal_dark",
+    "metal",
+    "awning_red",
+    "wood_furniture"
+   ],
+   "collision": "bez kolize",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "street_lamp": {
+   "file": "SM_street_lamp.glb",
+   "bounds_min": [
+    -0.24,
+    -0.24,
+    0.0
+   ],
+   "bounds_max": [
+    0.24,
+    0.24,
+    4.32
+   ],
+   "triangles": 172,
+   "materials": [
+    "metal_dark",
+    "lamp_glass"
+   ],
+   "collision": "kapsle/kvádr",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "wall_lamp": {
+   "file": "SM_wall_lamp.glb",
+   "bounds_min": [
+    -0.1,
+    -0.31,
+    -0.12
+   ],
+   "bounds_max": [
+    0.1,
+    0.0,
+    0.12
+   ],
+   "triangles": 48,
+   "materials": [
+    "metal_dark",
+    "lamp_glass"
+   ],
+   "collision": "bez kolize",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "awning": {
+   "file": "SM_awning.glb",
+   "bounds_min": [
+    -0.913,
+    -0.95,
+    -0.58
+   ],
+   "bounds_max": [
+    0.913,
+    0.0,
+    0.0
+   ],
+   "triangles": 76,
+   "materials": [
+    "cream",
+    "awning_red",
+    "metal_dark"
+   ],
+   "collision": "bez kolize",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "ac_unit": {
+   "file": "SM_ac_unit.glb",
+   "bounds_min": [
+    -0.425,
+    -0.321,
+    -0.05
+   ],
+   "bounds_max": [
+    0.425,
+    0.0,
+    0.55
+   ],
+   "triangles": 104,
+   "materials": [
+    "plastic_white",
+    "metal_dark",
+    "metal"
+   ],
+   "collision": "bez kolize",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "notice_board": {
+   "file": "SM_notice_board.glb",
+   "bounds_min": [
+    -0.775,
+    -0.15,
+    0.0
+   ],
+   "bounds_max": [
+    0.775,
+    0.15,
+    2.04
+   ],
+   "triangles": 96,
+   "materials": [
+    "metal_dark",
+    "wood_furniture",
+    "trim",
+    "yellow",
+    "roof_tile"
+   ],
+   "collision": "kapsle/kvádr",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "shopfront": {
+   "file": "SM_shopfront.glb",
+   "bounds_min": [
+    -1.205,
+    -0.125,
+    0.0
+   ],
+   "bounds_max": [
+    1.205,
+    0.0,
+    2.95
+   ],
+   "triangles": 108,
+   "materials": [
+    "plinth_stone",
+    "metal_dark",
+    "glass_dark",
+    "metal",
+    "frame_brown"
+   ],
+   "collision": "bez kolize",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "downpipe": {
+   "file": "SM_downpipe.glb",
+   "bounds_min": [
+    -0.065,
+    -0.25,
+    0.0
+   ],
+   "bounds_max": [
+    0.065,
+    0.01,
+    3.0
+   ],
+   "triangles": 84,
+   "materials": [
+    "zinc",
+    "metal_dark"
+   ],
+   "collision": "bez kolize",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  },
+  "bench": {
+   "file": "SM_bench.glb",
+   "bounds_min": [
+    -0.9,
+    -0.25,
+    0.0
+   ],
+   "bounds_max": [
+    0.9,
+    0.265,
+    0.84
+   ],
+   "triangles": 84,
+   "materials": [
+    "metal_dark",
+    "wood_furniture"
+   ],
+   "collision": "kapsle/kvádr",
+   "lod": "LOD1 od 25 m vypustit detaily < 5 cm; cull od 120 m"
+  }
+ },
+ "placements": [
+  {
+   "id": "NK_street_lamp_00",
+   "module": "street_lamp",
+   "blender_m": [
+    918.1,
+    -974.4,
+    -11.485
+   ],
+   "ue_cm": [
+    91810.0,
+    97440.0,
+    -1148.5
+   ],
+   "blender_yaw_deg": 206.6,
+   "front_ue_yaw_deg": -116.6,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_street_lamp_01",
+   "module": "street_lamp",
+   "blender_m": [
+    911.5,
+    -966.7,
+    -11.713
+   ],
+   "ue_cm": [
+    91150.0,
+    96670.0,
+    -1171.3
+   ],
+   "blender_yaw_deg": 53.1,
+   "front_ue_yaw_deg": 36.9,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_street_lamp_02",
+   "module": "street_lamp",
+   "blender_m": [
+    906.0,
+    -975.5,
+    -11.421
+   ],
+   "ue_cm": [
+    90600.0,
+    97550.0,
+    -1142.1
+   ],
+   "blender_yaw_deg": 119.1,
+   "front_ue_yaw_deg": -29.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_street_lamp_03",
+   "module": "street_lamp",
+   "blender_m": [
+    919.2,
+    -985.4,
+    -11.345
+   ],
+   "ue_cm": [
+    91920.0,
+    98540.0,
+    -1134.5
+   ],
+   "blender_yaw_deg": 192.1,
+   "front_ue_yaw_deg": -102.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_street_lamp_04",
+   "module": "street_lamp",
+   "blender_m": [
+    912.6,
+    -956.8,
+    -12.028
+   ],
+   "ue_cm": [
+    91260.0,
+    95680.0,
+    -1202.8
+   ],
+   "blender_yaw_deg": 14.0,
+   "front_ue_yaw_deg": 76.0,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_street_lamp_05",
+   "module": "street_lamp",
+   "blender_m": [
+    901.6,
+    -952.4,
+    -11.904
+   ],
+   "ue_cm": [
+    90160.0,
+    95240.0,
+    -1190.4
+   ],
+   "blender_yaw_deg": 39.1,
+   "front_ue_yaw_deg": 50.9,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bench_06",
+   "module": "bench",
+   "blender_m": [
+    908.2,
+    -963.4,
+    -11.842
+   ],
+   "ue_cm": [
+    90820.0,
+    96340.0,
+    -1184.2
+   ],
+   "blender_yaw_deg": 49.4,
+   "front_ue_yaw_deg": 40.6,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bench_07",
+   "module": "bench",
+   "blender_m": [
+    915.9,
+    -959.0,
+    -11.955
+   ],
+   "ue_cm": [
+    91590.0,
+    95900.0,
+    -1195.5
+   ],
+   "blender_yaw_deg": 0.0,
+   "front_ue_yaw_deg": 90.0,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bench_08",
+   "module": "bench",
+   "blender_m": [
+    908.2,
+    -971.1,
+    -11.529
+   ],
+   "ue_cm": [
+    90820.0,
+    97110.0,
+    -1152.9
+   ],
+   "blender_yaw_deg": 98.1,
+   "front_ue_yaw_deg": -8.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bench_09",
+   "module": "bench",
+   "blender_m": [
+    919.2,
+    -953.5,
+    -12.115
+   ],
+   "ue_cm": [
+    91920.0,
+    95350.0,
+    -1211.5
+   ],
+   "blender_yaw_deg": -11.3,
+   "front_ue_yaw_deg": 101.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bench_10",
+   "module": "bench",
+   "blender_m": [
+    903.8,
+    -981.0,
+    -11.242
+   ],
+   "ue_cm": [
+    90380.0,
+    98100.0,
+    -1124.2
+   ],
+   "blender_yaw_deg": 132.3,
+   "front_ue_yaw_deg": -42.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_litter_bin_11",
+   "module": "litter_bin",
+   "blender_m": [
+    919.2,
+    -972.2,
+    -11.495
+   ],
+   "ue_cm": [
+    91920.0,
+    97220.0,
+    -1149.5
+   ],
+   "blender_yaw_deg": 236.3,
+   "front_ue_yaw_deg": -146.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_litter_bin_12",
+   "module": "litter_bin",
+   "blender_m": [
+    921.4,
+    -967.8,
+    -11.419
+   ],
+   "ue_cm": [
+    92140.0,
+    96780.0,
+    -1141.9
+   ],
+   "blender_yaw_deg": -68.2,
+   "front_ue_yaw_deg": 158.2,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_litter_bin_13",
+   "module": "litter_bin",
+   "blender_m": [
+    910.4,
+    -968.9,
+    -11.616
+   ],
+   "ue_cm": [
+    91040.0,
+    96890.0,
+    -1161.6
+   ],
+   "blender_yaw_deg": 78.7,
+   "front_ue_yaw_deg": 11.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_litter_bin_14",
+   "module": "litter_bin",
+   "blender_m": [
+    917.0,
+    -976.6,
+    -11.498
+   ],
+   "ue_cm": [
+    91700.0,
+    97660.0,
+    -1149.8
+   ],
+   "blender_yaw_deg": 189.5,
+   "front_ue_yaw_deg": -99.5,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_15",
+   "module": "planter",
+   "blender_m": [
+    907.1,
+    -968.9,
+    -11.417
+   ],
+   "ue_cm": [
+    90710.0,
+    96890.0,
+    -1141.7
+   ],
+   "blender_yaw_deg": 82.9,
+   "front_ue_yaw_deg": 7.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_16",
+   "module": "planter",
+   "blender_m": [
+    910.4,
+    -960.1,
+    -11.928
+   ],
+   "ue_cm": [
+    91040.0,
+    96010.0,
+    -1192.8
+   ],
+   "blender_yaw_deg": 29.1,
+   "front_ue_yaw_deg": 60.9,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_17",
+   "module": "planter",
+   "blender_m": [
+    914.8,
+    -961.2,
+    -11.892
+   ],
+   "ue_cm": [
+    91480.0,
+    96120.0,
+    -1189.2
+   ],
+   "blender_yaw_deg": 7.1,
+   "front_ue_yaw_deg": 82.9,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_18",
+   "module": "planter",
+   "blender_m": [
+    907.1,
+    -973.3,
+    -11.472
+   ],
+   "ue_cm": [
+    90710.0,
+    97330.0,
+    -1147.2
+   ],
+   "blender_yaw_deg": 110.6,
+   "front_ue_yaw_deg": -20.6,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_19",
+   "module": "planter",
+   "blender_m": [
+    911.5,
+    -964.5,
+    -11.795
+   ],
+   "ue_cm": [
+    91150.0,
+    96450.0,
+    -1179.5
+   ],
+   "blender_yaw_deg": 38.7,
+   "front_ue_yaw_deg": 51.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_20",
+   "module": "planter",
+   "blender_m": [
+    901.6,
+    -975.5,
+    -11.426
+   ],
+   "ue_cm": [
+    90160.0,
+    97550.0,
+    -1142.6
+   ],
+   "blender_yaw_deg": 111.0,
+   "front_ue_yaw_deg": -21.0,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_21",
+   "module": "planter",
+   "blender_m": [
+    918.1,
+    -955.7,
+    -12.064
+   ],
+   "ue_cm": [
+    91810.0,
+    95570.0,
+    -1206.4
+   ],
+   "blender_yaw_deg": -8.7,
+   "front_ue_yaw_deg": 98.7,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_planter_22",
+   "module": "planter",
+   "blender_m": [
+    902.7,
+    -950.2,
+    -11.979
+   ],
+   "ue_cm": [
+    90270.0,
+    95020.0,
+    -1197.9
+   ],
+   "blender_yaw_deg": 33.7,
+   "front_ue_yaw_deg": 56.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_cafe_set_23",
+   "module": "cafe_set",
+   "blender_m": [
+    924.7,
+    -948.0,
+    -12.304
+   ],
+   "ue_cm": [
+    92470.0,
+    94800.0,
+    -1230.4
+   ],
+   "blender_yaw_deg": -21.8,
+   "front_ue_yaw_deg": 111.8,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_cafe_set_24",
+   "module": "cafe_set",
+   "blender_m": [
+    899.4,
+    -954.6,
+    -11.791
+   ],
+   "ue_cm": [
+    89940.0,
+    95460.0,
+    -1179.1
+   ],
+   "blender_yaw_deg": 47.0,
+   "front_ue_yaw_deg": 43.0,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_cafe_set_25",
+   "module": "cafe_set",
+   "blender_m": [
+    901.6,
+    -988.7,
+    -11.065
+   ],
+   "ue_cm": [
+    90160.0,
+    98870.0,
+    -1106.5
+   ],
+   "blender_yaw_deg": 142.6,
+   "front_ue_yaw_deg": -52.6,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_26",
+   "module": "bollard",
+   "blender_m": [
+    920.3,
+    -970.0,
+    -11.553
+   ],
+   "ue_cm": [
+    92030.0,
+    97000.0,
+    -1155.3
+   ],
+   "blender_yaw_deg": 270.0,
+   "front_ue_yaw_deg": -180.0,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_27",
+   "module": "bollard",
+   "blender_m": [
+    920.3,
+    -973.3,
+    -11.229
+   ],
+   "ue_cm": [
+    92030.0,
+    97330.0,
+    -1122.9
+   ],
+   "blender_yaw_deg": 233.1,
+   "front_ue_yaw_deg": -143.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_28",
+   "module": "bollard",
+   "blender_m": [
+    908.2,
+    -966.7,
+    -11.528
+   ],
+   "ue_cm": [
+    90820.0,
+    96670.0,
+    -1152.8
+   ],
+   "blender_yaw_deg": 66.8,
+   "front_ue_yaw_deg": 23.2,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_29",
+   "module": "bollard",
+   "blender_m": [
+    910.4,
+    -962.3,
+    -11.668
+   ],
+   "ue_cm": [
+    91040.0,
+    96230.0,
+    -1166.8
+   ],
+   "blender_yaw_deg": 35.5,
+   "front_ue_yaw_deg": 54.5,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_30",
+   "module": "bollard",
+   "blender_m": [
+    904.9,
+    -972.2,
+    -11.316
+   ],
+   "ue_cm": [
+    90490.0,
+    97220.0,
+    -1131.6
+   ],
+   "blender_yaw_deg": 101.3,
+   "front_ue_yaw_deg": -11.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_31",
+   "module": "bollard",
+   "blender_m": [
+    904.9,
+    -970.0,
+    -11.587
+   ],
+   "ue_cm": [
+    90490.0,
+    97000.0,
+    -1158.7
+   ],
+   "blender_yaw_deg": 90.0,
+   "front_ue_yaw_deg": 0.0,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_32",
+   "module": "bollard",
+   "blender_m": [
+    906.0,
+    -966.7,
+    -11.721
+   ],
+   "ue_cm": [
+    90600.0,
+    96670.0,
+    -1172.1
+   ],
+   "blender_yaw_deg": 71.6,
+   "front_ue_yaw_deg": 18.4,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_33",
+   "module": "bollard",
+   "blender_m": [
+    913.7,
+    -963.4,
+    -11.816
+   ],
+   "ue_cm": [
+    91370.0,
+    96340.0,
+    -1181.6
+   ],
+   "blender_yaw_deg": 18.4,
+   "front_ue_yaw_deg": 71.6,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_34",
+   "module": "bollard",
+   "blender_m": [
+    919.2,
+    -976.6,
+    -11.249
+   ],
+   "ue_cm": [
+    91920.0,
+    97660.0,
+    -1124.9
+   ],
+   "blender_yaw_deg": 206.6,
+   "front_ue_yaw_deg": -116.6,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bollard_35",
+   "module": "bollard",
+   "blender_m": [
+    913.7,
+    -959.0,
+    -11.735
+   ],
+   "ue_cm": [
+    91370.0,
+    95900.0,
+    -1173.5
+   ],
+   "blender_yaw_deg": 11.3,
+   "front_ue_yaw_deg": 78.7,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_bike_rack_36",
+   "module": "bike_rack",
+   "blender_m": [
+    902.7,
+    -984.3,
+    -11.187
+   ],
+   "ue_cm": [
+    90270.0,
+    98430.0,
+    -1118.7
+   ],
+   "blender_yaw_deg": 137.3,
+   "front_ue_yaw_deg": -47.3,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_notice_board_37",
+   "module": "notice_board",
+   "blender_m": [
+    904.9,
+    -977.7,
+    -11.339
+   ],
+   "ue_cm": [
+    90490.0,
+    97770.0,
+    -1133.9
+   ],
+   "blender_yaw_deg": 125.0,
+   "front_ue_yaw_deg": -35.0,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_downpipe_38",
+   "module": "downpipe",
+   "blender_m": [
+    936.425,
+    -964.163,
+    -11.364
+   ],
+   "ue_cm": [
+    93642.5,
+    96416.3,
+    -1136.4
+   ],
+   "blender_yaw_deg": -53.8,
+   "front_ue_yaw_deg": 143.8,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_39",
+   "module": "awning",
+   "blender_m": [
+    935.519,
+    -963.185,
+    -8.22
+   ],
+   "ue_cm": [
+    93551.9,
+    96318.5,
+    -822.0
+   ],
+   "blender_yaw_deg": -53.8,
+   "front_ue_yaw_deg": 143.8,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_wall_lamp_40",
+   "module": "wall_lamp",
+   "blender_m": [
+    933.974,
+    -961.075,
+    -8.831
+   ],
+   "ue_cm": [
+    93397.4,
+    96107.5,
+    -883.1
+   ],
+   "blender_yaw_deg": -53.8,
+   "front_ue_yaw_deg": 143.8,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_41",
+   "module": "awning",
+   "blender_m": [
+    932.428,
+    -958.965,
+    -8.429
+   ],
+   "ue_cm": [
+    93242.8,
+    95896.5,
+    -842.9
+   ],
+   "blender_yaw_deg": -53.8,
+   "front_ue_yaw_deg": 143.8,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_ac_unit_42",
+   "module": "ac_unit",
+   "blender_m": [
+    931.655,
+    -957.91,
+    -8.165
+   ],
+   "ue_cm": [
+    93165.5,
+    95791.0,
+    -816.5
+   ],
+   "blender_yaw_deg": -53.8,
+   "front_ue_yaw_deg": 143.8,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_wall_lamp_43",
+   "module": "wall_lamp",
+   "blender_m": [
+    930.883,
+    -956.855,
+    -8.991
+   ],
+   "ue_cm": [
+    93088.3,
+    95685.5,
+    -899.1
+   ],
+   "blender_yaw_deg": -53.8,
+   "front_ue_yaw_deg": 143.8,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_44",
+   "module": "awning",
+   "blender_m": [
+    939.728,
+    -947.248,
+    -8.69
+   ],
+   "ue_cm": [
+    93972.8,
+    94724.8,
+    -869.0
+   ],
+   "blender_yaw_deg": -55.6,
+   "front_ue_yaw_deg": 145.6,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_wall_lamp_45",
+   "module": "wall_lamp",
+   "blender_m": [
+    943.584,
+    -942.022,
+    -9.283
+   ],
+   "ue_cm": [
+    94358.4,
+    94202.2,
+    -928.3
+   ],
+   "blender_yaw_deg": -53.5,
+   "front_ue_yaw_deg": 143.5,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_downpipe_46",
+   "module": "downpipe",
+   "blender_m": [
+    943.584,
+    -942.022,
+    -11.983
+   ],
+   "ue_cm": [
+    94358.4,
+    94202.2,
+    -1198.3
+   ],
+   "blender_yaw_deg": -53.5,
+   "front_ue_yaw_deg": 143.5,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_downpipe_47",
+   "module": "downpipe",
+   "blender_m": [
+    925.105,
+    -992.911,
+    -9.868
+   ],
+   "ue_cm": [
+    92510.5,
+    99291.1,
+    -986.8
+   ],
+   "blender_yaw_deg": 233.2,
+   "front_ue_yaw_deg": -143.2,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_48",
+   "module": "awning",
+   "blender_m": [
+    961.913,
+    -1003.845,
+    2.396
+   ],
+   "ue_cm": [
+    96191.3,
+    100384.5,
+    239.6
+   ],
+   "blender_yaw_deg": 218.1,
+   "front_ue_yaw_deg": -128.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_wall_lamp_49",
+   "module": "wall_lamp",
+   "blender_m": [
+    964.037,
+    -1002.18,
+    -7.819
+   ],
+   "ue_cm": [
+    96403.7,
+    100218.0,
+    -781.9
+   ],
+   "blender_yaw_deg": 218.1,
+   "front_ue_yaw_deg": -128.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_50",
+   "module": "awning",
+   "blender_m": [
+    966.161,
+    -1000.515,
+    -7.484
+   ],
+   "ue_cm": [
+    96616.1,
+    100051.5,
+    -748.4
+   ],
+   "blender_yaw_deg": 218.1,
+   "front_ue_yaw_deg": -128.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_ac_unit_51",
+   "module": "ac_unit",
+   "blender_m": [
+    966.161,
+    -1000.515,
+    -7.184
+   ],
+   "ue_cm": [
+    96616.1,
+    100051.5,
+    -718.4
+   ],
+   "blender_yaw_deg": 218.1,
+   "front_ue_yaw_deg": -128.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_wall_lamp_52",
+   "module": "wall_lamp",
+   "blender_m": [
+    968.284,
+    -998.849,
+    -8.104
+   ],
+   "ue_cm": [
+    96828.4,
+    99884.9,
+    -810.4
+   ],
+   "blender_yaw_deg": 218.1,
+   "front_ue_yaw_deg": -128.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_53",
+   "module": "awning",
+   "blender_m": [
+    970.408,
+    -997.184,
+    -7.617
+   ],
+   "ue_cm": [
+    97040.8,
+    99718.4,
+    -761.7
+   ],
+   "blender_yaw_deg": 218.1,
+   "front_ue_yaw_deg": -128.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_downpipe_54",
+   "module": "downpipe",
+   "blender_m": [
+    970.408,
+    -997.184,
+    -10.817
+   ],
+   "ue_cm": [
+    97040.8,
+    99718.4,
+    -1081.7
+   ],
+   "blender_yaw_deg": 218.1,
+   "front_ue_yaw_deg": -128.1,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_downpipe_55",
+   "module": "downpipe",
+   "blender_m": [
+    950.468,
+    -979.617,
+    -10.874
+   ],
+   "ue_cm": [
+    95046.8,
+    97961.7,
+    -1087.4
+   ],
+   "blender_yaw_deg": -56.5,
+   "front_ue_yaw_deg": 146.5,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_56",
+   "module": "awning",
+   "blender_m": [
+    945.381,
+    -977.468,
+    -7.691
+   ],
+   "ue_cm": [
+    94538.1,
+    97746.8,
+    -769.1
+   ],
+   "blender_yaw_deg": -56.4,
+   "front_ue_yaw_deg": 146.4,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_wall_lamp_57",
+   "module": "wall_lamp",
+   "blender_m": [
+    943.419,
+    -974.513,
+    -8.174
+   ],
+   "ue_cm": [
+    94341.9,
+    97451.3,
+    -817.4
+   ],
+   "blender_yaw_deg": -56.4,
+   "front_ue_yaw_deg": 146.4,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_58",
+   "module": "awning",
+   "blender_m": [
+    944.645,
+    -972.05,
+    -7.77
+   ],
+   "ue_cm": [
+    94464.5,
+    97205.0,
+    -777.0
+   ],
+   "blender_yaw_deg": 213.2,
+   "front_ue_yaw_deg": -123.2,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_ac_unit_59",
+   "module": "ac_unit",
+   "blender_m": [
+    944.645,
+    -972.05,
+    -7.47
+   ],
+   "ue_cm": [
+    94464.5,
+    97205.0,
+    -747.0
+   ],
+   "blender_yaw_deg": 213.2,
+   "front_ue_yaw_deg": -123.2,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_wall_lamp_60",
+   "module": "wall_lamp",
+   "blender_m": [
+    947.996,
+    -969.964,
+    -8.371
+   ],
+   "ue_cm": [
+    94799.6,
+    96996.4,
+    -837.1
+   ],
+   "blender_yaw_deg": 213.2,
+   "front_ue_yaw_deg": -123.2,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_awning_61",
+   "module": "awning",
+   "blender_m": [
+    951.111,
+    -967.838,
+    -8.042
+   ],
+   "ue_cm": [
+    95111.1,
+    96783.8,
+    -804.2
+   ],
+   "blender_yaw_deg": 213.2,
+   "front_ue_yaw_deg": -123.2,
+   "status": "navrh"
+  },
+  {
+   "id": "NK_downpipe_62",
+   "module": "downpipe",
+   "blender_m": [
+    951.111,
+    -967.838,
+    -11.242
+   ],
+   "ue_cm": [
+    95111.1,
+    96783.8,
+    -1124.2
+   ],
+   "blender_yaw_deg": 213.2,
+   "front_ue_yaw_deg": -123.2,
+   "status": "navrh"
+  }
+ ],
+ "material_swaps": [
+  {
+   "object": "Tiled roof.002",
+   "from": "RoofRed.003",
+   "to": "roof_tile"
+  },
+  {
+   "object": "Reveals.005",
+   "from": "LimeWhite.005",
+   "to": "plaster_white"
+  },
+  {
+   "object": "Rendered chimney.002",
+   "from": "LimeWhite.005",
+   "to": "plaster_white"
+  },
+  {
+   "object": "Ground arcade arch voussoir.002",
+   "from": "SchoolClad.003",
+   "to": "brick"
+  },
+  {
+   "object": "Gables.004",
+   "from": "LimeWhite.005",
+   "to": "plaster_white"
+  },
+  {
+   "object": "Facade.005",
+   "from": "LimeWhite.005",
+   "to": "plaster_white"
+  },
+  {
+   "object": "Cornices.005",
+   "from": "SchoolClad.003",
+   "to": "brick"
+  },
+  {
+   "object": "Tiled roof.001",
+   "from": "RoofRed.002",
+   "to": "roof_tile"
+  },
+  {
+   "object": "Reveals.004",
+   "from": "LimeWhite.004",
+   "to": "plaster_sage"
+  },
+  {
+   "object": "Rendered chimney.001",
+   "from": "LimeWhite.004",
+   "to": "plaster_sage"
+  },
+  {
+   "object": "Gables.003",
+   "from": "LimeWhite.004",
+   "to": "plaster_sage"
+  },
+  {
+   "object": "Facade.004",
+   "from": "LimeWhite.004",
+   "to": "plaster_sage"
+  },
+  {
+   "object": "Facade.004",
+   "from": "Ochre.001",
+   "to": "plaster_ochre"
+  },
+  {
+   "object": "Cornices.004",
+   "from": "DarkStone.004",
+   "to": "plinth_stone"
+  },
+  {
+   "object": "Tiled roof",
+   "from": "RoofRed.001",
+   "to": "roof_tile"
+  },
+  {
+   "object": "Reveals.003",
+   "from": "LimeWhite.003",
+   "to": "plaster_rose"
+  },
+  {
+   "object": "Rendered chimney",
+   "from": "LimeWhite.003",
+   "to": "plaster_rose"
+  },
+  {
+   "object": "Gables.002",
+   "from": "LimeWhite.003",
+   "to": "plaster_rose"
+  },
+  {
+   "object": "Facade.003",
+   "from": "LimeWhite.003",
+   "to": "plaster_rose"
+  },
+  {
+   "object": "Facade.003",
+   "from": "Ochre",
+   "to": "plaster_ochre"
+  },
+  {
+   "object": "Cornices.003",
+   "from": "DarkStone.003",
+   "to": "plinth_stone"
+  }
+ ]
+}

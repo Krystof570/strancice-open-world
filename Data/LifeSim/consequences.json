@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "note": "zjednodušená herní pravidla, NEJDE o popis českého práva",
+ "events": {
+  "came_home_late": {
+   "npcs": {
+    "npc-mother": [
+     -6,
+     -25
+    ],
+    "npc-father": [
+     -5,
+     -20
+    ]
+   },
+   "scale": "per_started_30_min",
+   "max_scale": 4
+  },
+  "skipped_school": {
+   "npcs": {
+    "npc-teacher": [
+     -8,
+     -15
+    ],
+    "npc-mother": [
+     -7,
+     -25
+    ],
+    "npc-father": [
+     -6,
+     -20
+    ]
+   }
+  },
+  "damaged_car": {
+   "npcs": {},
+   "repair_cost": true
+  },
+  "damaged_family_car": {
+   "npcs": {
+    "npc-father": [
+     -20,
+     -50
+    ],
+    "npc-mother": [
+     -10,
+     -30
+    ]
+   },
+   "repair_cost": true
+  },
+  "driving_without_licence_detected": {
+   "npcs": {
+    "npc-police": [
+     -15,
+     -10
+    ],
+    "npc-mother": [
+     -25,
+     -60
+    ],
+    "npc-father": [
+     -25,
+     -60
+    ]
+   },
+   "flags": [
+    "police_stop",
+    "parents_called",
+    "grounded"
+   ],
+   "fine_czk_game": 5000
+  },
+  "missed_work": {
+   "npcs": {
+    "npc-boss": [
+     -12,
+     -30
+    ]
+   },
+   "lose_day_pay": true
+  },
+  "ended_partnership": {
+   "npcs": {
+    "npc-partner": [
+     -60,
+     -40
+    ]
+   },
+   "flags": [
+    "single"
+   ]
+  },
+  "bought_goods": {
+   "npcs": {}
+  },
+  "used_transport": {
+   "npcs": {}
+  },
+  "kept_curfew": {
+   "npcs": {
+    "npc-mother": [
+     1,
+     5
+    ],
+    "npc-father": [
+     1,
+     5
+    ]
+   }
+  }
+ },
+ "detection": {
+  "driving_without_licence": {
+   "base_probability_per_minute": 0.01,
+   "near_police_multiplier": 8,
+   "crash_multiplier": 15,
+   "on_detect": "driving_without_licence_detected"
+  }
+ }
+}

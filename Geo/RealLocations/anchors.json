@@ -1,0 +1,1913 @@
+{
+ "schema_version": 1,
+ "generated_from": "Tools/RealLocations/build_locations.py",
+ "crs": "EPSG:25833 (E, N), výšky Bpv EPSG:8357",
+ "origin_e_n_h": [
+  475997,
+  5533933,
+  425
+ ],
+ "accessed": "2026-12-12",
+ "attribution": [
+  "© OpenStreetMap contributors (ODbL 1.0)",
+  "© ČÚZK (CC BY 4.0)",
+  "údaje o podnicích: firmy.cz, zivefirmy.cz (viz location_sources.json)"
+ ],
+ "confidence_scale": {
+  "high": "otevřená autoritativní data nebo dva shodné zdroje",
+  "medium": "jeden veřejný zdroj",
+  "low": "odvozený nebo rozporný údaj",
+  "unverified": "neověřeno"
+ },
+ "height_note": "výška = terén DMR; podlaha budovy a kolize čekají na kontrolu v enginu",
+ "anchors": [
+  {
+   "id": "anchor-arplus-entrance",
+   "location_id": "str-arplus",
+   "kind": "entrance",
+   "e": 476692.29,
+   "n": 5533273.41,
+   "h_bpv_m": 424.708,
+   "ue_cm": [
+    69529.0,
+    65959.0,
+    -29.2
+   ],
+   "yaw_ue_deg": 124.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-arplus-checkout",
+   "location_id": "str-arplus",
+   "kind": "checkout",
+   "e": 476690.61,
+   "n": 5533270.92,
+   "h_bpv_m": 424.847,
+   "ue_cm": [
+    69361.3,
+    66207.7,
+    -15.3
+   ],
+   "yaw_ue_deg": 124.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-arplus-work",
+   "location_id": "str-arplus",
+   "kind": "work",
+   "e": 476689.77,
+   "n": 5533269.68,
+   "h_bpv_m": 424.914,
+   "ue_cm": [
+    69277.4,
+    66332.0,
+    -8.6
+   ],
+   "yaw_ue_deg": 124.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-atelier-drevostavby-entrance",
+   "location_id": "str-atelier-drevostavby",
+   "kind": "entrance",
+   "e": 477157.46,
+   "n": 5532512.64,
+   "h_bpv_m": 459.031,
+   "ue_cm": [
+    116046.0,
+    142036.0,
+    3403.1
+   ],
+   "yaw_ue_deg": 138.1,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-atelier-drevostavby-work",
+   "location_id": "str-atelier-drevostavby",
+   "kind": "work",
+   "e": 477154.11,
+   "n": 5532509.63,
+   "h_bpv_m": 459.053,
+   "ue_cm": [
+    115711.2,
+    142336.6,
+    3405.3
+   ],
+   "yaw_ue_deg": 138.1,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-autoservis-voboril-entrance",
+   "location_id": "str-autoservis-voboril",
+   "kind": "entrance",
+   "e": 476106.35,
+   "n": 5533290.26,
+   "h_bpv_m": 412.681,
+   "ue_cm": [
+    10935.0,
+    64274.0,
+    -1231.9
+   ],
+   "yaw_ue_deg": -69.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-autoservis-voboril-work",
+   "location_id": "str-autoservis-voboril",
+   "kind": "work",
+   "e": 476107.96,
+   "n": 5533294.46,
+   "h_bpv_m": 412.791,
+   "ue_cm": [
+    11096.1,
+    63853.7,
+    -1220.9
+   ],
+   "yaw_ue_deg": -69.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-autoservis-voboril-parking",
+   "location_id": "str-autoservis-voboril",
+   "kind": "parking",
+   "e": 476104.2,
+   "n": 5533284.66,
+   "h_bpv_m": 412.437,
+   "ue_cm": [
+    10720.2,
+    64834.4,
+    -1256.3
+   ],
+   "yaw_ue_deg": -69.0,
+   "status": "navrh",
+   "note": "návrh stání před vstupem; kolize neověřeny"
+  },
+  {
+   "id": "anchor-benea-entrance",
+   "location_id": "str-benea",
+   "kind": "entrance",
+   "e": 476905.19,
+   "n": 5533000.62,
+   "h_bpv_m": 412.58,
+   "ue_cm": [
+    90819.0,
+    93238.0,
+    -1242.0
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-benea-checkout",
+   "location_id": "str-benea",
+   "kind": "checkout",
+   "e": 476902.73,
+   "n": 5532998.9,
+   "h_bpv_m": 412.627,
+   "ue_cm": [
+    90573.0,
+    93409.9,
+    -1237.3
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-benea-work",
+   "location_id": "str-benea",
+   "kind": "work",
+   "e": 476901.5,
+   "n": 5532998.04,
+   "h_bpv_m": 412.637,
+   "ue_cm": [
+    90450.0,
+    93495.8,
+    -1236.3
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-benea-shopfront",
+   "location_id": "str-benea",
+   "kind": "shopfront",
+   "e": 476905.44,
+   "n": 5533000.79,
+   "h_bpv_m": 412.575,
+   "ue_cm": [
+    90843.6,
+    93220.8,
+    -1242.5
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-billa-entrance",
+   "location_id": "str-billa",
+   "kind": "entrance",
+   "e": 476305.91,
+   "n": 5532696.27,
+   "h_bpv_m": 445.21,
+   "ue_cm": [
+    30891.0,
+    123673.0,
+    2021.0
+   ],
+   "yaw_ue_deg": -79.2,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-billa-checkout",
+   "location_id": "str-billa",
+   "kind": "checkout",
+   "e": 476306.47,
+   "n": 5532699.22,
+   "h_bpv_m": 445.184,
+   "ue_cm": [
+    30947.1,
+    123378.4,
+    2018.4
+   ],
+   "yaw_ue_deg": -79.2,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-billa-work",
+   "location_id": "str-billa",
+   "kind": "work",
+   "e": 476306.75,
+   "n": 5532700.69,
+   "h_bpv_m": 445.184,
+   "ue_cm": [
+    30975.1,
+    123231.1,
+    2018.4
+   ],
+   "yaw_ue_deg": -79.2,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-billa-shopfront",
+   "location_id": "str-billa",
+   "kind": "shopfront",
+   "e": 476305.85,
+   "n": 5532695.98,
+   "h_bpv_m": 445.213,
+   "ue_cm": [
+    30885.4,
+    123702.5,
+    2021.3
+   ],
+   "yaw_ue_deg": -79.2,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-bistro-golf-entrance",
+   "location_id": "str-bistro-golf",
+   "kind": "entrance",
+   "e": 477015.08,
+   "n": 5533192.47,
+   "h_bpv_m": 417.782,
+   "ue_cm": [
+    101808.0,
+    74053.0,
+    -721.8
+   ],
+   "yaw_ue_deg": -144.2,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-bistro-golf-checkout",
+   "location_id": "str-bistro-golf",
+   "kind": "checkout",
+   "e": 477015.33,
+   "n": 5533202.59,
+   "h_bpv_m": 418.601,
+   "ue_cm": [
+    101833.1,
+    73040.8,
+    -639.9
+   ],
+   "yaw_ue_deg": -144.2,
+   "status": "navrh",
+   "note": "návrh: reprezentativní bod půdorysu (hloubkový posun by vyšel mimo budovu)"
+  },
+  {
+   "id": "anchor-bistro-golf-work",
+   "location_id": "str-bistro-golf",
+   "kind": "work",
+   "e": 477015.33,
+   "n": 5533202.59,
+   "h_bpv_m": 418.601,
+   "ue_cm": [
+    101833.1,
+    73040.8,
+    -639.9
+   ],
+   "yaw_ue_deg": -144.2,
+   "status": "navrh",
+   "note": "návrh: reprezentativní bod půdorysu (hloubkový posun by vyšel mimo budovu)"
+  },
+  {
+   "id": "anchor-bus-kunice-u-dalnice-1-bus_stop",
+   "location_id": "str-bus-kunice-u-dalnice-1",
+   "kind": "bus_stop",
+   "e": 476209.24,
+   "n": 5531919.36,
+   "h_bpv_m": 449.106,
+   "ue_cm": [
+    21224.0,
+    201364.0,
+    2410.6
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-kunice-u-dalnice-2-bus_stop",
+   "location_id": "str-bus-kunice-u-dalnice-2",
+   "kind": "bus_stop",
+   "e": 476222.46,
+   "n": 5531943.32,
+   "h_bpv_m": 450.006,
+   "ue_cm": [
+    22546.0,
+    198968.0,
+    2500.6
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-obchodni-centrum-1-bus_stop",
+   "location_id": "str-bus-strancice-obchodni-centrum-1",
+   "kind": "bus_stop",
+   "e": 476379.39,
+   "n": 5532754.91,
+   "h_bpv_m": 444.066,
+   "ue_cm": [
+    38239.0,
+    117809.0,
+    1906.6
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-obchodni-centrum-2-bus_stop",
+   "location_id": "str-bus-strancice-obchodni-centrum-2",
+   "kind": "bus_stop",
+   "e": 476368.34,
+   "n": 5532617.6,
+   "h_bpv_m": 445.241,
+   "ue_cm": [
+    37134.0,
+    131540.0,
+    2024.1
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-obchodni-centrum-3-bus_stop",
+   "location_id": "str-bus-strancice-obchodni-centrum-3",
+   "kind": "bus_stop",
+   "e": 476380.61,
+   "n": 5532635.34,
+   "h_bpv_m": 444.997,
+   "ue_cm": [
+    38361.0,
+    129766.0,
+    1999.7
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-skola-1-bus_stop",
+   "location_id": "str-bus-strancice-skola-1",
+   "kind": "bus_stop",
+   "e": 476651.53,
+   "n": 5532803.27,
+   "h_bpv_m": 433.081,
+   "ue_cm": [
+    65453.0,
+    112973.0,
+    808.1
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-zeleznicni-stanice-1-bus_stop",
+   "location_id": "str-bus-strancice-zeleznicni-stanice-1",
+   "kind": "bus_stop",
+   "e": 477029.34,
+   "n": 5533148.76,
+   "h_bpv_m": 414.478,
+   "ue_cm": [
+    103234.0,
+    78424.0,
+    -1052.2
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-zeleznicni-stanice-2-bus_stop",
+   "location_id": "str-bus-strancice-zeleznicni-stanice-2",
+   "kind": "bus_stop",
+   "e": 477022.47,
+   "n": 5533085.97,
+   "h_bpv_m": 410.368,
+   "ue_cm": [
+    102547.0,
+    84703.0,
+    -1463.2
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-zeleznicni-stanice-3-bus_stop",
+   "location_id": "str-bus-strancice-zeleznicni-stanice-3",
+   "kind": "bus_stop",
+   "e": 476947.55,
+   "n": 5533097.54,
+   "h_bpv_m": 412.223,
+   "ue_cm": [
+    95055.0,
+    83546.0,
+    -1277.7
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-strancice-zeleznicni-stanice-4-bus_stop",
+   "location_id": "str-bus-strancice-zeleznicni-stanice-4",
+   "kind": "bus_stop",
+   "e": 476910.98,
+   "n": 5533045.81,
+   "h_bpv_m": 411.068,
+   "ue_cm": [
+    91398.0,
+    88719.0,
+    -1393.2
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-vsestary-strancicka-1-bus_stop",
+   "location_id": "str-bus-vsestary-strancicka-1",
+   "kind": "bus_stop",
+   "e": 477296.71,
+   "n": 5533654.94,
+   "h_bpv_m": 434.711,
+   "ue_cm": [
+    129971.0,
+    27806.0,
+    971.1
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-vsestary-strancicka-2-bus_stop",
+   "location_id": "str-bus-vsestary-strancicka-2",
+   "kind": "bus_stop",
+   "e": 477289.69,
+   "n": 5533665.48,
+   "h_bpv_m": 434.71,
+   "ue_cm": [
+    129269.0,
+    26752.0,
+    971.0
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-vsestary-vavrov-1-bus_stop",
+   "location_id": "str-bus-vsestary-vavrov-1",
+   "kind": "bus_stop",
+   "e": 477913.09,
+   "n": 5532632.05,
+   "h_bpv_m": 399.01,
+   "ue_cm": [
+    191609.0,
+    130095.0,
+    -2599.0
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-bus-vsestary-vavrov-2-bus_stop",
+   "location_id": "str-bus-vsestary-vavrov-2",
+   "kind": "bus_stop",
+   "e": 477918.52,
+   "n": 5532624.53,
+   "h_bpv_m": 399.262,
+   "ue_cm": [
+    192152.0,
+    130847.0,
+    -2573.8
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "poloha stanoviště z OSM; směr čekání neověřen"
+  },
+  {
+   "id": "anchor-byvaly-zidovsky-hrbitov-public_activity",
+   "location_id": "str-byvaly-zidovsky-hrbitov",
+   "kind": "public_activity",
+   "e": 476003.59,
+   "n": 5532807.87,
+   "h_bpv_m": 439.632,
+   "ue_cm": [
+    659.0,
+    112513.0,
+    1463.2
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-calypso-entrance",
+   "location_id": "str-calypso",
+   "kind": "entrance",
+   "e": 476089.34,
+   "n": 5533124.01,
+   "h_bpv_m": 422.376,
+   "ue_cm": [
+    9234.0,
+    80899.0,
+    -262.4
+   ],
+   "yaw_ue_deg": 14.9,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-calypso-public_activity",
+   "location_id": "str-calypso",
+   "kind": "public_activity",
+   "e": 476093.21,
+   "n": 5533122.99,
+   "h_bpv_m": 422.428,
+   "ue_cm": [
+    9620.8,
+    81001.4,
+    -257.2
+   ],
+   "yaw_ue_deg": 14.9,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-cukrarna-u-moucku-entrance",
+   "location_id": "str-cukrarna-u-moucku",
+   "kind": "entrance",
+   "e": 476907.13,
+   "n": 5533002.75,
+   "h_bpv_m": 412.539,
+   "ue_cm": [
+    91013.0,
+    93025.0,
+    -1246.1
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-cukrarna-u-moucku-checkout",
+   "location_id": "str-cukrarna-u-moucku",
+   "kind": "checkout",
+   "e": 476909.59,
+   "n": 5533004.47,
+   "h_bpv_m": 412.545,
+   "ue_cm": [
+    91259.0,
+    92853.1,
+    -1245.5
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-cukrarna-u-moucku-work",
+   "location_id": "str-cukrarna-u-moucku",
+   "kind": "work",
+   "e": 476910.82,
+   "n": 5533005.33,
+   "h_bpv_m": 412.544,
+   "ue_cm": [
+    91382.0,
+    92767.2,
+    -1245.6
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-cukrarna-u-moucku-public_activity",
+   "location_id": "str-cukrarna-u-moucku",
+   "kind": "public_activity",
+   "e": 476910.41,
+   "n": 5533005.04,
+   "h_bpv_m": 412.545,
+   "ue_cm": [
+    91341.0,
+    92795.8,
+    -1245.5
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-energy-service-entrance",
+   "location_id": "str-energy-service",
+   "kind": "entrance",
+   "e": 476741.67,
+   "n": 5533263.09,
+   "h_bpv_m": 422.188,
+   "ue_cm": [
+    74467.0,
+    66991.0,
+    -281.2
+   ],
+   "yaw_ue_deg": -56.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-energy-service-work",
+   "location_id": "str-energy-service",
+   "kind": "work",
+   "e": 476744.19,
+   "n": 5533266.82,
+   "h_bpv_m": 422.451,
+   "ue_cm": [
+    74718.5,
+    66618.0,
+    -254.9
+   ],
+   "yaw_ue_deg": -56.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-kamil-potraviny-entrance",
+   "location_id": "str-kamil-potraviny",
+   "kind": "entrance",
+   "e": 476943.55,
+   "n": 5533145.58,
+   "h_bpv_m": 414.302,
+   "ue_cm": [
+    94655.0,
+    78742.0,
+    -1069.8
+   ],
+   "yaw_ue_deg": -38.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-kamil-potraviny-checkout",
+   "location_id": "str-kamil-potraviny",
+   "kind": "checkout",
+   "e": 476945.91,
+   "n": 5533147.43,
+   "h_bpv_m": 414.407,
+   "ue_cm": [
+    94891.4,
+    78557.2,
+    -1059.3
+   ],
+   "yaw_ue_deg": -38.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-kamil-potraviny-work",
+   "location_id": "str-kamil-potraviny",
+   "kind": "work",
+   "e": 476947.1,
+   "n": 5533148.35,
+   "h_bpv_m": 414.437,
+   "ue_cm": [
+    95009.6,
+    78464.8,
+    -1056.3
+   ],
+   "yaw_ue_deg": -38.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-kamil-potraviny-shopfront",
+   "location_id": "str-kamil-potraviny",
+   "kind": "shopfront",
+   "e": 476943.31,
+   "n": 5533145.4,
+   "h_bpv_m": 414.286,
+   "ue_cm": [
+    94631.4,
+    78760.5,
+    -1071.4
+   ],
+   "yaw_ue_deg": -38.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-kebab-entrance",
+   "location_id": "str-kebab",
+   "kind": "entrance",
+   "e": 476719.0,
+   "n": 5532899.04,
+   "h_bpv_m": 425.885,
+   "ue_cm": [
+    72200.0,
+    103396.0,
+    88.5
+   ],
+   "yaw_ue_deg": -172.5,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-kebab-checkout",
+   "location_id": "str-kebab",
+   "kind": "checkout",
+   "e": 476716.03,
+   "n": 5532899.43,
+   "h_bpv_m": 426.049,
+   "ue_cm": [
+    71902.7,
+    103356.7,
+    104.9
+   ],
+   "yaw_ue_deg": -172.5,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-kebab-work",
+   "location_id": "str-kebab",
+   "kind": "work",
+   "e": 476714.54,
+   "n": 5532899.63,
+   "h_bpv_m": 426.169,
+   "ue_cm": [
+    71754.1,
+    103337.1,
+    116.9
+   ],
+   "yaw_ue_deg": -172.5,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-knihovna-entrance",
+   "location_id": "str-knihovna",
+   "kind": "entrance",
+   "e": 476907.13,
+   "n": 5533002.75,
+   "h_bpv_m": 412.539,
+   "ue_cm": [
+    91013.0,
+    93025.0,
+    -1246.1
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-knihovna-public_activity",
+   "location_id": "str-knihovna",
+   "kind": "public_activity",
+   "e": 476910.41,
+   "n": 5533005.04,
+   "h_bpv_m": 412.545,
+   "ue_cm": [
+    91341.0,
+    92795.8,
+    -1245.5
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-lekarna-entrance",
+   "location_id": "str-lekarna",
+   "kind": "entrance",
+   "e": 476902.46,
+   "n": 5532924.91,
+   "h_bpv_m": 414.901,
+   "ue_cm": [
+    90546.0,
+    100809.0,
+    -1009.9
+   ],
+   "yaw_ue_deg": -8.8,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-lekarna-checkout",
+   "location_id": "str-lekarna",
+   "kind": "checkout",
+   "e": 476905.42,
+   "n": 5532925.37,
+   "h_bpv_m": 414.886,
+   "ue_cm": [
+    90842.4,
+    100763.4,
+    -1011.4
+   ],
+   "yaw_ue_deg": -8.8,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-lekarna-work",
+   "location_id": "str-lekarna",
+   "kind": "work",
+   "e": 476906.91,
+   "n": 5532925.59,
+   "h_bpv_m": 414.885,
+   "ue_cm": [
+    90990.6,
+    100740.6,
+    -1011.5
+   ],
+   "yaw_ue_deg": -8.8,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-leseni-entrance",
+   "location_id": "str-leseni",
+   "kind": "entrance",
+   "e": 476774.54,
+   "n": 5533203.73,
+   "h_bpv_m": 420.106,
+   "ue_cm": [
+    77754.0,
+    72927.0,
+    -489.4
+   ],
+   "yaw_ue_deg": 121.4,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-leseni-work",
+   "location_id": "str-leseni",
+   "kind": "work",
+   "e": 476772.2,
+   "n": 5533199.89,
+   "h_bpv_m": 420.168,
+   "ue_cm": [
+    77519.5,
+    73311.3,
+    -483.2
+   ],
+   "yaw_ue_deg": 121.4,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-materska-skola-entrance",
+   "location_id": "str-materska-skola",
+   "kind": "entrance",
+   "e": 477421.41,
+   "n": 5532908.26,
+   "h_bpv_m": 419.221,
+   "ue_cm": [
+    142441.0,
+    102474.0,
+    -577.9
+   ],
+   "yaw_ue_deg": 108.7,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-materska-skola-work",
+   "location_id": "str-materska-skola",
+   "kind": "work",
+   "e": 477419.97,
+   "n": 5532904.0,
+   "h_bpv_m": 419.533,
+   "ue_cm": [
+    142297.0,
+    102900.2,
+    -546.7
+   ],
+   "yaw_ue_deg": 108.7,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-nadrazi-entrance",
+   "location_id": "str-nadrazi",
+   "kind": "entrance",
+   "e": 476882.48,
+   "n": 5533034.33,
+   "h_bpv_m": 410.957,
+   "ue_cm": [
+    88548.0,
+    89867.0,
+    -1404.3
+   ],
+   "yaw_ue_deg": -92.1,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-nadrazi-checkout",
+   "location_id": "str-nadrazi",
+   "kind": "checkout",
+   "e": 476882.37,
+   "n": 5533037.33,
+   "h_bpv_m": 410.901,
+   "ue_cm": [
+    88537.2,
+    89567.3,
+    -1409.9
+   ],
+   "yaw_ue_deg": -92.1,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-nadrazi-public_activity",
+   "location_id": "str-nadrazi",
+   "kind": "public_activity",
+   "e": 476882.34,
+   "n": 5533038.33,
+   "h_bpv_m": 410.86,
+   "ue_cm": [
+    88533.6,
+    89467.4,
+    -1414.0
+   ],
+   "yaw_ue_deg": -92.1,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-obecni-urad-entrance",
+   "location_id": "str-obecni-urad",
+   "kind": "entrance",
+   "e": 476907.13,
+   "n": 5533002.75,
+   "h_bpv_m": 412.539,
+   "ue_cm": [
+    91013.0,
+    93025.0,
+    -1246.1
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-obecni-urad-checkout",
+   "location_id": "str-obecni-urad",
+   "kind": "checkout",
+   "e": 476909.59,
+   "n": 5533004.47,
+   "h_bpv_m": 412.545,
+   "ue_cm": [
+    91259.0,
+    92853.1,
+    -1245.5
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-obecni-urad-work",
+   "location_id": "str-obecni-urad",
+   "kind": "work",
+   "e": 476910.82,
+   "n": 5533005.33,
+   "h_bpv_m": 412.544,
+   "ue_cm": [
+    91382.0,
+    92767.2,
+    -1245.6
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-parkoviste-1205963457-parking",
+   "location_id": "str-parkoviste-1205963457",
+   "kind": "parking",
+   "e": 476909.9,
+   "n": 5532961.94,
+   "h_bpv_m": 413.401,
+   "ue_cm": [
+    91290.0,
+    97106.0,
+    -1159.9
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-1205963458-parking",
+   "location_id": "str-parkoviste-1205963458",
+   "kind": "parking",
+   "e": 476875.47,
+   "n": 5533028.05,
+   "h_bpv_m": 411.084,
+   "ue_cm": [
+    87847.0,
+    90495.0,
+    -1391.6
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-1205963459-parking",
+   "location_id": "str-parkoviste-1205963459",
+   "kind": "parking",
+   "e": 476819.01,
+   "n": 5533003.6,
+   "h_bpv_m": 414.515,
+   "ue_cm": [
+    82201.0,
+    92940.0,
+    -1048.5
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-1547829266-parking",
+   "location_id": "str-parkoviste-1547829266",
+   "kind": "parking",
+   "e": 476737.66,
+   "n": 5532814.55,
+   "h_bpv_m": 425.699,
+   "ue_cm": [
+    74066.0,
+    111845.0,
+    69.9
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-366212204-parking",
+   "location_id": "str-parkoviste-366212204",
+   "kind": "parking",
+   "e": 477456.71,
+   "n": 5532860.55,
+   "h_bpv_m": 423.184,
+   "ue_cm": [
+    145971.0,
+    107245.0,
+    -181.6
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-451736441-parking",
+   "location_id": "str-parkoviste-451736441",
+   "kind": "parking",
+   "e": 477510.06,
+   "n": 5532514.52,
+   "h_bpv_m": 449.031,
+   "ue_cm": [
+    151306.0,
+    141848.0,
+    2403.1
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-585973297-parking",
+   "location_id": "str-parkoviste-585973297",
+   "kind": "parking",
+   "e": 477081.47,
+   "n": 5533031.01,
+   "h_bpv_m": 409.769,
+   "ue_cm": [
+    108447.0,
+    90199.0,
+    -1523.1
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-589071095-parking",
+   "location_id": "str-parkoviste-589071095",
+   "kind": "parking",
+   "e": 476295.92,
+   "n": 5532714.6,
+   "h_bpv_m": 444.94,
+   "ue_cm": [
+    29892.0,
+    121840.0,
+    1994.0
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-646792105-parking",
+   "location_id": "str-parkoviste-646792105",
+   "kind": "parking",
+   "e": 477902.12,
+   "n": 5533701.33,
+   "h_bpv_m": 400.106,
+   "ue_cm": [
+    190512.0,
+    23167.0,
+    -2489.4
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-parkoviste-706995360-parking",
+   "location_id": "str-parkoviste-706995360",
+   "kind": "parking",
+   "e": 477069.87,
+   "n": 5533095.96,
+   "h_bpv_m": 409.974,
+   "ue_cm": [
+    107287.0,
+    83704.0,
+    -1502.6
+   ],
+   "yaw_ue_deg": null,
+   "status": "osm",
+   "note": "střed plochy; jednotlivá stání nejsou známa"
+  },
+  {
+   "id": "anchor-pitch-156615895-public_activity",
+   "location_id": "str-pitch-156615895",
+   "kind": "public_activity",
+   "e": 477004.23,
+   "n": 5533243.58,
+   "h_bpv_m": 421.677,
+   "ue_cm": [
+    100723.0,
+    68942.0,
+    -332.3
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-pitch-180241608-public_activity",
+   "location_id": "str-pitch-180241608",
+   "kind": "public_activity",
+   "e": 476321.89,
+   "n": 5532790.91,
+   "h_bpv_m": 443.801,
+   "ue_cm": [
+    32489.0,
+    114209.0,
+    1880.1
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-pitch-180241610-public_activity",
+   "location_id": "str-pitch-180241610",
+   "kind": "public_activity",
+   "e": 476542.65,
+   "n": 5532610.65,
+   "h_bpv_m": 435.475,
+   "ue_cm": [
+    54565.0,
+    132235.0,
+    1047.5
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-pitch-180241611-public_activity",
+   "location_id": "str-pitch-180241611",
+   "kind": "public_activity",
+   "e": 476707.28,
+   "n": 5532748.02,
+   "h_bpv_m": 428.751,
+   "ue_cm": [
+    71028.0,
+    118498.0,
+    375.1
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-pkit-entrance",
+   "location_id": "str-pkit",
+   "kind": "entrance",
+   "e": 476961.32,
+   "n": 5532963.52,
+   "h_bpv_m": 413.761,
+   "ue_cm": [
+    96432.0,
+    96948.0,
+    -1123.9
+   ],
+   "yaw_ue_deg": 132.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-pkit-work",
+   "location_id": "str-pkit",
+   "kind": "work",
+   "e": 476958.31,
+   "n": 5532960.18,
+   "h_bpv_m": 413.867,
+   "ue_cm": [
+    96131.0,
+    97282.4,
+    -1113.3
+   ],
+   "yaw_ue_deg": 132.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-playground-1547829265-public_activity",
+   "location_id": "str-playground-1547829265",
+   "kind": "public_activity",
+   "e": 476867.37,
+   "n": 5532539.3,
+   "h_bpv_m": 442.679,
+   "ue_cm": [
+    87037.0,
+    139370.0,
+    1767.9
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-playground-156615894-public_activity",
+   "location_id": "str-playground-156615894",
+   "kind": "public_activity",
+   "e": 476969.87,
+   "n": 5533163.99,
+   "h_bpv_m": 415.602,
+   "ue_cm": [
+    97287.0,
+    76901.0,
+    -939.8
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-pneuservis-jasek-entrance",
+   "location_id": "str-pneuservis-jasek",
+   "kind": "entrance",
+   "e": 476774.54,
+   "n": 5533203.73,
+   "h_bpv_m": 420.106,
+   "ue_cm": [
+    77754.0,
+    72927.0,
+    -489.4
+   ],
+   "yaw_ue_deg": 121.4,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-pneuservis-jasek-work",
+   "location_id": "str-pneuservis-jasek",
+   "kind": "work",
+   "e": 476772.2,
+   "n": 5533199.89,
+   "h_bpv_m": 420.168,
+   "ue_cm": [
+    77519.5,
+    73311.3,
+    -483.2
+   ],
+   "yaw_ue_deg": 121.4,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-pneuservis-jasek-parking",
+   "location_id": "str-pneuservis-jasek",
+   "kind": "parking",
+   "e": 476777.67,
+   "n": 5533208.85,
+   "h_bpv_m": 419.933,
+   "ue_cm": [
+    78066.6,
+    72414.6,
+    -506.7
+   ],
+   "yaw_ue_deg": 121.4,
+   "status": "navrh",
+   "note": "návrh stání před vstupem; kolize neověřeny"
+  },
+  {
+   "id": "anchor-posta-entrance",
+   "location_id": "str-posta",
+   "kind": "entrance",
+   "e": 476907.13,
+   "n": 5533002.75,
+   "h_bpv_m": 412.539,
+   "ue_cm": [
+    91013.0,
+    93025.0,
+    -1246.1
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-posta-checkout",
+   "location_id": "str-posta",
+   "kind": "checkout",
+   "e": 476909.59,
+   "n": 5533004.47,
+   "h_bpv_m": 412.545,
+   "ue_cm": [
+    91259.0,
+    92853.1,
+    -1245.5
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-posta-work",
+   "location_id": "str-posta",
+   "kind": "work",
+   "e": 476910.82,
+   "n": 5533005.33,
+   "h_bpv_m": 412.544,
+   "ue_cm": [
+    91382.0,
+    92767.2,
+    -1245.6
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-potraviny-bala-entrance",
+   "location_id": "str-potraviny-bala",
+   "kind": "entrance",
+   "e": 476888.01,
+   "n": 5532965.02,
+   "h_bpv_m": 413.503,
+   "ue_cm": [
+    89101.0,
+    96798.0,
+    -1149.7
+   ],
+   "yaw_ue_deg": -142.6,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-potraviny-bala-checkout",
+   "location_id": "str-potraviny-bala",
+   "kind": "checkout",
+   "e": 476885.06,
+   "n": 5532976.14,
+   "h_bpv_m": 413.361,
+   "ue_cm": [
+    88806.1,
+    95686.0,
+    -1163.9
+   ],
+   "yaw_ue_deg": -142.6,
+   "status": "navrh",
+   "note": "návrh: reprezentativní bod půdorysu (hloubkový posun by vyšel mimo budovu)"
+  },
+  {
+   "id": "anchor-potraviny-bala-work",
+   "location_id": "str-potraviny-bala",
+   "kind": "work",
+   "e": 476885.06,
+   "n": 5532976.14,
+   "h_bpv_m": 413.361,
+   "ue_cm": [
+    88806.1,
+    95686.0,
+    -1163.9
+   ],
+   "yaw_ue_deg": -142.6,
+   "status": "navrh",
+   "note": "návrh: reprezentativní bod půdorysu (hloubkový posun by vyšel mimo budovu)"
+  },
+  {
+   "id": "anchor-potraviny-bala-shopfront",
+   "location_id": "str-potraviny-bala",
+   "kind": "shopfront",
+   "e": 476888.25,
+   "n": 5532964.84,
+   "h_bpv_m": 413.509,
+   "ue_cm": [
+    89124.8,
+    96816.2,
+    -1149.1
+   ],
+   "yaw_ue_deg": -142.6,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-prakticky-lekar-entrance",
+   "location_id": "str-prakticky-lekar",
+   "kind": "entrance",
+   "e": 476907.13,
+   "n": 5533002.75,
+   "h_bpv_m": 412.539,
+   "ue_cm": [
+    91013.0,
+    93025.0,
+    -1246.1
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-prakticky-lekar-public_activity",
+   "location_id": "str-prakticky-lekar",
+   "kind": "public_activity",
+   "e": 476910.41,
+   "n": 5533005.04,
+   "h_bpv_m": 412.545,
+   "ue_cm": [
+    91341.0,
+    92795.8,
+    -1245.5
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-stomatologie-entrance",
+   "location_id": "str-stomatologie",
+   "kind": "entrance",
+   "e": 476907.13,
+   "n": 5533002.75,
+   "h_bpv_m": 412.539,
+   "ue_cm": [
+    91013.0,
+    93025.0,
+    -1246.1
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-stomatologie-public_activity",
+   "location_id": "str-stomatologie",
+   "kind": "public_activity",
+   "e": 476910.41,
+   "n": 5533005.04,
+   "h_bpv_m": 412.545,
+   "ue_cm": [
+    91341.0,
+    92795.8,
+    -1245.5
+   ],
+   "yaw_ue_deg": -35.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-strancicky-hrbitov-public_activity",
+   "location_id": "str-strancicky-hrbitov",
+   "kind": "public_activity",
+   "e": 477487.08,
+   "n": 5532502.52,
+   "h_bpv_m": 450.777,
+   "ue_cm": [
+    149008.0,
+    143048.0,
+    2577.7
+   ],
+   "yaw_ue_deg": null,
+   "status": "navrh",
+   "note": "bod uvnitř plochy OSM"
+  },
+  {
+   "id": "anchor-studio-endzi-entrance",
+   "location_id": "str-studio-endzi",
+   "kind": "entrance",
+   "e": 476943.3,
+   "n": 5532992.9,
+   "h_bpv_m": 412.321,
+   "ue_cm": [
+    94630.0,
+    94010.0,
+    -1267.9
+   ],
+   "yaw_ue_deg": 140.6,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-studio-endzi-work",
+   "location_id": "str-studio-endzi",
+   "kind": "work",
+   "e": 476939.82,
+   "n": 5532990.04,
+   "h_bpv_m": 412.509,
+   "ue_cm": [
+    94282.1,
+    94295.7,
+    -1249.1
+   ],
+   "yaw_ue_deg": 140.6,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-tabak-valmont-entrance",
+   "location_id": "str-tabak-valmont",
+   "kind": "entrance",
+   "e": 476305.91,
+   "n": 5532696.27,
+   "h_bpv_m": 445.21,
+   "ue_cm": [
+    30891.0,
+    123673.0,
+    2021.0
+   ],
+   "yaw_ue_deg": -79.2,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-tabak-valmont-checkout",
+   "location_id": "str-tabak-valmont",
+   "kind": "checkout",
+   "e": 476306.47,
+   "n": 5532699.22,
+   "h_bpv_m": 445.184,
+   "ue_cm": [
+    30947.1,
+    123378.4,
+    2018.4
+   ],
+   "yaw_ue_deg": -79.2,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-tabak-valmont-shopfront",
+   "location_id": "str-tabak-valmont",
+   "kind": "shopfront",
+   "e": 476305.85,
+   "n": 5532695.98,
+   "h_bpv_m": 445.213,
+   "ue_cm": [
+    30885.4,
+    123702.5,
+    2021.3
+   ],
+   "yaw_ue_deg": -79.2,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-techgreen-entrance",
+   "location_id": "str-techgreen",
+   "kind": "entrance",
+   "e": 476903.14,
+   "n": 5532876.57,
+   "h_bpv_m": 417.421,
+   "ue_cm": [
+    90614.0,
+    105643.0,
+    -757.9
+   ],
+   "yaw_ue_deg": 130.6,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-techgreen-work",
+   "location_id": "str-techgreen",
+   "kind": "work",
+   "e": 476900.22,
+   "n": 5532873.15,
+   "h_bpv_m": 418.067,
+   "ue_cm": [
+    90321.5,
+    105985.0,
+    -693.3
+   ],
+   "yaw_ue_deg": 130.6,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-tj-sokol-entrance",
+   "location_id": "str-tj-sokol",
+   "kind": "entrance",
+   "e": 476851.92,
+   "n": 5533014.63,
+   "h_bpv_m": 414.501,
+   "ue_cm": [
+    85492.0,
+    91837.0,
+    -1049.9
+   ],
+   "yaw_ue_deg": -0.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-tj-sokol-public_activity",
+   "location_id": "str-tj-sokol",
+   "kind": "public_activity",
+   "e": 476851.92,
+   "n": 5533014.63,
+   "h_bpv_m": 414.501,
+   "ue_cm": [
+    85492.0,
+    91837.0,
+    -1049.9
+   ],
+   "yaw_ue_deg": -0.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-u-milotu-entrance",
+   "location_id": "str-u-milotu",
+   "kind": "entrance",
+   "e": 476905.19,
+   "n": 5533000.62,
+   "h_bpv_m": 412.58,
+   "ue_cm": [
+    90819.0,
+    93238.0,
+    -1242.0
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-u-milotu-checkout",
+   "location_id": "str-u-milotu",
+   "kind": "checkout",
+   "e": 476902.73,
+   "n": 5532998.9,
+   "h_bpv_m": 412.627,
+   "ue_cm": [
+    90573.0,
+    93409.9,
+    -1237.3
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-u-milotu-work",
+   "location_id": "str-u-milotu",
+   "kind": "work",
+   "e": 476901.5,
+   "n": 5532998.04,
+   "h_bpv_m": 412.637,
+   "ue_cm": [
+    90450.0,
+    93495.8,
+    -1236.3
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-u-milotu-public_activity",
+   "location_id": "str-u-milotu",
+   "kind": "public_activity",
+   "e": 476901.91,
+   "n": 5532998.33,
+   "h_bpv_m": 412.635,
+   "ue_cm": [
+    90491.0,
+    93467.2,
+    -1236.5
+   ],
+   "yaw_ue_deg": 145.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-zemedelsky-podnik-entrance",
+   "location_id": "str-zemedelsky-podnik",
+   "kind": "entrance",
+   "e": 476089.14,
+   "n": 5533509.43,
+   "h_bpv_m": 405.925,
+   "ue_cm": [
+    9214.0,
+    42357.0,
+    -1907.5
+   ],
+   "yaw_ue_deg": 106.6,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-zemedelsky-podnik-work",
+   "location_id": "str-zemedelsky-podnik",
+   "kind": "work",
+   "e": 476087.85,
+   "n": 5533505.12,
+   "h_bpv_m": 405.939,
+   "ue_cm": [
+    9085.3,
+    42788.1,
+    -1906.1
+   ],
+   "yaw_ue_deg": 106.6,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-zs-emila-kolbena-entrance",
+   "location_id": "str-zs-emila-kolbena",
+   "kind": "entrance",
+   "e": 476692.06,
+   "n": 5532817.7,
+   "h_bpv_m": 430.35,
+   "ue_cm": [
+    69506.0,
+    111530.0,
+    535.0
+   ],
+   "yaw_ue_deg": 57.3,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-zs-emila-kolbena-school_attendance",
+   "location_id": "str-zs-emila-kolbena",
+   "kind": "school_attendance",
+   "e": 476694.76,
+   "n": 5532813.49,
+   "h_bpv_m": 430.132,
+   "ue_cm": [
+    69776.0,
+    111951.0,
+    513.2
+   ],
+   "yaw_ue_deg": 57.3,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-zs-emila-kolbena-work",
+   "location_id": "str-zs-emila-kolbena",
+   "kind": "work",
+   "e": 476694.49,
+   "n": 5532813.91,
+   "h_bpv_m": 430.147,
+   "ue_cm": [
+    69749.0,
+    111908.9,
+    514.7
+   ],
+   "yaw_ue_deg": 57.3,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-zs-vsestary-entrance",
+   "location_id": "str-zs-vsestary",
+   "kind": "entrance",
+   "e": 477313.19,
+   "n": 5533370.82,
+   "h_bpv_m": 424.76,
+   "ue_cm": [
+    131619.0,
+    56218.0,
+    -24.0
+   ],
+   "yaw_ue_deg": 45.0,
+   "status": "navrh",
+   "note": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+  },
+  {
+   "id": "anchor-zs-vsestary-school_attendance",
+   "location_id": "str-zs-vsestary",
+   "kind": "school_attendance",
+   "e": 477316.72,
+   "n": 5533367.29,
+   "h_bpv_m": 424.835,
+   "ue_cm": [
+    131972.5,
+    56571.5,
+    -16.5
+   ],
+   "yaw_ue_deg": 45.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  },
+  {
+   "id": "anchor-zs-vsestary-work",
+   "location_id": "str-zs-vsestary",
+   "kind": "work",
+   "e": 477316.37,
+   "n": 5533367.64,
+   "h_bpv_m": 424.826,
+   "ue_cm": [
+    131937.2,
+    56536.1,
+    -17.4
+   ],
+   "yaw_ue_deg": 45.0,
+   "status": "navrh",
+   "note": "návrh vnitřního bodu; dispozice interiéru neověřena"
+  }
+ ]
+}
