@@ -11,7 +11,7 @@ import import_shells
 from editor_asset_import import fbx_options, import_asset
 from import_prototype_vehicle import import_vehicle, skeletal_mesh_options
 from import_visual import VisualAssets, check_bounds, slot_name
-from import_life_assets import import_life, life_glass
+from import_life_assets import import_life, life_glass, life_smoke
 from prepare_playable import GeneratedActors, MAPS, TAG, spawn_points, spawn_splines
 from strancice_materials import save_asset
 from visual_materials import MAPPED, Palette
@@ -189,6 +189,7 @@ def main():
     eye = visual.environment.manifest["driver_eye_cm"]
     if not car.configure_cabin_view(unreal.Vector(*eye), life_glass()):
         raise RuntimeError("The installed Lípa mesh does not have a compatible glass slot")
+    car.set_life_smoke_material(life_smoke())
     import_life(saved / "Life", actors, visual)
     visual.place_audio(actors)
     player_and_audio(staged, actors, car)

@@ -4,10 +4,15 @@
 #include "ChaosWheeledVehicleMovementComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/SpotLightComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Curves/RichCurve.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/GameUserSettings.h"
 #include "Life/LifeRules.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "PhysicsEngine/PhysicsAsset.h"
@@ -15,6 +20,7 @@
 #include "StranciceVehicleAnimInstance.h"
 #include "StranciceVehicleWheel.h"
 #include "UObject/SoftObjectPtr.h"
+#include "UObject/ConstructorHelpers.h"
 
 namespace
 {
@@ -118,6 +124,21 @@ AStranciceVehiclePawn::AStranciceVehiclePawn(const FObjectInitializer& ObjectIni
 	EngineAudio->SetRelativeLocation(FVector(144, 0, 65));
 	EngineAudio->bAutoActivate = false;
 	EngineAudio->SetVolumeMultiplier(0.18f);
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> SmokeSphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	LifeSmokeMesh = SmokeSphere.Object;
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		auto* Light = CreateDefaultSubobject<USpotLightComponent>(Side == 0 ? TEXT("LifeHeadlightLeft") : TEXT("LifeHeadlightRight"));
+		Light->SetupAttachment(GetMesh());
+		Light->SetMobility(EComponentMobility::Movable);
+		Light->SetRelativeLocation(FVector(205, Side == 0 ? -63 : 63, 54));
+		Light->SetRelativeRotation(FRotator(-8, 0, 0));
+		Light->SetOuterConeAngle(28.f);
+		Light->SetAttenuationRadius(1550.f);
+		Light->SetCastShadows(false);
+		Light->SetVisibility(false);
+		LifeHeadlights.Add(Light);
+	}
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(LayerVolumes); ++Index)
 	{
 		UAudioComponent* Layer = CreateDefaultSubobject<UAudioComponent>(*FString::Printf(TEXT("LipaLoop%d"), Index));
@@ -199,6 +220,7 @@ void AStranciceVehiclePawn::UnPossessed()
 void AStranciceVehiclePawn::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (!LifeCondition.IsEmpty()) UpdateLifeSmoke(DeltaSeconds);
 	if (EngineAudio->IsPlaying())
 	{
 		const float RPM = GetWheeledMovement()->GetEngineRotationSpeed();
@@ -535,6 +557,7 @@ void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UP
         Damage(TEXT("engine"), .35);
         Damage(TEXT("brakes"), .35);
         Damage(TEXT("lights"), .35);
+        if (Local.Z > 72.) Damage(TEXT("glass"), .35);
         Morph(TEXT("dmg_front_bumper"));
         if (Local.Z > 58.) Morph(TEXT("dmg_hood"));
     }
@@ -556,6 +579,7 @@ void AStranciceVehiclePawn::ApplyLifeVisuals()
         LifeGlass->SetScalarParameterValue(TEXT("LifeCrackAmount"),
             FMath::GetMappedRangeValueClamped(FVector2D(60., 0.), FVector2D(0., .82),
                 static_cast<double>(LifeCondition.FindRef(TEXT("glass")))));
+    SetLifeHeadlights(bLifeHeadlightsEnabled);
     if (LifeCondition.Contains(TEXT("wheels")) && LifeCondition.Contains(TEXT("suspension")))
     {
         auto* Movement = GetWheeledMovement();
@@ -567,5 +591,53 @@ void AStranciceVehiclePawn::ApplyLifeVisuals()
             Movement->SetSuspensionParams(310.f * FMath::Lerp(.55f, 1.f, SpringHealth),
                 .68f, 55.f * FMath::Lerp(.55f, 1.f, SpringHealth), 11.f, 12.f, Index);
         }
+    }
+}
+
+void AStranciceVehiclePawn::SetLifeHeadlights(bool bEnabled)
+{
+    bLifeHeadlightsEnabled = bEnabled;
+    const int32 Health = LifeCondition.FindRef(TEXT("lights"));
+    for (const auto& Light : LifeHeadlights)
+    {
+        Light->SetVisibility(bEnabled && Health >= 40);
+        if (bEnabled && Health >= 40)
+            Light->SetIntensity(1100.f * (Health / 100.f));
+    }
+}
+
+void AStranciceVehiclePawn::UpdateLifeSmoke(float DeltaSeconds)
+{
+    SmokeTimer -= DeltaSeconds;
+    if (SmokeTimer > 0) return;
+    SmokeTimer = .15f;
+    const auto* Settings = GEngine ? GEngine->GetGameUserSettings() : nullptr;
+    const int32 Health = LifeCondition.FindRef(TEXT("engine"));
+    const bool bSmoke = Health < 40 && LifeSmokeMesh && LifeSmokeMaterial
+        && (!Settings || Settings->GetVisualEffectQuality() > 0);
+    if (bSmoke && LifeSmoke.IsEmpty())
+    {
+        for (int32 Index = 0; Index < 3; ++Index)
+        {
+            auto* Puff = NewObject<UStaticMeshComponent>(this);
+            Puff->SetupAttachment(GetMesh());
+            Puff->SetStaticMesh(LifeSmokeMesh);
+            Puff->SetMaterial(0, LifeSmokeMaterial);
+            Puff->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            Puff->SetCastShadow(false);
+            AddInstanceComponent(Puff);
+            Puff->RegisterComponent();
+            LifeSmoke.Add(Puff);
+        }
+    }
+    for (int32 I = 0; I < LifeSmoke.Num(); ++I)
+    {
+        auto* Puff = LifeSmoke[I].Get();
+        Puff->SetVisibility(bSmoke);
+        if (!bSmoke) continue;
+        const double Phase = FMath::Fmod(GetWorld()->GetTimeSeconds() * .65 + I / 3., 1.);
+        Puff->SetRelativeLocation(FVector(155 - Phase * (50 + GetSpeedKmh()), FMath::Sin(Phase * 5 + I) * 12,
+                                         91 + Phase * 134));
+        Puff->SetRelativeScale3D(FVector((Health < 15 ? .35 : .20) + Phase * .55));
     }
 }

@@ -9,4 +9,13 @@ int LateReturn(int AwaySince, int Arrival, int CurfewMinute);
 int DamageLoss(double ImpactKmh, double ZoneWeight = 1.0);
 int RepairPrice(int Condition, int FullPrice);
 bool WithinOpeningHours(int Now, int Start, int End);
+
+enum class Weather { Clear, Cloud, Mist };
+struct WeatherState
+{
+    Weather Kind;
+    double Fog;
+    double Sunlight;
+};
+WeatherState LocalWeather(double AbsoluteMinute);
 }

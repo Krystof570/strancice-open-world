@@ -106,6 +106,17 @@ TSharedRef<SWidget> SStranciceMenu::MakeMainPanel(bool bPaused)
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
 		[
+			SNew(SBox).Visibility(!bPaused && bLife && Controller->HasLifeSave() ? EVisibility::Visible : EVisibility::Collapsed)
+			[
+				MenuButton(LOCTEXT("LifeContinueMain", "Pokračovat v uložené hře"), FOnClicked::CreateLambda([Owner = Controller]()
+				{
+					if (auto* Player = Owner.Get()) Player->StartLife(FString(), true);
+					return FReply::Handled();
+				}))
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
+		[
 			SNew(SBox).Visibility(bPaused && bLife ? EVisibility::Visible : EVisibility::Collapsed)
 			[
 				MenuButton(LOCTEXT("LifeSave", "Uložit život"), FOnClicked::CreateLambda([Owner = Controller]()

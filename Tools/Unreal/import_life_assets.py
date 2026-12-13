@@ -46,6 +46,28 @@ def life_glass():
     return material
 
 
+def life_smoke():
+    folder = f"{DESTINATION}/Materials"
+    material = load_asset(folder, "M_LifeSmoke", unreal.Material)
+    if material is not None:
+        return material
+    material = create_asset("M_LifeSmoke", unreal.Material, unreal.MaterialFactoryNew(), folder)
+    material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    material.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    tint = node(material, unreal.MaterialExpressionConstant3Vector, (-390, -80),
+                constant=unreal.LinearColor(.13, .14, .15, 1))
+    edge = node(material, unreal.MaterialExpressionFresnel, (-740, 180))
+    soft = node(material, unreal.MaterialExpressionOneMinus, (-520, 200))
+    density = node(material, unreal.MaterialExpressionMultiply, (-250, 220), const_b=.15)
+    connect(edge, soft, "")
+    connect(soft, density, "A")
+    finish(tint, PROP.MP_EMISSIVE_COLOR)
+    finish(density, PROP.MP_OPACITY)
+    GRAPH.recompile_material(material)
+    save_asset(material)
+    return material
+
+
 def hex_color(values):
     def srgb(value):
         return 12.92 * value if value <= .0031308 else 1.055 * value ** (1 / 2.4) - .055
@@ -98,5 +120,14 @@ def import_life(staged, actors, visual):
     for row in data["square"]:
         visual.place_mesh(actors, f"V06_{row['id']}", prototypes[row["module"]], row["ue_cm"],
                           yaw=-row["blender_yaw_deg"], tags=("V06_Square",))
+        if row["module"] == "street_lamp":
+            x, y, z = row["ue_cm"]
+            lamp = actors.upsert(f"V06_Light_{row['id']}", unreal.PointLight, (x, y, z + 399))
+            lamp.set_editor_property("tags", ["StranciceGeneratedPlayable", "LifeStreetLight"])
+            light = lamp.get_editor_property("light_component")
+            light.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+            light.set_editor_property("intensity", 0.0)
+            light.set_editor_property("cast_shadows", False)
+            light.set_editor_property("attenuation_radius", 820.0)
 
     unreal.log(f"V0.6 prepared {len(data['rooms'])} interior rooms and {len(data['square'])} square instances")

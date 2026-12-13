@@ -4,6 +4,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -11,14 +12,20 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/AssetManager.h"
 #include "Engine/DirectionalLight.h"
+#include "Engine/Engine.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/PointLight.h"
 #include "Engine/StreamableManager.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/GameUserSettings.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Life/LifeRules.h"
+#include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonSerializer.h"
 #include "StranciceCharacter.h"
@@ -331,6 +338,9 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         PlayerCar->RestoreLifeCondition(State->VehicleCondition);
     }
     GetWorldTimerManager().SetTimer(TimeTimer, this, &AStranciceLifeDirector::AdvanceClock, 1.f, true);
+    float TimeRate = 1.f;
+    if (FParse::Value(FCommandLine::Get(), TEXT("LifeMinuteRate="), TimeRate) && FMath::IsFinite(TimeRate))
+        WorldMinutesPerSecond = FMath::Clamp(TimeRate, .05f, 20.f);
     if (!bContinue && State->Scenario == TEXT("adult_30"))
     {
         FTimerHandle PendingCar;
@@ -341,6 +351,18 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         Sun = *It;
         break;
     }
+    for (TActorIterator<AExponentialHeightFog> It(GetWorld()); It; ++It)
+    {
+        Fog = *It;
+        break;
+    }
+    if (!Fog.IsValid())
+        Fog = GetWorld()->SpawnActor<AExponentialHeightFog>();
+    StreetLights.Reset();
+    for (TActorIterator<APointLight> It(GetWorld()); It; ++It)
+        if (It->ActorHasTag(TEXT("LifeStreetLight")))
+            StreetLights.Add(*It);
+    WitnessSeconds = 0;
     UpdateDaylight();
     Save(&Character);
     Message = FText::FromString(TEXT("Životní scénář připraven."));
@@ -372,7 +394,7 @@ double AStranciceLifeDirector::WorldMinute() const { return State ? State->Minut
 
 void AStranciceLifeDirector::AdvanceClock()
 {
-    AdvanceTo(State->Minute + .05); // Three game minutes per real minute.
+    AdvanceTo(State->Minute + WorldMinutesPerSecond);
     AssessDriver();
     UpdateDaylight();
 }
@@ -387,17 +409,24 @@ void AStranciceLifeDirector::AdvanceTo(double Minute)
     const int32 Today = Strancice::Life::Day(static_cast<int32>(Minute));
     if (Today <= State->LastSettledDay + 1) return;
     const auto Config = Scenario();
+    const auto Jobs = Input.FindRef(TEXT("jobs"));
+    const int32 Payday = Jobs->GetIntegerField(TEXT("payday_day_of_month"));
     for (int32 Day = State->LastSettledDay + 1; Day < Today; ++Day)
     {
         if (!TextValue(Config, TEXT("school")).IsEmpty() && Day % 7 < 5 && State->AttendedDay != Day)
             ApplyEvent(TEXT("skipped_school"));
         if (State->Scenario == TEXT("student_15") && Day % 7 == 6)
             State->Money += Child(Input.FindRef(TEXT("economy")), TEXT("allowance"))->GetIntegerField(TEXT("czk_week"));
-        const auto Job = Child(Child(Input.FindRef(TEXT("jobs")), TEXT("jobs")), State->Job);
+        const auto Job = Child(Child(Jobs, TEXT("jobs")), State->Job);
         const auto Shift = Child(Job, TEXT("shift"));
         if (Shift && State->PaidWorkDay != Day && Shift->GetArrayField(TEXT("days")).ContainsByPredicate(
             [Day](const auto& Value) { return Value->AsString() == DayName(Day); }))
             ApplyEvent(TEXT("missed_work"));
+        if ((Day + 1) % 30 + 1 == Payday && State->UnpaidWages > 0)
+        {
+            State->Money += State->UnpaidWages;
+            State->UnpaidWages = 0;
+        }
         if ((Day + 1) % 30 == 0)
         {
             const auto Household = Child(Child(Input.FindRef(TEXT("households")), TEXT("households")),
@@ -473,9 +502,12 @@ void AStranciceLifeDirector::AssessDriver()
 {
     const auto Config = Scenario();
     auto* Vehicle = PlayerCar.Get();
+    const int32 Now = FMath::FloorToInt(State->Minute);
+    if (State->WantedUntil >= 0 && State->WantedUntil <= Now)
+        State->WantedUntil = -1;
     if (!Config || Config->GetBoolField(TEXT("driving_licence")) || !Vehicle
-        || !Cast<APlayerController>(Vehicle->GetController()) || Vehicle->GetSpeedKmh() < 3.f
-        || State->Flags.Contains(TEXT("police_stop")))
+        || !Cast<APlayerController>(Vehicle->GetController())
+        || (State->LastControlMinute >= 0 && Now - State->LastControlMinute < 15))
     {
         WitnessSeconds = 0;
         return;
@@ -493,28 +525,59 @@ void AStranciceLifeDirector::AssessDriver()
             || Hit.GetActor() == Vehicle;
         if (bObserved) break;
     }
-    WitnessSeconds = bObserved ? WitnessSeconds + 1 : 0;
-    if (WitnessSeconds >= 3)
+    const bool bMoving = FMath::Abs(Vehicle->GetSpeedKmh()) >= 3.f;
+    auto* Controller = Cast<AStrancicePlayerController>(Vehicle->GetController());
+    if (State->WantedUntil >= 0)
     {
+        if (!bObserved || bMoving) return;
+        State->WantedUntil = -1;
+        State->LastControlMinute = Now;
         ApplyEvent(TEXT("driving_without_licence_detected"));
         Vehicle->ClearDriveInput();
+        if (Controller)
+            Controller->LifeNotice(FText::FromString(TEXT("Herní kontrola skončila. Rodiče dostali zprávu.")));
+        Save(nullptr);
+        return;
+    }
+    WitnessSeconds = bObserved && bMoving ? WitnessSeconds + 1 : 0;
+    if (WitnessSeconds >= 3)
+    {
+        WitnessSeconds = 0;
+        State->WantedUntil = Now + FMath::CeilToInt(60.f * WorldMinutesPerSecond);
+        if (Controller)
+            Controller->LifeNotice(FText::FromString(TEXT("Herní kontrola · zastav v dohledu kontrolního bodu.")));
         Save(nullptr);
     }
 }
 
 void AStranciceLifeDirector::UpdateDaylight()
 {
-    auto* Light = Sun.Get();
-    if (!Light || !State) return;
+    if (!State) return;
     const double Fraction = FMath::Fmod(State->Minute, 1440.) / 1440.;
     const double Elevation = 58. * FMath::Sin((Fraction - .25) * 2. * UE_PI);
     const double Daylight = FMath::Clamp((Elevation + 5.) / 24., 0., 1.);
-    Light->SetActorRotation(FRotator(-Elevation, Fraction * 360. - 90., 0.));
-    if (auto* Component = Cast<UDirectionalLightComponent>(Light->GetLightComponent()))
+    const auto Weather = Strancice::Life::LocalWeather(State->Minute);
+    const auto* Settings = GEngine ? GEngine->GetGameUserSettings() : nullptr;
+    const bool bEffects = !Settings || Settings->GetVisualEffectQuality() > 0;
+    if (auto* Light = Sun.Get())
     {
-        Component->SetIntensity(FMath::Lerp(.12, 38000., Daylight));
-        Component->SetLightColor(FLinearColor(1.f, FMath::Lerp(.57, .95, Daylight), FMath::Lerp(.42, .90, Daylight)));
+        Light->SetActorRotation(FRotator(-Elevation, Fraction * 360. - 90., 0.));
+        if (auto* Component = Cast<UDirectionalLightComponent>(Light->GetLightComponent()))
+        {
+            Component->SetIntensity(FMath::Lerp(.12, 38000. * Weather.Sunlight, Daylight));
+            Component->SetLightColor(FLinearColor(1.f, FMath::Lerp(.57, .95, Daylight), FMath::Lerp(.42, .90, Daylight)));
+        }
     }
+    if (auto* FogActor = Fog.Get())
+        if (auto* Component = FogActor->FindComponentByClass<UExponentialHeightFogComponent>())
+            Component->SetFogDensity(bEffects ? Weather.Fog : 0.);
+    const float StreetIntensity = bEffects ? 1750.f * FMath::Clamp((4. - Elevation) / 8., 0., 1.) : 0.f;
+    for (const auto& Entry : StreetLights)
+        if (auto* Lamp = Entry.Get())
+            if (auto* Component = Lamp->FindComponentByClass<UPointLightComponent>())
+                Component->SetIntensity(StreetIntensity);
+    if (auto* Car = PlayerCar.Get())
+        Car->SetLifeHeadlights(bEffects && Elevation < 4.);
 }
 
 const AStranciceLifeDirector::FRoom* AStranciceLifeDirector::NearbyRoom(const FVector& Position) const
@@ -703,7 +766,11 @@ bool AStranciceLifeDirector::Enter(AStranciceCharacter& Character, const FRoom& 
                 ApplyEvent(TEXT("came_home_late"), FMath::Min(FMath::CeilToInt(Late / 30.), Rule->GetIntegerField(TEXT("max_scale"))));
                 Message = FText::FromString(TEXT("Dorazil/a jsi po večerce. Rodiče si to zapamatovali."));
             }
-            else ApplyEvent(TEXT("kept_curfew"));
+            else
+            {
+                ApplyEvent(TEXT("kept_curfew"));
+                Message = FText::FromString(TEXT("Dorazil/a jsi včas. Rodiče jsou rádi, že jsi doma."));
+            }
         }
         State->ReturnedDay = Strancice::Life::Day(Now);
         State->AwaySince = -1;
@@ -941,10 +1008,10 @@ bool AStranciceLifeDirector::DoAction(const FPoint& Point, FText& Message)
         const int32 Minutes = FMath::Max(0, End - FMath::Max(Now, Start) - Shift->GetIntegerField(TEXT("unpaid_break_min")));
         const int32 Earnings = FMath::RoundToInt(Minutes / 60. * Job->GetNumberField(TEXT("wage_czk_hour"))
                                                 * Jobs->GetNumberField(TEXT("net_pay_factor")));
-        State->Money += Earnings;
+        State->UnpaidWages += Earnings;
         State->PaidWorkDay = Today;
         AdvanceTo(Today * MinutesPerDay + End);
-        Message = FText::FromString(FString::Printf(TEXT("Směna hotová. Příjem %d Kč."), Earnings));
+        Message = FText::FromString(FString::Printf(TEXT("Směna hotová. K výplatě přibylo %d Kč."), Earnings));
         return true;
     }
     if (Point.Action == TEXT("repair") && ActiveRoom == TEXT("garage") && PlayerCar.IsValid())
@@ -1005,6 +1072,12 @@ FText AStranciceLifeDirector::PhoneSummary() const
     FString Display = Status().ToString();
     Display += FString::Printf(TEXT("\nSytost %d %% · energie %d %%"), FMath::RoundToInt(State->Satiety),
                                FMath::RoundToInt(State->Energy));
+    const auto Weather = Strancice::Life::LocalWeather(State->Minute).Kind;
+    const TCHAR* Conditions = Weather == Strancice::Life::Weather::Mist ? TEXT("mlha")
+        : Weather == Strancice::Life::Weather::Cloud ? TEXT("oblačno") : TEXT("jasno");
+    Display += FString::Printf(TEXT("\nPočasí · %s"), Conditions);
+    if (State->WantedUntil > State->Minute)
+        Display += TEXT("\nHerní kontrola · aktivní výzva k zastavení");
     if (State->Flags.Contains(TEXT("parents_called")))
         Display += TEXT("\n\nZpráva od rodičů · Ozvi se, volali nám z kontroly.");
     const auto NPCs = Child(Input.FindRef(TEXT("npcs")), TEXT("npcs"));
@@ -1055,7 +1128,8 @@ FText AStranciceLifeDirector::PhoneSummary() const
     const auto Job = Child(Child(Input.FindRef(TEXT("jobs")), TEXT("jobs")), State->Job);
     if (const auto Shift = Child(Job, TEXT("shift")))
         Display += TEXT("\n\nPráce · ") + TextValue(Job, TEXT("title")) + TEXT("\nSměna ")
-            + TextValue(Shift, TEXT("start")) + TEXT("–") + TextValue(Shift, TEXT("end"));
+            + TextValue(Shift, TEXT("start")) + TEXT("–") + TextValue(Shift, TEXT("end"))
+            + FString::Printf(TEXT("\nK výplatě %d Kč"), State->UnpaidWages);
     if (!State->Inventory.IsEmpty())
     {
         Display += TEXT("\n\nNákupy");

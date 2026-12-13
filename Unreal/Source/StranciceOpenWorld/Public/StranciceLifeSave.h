@@ -24,6 +24,7 @@ public:
     UPROPERTY(SaveGame) FString Scenario;
     UPROPERTY(SaveGame) FString Job;
     UPROPERTY(SaveGame) int32 Money = 0;
+    UPROPERTY(SaveGame) int32 UnpaidWages = 0;
     UPROPERTY(SaveGame) float Satiety = 100.f;
     UPROPERTY(SaveGame) float Energy = 100.f;
     UPROPERTY(SaveGame) double Minute = 7 * 60 + 50;
@@ -31,6 +32,8 @@ public:
     UPROPERTY(SaveGame) int32 AttendedDay = -1;
     UPROPERTY(SaveGame) int32 PaidWorkDay = -1;
     UPROPERTY(SaveGame) int32 LastSettledDay = -1;
+    UPROPERTY(SaveGame) int32 WantedUntil = -1;
+    UPROPERTY(SaveGame) int32 LastControlMinute = -1;
     UPROPERTY(SaveGame) int32 HomeworkDay = -1;
     UPROPERTY(SaveGame) int32 ShoppingDay = -1;
     UPROPERTY(SaveGame) int32 ShoppingDutyDay = -1;

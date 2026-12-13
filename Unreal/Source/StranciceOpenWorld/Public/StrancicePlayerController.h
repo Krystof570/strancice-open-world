@@ -94,6 +94,7 @@ private:
 	FVector2D VehicleAxes = FVector2D::ZeroVector;
 	FText Notice;
 	FText MenuNotice;
+	FString PendingNewScenario;
 	double NoticeUntil = 0.0;
 	double NextScan = 0.0;
 	double NextGroundRecord = 0.0;

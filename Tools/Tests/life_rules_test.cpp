@@ -1,6 +1,7 @@
 #include "LifeRules.h"
 
 #include <cassert>
+#include <cmath>
 #include <iostream>
 
 using namespace Strancice::Life;
@@ -21,5 +22,13 @@ int main()
     assert(DamageLoss(18, .35) == 8);
     assert(RepairPrice(80, 45000) == 9000);
     assert(RepairPrice(-100, 10000) == 10000 && RepairPrice(120, 10000) == 0);
-    std::cout << "PASS absolute calendar, midnight curfew, shopping hours, impact and repair rules\n";
+    assert(LocalWeather(0).Kind == Weather::Clear);
+    assert(LocalWeather(360.).Kind == Weather::Cloud);
+    assert(LocalWeather(720.).Kind == Weather::Mist);
+    assert(LocalWeather(1080.).Kind == Weather::Clear);
+    const auto Transition = LocalWeather(340.);
+    assert(Transition.Fog > LocalWeather(320.).Fog && Transition.Fog < LocalWeather(360.).Fog);
+    assert(std::abs(LocalWeather(359.999).Sunlight - LocalWeather(360.).Sunlight) < .0001);
+    assert(std::abs(LocalWeather(1079.999).Fog - LocalWeather(1080.).Fog) < .0001);
+    std::cout << "PASS absolute calendar, midnight curfew, shopping hours, impact, repair and weather rules\n";
 }

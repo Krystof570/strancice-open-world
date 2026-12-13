@@ -8,6 +8,8 @@
 class AStranciceCharacter;
 class AStranciceVehiclePawn;
 class ADirectionalLight;
+class AExponentialHeightFog;
+class APointLight;
 class UActorComponent;
 class UStaticMeshComponent;
 class UStranciceLifeSave;
@@ -87,6 +89,9 @@ private:
     void OpenDoor(const FString& Id);
     bool DoAction(const FPoint& Point, FText& Message);
     TWeakObjectPtr<ADirectionalLight> Sun;
+    TWeakObjectPtr<AExponentialHeightFog> Fog;
+    TArray<TWeakObjectPtr<APointLight>> StreetLights;
     TSharedPtr<FStreamableHandle> RoomStream;
     int32 WitnessSeconds = 0;
+    float WorldMinutesPerSecond = 1.f;
 };

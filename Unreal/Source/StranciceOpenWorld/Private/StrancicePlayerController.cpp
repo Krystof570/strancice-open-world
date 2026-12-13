@@ -238,6 +238,7 @@ bool AStrancicePlayerController::HasLifeSave() const { return LifeDirector && Li
 void AStrancicePlayerController::OpenLifeSelection()
 {
 	MenuNotice = FText::GetEmpty();
+	PendingNewScenario.Reset();
 	SetScreen(EStranciceScreen::LifeSelection);
 }
 
@@ -250,6 +251,14 @@ void AStrancicePlayerController::StartLife(const FString& Scenario, bool bContin
 {
 	auto* Character = Cast<AStranciceCharacter>(GetPawn());
 	if (!LifeDirector || !Character) return;
+	if (!bContinue && HasLifeSave() && PendingNewScenario != Scenario)
+	{
+		PendingNewScenario = Scenario;
+		MenuNotice = FText::FromString(TEXT("Zvol stejný scénář znovu, pokud chceš nahradit uloženou hru."));
+		SetScreen(EStranciceScreen::LifeSelection);
+		return;
+	}
+	PendingNewScenario.Reset();
 	if (LifeDirector->Start(*Character, Scenario, bContinue, MenuNotice))
 	{
 		LastSafeOnFoot = Character->GetActorTransform();

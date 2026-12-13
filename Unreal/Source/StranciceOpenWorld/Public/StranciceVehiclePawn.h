@@ -11,6 +11,9 @@ class UMaterialInstanceDynamic;
 class UPhysicsAsset;
 class USkeletalMesh;
 class USoundWave;
+class USpotLightComponent;
+class UStaticMesh;
+class UStaticMeshComponent;
 class USpringArmComponent;
 class UChaosWheeledVehicleMovementComponent;
 class UPrimitiveComponent;
@@ -51,7 +54,10 @@ public:
 	void RestoreLifeCondition(const TMap<FString, int32>& Condition);
 	int32 GetLifeRepairCost() const;
 	void RepairLifeCondition();
+	void SetLifeHeadlights(bool bEnabled);
 	void SetLifeParkedPose(const FTransform& Pose);
+	UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+	void SetLifeSmokeMaterial(UMaterialInterface* Material) { LifeSmokeMaterial = Material; }
 
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
@@ -67,10 +73,21 @@ private:
 	void OnLifeImpact(UPrimitiveComponent* Component, AActor* Other, UPrimitiveComponent* OtherComponent,
 		FVector NormalImpulse, const FHitResult& Hit);
 	void ApplyLifeVisuals();
+	void UpdateLifeSmoke(float DeltaSeconds);
 	TMap<FString, int32> LifeRepairPrices;
 	TMap<FString, int32> LifeCondition;
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> LifeGlass;
+	UPROPERTY(VisibleAnywhere)
+	TArray<TObjectPtr<USpotLightComponent>> LifeHeadlights;
+	UPROPERTY()
+	TObjectPtr<UMaterialInterface> LifeSmokeMaterial;
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMesh> LifeSmokeMesh;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UStaticMeshComponent>> LifeSmoke;
+	float SmokeTimer = 0.f;
+	bool bLifeHeadlightsEnabled = false;
 	double LastLifeImpact = -10.;
 
 	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
