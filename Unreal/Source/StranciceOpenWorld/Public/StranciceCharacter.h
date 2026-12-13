@@ -6,6 +6,7 @@
 
 class AStranciceWorldAudio;
 class AStrancicePlayerVisual;
+class AStranciceBicycle;
 class UCameraComponent;
 class USpringArmComponent;
 class UStaticMeshComponent;
@@ -26,6 +27,14 @@ public:
 	void SetSeated(bool bSeated);
 	void SetResidentProfile(FName Id);
 	float PlayResidentAction(FName Clip, bool bLoop = false, float HoldPoseAt = -1.f);
+	bool IsRidingBicycle() const { return Bicycle.IsValid(); }
+	void SetBicycle(AStranciceBicycle* Bike);
+	bool DismountBicycle();
+	void DropBicycle();
+	void SetTransitReturn(const FTransform& Outside) { TransitReturn = Outside; }
+	void ClearTransitReturn() { TransitReturn.Reset(); }
+	bool IsInsideTransitPreview() const { return TransitReturn.IsSet(); }
+	FTransform GetLifeSaveTransform() const { return TransitReturn.IsSet() ? TransitReturn.GetValue() : GetActorTransform(); }
 
 protected:
 	virtual void BeginPlay() override;
@@ -51,6 +60,11 @@ private:
 
 	TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
 	TWeakObjectPtr<AStrancicePlayerVisual> ResidentArt;
+	TWeakObjectPtr<AStranciceBicycle> Bicycle;
+	TOptional<FTransform> TransitReturn;
+	FVector PreviousBikePosition;
+	float BikeSteering = 0.f;
+	bool bPedalling = false;
 	FName ResidentClip;
 	double ResidentActionUntil = 0.;
 	FVector PreviousFootLocation = FVector::ZeroVector;

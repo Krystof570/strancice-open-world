@@ -34,10 +34,13 @@ namespace
 			{
 				return;
 			}
-			const float DoorAngle = Vehicle->DriverDoorAngle();
-			if (!FMath::IsNearlyZero(DoorAngle))
-				WheelPoses.Add({TEXT("door_fl"), FQuat(FVector::UpVector, FMath::DegreesToRadians(DoorAngle)),
-					FVector::ZeroVector});
+			for (const FName Door : {FName(TEXT("door_fl")), FName(TEXT("door_fr")),
+					FName(TEXT("door_rl")), FName(TEXT("door_rr"))})
+			{
+				const float Angle = Vehicle->DoorAngle(Door);
+				if (!FMath::IsNearlyZero(Angle))
+					WheelPoses.Add({Door, FQuat(FVector::UpVector, FMath::DegreesToRadians(Angle)), FVector::ZeroVector});
+			}
 
 			const auto* Movement = Cast<UChaosWheeledVehicleMovementComponent>(Vehicle->GetVehicleMovementComponent());
 			if (!Movement || !Movement->HasValidPhysicsState())
@@ -90,7 +93,7 @@ namespace
 		}
 
 	private:
-		TArray<FWheelPose, TInlineAllocator<4>> WheelPoses;
+		TArray<FWheelPose, TInlineAllocator<8>> WheelPoses;
 	};
 }
 

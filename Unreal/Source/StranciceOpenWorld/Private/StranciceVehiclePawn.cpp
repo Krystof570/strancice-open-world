@@ -191,8 +191,8 @@ void AStranciceVehiclePawn::BeginPlay()
 	LipaModel.Title = TEXT("Lípa 1.6");
 	LipaModel.Body = GetMesh()->GetSkeletalMeshAsset();
 	LipaModel.Physics = GetMesh()->GetPhysicsAsset();
-	LipaModel.FrontWheel = GetWheeledMovement()->WheelSetups[0].WheelClass;
-	LipaModel.RearWheel = GetWheeledMovement()->WheelSetups[2].WheelClass;
+	LipaModel.FrontWheel = GetWheeledMovement()->WheelSetups[0].WheelClass.Get();
+	LipaModel.RearWheel = GetWheeledMovement()->WheelSetups[2].WheelClass.Get();
 	LipaModel.WheelCenters.Append(WheelCenters, UE_ARRAY_COUNT(WheelCenters));
 	LipaModel.DriverEye = CabinCamera->GetRelativeLocation();
 	LipaIdleLoop = Cast<USoundWave>(LayerAudio[0]->Sound);
@@ -335,8 +335,8 @@ bool AStranciceVehiclePawn::RegisterFleetModel(FName Id, const FString& Title, U
 	Model.Title = Title;
 	Model.Body = Body;
 	Model.Physics = Body->GetPhysicsAsset();
-	Model.FrontWheel = FrontWheel;
-	Model.RearWheel = RearWheel;
+	Model.FrontWheel = FrontWheel.Get();
+	Model.RearWheel = RearWheel.Get();
 	Model.WheelCenters = Centers;
 	Model.Dimensions = Bounds;
 	Model.DriverEye = Eye;
@@ -353,21 +353,33 @@ bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
 {
 	if (Id == FleetModel) return true;
 	const auto* Model = Id == TEXT("Lipa_16") ? &LipaModel : FleetModels.Find(Id);
-	if (!Model || !Model->Body || !Model->Physics || GetController() || GetSpeedKmh() > SafeExitMaximumKmh)
+	if (!Model || GetController() || GetSpeedKmh() > SafeExitMaximumKmh)
+		return false;
+	auto* Body = Model->Body.LoadSynchronous();
+	auto* Physics = Model->Physics.LoadSynchronous();
+	auto* FrontWheel = Model->FrontWheel.LoadSynchronous();
+	auto* RearWheel = Model->RearWheel.LoadSynchronous();
+	if (!Body || !Physics || !FrontWheel || !RearWheel)
 		return false;
 
 	auto* Mesh = GetMesh();
 	auto* Movement = GetWheeledMovement();
 	Mesh->EmptyOverrideMaterials();
-	Mesh->SetSkeletalMeshAsset(Model->Body);
-	Mesh->SetPhysicsAsset(Model->Physics, true);
+	Mesh->SetSkeletalMeshAsset(Body);
+	Mesh->SetPhysicsAsset(Physics, true);
 	LifeGlass = nullptr;
 	FleetModel = Id;
+	DoorOpenedAt.Reset();
 	Dimensions = Model->Dimensions;
+	TArray<AActor*> Attached;
+	GetAttachedActors(Attached);
+	for (AActor* Part : Attached)
+		if (Part && Part->ActorHasTag(TEXT("LipaCabin")))
+			Part->SetActorHiddenInGame(Id != TEXT("Lipa_16"));
 	Movement->ChassisWidth = Dimensions.Y;
 	Movement->ChassisHeight = Dimensions.Z;
 	for (int32 Index = 0; Index < Movement->WheelSetups.Num(); ++Index)
-		Movement->WheelSetups[Index].WheelClass = Index < 2 ? Model->FrontWheel : Model->RearWheel;
+		Movement->WheelSetups[Index].WheelClass = Index < 2 ? FrontWheel : RearWheel;
 	Movement->RecreatePhysicsState();
 	Movement->SetParked(true);
 	if (CabinGlass) ConfigureCabinView(Model->DriverEye, CabinGlass);
@@ -391,24 +403,65 @@ bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
 	return true;
 }
 
+bool AStranciceVehiclePawn::HasFleetClearance(FName Id) const
+{
+	const auto* Model = Id == TEXT("Lipa_16") ? &LipaModel : FleetModels.Find(Id);
+	if (!Model || !GetWorld()) return false;
+	const FVector Extents = Model->Dimensions * .5;
+	const FVector Center = GetActorLocation() + FVector(0, 0, Extents.Z + 16.);
+	const FCollisionQueryParams Query(SCENE_QUERY_STAT(StranciceFleetClearance), false, this);
+	return !GetWorld()->OverlapBlockingTestByChannel(Center, GetActorQuat(), ECC_Pawn,
+		FCollisionShape::MakeBox(Extents), Query);
+}
+
 void AStranciceVehiclePawn::PlayDriverDoor()
 {
-	DoorOpenedAt = GetWorld()->GetTimeSeconds();
+	PlayDoor(TEXT("door_fl"));
+}
+
+FName AStranciceVehiclePawn::NearbyDoor(const FVector& Position) const
+{
+	if (GetController() || GetSpeedKmh() > SafeExitMaximumKmh) return NAME_None;
+	double Nearest = FMath::Square(155.);
+	FName Result;
+	for (const FName Door : {FName(TEXT("door_fl")), FName(TEXT("door_fr")),
+			FName(TEXT("door_rl")), FName(TEXT("door_rr"))})
+	{
+		const int32 Index = GetMesh()->GetBoneIndex(Door);
+		if (Index == INDEX_NONE) continue;
+		const double Distance = FVector::DistSquared(Position, GetMesh()->GetBoneLocation(Door));
+		if (Distance < Nearest)
+		{
+			Nearest = Distance;
+			Result = Door;
+		}
+	}
+	return Result;
+}
+
+void AStranciceVehiclePawn::PlayDoor(FName Door)
+{
+	DoorOpenedAt.Add(Door, GetWorld()->GetTimeSeconds());
 	if (auto* Audio = WorldAudio.Get())
 	{
-		Audio->PlayCue(TEXT("Door_Open"), GetActorLocation(), .5f);
+		const FVector Position = GetMesh()->GetBoneIndex(Door) == INDEX_NONE
+			? GetActorLocation() : GetMesh()->GetBoneLocation(Door);
+		Audio->PlayCue(TEXT("Door_Open"), Position, .5f);
 		FTimerHandle CloseCue;
-		GetWorldTimerManager().SetTimer(CloseCue, FTimerDelegate::CreateWeakLambda(this, [this]()
+		GetWorldTimerManager().SetTimer(CloseCue, FTimerDelegate::CreateWeakLambda(this, [this, Position]()
 		{
-			if (auto* Sound = WorldAudio.Get()) Sound->PlayCue(TEXT("Door_Close"), GetActorLocation(), .45f);
+			if (auto* Sound = WorldAudio.Get()) Sound->PlayCue(TEXT("Door_Close"), Position, .45f);
 		}), 1.1f, false);
 	}
 }
 
-float AStranciceVehiclePawn::DriverDoorAngle() const
+float AStranciceVehiclePawn::DoorAngle(FName Door) const
 {
-	const double Time = GetWorld() ? (GetWorld()->GetTimeSeconds() - DoorOpenedAt) / 1.2 : -1.;
-	return Time >= 0. && Time < 1. ? -66.f * FMath::Sin(UE_PI * Time) : 0.f;
+	const double* Opened = DoorOpenedAt.Find(Door);
+	if (!Opened || !GetWorld()) return 0.f;
+	const double Time = (GetWorld()->GetTimeSeconds() - *Opened) / 1.2;
+	const float Direction = Door == TEXT("door_fl") || Door == TEXT("door_rl") ? -1.f : 1.f;
+	return Time >= 0. && Time < 1. ? Direction * 66.f * FMath::Sin(UE_PI * Time) : 0.f;
 }
 
 void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrake)

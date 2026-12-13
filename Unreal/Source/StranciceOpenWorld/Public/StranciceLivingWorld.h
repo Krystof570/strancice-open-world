@@ -7,6 +7,7 @@
 
 class AStranciceVehiclePawn;
 class AStrancicePlayerVisual;
+class AStranciceWorldAudio;
 class UInstancedStaticMeshComponent;
 class USkeletalMeshComponent;
 namespace Strancice::Living { class Simulation; }
@@ -64,6 +65,8 @@ private:
     TArray<TObjectPtr<USkeletalMeshComponent>> Residents;
     TArray<FName> ResidentClips;
     TWeakObjectPtr<AStrancicePlayerVisual> ResidentArt;
+    TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
+    double NextPassSound = 0.;
     TArray<TWeakObjectPtr<AStranciceVehiclePawn>> PlayerVehicles;
     TUniquePtr<Strancice::Living::Simulation> Simulation;
     FTimerHandle SimulationTimer;

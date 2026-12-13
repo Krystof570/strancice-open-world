@@ -115,6 +115,8 @@ void AStrancicePlayerController::StopMoving()
 {
 	VehicleAxes = FVector2D::ZeroVector;
 	SendDriveInput();
+	if (auto* Character = Cast<AStranciceCharacter>(GetPawn()); Character && Character->IsRidingBicycle())
+		Character->Move(FVector2D::ZeroVector);
 }
 
 void AStrancicePlayerController::Look(const FInputActionValue& Value)
@@ -155,7 +157,8 @@ void AStrancicePlayerController::BeginJump()
 {
 	if (AStranciceCharacter* Character = Cast<AStranciceCharacter>(GetPawn()))
 	{
-		Character->Jump();
+		if (Character->IsRidingBicycle()) Character->Move(FVector2D(0, -1));
+		else Character->Jump();
 	}
 	else if (Driving.IsValid())
 	{

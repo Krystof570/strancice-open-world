@@ -81,6 +81,14 @@ void AStranciceWorldAudio::PlayCue(FName Name, const FVector& Position, float Ga
         Gain, 1.f, 0.f, FootstepAttenuation);
 }
 
+void AStranciceWorldAudio::PlayWitnessSiren(const FVector& Position)
+{
+    if (auto* Wave = FindCue(TEXT("Police_Siren_Wail")))
+        if (auto* Audio = UGameplayStatics::SpawnSoundAtLocation(this, Wave, Position, FRotator::ZeroRotator,
+            .31f, 1.f, 0.f, FootstepAttenuation))
+            Audio->FadeOut(5.f, 0.f);
+}
+
 void AStranciceWorldAudio::UpdateLifeMix(bool bNight, float Wind, float Rain, bool bThunder)
 {
     if (LivingBank.IsEmpty()) return;

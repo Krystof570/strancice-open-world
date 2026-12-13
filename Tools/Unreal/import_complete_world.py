@@ -204,6 +204,8 @@ def main():
     living.fleet(car)
     living.people(art)
     living.audio(actors.current["Visual_WorldAudio"])
+    living.bicycles(actors)
+    living.transit(actors)
     actors.remove_stale()
     if not level.save_current_level() or not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("Unable to save the complete map and its external actors")

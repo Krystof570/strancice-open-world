@@ -6,6 +6,8 @@
 #include "StrancicePlayerController.generated.h"
 
 class AStranciceCharacter;
+class AStranciceBicycle;
+class AStranciceTransitPreview;
 class AStranciceInformationPoint;
 class AStranciceLifeDirector;
 class AStranciceVehiclePawn;
@@ -89,6 +91,9 @@ private:
 	TWeakObjectPtr<AStranciceCharacter> FootPawn;
 	TWeakObjectPtr<AStranciceVehiclePawn> Driving;
 	TWeakObjectPtr<AStranciceVehiclePawn> NearbyVehicle;
+	TWeakObjectPtr<AStranciceBicycle> NearbyBike;
+	TWeakObjectPtr<AStranciceTransitPreview> NearbyTransit;
+	TWeakObjectPtr<AStranciceTransitPreview> ActiveTransit;
 	TWeakObjectPtr<AStranciceInformationPoint> NearbyInformation;
 	TWeakObjectPtr<AStranciceInformationPoint> OpenInformation;
 	FTimerHandle VehicleEntryTimer;

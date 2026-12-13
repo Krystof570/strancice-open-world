@@ -27,7 +27,9 @@ public:
     void ConfigureLivingBank(const TMap<FName, USoundWave*>& Sounds);
 
     USoundWave* FindCue(FName Name) const { return LivingBank.FindRef(Name); }
+    int32 GetLivingBankSize() const { return LivingBank.Num(); }
     void PlayCue(FName Name, const FVector& Position, float Gain = 1.f);
+    void PlayWitnessSiren(const FVector& Position);
     void UpdateLifeMix(bool bNight, float Wind, float Rain, bool bThunder);
     void PlayFootstep(const FHitResult& Floor, float SpeedCmPerSecond);
 

@@ -223,9 +223,11 @@ if ($RunAutomation) {
     $reports = Join-Path $logDir 'Automation'
     $testMap = if ($BaselineOnly) { $baselinePackage } else { $visualPackage }
     $testFilter = if ($BaselineOnly) { 'Strancice.Editor.PlayableMap' } else { 'Strancice' }
+    $auditArgs = @()
+    if ($includeComplete) { $auditArgs += '-StranciceAuditComplete' }
     Invoke-Checked $editorCmd (@($project, $testMap, '-NullRHI', "-ExecCmds=Automation RunTests $testFilter",
         '-TestExit=Automation Test Queue Empty', "-ReportExportPath=$reports",
-        "-abslog=$(Join-Path $logDir 'Automation.log')") + $common)
+        "-abslog=$(Join-Path $logDir 'Automation.log')") + $auditArgs + $common)
     $index = Join-Path $reports 'index.json'
     Require-File $index
     $report = Get-Content -LiteralPath $index -Raw | ConvertFrom-Json

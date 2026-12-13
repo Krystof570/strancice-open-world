@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "UObject/SoftObjectPtr.h"
 #include "WheeledVehiclePawn.h"
 #include "StranciceVehiclePawn.generated.h"
 
@@ -26,10 +27,10 @@ struct FStranciceFleetModel
 	GENERATED_BODY()
 
 	UPROPERTY() FString Title;
-	UPROPERTY() TObjectPtr<USkeletalMesh> Body;
-	UPROPERTY() TObjectPtr<UPhysicsAsset> Physics;
-	UPROPERTY() TSubclassOf<UChaosVehicleWheel> FrontWheel;
-	UPROPERTY() TSubclassOf<UChaosVehicleWheel> RearWheel;
+	UPROPERTY() TSoftObjectPtr<USkeletalMesh> Body;
+	UPROPERTY() TSoftObjectPtr<UPhysicsAsset> Physics;
+	UPROPERTY() TSoftClassPtr<UChaosVehicleWheel> FrontWheel;
+	UPROPERTY() TSoftClassPtr<UChaosVehicleWheel> RearWheel;
 	UPROPERTY() TArray<FVector> WheelCenters;
 	UPROPERTY() FVector Dimensions = FVector(415, 176, 145);
 	UPROPERTY() FVector DriverEye = FVector::ZeroVector;
@@ -75,8 +76,11 @@ public:
 	FName GetFleetModel() const { return FleetModel; }
 	FString GetFleetTitle() const;
 	bool SelectFleetModel(FName Id);
+	bool HasFleetClearance(FName Id) const;
 	void PlayDriverDoor();
-	float DriverDoorAngle() const;
+	FName NearbyDoor(const FVector& Position) const;
+	void PlayDoor(FName Door);
+	float DoorAngle(FName Door) const;
 
 	void ConfigureLifeDamage(const TMap<FString, int32>& Prices);
 	const TMap<FString, int32>& GetLifeCondition() const { return LifeCondition; }
@@ -109,7 +113,7 @@ private:
 	FStranciceFleetModel LipaModel;
 	FName FleetModel = TEXT("Lipa_16");
 	FVector Dimensions = FVector(415, 176, 145);
-	double DoorOpenedAt = -10.;
+	TMap<FName, double> DoorOpenedAt;
 	double NextDriveCue = 0.;
 	float PreviousThrottle = 0.f;
 	TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;

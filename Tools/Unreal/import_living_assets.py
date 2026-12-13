@@ -7,7 +7,7 @@ import unreal
 from editor_asset_import import fbx_options, import_asset
 from import_prototype_vehicle import skeletal_mesh_options
 from import_visual import slot_name
-from living_asset_source import SOURCE, read
+from living_asset_source import ROOT, SOURCE, read
 from strancice_materials import load_asset, save_asset
 from visual_materials import Palette
 
@@ -119,7 +119,7 @@ class LivingAssets:
             manifest = SOURCE / row["manifest"]
             data = read(manifest)
             lods = [{"file": lod["fbx"]} for lod in data["lods"]]
-            body = self.skeletal(manifest.parent, lods, f"Vehicles/{name}", morphs=True,
+            body = self.skeletal(self.staged / name, lods, f"Vehicles/{name}", morphs=True,
                                  paint=data["paint_srgb"][data["default_paint"]])
             library = unreal.StranciceMeshImportLibrary
             if not library.validate_fleet_morphs(body, data["morph_targets"], len(lods)):
@@ -160,7 +160,7 @@ class LivingAssets:
             name = row["id"]
             manifest = SOURCE / row["manifest"]
             data = read(manifest)
-            body = self.skeletal(manifest.parent, data["lod"], f"People/{name}", skeleton=skeleton)
+            body = self.skeletal(self.staged / "People" / name, data["lod"], f"People/{name}", skeleton=skeleton)
             expected = {bone: parent or "None" for bone, parent in data["rig_bones"].items()}
             if not unreal.StranciceMeshImportLibrary.validate_character_rig(body, expected):
                 raise RuntimeError(f"{name}: imported character hierarchy differs from the Work rig")
@@ -173,7 +173,7 @@ class LivingAssets:
 
         clips = {}
         for filename in self.catalog["animations"]["files"]:
-            source = SOURCE / filename
+            source = self.staged / filename
             options = skeletal_mesh_options()
             options.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_ANIMATION)
             options.set_editor_property("import_mesh", False)
@@ -198,6 +198,67 @@ class LivingAssets:
             save_asset(clip)
             clips[source.stem] = clip
         actor.configure_living_bank(clips)
+
+    def bicycles(self, actors):
+        routes = read(ROOT / "Unreal/Content/LivingWorld/Routes.json")
+        sites = {row["id"]: row for row in routes["sites"]}
+        for name, title, site in (("City_Bike", "Městské kolo", "square_edge"),
+                                  ("Mountain_Bike", "Horské kolo", "station")):
+            parts = self.static_parts(name)
+            point = [100 * value for value in sites[site]["nearest_walk"]]
+            bike = actors.upsert(f"V061_{name}", unreal.StranciceBicycle, point)
+            meshes = {part: row[0] for part, row in parts.items()}
+            pivots = {part: unreal.Vector(*row[1]) for part, row in parts.items()}
+            if not bike.configure(title, parts["FrontWheel"][1][2], meshes, pivots):
+                raise RuntimeError(f"{name}: bicycle frame or body pivots are missing")
+
+    def transit(self, actors):
+        routes = read(ROOT / "Unreal/Content/LivingWorld/Routes.json")
+        station = next(row["nearest_walk"] for row in routes["sites"] if row["id"] == "station")
+        # Use a second inspected walkway node so both boarding prompts have independent reach.
+        bus_stop = min((node for node in routes["walk_nodes"]
+                        if 5.0 <= sum((a-b)**2 for a, b in zip(node[:2], station[:2])) ** .5 <= 12.0),
+                       key=lambda node: sum((a-b)**2 for a, b in zip(node, station)))
+        assembly = read(SOURCE / self.catalog["assembly"]["manifest"])["configuration"]
+        rows = [("Bus_Pomezi", "Pomezí", bus_stop, [("Bus_Pomezi", [0, 0, 0], 0)]),
+                ("Vltava_Unit", "Vltava", station, [
+                    ("Vltava_Middle" if row["car"] == "Coach_B" else "Vltava_Head",
+                     row["position_ue_cm"], row["yaw_ue_deg"]) for row in assembly])]
+        bank = {}
+        for key in ("Bus_Pomezi", "Vltava_Head", "Vltava_Middle"):
+            bank[key] = self.static_parts(key)
+            for name in ("CabinFloor", "Body"):
+                mesh = bank[key][name][0]
+                if not unreal.StranciceMeshImportLibrary.configure_static_collision(mesh, True):
+                    raise RuntimeError(f"{key}: no collision for {name} in the transit preview")
+                save_asset(mesh)
+
+        for key, title, source, coaches in rows:
+            meshes, closed, opened, collisions, spots = [], [], [], [], []
+            for model, (x, y, z), yaw in coaches:
+                # Assembly yaw is deliberately restricted to the authored parallel and reverse orientations.
+                if yaw not in {0., 180.}:
+                    raise RuntimeError(f"{model}: unsupported rotation in the source formation")
+                sign = 1 if yaw == 0 else -1
+                data = read(SOURCE / "Transit" / model / "asset.json")
+                for part, (mesh, (px, py, pz)) in bank[model].items():
+                    if part in {"CabinFloor", "Body"}:
+                        collisions.append(len(meshes))
+                    meshes.append(mesh)
+                    center = unreal.Vector(x + px * sign, y + py * sign, z + pz)
+                    closed.append(unreal.Transform(location=center, rotation=unreal.Rotator(yaw=yaw)))
+                    door = data["door_operations"].get(part)
+                    rotation = yaw
+                    if door and door["target"] == "hinged":
+                        rotation += -78 if part.endswith("_1") else 78
+                    if door and door["target"] == "sliding":
+                        center = unreal.Vector(center.x + 100 * sign * door["travel_local_x_m"], center.y, center.z)
+                    opened.append(unreal.Transform(location=center, rotation=unreal.Rotator(yaw=rotation)))
+                floor, offset = bank[model]["CabinFloor"]
+                spots.append(unreal.Vector(x, y, z + offset[2] + floor.get_bounding_box().max.z))
+            preview = actors.upsert(f"V061_{key}", unreal.StranciceTransitPreview, [100 * value for value in source])
+            if not preview.configure(title, meshes, closed, opened, collisions, spots):
+                raise RuntimeError(f"{title}: invalid cabin or door placement")
 
     def facades(self, actors, visual, buildings):
         path = SOURCE / self.catalog["architecture"]["manifest"]

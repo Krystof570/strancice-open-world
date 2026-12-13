@@ -7,6 +7,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "StrancicePlayerVisual.h"
+#include "StranciceBicycle.h"
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -129,6 +130,15 @@ void AStranciceCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	const float Speed = GetVelocity().Size2D();
 	const bool bOnGround = GetCharacterMovement()->IsMovingOnGround();
+	if (auto* Bike = Bicycle.Get())
+	{
+		const FVector Position = GetActorLocation();
+		const double Distance = FVector::Dist2D(Position, PreviousBikePosition);
+		Bike->Animate(Distance < 125. ? Distance : 0., BikeSteering, bPedalling && Speed > 12.f);
+		PreviousBikePosition = Position;
+		PreviousFootLocation = Position;
+		return;
+	}
 	UpdateFootsteps(Speed, bOnGround);
 	if (const auto* Art = ResidentArt.Get())
 	{
@@ -220,6 +230,20 @@ void AStranciceCharacter::Move(const FVector2D& Direction)
 	{
 		return;
 	}
+	if (auto* Bike = Bicycle.Get())
+	{
+		auto* Movement = GetCharacterMovement();
+		BikeSteering = Direction.X;
+		const float Delta = GetWorld()->GetDeltaSeconds();
+		bPedalling = Direction.Y > .05 && Bike->HasClearFront(*this);
+		if (Direction.Y < -.05 || (Direction.Y > .05 && !bPedalling))
+			Movement->Velocity *= FMath::Max(0.f, 1.f - Delta * 7.f);
+		if ((bPedalling || GetVelocity().Size2D() > 25.) && Movement->IsMovingOnGround())
+			AddActorWorldRotation(FRotator(0, BikeSteering * Delta * 84.f, 0));
+		if (bPedalling)
+			AddMovementInput(GetActorForwardVector(), Direction.Y);
+		return;
+	}
 	const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
 	const FRotationMatrix Axes(Yaw);
 	AddMovementInput(Axes.GetUnitAxis(EAxis::X), Direction.Y);
@@ -240,7 +264,7 @@ void AStranciceCharacter::ToggleWalk()
 
 void AStranciceCharacter::UpdateDesiredSpeed()
 {
-	GetCharacterMovement()->MaxWalkSpeed = bSprinting ? SprintSpeed : (bWalking ? WalkSpeed : RunSpeed);
+	GetCharacterMovement()->MaxWalkSpeed = IsRidingBicycle() ? 720.f : bSprinting ? SprintSpeed : (bWalking ? WalkSpeed : RunSpeed);
 }
 
 void AStranciceCharacter::ToggleView()
@@ -253,13 +277,41 @@ void AStranciceCharacter::SetFirstPerson(bool bEnabled)
 	bFirstPerson = bEnabled;
 	FirstPersonCamera->SetActive(bEnabled);
 	ThirdPersonCamera->SetActive(!bEnabled);
-	bUseControllerRotationYaw = bEnabled;
-	GetCharacterMovement()->bOrientRotationToMovement = !bEnabled;
+	bUseControllerRotationYaw = bEnabled && !IsRidingBicycle();
+	GetCharacterMovement()->bOrientRotationToMovement = !bEnabled && !IsRidingBicycle();
 	for (UStaticMeshComponent* Part : VisibleParts)
 	{
 		Part->SetVisibility(!bEnabled && !GetMesh()->GetSkeletalMeshAsset());
 	}
 	GetMesh()->SetVisibility(!bEnabled);
+}
+
+void AStranciceCharacter::SetBicycle(AStranciceBicycle* Bike)
+{
+	Bicycle = Bike;
+	bPedalling = false;
+	BikeSteering = 0.f;
+	PreviousBikePosition = GetActorLocation();
+	StopJumping();
+	SetSprinting(false);
+	auto* Movement = GetCharacterMovement();
+	Movement->StopMovementImmediately();
+	Movement->BrakingDecelerationWalking = Bike ? 190.f : 1500.f;
+	SetFirstPerson(bFirstPerson);
+	const float Height = GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight();
+	GetMesh()->SetRelativeLocation(FVector(Bike ? -12 : 0, 0, -Height + (Bike ? 33 : 0)));
+	PlayResidentAction(Bike ? TEXT("Sit") : TEXT("Idle"), true);
+}
+
+bool AStranciceCharacter::DismountBicycle()
+{
+	auto* Bike = Bicycle.Get();
+	return Bike && Bike->Dismount(*this);
+}
+
+void AStranciceCharacter::DropBicycle()
+{
+	if (auto* Bike = Bicycle.Get()) Bike->Drop();
 }
 
 void AStranciceCharacter::SetSeated(bool bSeated)

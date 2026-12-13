@@ -22,6 +22,7 @@
 #include "StranciceVehiclePawn.h"
 #include "StrancicePlayerController.h"
 #include "StrancicePlayerVisual.h"
+#include "StranciceWorldAudio.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -217,6 +218,11 @@ void AStranciceLivingWorld::BeginPlay()
     }
     for (TActorIterator<AStranciceVehiclePawn> It(GetWorld()); It; ++It)
         PlayerVehicles.Add(*It);
+    for (TActorIterator<AStranciceWorldAudio> It(GetWorld()); It; ++It)
+    {
+        WorldAudio = *It;
+        break;
+    }
 
     for (TActorIterator<AStrancicePlayerVisual> It(GetWorld()); It; ++It)
     {
@@ -301,6 +307,19 @@ void AStranciceLivingWorld::UpdateSimulation()
     if (const auto* LifePlayer = Cast<AStrancicePlayerController>(Controller))
         Simulation->SetWorldMinute(LifePlayer->LifeWorldMinute());
     Simulation->Step(Position, External);
+    const double Now = GetWorld()->GetTimeSeconds();
+    if (auto* Audio = WorldAudio.Get(); Audio && !Pawn->IsA<AStranciceVehiclePawn>() && Now >= NextPassSound)
+    {
+        for (const auto& Car : Simulation->Cars())
+        {
+            if (Car.Active && Car.Speed >= 4. && Distance(Car.Position, Position) < 8.)
+            {
+                Audio->PlayCue(TEXT("Car_Pass"), ToUE(Car.Position), .22f);
+                NextPassSound = Now + 12.;
+                break;
+            }
+        }
+    }
     UpdatePresentation();
 }
 

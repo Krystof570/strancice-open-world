@@ -19,6 +19,8 @@
 #include "StranciceLifeDirector.h"
 #include "StranciceMenu.h"
 #include "StranciceVehiclePawn.h"
+#include "StranciceBicycle.h"
+#include "StranciceTransitPreview.h"
 #include "TimerManager.h"
 
 namespace
@@ -360,6 +362,9 @@ void AStrancicePlayerController::RefreshNearby()
 {
 	const AStranciceCharacter* Character = Cast<AStranciceCharacter>(GetPawn());
 	NearbyVehicle = Character ? FindVisibleActor<AStranciceVehiclePawn>(*Character, StranciceVehicleReach) : nullptr;
+	NearbyBike = Character && !Character->IsRidingBicycle() ? FindVisibleActor<AStranciceBicycle>(*Character, 230.) : nullptr;
+	NearbyTransit = Character && !Character->IsRidingBicycle()
+		? FindVisibleActor<AStranciceTransitPreview>(*Character, 220.) : nullptr;
 	NearbyInformation = Character ? FindVisibleActor<AStranciceInformationPoint>(*Character, StranciceInformationReach) : nullptr;
 	if (OpenInformation != NearbyInformation)
 	{
@@ -369,7 +374,19 @@ void AStrancicePlayerController::RefreshNearby()
 
 void AStrancicePlayerController::Interact()
 {
-	if (auto* Character = Cast<AStranciceCharacter>(GetPawn()); Character && LifeDirector)
+	auto* Character = Cast<AStranciceCharacter>(GetPawn());
+	if (Character && Character->IsRidingBicycle())
+		return;
+	RefreshNearby();
+	if (auto* Preview = ActiveTransit.IsValid() ? ActiveTransit.Get() : NearbyTransit.Get(); Character && Preview)
+	{
+		bool bInside = ActiveTransit.IsValid();
+		SetNotice(Preview->Interact(*Character, bInside));
+		ActiveTransit = bInside ? Preview : nullptr;
+		if (!bInside) LastSafeOnFoot = Character->GetActorTransform();
+		return;
+	}
+	if (Character && LifeDirector)
 	{
 		FText Result;
 		if (LifeDirector->Interact(*Character, Result))
@@ -380,7 +397,16 @@ void AStrancicePlayerController::Interact()
 			return;
 		}
 	}
-	RefreshNearby();
+	if (auto* Vehicle = NearbyVehicle.Get(); Character && Vehicle)
+	{
+		const FName Door = Vehicle->NearbyDoor(Character->GetActorLocation());
+		if (!Door.IsNone())
+		{
+			Vehicle->PlayDoor(Door);
+			Character->PlayResidentAction(TEXT("OpenDoor"));
+			return;
+		}
+	}
 	if (OpenInformation.IsValid())
 	{
 		OpenInformation.Reset();
@@ -393,12 +419,26 @@ void AStrancicePlayerController::Interact()
 
 void AStrancicePlayerController::ToggleVehicle()
 {
+	if (ActiveTransit.IsValid()) return;
 	if (AStranciceVehiclePawn* Vehicle = Driving.Get())
 	{
 		ExitVehicle(*Vehicle);
 		return;
 	}
+	auto* Character = Cast<AStranciceCharacter>(GetPawn());
+	if (Character && Character->IsRidingBicycle())
+	{
+		if (!Character->DismountBicycle())
+			SetNotice(FText::FromString(TEXT("Zpomal a nech vedle kola místo na sesednutí.")));
+		return;
+	}
 	RefreshNearby();
+	if (auto* Bike = NearbyBike.Get(); Character && Bike)
+	{
+		if (!Bike->Mount(*Character))
+			SetNotice(FText::FromString(TEXT("U kola potřebuješ volný rovný povrch.")));
+		return;
+	}
 	if (AStranciceVehiclePawn* Vehicle = NearbyVehicle.Get())
 	{
 		EnterVehicle(*Vehicle);
@@ -537,7 +577,12 @@ void AStrancicePlayerController::RecoverFootPawn()
 	}
 	if (Character && LastSafeOnFoot.IsSet())
 	{
-		const FTransform Saved = LastSafeOnFoot.GetValue();
+		Character->DropBicycle();
+		const FTransform Saved = Character->IsInsideTransitPreview()
+			? Character->GetLifeSaveTransform() : LastSafeOnFoot.GetValue();
+		if (auto* Preview = ActiveTransit.Get()) Preview->ClearPreview();
+		ActiveTransit.Reset();
+		Character->ClearTransitReturn();
 		Character->SetActorLocationAndRotation(Saved.GetLocation(), Saved.Rotator(),
 			false, nullptr, ETeleportType::TeleportPhysics);
 		Character->GetCharacterMovement()->StopMovementImmediately();
@@ -567,14 +612,26 @@ FText AStrancicePlayerController::GetInteractionPrompt() const
 		return FText::Format(NSLOCTEXT("Strancice", "ExitPrompt", "[{0}] Vystoupit"),
 			KeyFor(TEXT("Vehicle")).GetDisplayName());
 	}
+	if (const auto* Preview = ActiveTransit.IsValid() ? ActiveTransit.Get() : NearbyTransit.Get())
+		return FText::Format(FText::FromString(TEXT("[{0}] {1}")), KeyFor(TEXT("Interact")).GetDisplayName(),
+			Preview->Prompt(ActiveTransit.IsValid()));
 	if (const auto* Character = Cast<AStranciceCharacter>(GetPawn()); Character && LifeDirector)
 	{
+		if (Character->IsRidingBicycle())
+			return FText::Format(FText::FromString(TEXT("[{0}] Sesednout")), KeyFor(TEXT("Vehicle")).GetDisplayName());
 		const FText Action = LifeDirector->Interaction(*Character);
 		if (!Action.IsEmpty())
 			return FText::Format(FText::FromString(TEXT("[{0}] {1}")), KeyFor(TEXT("Interact")).GetDisplayName(), Action);
 	}
+	if (const auto* Bike = NearbyBike.Get())
+		return FText::Format(FText::FromString(TEXT("[{0}] {1}")), KeyFor(TEXT("Vehicle")).GetDisplayName(),
+			FText::FromString(Bike->GetTitle()));
 	if (NearbyVehicle.IsValid())
 	{
+		const auto* Character = Cast<AStranciceCharacter>(GetPawn());
+		if (Character && !NearbyVehicle->NearbyDoor(Character->GetActorLocation()).IsNone())
+			return FText::Format(FText::FromString(TEXT("[{0}] Dveře  [{1}] Nastoupit")),
+				KeyFor(TEXT("Interact")).GetDisplayName(), KeyFor(TEXT("Vehicle")).GetDisplayName());
 		if (NearbyInformation.IsValid())
 		{
 			return FText::Format(NSLOCTEXT("Strancice", "EnterOrReadPrompt", "[{0}] Nastoupit    [{1}] {2}"),

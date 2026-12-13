@@ -407,7 +407,7 @@ void AStranciceLifeDirector::EndPlay(const EEndPlayReason::Type Reason)
 bool AStranciceLifeDirector::Save(const AStranciceCharacter* Character)
 {
     if (!State) return false;
-    if (Character) State->FootPosition = Character->GetActorTransform();
+    if (Character) State->FootPosition = Character->GetLifeSaveTransform();
     State->Interior = ActiveRoom;
     if (const auto* Vehicle = PlayerCar.Get())
     {
@@ -543,6 +543,7 @@ void AStranciceLifeDirector::AssessDriver()
         return;
     }
     bool bObserved = false;
+    FVector WitnessPosition = FVector::ZeroVector;
     const FVector Target = Vehicle->GetActorLocation() + FVector(0, 0, 90);
     for (TActorIterator<AStranciceInformationPoint> It(GetWorld()); It; ++It)
     {
@@ -553,7 +554,11 @@ void AStranciceLifeDirector::AssessDriver()
         const FCollisionQueryParams Query(SCENE_QUERY_STAT(StranciceLifeWitness), true, *It);
         bObserved = !GetWorld()->LineTraceSingleByChannel(Hit, Eyes, Target, ECC_Visibility, Query)
             || Hit.GetActor() == Vehicle;
-        if (bObserved) break;
+        if (bObserved)
+        {
+            WitnessPosition = Eyes;
+            break;
+        }
     }
     const bool bMoving = FMath::Abs(Vehicle->GetSpeedKmh()) >= 3.f;
     auto* Controller = Cast<AStrancicePlayerController>(Vehicle->GetController());
@@ -574,6 +579,7 @@ void AStranciceLifeDirector::AssessDriver()
     {
         WitnessSeconds = 0;
         State->WantedUntil = Now + FMath::CeilToInt(60.f * WorldMinutesPerSecond);
+        if (auto* Audio = WorldAudio.Get()) Audio->PlayWitnessSiren(WitnessPosition);
         if (Controller)
             Controller->LifeNotice(FText::FromString(TEXT("Herní kontrola · zastav v dohledu kontrolního bodu.")));
         Save(nullptr);
@@ -1197,7 +1203,8 @@ TArray<TPair<FString, FString>> AStranciceLifeDirector::VehicleChoices() const
     TArray<TPair<FString, FString>> Choices;
     const auto* Vehicle = PlayerCar.Get();
     const auto* Character = Cast<AStranciceCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
-    if (!State || !Vehicle || !Character || !ActiveRoom.IsEmpty() || Vehicle->GetController()
+    if (!State || !Vehicle || !Character || Character->IsRidingBicycle() || Character->IsInsideTransitPreview()
+        || !ActiveRoom.IsEmpty() || Vehicle->GetController()
         || FVector::DistSquared(Character->GetActorLocation(), Vehicle->GetActorLocation()) > FMath::Square(420.))
         return Choices;
     if (Vehicle->GetFleetModel() != TEXT("Lipa_16"))
@@ -1217,6 +1224,11 @@ bool AStranciceLifeDirector::ChangeVehicle(FName Model, FText& Message)
     if (!bAvailable)
     {
         Message = FText::FromString(TEXT("Vůz lze vybrat jen pěšky u zaparkovaného auta."));
+        return false;
+    }
+    if (!PlayerCar->HasFleetClearance(Model))
+    {
+        Message = FText::FromString(TEXT("Na přistavení tohoto vozu je potřeba víc místa."));
         return false;
     }
     State->FleetConditions.FindOrAdd(PlayerCar->GetFleetModel()).Parts = PlayerCar->GetLifeCondition();
