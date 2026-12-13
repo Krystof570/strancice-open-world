@@ -3,6 +3,7 @@
 ## 2026-12-13 · V0.5 · civilní vozidla
 
 - Přidáno šest editovatelných aut, FBX tří LOD, statické varianty pro provoz, kolizní obálky a morphy podle kontraktu poškození. [Modely](Assets/Source/LivingWorld/Vehicles)
+- Dodána zvuková banka 27 původních WAV se sedmi smyčkami a reprodukčním skriptem.
 
 ## 2026-12-13 · V0.5 · pilot chodců a dopravy
 

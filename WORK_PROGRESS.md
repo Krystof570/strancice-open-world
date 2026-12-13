@@ -33,3 +33,8 @@ Výchozí kontrolní bod je `de2e231`. Samostatný dopravní pilot je uzavřený
 - Po materiálovém milníku `d5bc384` přibyly Jiskra City, Morava Touring, Vela Executive, Boreal Cross, Atlas Cargo a Mlýn Classic. Každý vůz má editovatelnou scénu, tři skeletální LOD, statickou variantu pro dopravu a dva kolizní podklady.
 - Blender znovu načetl všech 30 FBX a v každém LOD0 ověřil všech 12 morphů podle kontraktu poškození. Uloženo devět studiových pohledů. [Modely a kontroly](Assets/Source/LivingWorld/Vehicles) · [Rendery](Assets/Source/LivingWorld/Previews)
 - Přesný další krok je ověřit FBX obyvatel a animační smyčky. U aut jako první v UE ověř import Jiskry, materiálová ID a změnu tvaru předního nárazníku.
+
+### Zvuk
+
+- Milník aut `2972a99` je na GitHubu. Zvukový milník přidává 27 originálních WAV o celkové délce 96,24 sekund, včetně sedmi ověřených smyček. [Zvukový katalog](Assets/Source/LivingWorld/Audio/audio.json)
+- Přesný další krok je uložit postavy s opraveným zakončením oděvů, nové rendery a ověřené klipy. Pro integraci zvuku přiřaď motorové a povrchové smyčky v UE podle [předání](LIVING_WORLD_HANDOFF.md).

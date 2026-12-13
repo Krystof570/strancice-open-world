@@ -205,3 +205,7 @@ Blender 4.3.2 otevřel všech šest nativních scén a zpětně načetl 30 FBX v
 | LOD2 | 5 168–5 244 |
 
 Blender Cycles vyrenderoval exteriér všech šesti aut, druhý pohled na dva vozy a interiér kombi. Import kostry, morphů, PBR a kolizí v UE 5.9.0 i výkon s provozem čekají na ověření. [Studiové rendery](Assets/Source/LivingWorld/Previews)
+
+## V0.5 · zvuk
+
+FFprobe ověřil všech 27 WAV, PCM16LE při 48 kHz, správný počet kanálů a deklarované trvání. U všech souborů souhlasí SHA-256. Sedm smyček má shodný první a poslední vzorek po kvantizaci a ve všech souborech zůstává rezerva pod 0 dBFS. Kontrola se týká souborů a spojů. Zvukový mix ve hře čeká na zkoušku v UE. [Manifest zvuků](Assets/Source/LivingWorld/Audio/audio.json)

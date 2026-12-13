@@ -47,3 +47,9 @@ Polohopis © OpenStreetMap contributors pod ODbL 1.0, výškový podklad ČÚZK 
 | Poškození | Dvanáct názvů morphů odpovídá `damage.json` z revize `9762a54` větve Claude. Geometricky fungují v LOD0. LOD1 a LOD2 přecházejí na nedeformovanou siluetu. Pro vozidlo hráče drž LOD0, dokud nebude ověřeno chování přechodů. Masku prasklin skla, střídání intenzity světel a hodnoty deformace řídí hra. |
 
 Druhy jsou třídveřový městský hatchback Jiskra City, kombi Morava Touring, sedan Vela Executive, SUV Boreal Cross, užitkový Atlas Cargo a starší Mlýn Classic. Zadní dveřní kosti u Jiskry zachovávají kompatibilní hierarchii i při třídveřové siluetě. Nativní scény obsahují části se závislostmi, jednotlivá LOD a kamery. Reprodukční příkaz je `blender -b --python Tools/Blender/LivingAssets/build_cars.py`. Viz [Blender kontrola](TEST_REPORT.md) a [rendery](Assets/Source/LivingWorld/Previews).
+
+## Zvuková banka
+
+Importuj původní 48kHz PCM16 WAV z [katalogu zvuků](Assets/Source/LivingWorld/Audio/audio.json). Připraveny jsou jednorázové zvuky startu, akcelerace, řazení uvnitř záznamu akcelerace, brzd, průjezdu aut, vlaku a autobusu, dveří a dvou intenzit nárazu. Smyčky zahrnují volnoběh, asfalt, sirénu, vítr, déšť a denní a noční prostředí. Pro kroky vyber náhodně ze tří variant konkrétního povrchu.
+
+V UE označ položky `playback=loop` jako opakované. Jednokanálové předměty umísti prostorově u vozidla nebo dveří. Dvoukanálové prostředí míchej jako ambient. Zvuky obce jsou syntetická stylizace se zpěvem ptáků, nočním hmyzem a vzdálenými ruchy. Zesílení, mix a synchronizaci ověř v běžícím projektu.
