@@ -1,0 +1,24 @@
+{
+  "camera": {
+    "id": "spawn-student-home",
+    "eye": [
+      1377.819,
+      -957.537,
+      -8.519
+    ],
+    "lens_mm": 22,
+    "target": [
+      1386.9593079611757,
+      -960.1256814822434,
+      -9.519
+    ]
+  },
+  "original_geometry_sha256": "ab75cd4b4855f97e675291483a6bde1eae16bdeefa7990b544f069a8c9c6fb9e",
+  "overlay_objects": [],
+  "render": "spawn-student-home-before.jpg",
+  "resolution": [
+    960,
+    540
+  ],
+  "samples": 18
+}

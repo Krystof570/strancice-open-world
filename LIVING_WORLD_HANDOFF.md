@@ -80,3 +80,13 @@ Pro transportní dveře, kolečka, sedadla a kabiny mají zdrojové scény edito
 ## GLB pro případnou webovou verzi
 
 Šest ambientních aut vychází z jednoobjektových FBX pro HISM. Pět doplňků vychází z LOD1. Soubory `Web/*.glb` jsou statické, obsahují materiály a vložené textury s maximálním rozměrem 128 px. Importuj přes glTF 2.0 s metry, +Y vzhůru a −Z vpřed. Pivots a názvy dílů doplňků vycházejí z odpovídajícího FBX. Dveřní rig a poškození vozidla přebírej ze skeletálního FBX. [Manifest GLB](Assets/Source/LivingWorld/Web/web.json)
+
+## Modulární fasády V0.5.1
+
+`Architecture/Facade_Kit.blend` je knihovna deseti stavebních a zahradních doplňků ve dvou LOD. Najdeš tu i šest georeferencovaných fasád v `Facade_Overrides.blend`. Každý FBX fasády má lokální geometrii a kotevní souřadnici UE v centimetrech v `facades.json`. Používej stávající počátek E 475 997 m, N 5 533 933 m, H Bpv 425 m. Při kontrole porovnej první stěnu a dosednutí soklu s původním mesh. Stavba má stejný půdorys a výškový profil.
+
+Vzhled je označený jako aproximace. Při přidání plotu, vjezdu nebo zahrady prověř hranice pozemku a průběh terénu. Před nastavením průchodů je třeba navázat otvory ve stěnách, kolize a schody na konkrétní interiér. [Modely a srovnávací rendery](Assets/Source/LivingWorld/Architecture/README.md)
+
+## První zkouška vozidla Chaos
+
+Začni modelem `SK_Jiskra_City_LOD0.fbx`. Ve třídách Chaos Wheel použij poloměr 30,2 cm a šířku 19,5 cm. Ověř rozvor 250 cm. Nastav WheelSetups na `wheel_fl`, `wheel_fr`, `wheel_rl` a `wheel_rr`. Nulové přídavné offsety použij až po kontrole transformací kostí a správného směru otáčení v editoru. Zkoušej volant, rejdy, zdvih zavěšení, opření kol o povrch a kontakt dvou kolizních obálek. Potom aplikuj jeden morph v LOD0 a porovnej sloty světel s Claudovým kontraktem. Wheel classes, odpružení a runtime aktor se nastavují v integrační větvi.

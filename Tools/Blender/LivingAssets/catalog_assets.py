@@ -40,7 +40,7 @@ def model_record(spec):
 
 
 def build():
-    result={"version":"0.5","length_unit":"m","front_axis":"+X","up_axis":"+Z","target":"UE 5.9.0",
+    result={"version":"0.5.1","length_unit":"m","front_axis":"+X","up_axis":"+Z","target":"UE 5.9.0",
             "tested_in":"Blender 4.3.2 and FFprobe","ue_integration":"pending"}
     for kind in CATEGORIES:
         result[kind.lower()]=[model_record(p) for p in sorted((ROOT/kind).glob("*/asset.json"))]
@@ -59,6 +59,15 @@ def build():
                           "files":[existing(motion.parent/clip["file"]) for clip in load(motion)["clips"]]}
     tiles=ROOT/"Materials"
     result["pbr"]={"manifest":existing(tiles/"materials.json"),"images":[existing(p) for p in sorted(tiles.glob("*.png"))]}
+    facade=ROOT/"Architecture"
+    manifest=load(facade/"facades.json")
+    result["architecture"]={"manifest":existing(facade/"facades.json"),
+        "editable":[existing(facade/p) for p in ("Facade_Kit.blend","Facade_Overrides.blend")],
+        "fbx":[existing(facade/x["file"]) for x in [*manifest["kit"]["lods"],*manifest["overlays"]]],
+        "previews":[existing(p) for p in sorted((facade/"Previews").glob("*.jpg"))]}
+    web=ROOT/"Web"
+    result["web"]={"manifest":existing(web/"web.json"),
+         "glb":[existing(web/x["file"]) for x in load(web/"web.json")["assets"]]}
     assert all(record["previews"] for kind in CATEGORIES for record in result[kind.lower()])
     return json.dumps(result,indent=2,ensure_ascii=False)+"\n"
 

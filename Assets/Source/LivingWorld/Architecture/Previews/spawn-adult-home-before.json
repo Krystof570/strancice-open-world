@@ -1,0 +1,24 @@
+{
+  "camera": {
+    "id": "spawn-adult-home",
+    "eye": [
+      1167.095,
+      -1210.64,
+      18.935
+    ],
+    "lens_mm": 22,
+    "target": [
+      1175.5667851776311,
+      -1206.3413917441294,
+      17.935
+    ]
+  },
+  "original_geometry_sha256": "ab75cd4b4855f97e675291483a6bde1eae16bdeefa7990b544f069a8c9c6fb9e",
+  "overlay_objects": [],
+  "render": "spawn-adult-home-before.jpg",
+  "resolution": [
+    960,
+    540
+  ],
+  "samples": 18
+}

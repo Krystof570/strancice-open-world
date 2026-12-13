@@ -55,3 +55,5 @@ Vstupem je `930bd73`. Výstupy V0.5 se obnovily z pracovního prostředí a nav�
 
 - Přidáno jedenáct GLB pro web, šest aut pro okolní provoz a pět doplňků. Praktická kontrola znovu načetla všechny exporty v Blenderu. [Webové soubory](Assets/Source/LivingWorld/Web)
 - Fasádní knihovna a georeferencované ukázky se připravují nad shodnými záběry Claude. Přesný další krok je ověřit geometrii modulů a dokončit snímky před a po na obou výchozích stanovištích.
+- Webový milník je v `f043044`. Přidána fasádní knihovna s deseti moduly ve dvou LOD, šest georeferencovaných fasád a dvě dvojice skutečných renderů ze shodných kamer. [Fasády a srovnání](Assets/Source/LivingWorld/Architecture/README.md)
+- Přesný další krok v UE je použít prvně Jiskru jako zkušební Chaos Vehicle, zkontrolovat osy kol a morphy, potom zkušebně umístit fasádu `14546485_0` podle kotvy v `facades.json`. Viz [předání](LIVING_WORLD_HANDOFF.md). Poslední revizi tohoto záznamu zobrazí `git log -1 -- WORK_PROGRESS.md`.

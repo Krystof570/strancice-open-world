@@ -1,5 +1,5 @@
 {
-  "version": "0.5",
+  "version": "0.5.1",
   "length_unit": "m",
   "front_axis": "+X",
   "up_axis": "+Z",
@@ -474,6 +474,46 @@
       "Materials/Tire_Color.png",
       "Materials/Tire_NormalGL.png",
       "Materials/Tire_Roughness.png"
+    ]
+  },
+  "architecture": {
+    "manifest": "Architecture/facades.json",
+    "editable": [
+      "Architecture/Facade_Kit.blend",
+      "Architecture/Facade_Overrides.blend"
+    ],
+    "fbx": [
+      "Architecture/Facade_Kit_LOD0.fbx",
+      "Architecture/Facade_Kit_LOD1.fbx",
+      "Architecture/Facade_14546485_0.fbx",
+      "Architecture/Facade_25532529_0.fbx",
+      "Architecture/Facade_90286821_0.fbx",
+      "Architecture/Facade_14546302_0.fbx",
+      "Architecture/Facade_92100155_0.fbx",
+      "Architecture/Facade_26753111_0.fbx"
+    ],
+    "previews": [
+      "Architecture/Previews/Facade_Kit.jpg",
+      "Architecture/Previews/spawn-adult-home-after.jpg",
+      "Architecture/Previews/spawn-adult-home-before.jpg",
+      "Architecture/Previews/spawn-student-home-after.jpg",
+      "Architecture/Previews/spawn-student-home-before.jpg"
+    ]
+  },
+  "web": {
+    "manifest": "Web/web.json",
+    "glb": [
+      "Web/Atlas_Cargo.glb",
+      "Web/Boreal_Cross.glb",
+      "Web/Jiskra_City.glb",
+      "Web/Mlyn_Classic.glb",
+      "Web/Morava_Touring.glb",
+      "Web/Vela_Executive.glb",
+      "Web/Car_Key.glb",
+      "Web/City_Bike.glb",
+      "Web/Mobile_Phone.glb",
+      "Web/Mountain_Bike.glb",
+      "Web/School_Backpack.glb"
     ]
   }
 }

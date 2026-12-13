@@ -1,0 +1,266 @@
+{
+  "geo_reference": {
+    "origin_en_bpv_m": [
+      475997,
+      5533933,
+      425
+    ],
+    "horizontal_epsg": 25833,
+    "vertical_epsg": 8357
+  },
+  "kit": {
+    "modules": [
+      "Window",
+      "EntryDoor",
+      "Gutter",
+      "RoofTiles",
+      "Chimney",
+      "Balcony",
+      "Fence",
+      "DrivePaving",
+      "GarageDoor",
+      "Planter"
+    ],
+    "units": "m",
+    "lods": [
+      {
+        "file": "Facade_Kit_LOD0.fbx",
+        "objects": 10,
+        "triangles": 4336,
+        "bounds_m": [
+          [
+            -1.4954999685287476,
+            -1.4450000524520874,
+            -2.7495110034942627
+          ],
+          [
+            1.4954999685287476,
+            1.4450000524520874,
+            2.194999933242798
+          ]
+        ],
+        "reimport_bbox_delta_m": 1.1920928955078125e-07
+      },
+      {
+        "file": "Facade_Kit_LOD1.fbx",
+        "objects": 10,
+        "triangles": 1656,
+        "bounds_m": [
+          [
+            -1.4954999685287476,
+            -1.4450000524520874,
+            -2.7495110034942627
+          ],
+          [
+            1.4954999685287476,
+            1.4450000524520874,
+            2.194999933242798
+          ]
+        ],
+        "reimport_bbox_delta_m": 1.1920928955078125e-07
+      }
+    ],
+    "note": "Modules in FBX share a zero origin. Import them as separate objects. The native scene has display offsets."
+  },
+  "overlays": [
+    {
+      "ruian_id": "14546485",
+      "id": "14546485_0",
+      "anchor_ue_cm": [
+        140488.6597,
+        94771.3806,
+        -1231.7585
+      ],
+      "appearance": "approximation",
+      "mesh_roles": [
+        "RU_14546485_0_Windows",
+        "RU_14546485_0_Plinth",
+        "RU_14546485_0_Rainware",
+        "RU_14546485_0_EntryDoor",
+        "RU_14546485_0_Chimney"
+      ],
+      "file": "Facade_14546485_0.fbx",
+      "objects": 5,
+      "triangles": 3596,
+      "bounds_m": [
+        [
+          -13.006170272827148,
+          -6.0697407722473145,
+          -0.058552999049425125
+        ],
+        [
+          0.06014300137758255,
+          3.643218994140625,
+          7.7623162269592285
+        ]
+      ],
+      "reimport_bbox_delta_m": 9.5367431640625e-07
+    },
+    {
+      "ruian_id": "25532529",
+      "id": "25532529_0",
+      "anchor_ue_cm": [
+        139925.3784,
+        97251.7578,
+        -989.0206
+      ],
+      "appearance": "approximation",
+      "mesh_roles": [
+        "RU_25532529_0_Windows",
+        "RU_25532529_0_Plinth",
+        "RU_25532529_0_Rainware",
+        "RU_25532529_0_Chimney"
+      ],
+      "file": "Facade_25532529_0.fbx",
+      "objects": 4,
+      "triangles": 4352,
+      "bounds_m": [
+        [
+          -14.153903007507324,
+          -8.776565551757812,
+          -0.12613999843597412
+        ],
+        [
+          2.779047966003418,
+          3.7424850463867188,
+          7.78853702545166
+        ]
+      ],
+      "reimport_bbox_delta_m": 9.5367431640625e-07
+    },
+    {
+      "ruian_id": "90286821",
+      "id": "90286821_0",
+      "anchor_ue_cm": [
+        142443.7744,
+        100407.9285,
+        -778.3134
+      ],
+      "appearance": "approximation",
+      "mesh_roles": [
+        "RU_90286821_0_Windows",
+        "RU_90286821_0_Rainware",
+        "RU_90286821_0_Plinth",
+        "RU_90286821_0_EntryDoor",
+        "RU_90286821_0_Chimney"
+      ],
+      "file": "Facade_90286821_0.fbx",
+      "objects": 5,
+      "triangles": 3560,
+      "bounds_m": [
+        [
+          -9.851961135864258,
+          -0.20544099807739258,
+          -0.7624899744987488
+        ],
+        [
+          2.8881280422210693,
+          11.921809196472168,
+          6.180159091949463
+        ]
+      ],
+      "reimport_bbox_delta_m": 9.5367431640625e-07
+    },
+    {
+      "ruian_id": "14546302",
+      "id": "14546302_0",
+      "anchor_ue_cm": [
+        143776.709,
+        97977.8931,
+        -1012.4036
+      ],
+      "appearance": "approximation",
+      "mesh_roles": [
+        "RU_14546302_0_Windows",
+        "RU_14546302_0_Plinth",
+        "RU_14546302_0_EntryDoor",
+        "RU_14546302_0_Rainware",
+        "RU_14546302_0_Chimney"
+      ],
+      "file": "Facade_14546302_0.fbx",
+      "objects": 5,
+      "triangles": 2068,
+      "bounds_m": [
+        [
+          -9.196611404418945,
+          -4.362736225128174,
+          -0.528141975402832
+        ],
+        [
+          1.316483974456787,
+          6.6312689781188965,
+          7.079695224761963
+        ]
+      ],
+      "reimport_bbox_delta_m": 9.5367431640625e-07
+    },
+    {
+      "ruian_id": "92100155",
+      "id": "92100155_0",
+      "anchor_ue_cm": [
+        117193.1152,
+        122658.1665,
+        1935.1814
+      ],
+      "appearance": "approximation",
+      "mesh_roles": [
+        "RU_92100155_0_Windows",
+        "RU_92100155_0_Rainware",
+        "RU_92100155_0_Plinth",
+        "RU_92100155_0_EntryDoor",
+        "RU_92100155_0_Chimney"
+      ],
+      "file": "Facade_92100155_0.fbx",
+      "objects": 5,
+      "triangles": 6320,
+      "bounds_m": [
+        [
+          -4.2055158615112305,
+          -1.8065110445022583,
+          -2.2552499771118164
+        ],
+        [
+          14.678229331970215,
+          14.929239273071289,
+          8.810606956481934
+        ]
+      ],
+      "reimport_bbox_delta_m": 1.430511474609375e-06
+    },
+    {
+      "ruian_id": "26753111",
+      "id": "26753111_0",
+      "anchor_ue_cm": [
+        120265.0635,
+        121145.6665,
+        1835.2495
+      ],
+      "appearance": "approximation",
+      "mesh_roles": [
+        "RU_26753111_0_Windows",
+        "RU_26753111_0_Plinth",
+        "RU_26753111_0_Rainware",
+        "RU_26753111_0_EntryDoor",
+        "RU_26753111_0_Chimney",
+        "RU_26753111_0_Balcony"
+      ],
+      "file": "Facade_26753111_0.fbx",
+      "objects": 6,
+      "triangles": 5484,
+      "bounds_m": [
+        [
+          -12.599600791931152,
+          -6.435466766357422,
+          -1.6153110265731812
+        ],
+        [
+          1.8272730112075806,
+          7.57086181640625,
+          9.7926607131958
+        ]
+      ],
+      "reimport_bbox_delta_m": 9.5367431640625e-07
+    }
+  ],
+  "blender_reimport": "4.3.2"
+}

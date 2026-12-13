@@ -223,3 +223,7 @@ Funkce dveří a nástupu, pohyb po trati, kolize a výkon projektu čekají na 
 ## V0.5.1 · GLB
 
 Blender zpětně otevřel všech 11 GLB a porovnal počet objektů, UV a obálky se zdrojovým FBX. Rozměrová odchylka každého modelu je menší než 1 mm. Výkon a vzhled v samostatné webové hře čekají na ověření. [Výsledky](Assets/Source/LivingWorld/Web/web.json)
+
+## V0.5.1 · fasády
+
+Blender zpětně načetl osm FBX. U dvou LOD modulární knihovny a šesti fasád souhlasil počet objektů, UV, trojúhelníky v toleranci a obálky s odchylkou pod 0,05 mm. LOD1 má 1 656 trojúhelníků proti 4 336 v LOD0. Páry renderů mají shodnou polohu, zacílení, ohnisko, rozlišení a vzorkování. Kontrolní otisk původních staveb a terénu se nezměnil. Kontrola vzhledu proběhla na renderu. Přesnost neověřených fasádních prvků a jejich průchozí kolize ve hře nebyly měřeny. [Protokoly a snímky](Assets/Source/LivingWorld/Architecture/Previews)

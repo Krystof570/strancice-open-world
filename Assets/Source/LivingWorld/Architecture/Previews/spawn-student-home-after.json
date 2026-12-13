@@ -1,0 +1,55 @@
+{
+  "camera": {
+    "id": "spawn-student-home",
+    "eye": [
+      1377.819,
+      -957.537,
+      -8.519
+    ],
+    "lens_mm": 22,
+    "target": [
+      1386.9593079611757,
+      -960.1256814822434,
+      -9.519
+    ]
+  },
+  "original_geometry_sha256": "ab75cd4b4855f97e675291483a6bde1eae16bdeefa7990b544f069a8c9c6fb9e",
+  "overlay_objects": [
+    "RU_92100155_0_Windows",
+    "RU_92100155_0_Rainware",
+    "RU_92100155_0_Plinth",
+    "RU_92100155_0_EntryDoor",
+    "RU_92100155_0_Chimney",
+    "RU_90286821_0_Windows",
+    "RU_90286821_0_Rainware",
+    "RU_90286821_0_Plinth",
+    "RU_90286821_0_EntryDoor",
+    "RU_90286821_0_Chimney",
+    "RU_26753111_0_Windows",
+    "RU_26753111_0_Plinth",
+    "RU_26753111_0_Rainware",
+    "RU_26753111_0_EntryDoor",
+    "RU_26753111_0_Chimney",
+    "RU_26753111_0_Balcony",
+    "RU_25532529_0_Windows",
+    "RU_25532529_0_Plinth",
+    "RU_25532529_0_Rainware",
+    "RU_25532529_0_Chimney",
+    "RU_14546485_0_Windows",
+    "RU_14546485_0_Plinth",
+    "RU_14546485_0_Rainware",
+    "RU_14546485_0_EntryDoor",
+    "RU_14546485_0_Chimney",
+    "RU_14546302_0_Windows",
+    "RU_14546302_0_Plinth",
+    "RU_14546302_0_EntryDoor",
+    "RU_14546302_0_Rainware",
+    "RU_14546302_0_Chimney"
+  ],
+  "render": "spawn-student-home-after.jpg",
+  "resolution": [
+    960,
+    540
+  ],
+  "samples": 18
+}
