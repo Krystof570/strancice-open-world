@@ -218,18 +218,25 @@ if ($includeComplete) {
         "-abslog=$(Join-Path $logDir 'Complete-Verify.log')") + $common)
 }
 
-if ($RunAutomation) {
-    $reports = Join-Path $logDir 'Automation'
-    $testMap = if ($BaselineOnly) { $baselinePackage } else { $visualPackage }
-    $testFilter = if ($BaselineOnly) { 'Strancice.Editor.PlayableMap' } else { 'Strancice' }
-    Invoke-Checked $editorCmd (@($project, $testMap, '-NullRHI', "-ExecCmds=Automation RunTests $testFilter",
+function Invoke-MapAutomation([string] $Package, [string] $Filter, [string] $Name) {
+    $reports = Join-Path $logDir $Name
+    Invoke-Checked $editorCmd (@($project, $Package, '-NullRHI', "-ExecCmds=Automation RunTests $Filter",
         '-TestExit=Automation Test Queue Empty', "-ReportExportPath=$reports",
-        "-abslog=$(Join-Path $logDir 'Automation.log')") + $common)
+        "-abslog=$(Join-Path $logDir "$Name.log")") + $common)
     $index = Join-Path $reports 'index.json'
     Require-File $index
     $report = Get-Content -LiteralPath $index -Raw | ConvertFrom-Json
     if ($report.failed -ne 0 -or $report.notRun -ne 0 -or ($report.succeeded + $report.succeededWithWarnings) -lt 1) {
-        throw "The Strancice automation tests did not pass. See $index."
+        throw "$Filter failed or ran no tests. See $index."
+    }
+}
+
+if ($RunAutomation) {
+    $testMap = if ($BaselineOnly) { $baselinePackage } else { $visualPackage }
+    $testFilter = if ($BaselineOnly) { 'Strancice.Editor.PlayableMap' } else { 'Strancice' }
+    Invoke-MapAutomation $testMap $testFilter 'Automation'
+    if ($includeComplete) {
+        Invoke-MapAutomation $completePackage 'WorkDelivery.Editor.CompleteIntegration' 'WorkAutomation'
     }
 }
 

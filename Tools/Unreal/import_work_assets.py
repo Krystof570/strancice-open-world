@@ -35,12 +35,12 @@ class WorkMaterials:
         self.palette=Palette(SOURCE,textures,colors,root=f"{DEST}/Materials/{group}",mapped=mapped)
         self.glass=None
 
-    def assign(self, asset, *, skeletal=False, vehicle=False):
+    def assign(self, asset, *, skeletal=False):
         prop="materials" if skeletal else "static_materials"
         slots=list(asset.get_editor_property(prop))
         for index, slot in enumerate(slots):
             name=re.sub(r"[._]\d{3}$","",slot_name(slot))
-            if name=="GlassDark" and vehicle:
+            if name=="GlassDark":
                 self.glass=self.glass or life_glass()
                 mat=self.glass
             else:
@@ -71,14 +71,8 @@ class WorkMaterials:
 
 
 def import_lod(asset, src, index, subsystem):
-    import hashlib
-    digest=hashlib.sha256(src.read_bytes()).hexdigest()
-    key=f"WorkLOD{index}"
-    if unreal.EditorAssetLibrary.get_metadata_tag(asset,key)==digest:
-        return
     if subsystem.import_lod(asset,index,str(src))!=index:
         raise RuntimeError(f"Could not import LOD{index} from {src}")
-    unreal.EditorAssetLibrary.set_metadata_tag(asset,key,digest)
 
 
 def skeletal(staged, rows, folder, materials, *, skeleton=None, morphs=False):
@@ -92,7 +86,7 @@ def skeletal(staged, rows, folder, materials, *, skeleton=None, morphs=False):
     subsystem=unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
     for index,row in enumerate(rows[1:],1):
         import_lod(asset,staged/(row.get("fbx") or row["file"]),index,subsystem)
-    materials.assign(asset,skeletal=True,vehicle=morphs)
+    materials.assign(asset,skeletal=True)
     return asset
 
 

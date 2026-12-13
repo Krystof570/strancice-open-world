@@ -114,7 +114,8 @@ bool AStranciceLivingWorld::ReadPilotRoutes()
 
     const TArray<TSharedPtr<FJsonValue>> *Lanes = nullptr, *WalkNodes = nullptr, *WalkEdges = nullptr,
         *Sites = nullptr, *Residents = nullptr, *Bays = nullptr;
-    if (Root->GetIntegerField(TEXT("schema")) != 1 || !Root->TryGetArrayField(TEXT("lanes"), Lanes)
+    double Schema=0.;
+    if (!Root->TryGetNumberField(TEXT("schema"),Schema) || Schema != 1. || !Root->TryGetArrayField(TEXT("lanes"), Lanes)
         || !Root->TryGetArrayField(TEXT("walk_nodes"), WalkNodes) || !Root->TryGetArrayField(TEXT("walk_edges"), WalkEdges)
         || !Root->TryGetArrayField(TEXT("sites"), Sites) || !Root->TryGetArrayField(TEXT("residents"), Residents)
         || !Root->TryGetArrayField(TEXT("parking"), Bays) || Lanes->Num() != 8)
@@ -126,9 +127,13 @@ bool AStranciceLivingWorld::ReadPilotRoutes()
     {
         const auto Lane = Entry->AsObject();
         if (!Lane) return false;
-        const double Limit = Lane->GetNumberField(TEXT("speed_kmh")) / 3.6;
-        if (Limit <= 0 || !FMath::IsFinite(Limit)) return false;
-        for (const auto& Value : Lane->GetArrayField(TEXT("points")))
+        double Speed=0.;
+        const TArray<TSharedPtr<FJsonValue>>* Points=nullptr;
+        if (!Lane->TryGetNumberField(TEXT("speed_kmh"),Speed) || !FMath::IsFinite(Speed) || Speed<=0.
+            || !Lane->TryGetArrayField(TEXT("points"),Points) || Points->Num()<2)
+            return false;
+        const double Limit=Speed/3.6;
+        for (const auto& Value : *Points)
         {
             Point P;
             if (!ReadPoint(Value, P)) return false;
@@ -149,16 +154,17 @@ bool AStranciceLivingWorld::ReadPilotRoutes()
     }
     for (const auto& Value : *WalkEdges)
     {
-        const auto& Array = Value->AsArray();
-        if (Array.Num() != 4) return false;
-        const int32 A = static_cast<int32>(Array[0]->AsNumber());
-        const int32 B = static_cast<int32>(Array[1]->AsNumber());
-        if (A < 0 || B < 0 || static_cast<std::size_t>(A) >= Nodes.size() || static_cast<std::size_t>(B) >= Nodes.size())
+        const TArray<TSharedPtr<FJsonValue>>* Array=nullptr;
+        double A=0.,B=0.;
+        FString Crossing;
+        if (!Value || !Value->TryGetArray(Array) || Array->Num()!=4 || !(*Array)[0]->TryGetNumber(A)
+            || !(*Array)[1]->TryGetNumber(B) || !(*Array)[3]->TryGetString(Crossing)
+            || !FMath::IsFinite(A) || !FMath::IsFinite(B) || A<0. || B<0. || A>=Nodes.size() || B>=Nodes.size()
+            || FMath::FloorToDouble(A)!=A || FMath::FloorToDouble(B)!=B)
             return false;
         Point P;
-        const bool bPortal = ReadPoint(Array[2], P);
-        Edges.push_back({static_cast<std::size_t>(A), static_cast<std::size_t>(B), P, bPortal,
-                         !Array[3]->AsString().IsEmpty()});
+        const bool bPortal = ReadPoint((*Array)[2], P);
+        Edges.push_back({static_cast<std::size_t>(A), static_cast<std::size_t>(B), P, bPortal, !Crossing.IsEmpty()});
     }
 
     TMap<FString, int32> Stops;
@@ -166,7 +172,13 @@ bool AStranciceLivingWorld::ReadPilotRoutes()
     {
         const auto Site = Value->AsObject();
         if (!Site) return false;
-        Stops.Add(Site->GetStringField(TEXT("id")), Site->GetIntegerField(TEXT("walk_node")));
+        FString Id;
+        double Node=0.;
+        if (!Site->TryGetStringField(TEXT("id"),Id) || Id.IsEmpty() || Stops.Contains(Id)
+            || !Site->TryGetNumberField(TEXT("walk_node"),Node) || !FMath::IsFinite(Node)
+            || Node<0. || Node>=Nodes.size() || FMath::FloorToDouble(Node)!=Node)
+            return false;
+        Stops.Add(Id,static_cast<int32>(Node));
     }
     std::vector<Commute> Trips;
     for (const auto& Value : *Residents)
@@ -185,8 +197,13 @@ bool AStranciceLivingWorld::ReadPilotRoutes()
             UE_LOG(LogTemp, Warning, TEXT("Living World ignored a disconnected walk route %s to %s"), *Home, *Work);
             continue;
         }
-        Trips.push_back({MoveTemp(Out), MoveTemp(Back), Resident->GetNumberField(TEXT("depart")),
-                         Resident->GetNumberField(TEXT("return_at"))});
+        double Depart=0.,Return=0.;
+        if (!Resident->TryGetNumberField(TEXT("depart"),Depart)
+            || !Resident->TryGetNumberField(TEXT("return_at"),Return)
+            || !FMath::IsFinite(Depart) || !FMath::IsFinite(Return) || Depart<0. || Return<0.
+            || Depart>=1440. || Return>=1440.)
+            return false;
+        Trips.push_back({MoveTemp(Out), MoveTemp(Back), Depart, Return});
     }
     std::vector<Waypoint> Parking;
     if (!Bays->IsEmpty())

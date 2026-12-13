@@ -113,3 +113,7 @@ Při sestavení větve `codex/v05-living-world` zůstávají stejné profily a p
 Po lehkém centru spusť plnou variantu s `Build-Windows.ps1 -RunAutomation -Launch`. Pro scénáře použij `Play Complete World.cmd`. Argument `-NoLife` spouští původní hru na stejné mapě. Pokud potřebuješ po plném importu ověřit minimální balík, sestav lehkou variantu v čistém pracovním adresáři, aby se dříve vygenerované místnosti nepřidaly při cooku.
 
 Při chybě kompilace začni u `UBT-Editor.log` a `UBT-Game.log`. Blender export místností a editorový import zapisují výstupy pod `Unreal/Saved/Strancice`. `Complete-Import.log` a soubor `complete_import.ok` ukazují, zda import dokončil mapu. Automatizace kontroluje stávající mapové a základní herní kontrakty. Studentský den se ověřuje samostatným průchodem. [Postup kontroly V0.6](LIFE_SIMULATION.md)
+
+## Úplná integrace V0.6.1
+
+Úplná příprava navíc spustí `stage_work_assets.py` a naimportuje registr Worku do kompletní mapy. Při `-RunAutomation` je další report v podsložce `WorkAutomation`. Lehké centrum používá svůj původní import. [Příkazy a první průchod V0.6.1](INTEGRATION_V061.md)

@@ -234,3 +234,16 @@ Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Win
 
 Scénáře ověřuje referenční interpret v Pythonu; chování herního kódu tím ověřeno není.
 Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal Engine ověřen není.
+
+## V0.6.1 · integrace Worku
+
+| Kontrola | Skutečný výsledek |
+|---|---|
+| Vozidla | Zpětný import 18 FBX v Blenderu 4.3.2 potvrdil souřadnice a orientaci 13 kostí, geometrii všech LOD a všech dvanáct morphů v každém LOD. |
+| Postavy a animace | 33 FBX má shodné klidové transformace a hierarchii. Devět animačních FBX se zpětně načetlo s očekávanými kostmi a délkami. |
+| Doprava a svět | Otevřeno 210 vycentrovaných FBX dílů autobusu a dvojice železničních vozů s kontrolou pivotů podle manifestů. Svázáno šest existujících kotev fasád a vzorkována zem pod oběma koly. |
+| Zvuk | U všech 27 WAV souhlasí SHA-256, PCM16 a 48 kHz. Importní skript při běhu v UE navíc vyžaduje odpovídající kanály. |
+| Původní simulace | Prošlo 15 datových scénářů a oba C++ testy zkompilované pomocí g++ s `-Wall -Wextra -Werror -pedantic`. Prošly tři GIS testy stávajícího okruhu, parkování a pěší sítě. |
+| Původní interiéry | Obnoven export 7 místností, 8 samostatných dveří, 33 modulů a 63 umístění výbavy náměstí. Prošly dvě kontroly míst a studentských cílů. Třetí kontrolu zastavila chybějící lokální kopie `SK_Lipa_16_Damage.glb`. Blob ve výchozí větvi existuje, přenos přes konektor selhal. |
+| Zdrojové skripty | Prošla syntaktická kontrola Pythonu a kontrola katalogu Worku. Kompletní geografická scéna se obnovila z verzovaných dílů s ověřeným SHA-256. |
+| UE 5.9.0 a Win64 | Kompilace, automatizace editoru, cook a první spuštění čekají na Windows. [Reprodukce a průchod](INTEGRATION_V061.md) |

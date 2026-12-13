@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.6.1 · úplná integrace Worku
+
+- Převzato šest aut, jedenáct obyvatel, devět animací, 27 zvuků, fasády, dvě kola a díly veřejné dopravy. Nové zdroje používají existující scénáře a dopravu. Blender staging a přenositelné zkoušky proběhly. Win64 kompilace a spuštění čekají na ověření. [Předání](INTEGRATION_V061.md)
+
 ## V0.6 · Simulace života
 
 Aktualizace 13. prosince 2026 · `codex/v06-life-simulation` · cílový Unreal Engine 5.9.0 na Windows.

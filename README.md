@@ -1,6 +1,7 @@
 # Strančice Open World
 
 Originální PC hra zasazená do Strančic. V0.4.3 v této větvi obsahuje editovatelnou mapu Strančic v měřítku 1:1 s výřezem 2 016 × 2 016 m. Aktuální cíl hry je Unreal Engine 5.9.0 na Windows.
+- [V0.6.1 · sjednocená větev a první spuštění](INTEGRATION_V061.md)
 
 - [Otevření Blender mapy a předání do UE](Geo/CompleteWorld/README.md)
 - [Průběh dodávky Worku](WORK_PROGRESS.md) a [rendery](Geo/CompleteWorld/Previews)

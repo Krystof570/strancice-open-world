@@ -380,14 +380,15 @@ void AStrancicePlayerController::Interact()
     RefreshNearby();
     if (auto* Character=Cast<AStranciceCharacter>(GetPawn()))
     {
-        if (auto* Vehicle=NearbyVehicle.Get(); Vehicle && Vehicle->OpenClosestWorkDoor(Character->GetActorLocation()))
+        if (auto* Vehicle=NearbyVehicle.Get(); !NearbyInformation.IsValid() && Vehicle
+            && Vehicle->OpenClosestWorkDoor(Character->GetActorLocation()))
         {
             Character->PlayWorkAction(TEXT("OpenDoor"));
             return;
         }
         for (TActorIterator<AStranciceLivingWorld> It(GetWorld()); It; ++It)
         {
-            if (It->TalkToResident(*Character))
+            if (!NearbyInformation.IsValid() && It->TalkToResident(*Character))
             {
                 SetNotice(NSLOCTEXT("Strancice","WorkTalk","Pozdravil jsi kolemjdoucího."));
                 return;

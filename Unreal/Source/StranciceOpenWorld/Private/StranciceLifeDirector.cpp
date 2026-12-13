@@ -205,7 +205,10 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
     }
     auto* NewState = bContinue ? Cast<UStranciceLifeSave>(UGameplayStatics::LoadGameFromSlot(LifeSlot, 0))
         : Cast<UStranciceLifeSave>(UGameplayStatics::CreateSaveGameObject(UStranciceLifeSave::StaticClass()));
-    if (!NewState || NewState->Version != 1)
+    if (!NewState || NewState->Version != 1 || !FMath::IsFinite(NewState->Minute)
+        || NewState->Minute < 0. || NewState->Minute >= static_cast<double>(MAX_int32)
+        || (bContinue && (NewState->FootPosition.ContainsNaN() || NewState->Outside.ContainsNaN()
+            || (NewState->bVehicleRecorded && NewState->VehiclePosition.ContainsNaN()))))
     {
         Message = FText::FromString(TEXT("Uloženou hru nelze načíst."));
         return false;
@@ -347,7 +350,7 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
     }
     if (bContinue && State->bVehicleRecorded && PlayerCar.IsValid())
     {
-        PlayerCar->SetActorTransform(State->VehiclePosition, false, nullptr, ETeleportType::TeleportPhysics);
+        PlayerCar->SetLifeParkedPose(State->VehiclePosition);
         PlayerCar->RestoreLifeCondition(State->VehicleCondition);
     }
     GetWorldTimerManager().SetTimer(TimeTimer, this, &AStranciceLifeDirector::AdvanceClock, 1.f, true);
@@ -412,6 +415,7 @@ double AStranciceLifeDirector::WorldMinute() const { return State ? State->Minut
 
 void AStranciceLifeDirector::AdvanceClock()
 {
+    if (!State) return;
     AdvanceTo(State->Minute + WorldMinutesPerSecond);
     AssessDriver();
     UpdateDaylight();

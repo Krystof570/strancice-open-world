@@ -18,3 +18,7 @@ Atribuci zachovej v ukázkách, popisu geodat a herních poděkováních. Před 
 - Veřejné materiály školy a stavební firmy slouží k doložení historie a hmoty přístavby. Evidují se odkazy, bez redistribuce grafické předlohy. [Původ podkladů školy](Geo/References/Facade/14545942/references.json)
 
 - **Vizuální integrace V0.4** zachovává atribuci souborů z vizuální dodávky. Ukázkový stereo podkres je nahrávka z Vielsalm v Belgii. Výstupní PCM16 se připravuje z verzovaného PCM24. Poloha mapované lavičky pochází z OSM, tři ostatní polohy jsou odhady na základě veřejných referencí. [Zvukový manifest](Assets/Source/Audio/audio.json) · [Mobiliář a zdrojové odkazy](Geo/References/Street/furniture_positions.json)
+
+## Obyvatelé v dodávce Worku
+
+Nativní zdroje, oděvy a animace byly vytvořeny pro tento projekt. Anatomie, UV, proporční tvary a výchozí váhy využívají základní umělecká data MakeHuman pod CC0 1.0 z revize `a8bc2d54ff0ac92e78ff71431b1023eda42bf482`. [Původ a otisky](Assets/Source/LivingWorld/People/source.json)

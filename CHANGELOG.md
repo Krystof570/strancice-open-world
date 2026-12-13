@@ -1,5 +1,10 @@
 # Změny
 
+## 2026-12-13 · V0.6.1 · Complete Integration
+
+- Připojena vozidla, obyvatelé, fasády a zvuky Worku do kompletní mapy. Přidány statické bicykly a modulární podklady pro veřejnou dopravu.
+- Doplněna kontrola celé integrované mapy pro Windows a opraveno obnovení uložené polohy auta a časovač jeho umístění.
+
 ## 2026-12-13 · V0.6 · Zdrojová integrace života
 
 - Převzata dodávka `claude/real-strancice` s 67 místy, 118 kotvami, pěti startovními body, 33 moduly, sedmi interiéry, výbavou náměstí a 12 morphy karoserie.

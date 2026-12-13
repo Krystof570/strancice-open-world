@@ -58,3 +58,5 @@ První skutečné ověření vyžaduje Windows s UE 5.9.0. Po `-CompileOnly` a l
 - Pracovní větev `codex/v061-complete-integration` vychází z `e64706d`. Zdrojové assety Worku `60db676` jsou převzaty v `138586c`. Samostatný dopravní pilot Worku se nepřebírá.
 - Příprava Blenderu vytváří FBX se sjednocenou orientací chassis, jednou kostrou obyvatel, místními pivoty dílů dopravy a polohami kol u náměstí. Data zůstávají v metrickém kontraktu projektu.
 - Existující kompletní mapa volá nový import a připravuje registr `/Game/Strancice/Work/DA_StranciceWork`. Přehled ověření, sestavení v UE a praktický průchod budou v integračním přehledu. Unreal Engine 5.9.0 na tomto stroji není.
+
+- Zdrojové propojení existujících aktorů je v `822928f`. Doplněna kontrola úplné mapy pro Windows a protokol prvního spuštění. Ověřené jsou Blender staging, původní nativní C++ logika, GIS a scénáře. [Audit a první běh](INTEGRATION_V061.md)
