@@ -258,6 +258,20 @@
           1.11751,
           1.51296
         ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
       ]
     },
     {
@@ -276,6 +290,20 @@
           1.11751,
           1.51283
         ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
       ]
     },
     {
@@ -294,6 +322,20 @@
           0.88709,
           1.513
         ]
+      ],
+      "morph_targets": [
+        "dmg_front_bumper",
+        "dmg_rear_bumper",
+        "dmg_hood",
+        "dmg_roof",
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr"
       ]
     }
   ],

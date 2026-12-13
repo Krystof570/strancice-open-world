@@ -452,7 +452,7 @@ def bone_for(obj):
     return "chassis"
 
 
-def configure_rig(parts,car,collection):
+def configure_rig(parts,car,collection,damage_peaks):
     d=bpy.data.armatures.new("VehicleSkeleton")
     rig=bpy.data.objects.new("VehicleSkeleton",d)
     collection.objects.link(rig)
@@ -477,19 +477,19 @@ def configure_rig(parts,car,collection):
         mod=part.modifiers.new("Rigid vehicle rig","ARMATURE")
         mod.object=rig
         part["part_bone"]=name
-        if part.name in MORPH_PARTS and car.lod==0:
-            apply_damage(part,car)
+        name=part.name.partition(".")[0]
+        if name in MORPH_PARTS:
+            apply_damage(part,name,car,damage_peaks)
     return rig
 
 
-def apply_damage(obj,car):
-    name=obj.name
+def apply_damage(obj,name,car,damage_peaks):
     obj.shape_key_add(name="Basis")
     dent=obj.shape_key_add(name="dmg_"+name)
     p=Vector(obj.location)
     base=obj.data.shape_keys.key_blocks[0]
     for v,new in zip(base.data,dent.data):
-        x,y,z=wp=v.co+p
+        x,y,z=v.co+p
         drift=max(0.15,.85+.15*cos(y*16+x*9))
         if "bumper" in name:
             sign=1 if name=="front_bumper" else -1
@@ -508,6 +508,15 @@ def apply_damage(obj,car):
             amount=exp(-((x-xc)/.40)**2-((z-.58)/.40)**2)*drift
             delta=Vector((.012*amount,-sign*(.09 if name.startswith("door") else .073)*amount,.015*amount))
         new.co=v.co+delta
+    peak=max((target.co-v.co).length for v,target in zip(base.data,dent.data))
+    if car.lod==0:
+        damage_peaks[name]=peak
+    else:
+        # A coarser grid may omit the deepest vertex. Match the reference peak
+        # while limiting the gain on large, sparsely tessellated surfaces.
+        gain=min(1.45,damage_peaks[name]/peak)
+        for v,target in zip(base.data,dent.data):
+            target.co=v.co+(target.co-v.co)*gain
 
 
 def move(parts,collection):
@@ -535,6 +544,8 @@ def static_export(path,objects):
     for o in objects:
         copy=bpy.data.objects.new(o.name+"_Static",o.data.copy())
         bpy.context.scene.collection.objects.link(copy)
+        if copy.data.shape_keys is not None:
+            copy.shape_key_clear()
         copy.matrix_world=o.matrix_world.copy()
         sources.append(copy)
     u.original.select(sources)
@@ -563,6 +574,7 @@ def build(id,settings,do_render):
     out=u.OUT/"Vehicles"/id
     out.mkdir(parents=True,exist_ok=True)
     modes=[]
+    damage_peaks={}
     high=None
     for lod in range(3):
         part_collection=bpy.data.collections.new(f"LOD{lod}")
@@ -570,11 +582,12 @@ def build(id,settings,do_render):
         model=Car(id,settings,lod)
         parts=model.make()
         move(parts,part_collection)
-        rig=configure_rig(parts,model,part_collection)
+        rig=configure_rig(parts,model,part_collection,damage_peaks)
         path=out/f"SK_{id}_LOD{lod}.fbx"
         dims=bounds(parts)
-        u.export(path,[rig,*parts],skeletal=True,morphs=lod==0)
-        modes.append(dict(lod=lod,fbx=path.name,triangles=tri(parts),mesh_objects=len(parts),bounds_m=dims))
+        u.export(path,[rig,*parts],skeletal=True,morphs=True)
+        modes.append(dict(lod=lod,fbx=path.name,triangles=tri(parts),mesh_objects=len(parts),bounds_m=dims,
+                          morph_targets=["dmg_"+x for x in MORPH_PARTS]))
         if lod==0:
             high=(model,parts,rig)
             collision_parts=collision(model,out)
@@ -589,7 +602,7 @@ def build(id,settings,do_render):
         part_collection.hide_viewport=lod!=0
     model,parts,rig=high
     assert modes[0]["triangles"]>modes[1]["triangles"]>modes[2]["triangles"],modes
-    studio=u.stage(settings.length)
+    u.stage(settings.length)
     u.original.select([rig])
     u.save(out/f"{id}.blend")
     record=dict(name=settings.title,metres=dict(length=settings.length,width_body=settings.width,height=settings.height,
@@ -614,7 +627,7 @@ def build(id,settings,do_render):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cars",nargs="+",choices=FLEET,default=["Jiskra_City","Morava_Touring"])
+    parser.add_argument("--cars",nargs="+",choices=FLEET,default=list(FLEET))
     parser.add_argument("--render",action="store_true")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
     for id in args.cars: build(id,FLEET[id],args.render)

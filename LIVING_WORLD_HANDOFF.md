@@ -44,7 +44,7 @@ Polohopis © OpenStreetMap contributors pod ODbL 1.0, výškový podklad ČÚZK 
 | Kolize a dveře | `Collision_Guide.fbx` má dvě konvexní obálky pro přestavbu v PhysicsAsset. Rotace dveří a kola, rozměry kolize, polohy sedadel a kontakt s vozovkou vyzkoušej v PIE. |
 | Osy | Metr v Blenderu odpovídá 100 cm v UE. +X vpřed, +Y vlevo v Blenderu a +Y vpravo v UE, +Z vzhůru. Výsledný import porovnej s hodnotami `ue_cm` v `asset.json` dříve, než začneš měnit měřítko. |
 | Materiály | `PaintBlue` je stabilní název slotu i pro ostatní barvy. Použij sdílený materiál s parametrem barvy. Barvy v `asset.json` jsou sRGB. `GlassDark`, `Headlight`, `Taillight` a `Amber` odpovídají výstupům poškození a příslušným světlům. PBR mapy jsou v [Materials](Assets/Source/LivingWorld/Materials). |
-| Poškození | Dvanáct názvů morphů odpovídá `damage.json` z revize `9762a54` větve Claude. Geometricky fungují v LOD0. LOD1 a LOD2 přecházejí na nedeformovanou siluetu. Pro vozidlo hráče drž LOD0, dokud nebude ověřeno chování přechodů. Masku prasklin skla, střídání intenzity světel a hodnoty deformace řídí hra. |
+| Poškození | Dvanáct názvů morphů odpovídá `damage.json` z revize `9762a54` větve Claude. Všechny morphy jsou v LOD0, LOD1 a LOD2. Zachovej stejnou váhu při změně LOD. Přepnutí vyzkoušej v Unreal Editoru. Masku prasklin skla, střídání intenzity světel a hodnoty deformace řídí hra. |
 
 Druhy jsou třídveřový městský hatchback Jiskra City, kombi Morava Touring, sedan Vela Executive, SUV Boreal Cross, užitkový Atlas Cargo a starší Mlýn Classic. Zadní dveřní kosti u Jiskry zachovávají kompatibilní hierarchii i při třídveřové siluetě. Nativní scény obsahují části se závislostmi, jednotlivá LOD a kamery. Reprodukční příkaz je `blender -b --python Tools/Blender/LivingAssets/build_cars.py`. Viz [Blender kontrola](TEST_REPORT.md) a [rendery](Assets/Source/LivingWorld/Previews).
 
@@ -89,6 +89,13 @@ Vzhled je označený jako aproximace. Při přidání plotu, vjezdu nebo zahrady
 
 ## První zkouška vozidla Chaos
 
-Začni modelem `SK_Jiskra_City_LOD0.fbx`. Ve třídách Chaos Wheel použij poloměr 30,2 cm a šířku 19,5 cm. Ověř rozvor 250 cm. Nastav WheelSetups na `wheel_fl`, `wheel_fr`, `wheel_rl` a `wheel_rr`. Nulové přídavné offsety použij až po kontrole transformací kostí a správného směru otáčení v editoru. Zkoušej volant, rejdy, zdvih zavěšení, opření kol o povrch a kontakt dvou kolizních obálek. Potom aplikuj jeden morph v LOD0 a porovnej sloty světel s Claudovým kontraktem. Wheel classes, odpružení a runtime aktor se nastavují v integrační větvi.
+Začni modelem `SK_Jiskra_City_LOD0.fbx`. Ve třídách Chaos Wheel použij poloměr 30,2 cm a šířku 19,5 cm. Ověř rozvor 250 cm. Nastav WheelSetups na `wheel_fl`, `wheel_fr`, `wheel_rl` a `wheel_rr`. Nulové přídavné offsety použij až po kontrole transformací kostí a správného směru otáčení v editoru. Zkoušej volant, rejdy, zdvih zavěšení, opření kol o povrch a kontakt dvou kolizních obálek. Potom aplikuj jeden morph a postupně vynuť LOD0, LOD1 a LOD2. Porovnej tvar karoserie a sloty světel s Claudovým kontraktem. Wheel classes, odpružení a runtime aktor se nastavují v integrační větvi.
 
 Pro webovou interakci je v `Web/Rigged` také Jiskra City s kostrou a dvanácti morphy a obě hráčské postavy s animacemi. V prohlížeči použij jména klipů podle manifestu. Student má stejný skeleton a samostatný měřítkový parametr 0,949. Před nasazením otestuj materiály a animovaný kontakt s objekty ve webovém enginu. [Manifest rigovaných GLB](Assets/Source/LivingWorld/Web/Rigged/rigged.json)
+
+
+## Převzetí deformací v jednotlivých LOD
+
+Při importu `SK_<ID>_LOD0.fbx` zapni `Import Morph Targets`. Doplň `LOD1` a `LOD2` ze složky téhož auta. V Unreal Editoru ověř, že v každém LOD dostane geometrie správnou váhu. Začni s `dmg_front_bumper`, pak zkus `dmg_roof` a `dmg_door_fl`. Hodnoty z Claudova kontraktu jsou 0, 0,35, 0,70 a 1,00. Hodnoty lze při testu zadat ručně. Stav poškození při změně LOD ponech na aktoru.
+
+Statický `SM_<ID>_Traffic.fbx` je určený pro HISM. Pro zobrazení deformace použij skeletální instanci vozu. V importu zkombinuj vizuální morph, intenzitu světel a sklo podle stavu poškození. Fyzika a kolizní obálky se nastavují v integrační větvi.

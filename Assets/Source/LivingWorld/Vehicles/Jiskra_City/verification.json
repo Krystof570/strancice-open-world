@@ -3,6 +3,11 @@
   "status": "passed",
   "static_traffic": "SM_Jiskra_City_Traffic.fbx",
   "collision_hulls": 2,
+  "tested_damage_weights": [
+    0.35,
+    0.7,
+    1.0
+  ],
   "lods": [
     {
       "file": "SK_Jiskra_City_LOD0.fbx",
@@ -11,19 +16,21 @@
       "bounds_delta_m": 4.9411010740740835e-06,
       "bone_delta_m": 1.6858739404357614e-07,
       "morph_delta_m": {
-        "dmg_door_fl": 0.0727,
-        "dmg_door_rl": 0.09103,
-        "dmg_fender_fl": 0.07087,
-        "dmg_front_bumper": 0.14519,
-        "dmg_fender_fr": 0.07179,
-        "dmg_rear_bumper": 0.15242,
         "dmg_door_fr": 0.08769,
         "dmg_door_rr": 0.06519,
         "dmg_fender_rl": 0.07139,
         "dmg_roof": 0.10355,
         "dmg_fender_rr": 0.07084,
-        "dmg_hood": 0.12134
-      }
+        "dmg_hood": 0.12134,
+        "dmg_door_fl": 0.0727,
+        "dmg_door_rl": 0.09103,
+        "dmg_fender_fl": 0.07087,
+        "dmg_front_bumper": 0.14519,
+        "dmg_fender_fr": 0.07179,
+        "dmg_rear_bumper": 0.15242
+      },
+      "morph_weight_max_error_m": 1.6110634883798047e-07,
+      "peak_diff_from_lod0_m": 0.0
     },
     {
       "file": "SK_Jiskra_City_LOD1.fbx",
@@ -31,7 +38,22 @@
       "triangles": 14534,
       "bounds_delta_m": 4.987792968647042e-06,
       "bone_delta_m": 1.6858739404357614e-07,
-      "morph_delta_m": {}
+      "morph_delta_m": {
+        "dmg_front_bumper": 0.14519,
+        "dmg_rear_bumper": 0.15242,
+        "dmg_door_rr": 0.06519,
+        "dmg_fender_fr": 0.07179,
+        "dmg_roof": 0.10355,
+        "dmg_fender_fl": 0.07087,
+        "dmg_fender_rl": 0.07139,
+        "dmg_hood": 0.12134,
+        "dmg_door_fl": 0.0727,
+        "dmg_door_fr": 0.08769,
+        "dmg_door_rl": 0.09103,
+        "dmg_fender_rr": 0.07084
+      },
+      "morph_weight_max_error_m": 1.663370003679443e-07,
+      "peak_diff_from_lod0_m": 0.0
     },
     {
       "file": "SK_Jiskra_City_LOD2.fbx",
@@ -39,7 +61,22 @@
       "triangles": 5168,
       "bounds_delta_m": 3.0721092224572644e-06,
       "bone_delta_m": 1.6858739404357614e-07,
-      "morph_delta_m": {}
+      "morph_delta_m": {
+        "dmg_door_fr": 0.08769,
+        "dmg_fender_rr": 0.07084,
+        "dmg_door_fl": 0.0727,
+        "dmg_front_bumper": 0.14519,
+        "dmg_rear_bumper": 0.15242,
+        "dmg_fender_fr": 0.07179,
+        "dmg_roof": 0.10355,
+        "dmg_door_rl": 0.09103,
+        "dmg_door_rr": 0.06519,
+        "dmg_fender_fl": 0.07087,
+        "dmg_fender_rl": 0.07139,
+        "dmg_hood": 0.12134
+      },
+      "morph_weight_max_error_m": 1.7192894369993938e-07,
+      "peak_diff_from_lod0_m": 0.0
     }
   ]
 }

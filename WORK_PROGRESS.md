@@ -58,3 +58,9 @@ Vstupem je `930bd73`. Výstupy V0.5 se obnovily z pracovního prostředí a nav�
 - Webový milník je v `f043044`. Přidána fasádní knihovna s deseti moduly ve dvou LOD, šest georeferencovaných fasád a dvě dvojice skutečných renderů ze shodných kamer. [Fasády a srovnání](Assets/Source/LivingWorld/Architecture/README.md)
 - Přesný další krok v UE je použít prvně Jiskru jako zkušební Chaos Vehicle, zkontrolovat osy kol a morphy, potom zkušebně umístit fasádu `14546485_0` podle kotvy v `facades.json`. Viz [předání](LIVING_WORLD_HANDOFF.md). Poslední revizi tohoto záznamu zobrazí `git log -1 -- WORK_PROGRESS.md`.
 - Fasádní milník je v `89af16c`. Pro web přibyly tři rigované varianty. Jiskra City obsahuje dvanáct morphů poškození. Dospělý a student obsahují po devíti klipech. Nativní scény a výchozí FBX zůstávají hlavním podkladem pro integraci UE. [Rigované GLB](Assets/Source/LivingWorld/Web/Rigged/rigged.json)
+
+## V0.5.2 · poškození vozidel ve všech LOD
+
+Navazuje na `d4c5752`. Všech šest aut nyní obsahuje dvanáct morphů v LOD0, LOD1 a LOD2. Uložené změny tvoří dvanáct FBX pro LOD1 a LOD2 a šest nativních scén. Zpětný import a test zachování neutrální geometrie proběhly v Blenderu.
+
+Přesný další krok v této větvi je uložit vizuální srovnání Jiskry a Atlasu při stejné hodnotě poškození. Pro test v UE použij postup v [předání](LIVING_WORLD_HANDOFF.md).

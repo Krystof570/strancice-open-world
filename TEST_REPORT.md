@@ -229,3 +229,9 @@ Blender zpětně otevřel všech 11 GLB a porovnal počet objektů, UV a obálky
 Blender zpětně načetl osm FBX. U dvou LOD modulární knihovny a šesti fasád souhlasil počet objektů, UV, trojúhelníky v toleranci a obálky s odchylkou pod 0,05 mm. LOD1 má 1 656 trojúhelníků proti 4 336 v LOD0. Páry renderů mají shodnou polohu, zacílení, ohnisko, rozlišení a vzorkování. Kontrolní otisk původních staveb a terénu se nezměnil. Kontrola vzhledu proběhla na renderu. Přesnost neověřených fasádních prvků a jejich průchozí kolize ve hře nebyly měřeny. [Protokoly a snímky](Assets/Source/LivingWorld/Architecture/Previews)
 
 Rigované GLB Jiskry, dospělého a studenta prošly zpětným importem v Blenderu. Jiskra má třináct kostí a všech dvanáct morphů s měřitelným posunem vrcholů. Každá z obou postav má 23 kostí a devět načitatelných animačních klipů. Běh v prohlížeči čeká na existující webovou hru. [Manifest](Assets/Source/LivingWorld/Web/Rigged/rigged.json)
+
+## V0.5.2 · ověření morphů napříč LOD
+
+Blender 4.3.2 načetl 18 skeletálních FBX šesti aut. Ve všech 18 exportech ověřil třináct původních kostí, dvanáct jedinečných morphů a stejný pohyb při vahách 0,35, 0,70 a 1,00. Nejvyšší numerická odchylka aplikované váhy při měření vrcholu byla pod 0,001 mm. Největší rozdíl mezi maximální délkou posunu daného morphu v LOD0 a v některém z nižších LOD byl 3,51 mm u střechy Atlasu.
+
+Porovnání dvanácti nových LOD1 a LOD2 vůči verzi `d4c5752` ověřilo shodné polohy nepoškozených vrcholů, počty trojúhelníků a materiálové sloty po součástech. Stávající soubory LOD0, statických vozů a kolizních podkladů zůstaly v původní revizi. Vyhodnocení přechodu mezi LOD v UE 5.9.0 čeká na editor. [Per-modelové protokoly](Assets/Source/LivingWorld/Vehicles)

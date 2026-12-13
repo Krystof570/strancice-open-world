@@ -3,6 +3,11 @@
   "status": "passed",
   "static_traffic": "SM_Boreal_Cross_Traffic.fbx",
   "collision_hulls": 2,
+  "tested_damage_weights": [
+    0.35,
+    0.7,
+    1.0
+  ],
   "lods": [
     {
       "file": "SK_Boreal_Cross_LOD0.fbx",
@@ -11,19 +16,21 @@
       "bounds_delta_m": 4.9116516112057695e-06,
       "bone_delta_m": 1.866004158603323e-07,
       "morph_delta_m": {
-        "dmg_door_fl": 0.08873,
-        "dmg_door_rl": 0.08978,
-        "dmg_rear_bumper": 0.15264,
         "dmg_door_fr": 0.08609,
         "dmg_door_rr": 0.07422,
-        "dmg_front_bumper": 0.15454,
-        "dmg_roof": 0.10398,
-        "dmg_fender_rl": 0.06509,
-        "dmg_hood": 0.11968,
         "dmg_fender_fl": 0.05715,
+        "dmg_fender_rl": 0.06509,
+        "dmg_roof": 0.10398,
+        "dmg_door_fl": 0.08873,
+        "dmg_fender_rr": 0.05677,
+        "dmg_hood": 0.11968,
+        "dmg_front_bumper": 0.15454,
+        "dmg_door_rl": 0.08978,
         "dmg_fender_fr": 0.06585,
-        "dmg_fender_rr": 0.05677
-      }
+        "dmg_rear_bumper": 0.15264
+      },
+      "morph_weight_max_error_m": 1.6363412987108195e-07,
+      "peak_diff_from_lod0_m": 0.0
     },
     {
       "file": "SK_Boreal_Cross_LOD1.fbx",
@@ -31,7 +38,22 @@
       "triangles": 15255,
       "bounds_delta_m": 4.9116516112057695e-06,
       "bone_delta_m": 1.866004158603323e-07,
-      "morph_delta_m": {}
+      "morph_delta_m": {
+        "dmg_door_fr": 0.08609,
+        "dmg_door_rr": 0.07422,
+        "dmg_fender_fl": 0.05715,
+        "dmg_fender_fr": 0.06585,
+        "dmg_roof": 0.10398,
+        "dmg_fender_rl": 0.06509,
+        "dmg_hood": 0.11968,
+        "dmg_fender_rr": 0.05677,
+        "dmg_door_fl": 0.08873,
+        "dmg_door_rl": 0.08978,
+        "dmg_front_bumper": 0.15454,
+        "dmg_rear_bumper": 0.15264
+      },
+      "morph_weight_max_error_m": 1.6446234422234918e-07,
+      "peak_diff_from_lod0_m": 0.0
     },
     {
       "file": "SK_Boreal_Cross_LOD2.fbx",
@@ -39,7 +61,22 @@
       "triangles": 5216,
       "bounds_delta_m": 5.2098274231360264e-06,
       "bone_delta_m": 1.866004158603323e-07,
-      "morph_delta_m": {}
+      "morph_delta_m": {
+        "dmg_door_fl": 0.08873,
+        "dmg_door_rr": 0.07422,
+        "dmg_front_bumper": 0.15454,
+        "dmg_rear_bumper": 0.15264,
+        "dmg_fender_fr": 0.06585,
+        "dmg_roof": 0.10398,
+        "dmg_fender_rl": 0.06509,
+        "dmg_hood": 0.11968,
+        "dmg_door_fr": 0.08609,
+        "dmg_door_rl": 0.08978,
+        "dmg_fender_fl": 0.05715,
+        "dmg_fender_rr": 0.05677
+      },
+      "morph_weight_max_error_m": 1.5688188988172147e-07,
+      "peak_diff_from_lod0_m": 0.0
     }
   ]
 }

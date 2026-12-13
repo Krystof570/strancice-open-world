@@ -1,5 +1,9 @@
 # Změny
 
+## 2026-12-13 · V0.5.2 · poškození vozidel v LOD
+
+- Všech šest civilních vozů má dvanáct deformací ve třech LOD. Zpětný import potvrzuje zachování neutrální geometrie a odezvy morphů při stejných vahách.
+
 ## 2026-12-13 · V0.5.1 · vizuální assety
 
 - Přidáno jedenáct statických GLB a tři rigované GLB pro webové použití.
