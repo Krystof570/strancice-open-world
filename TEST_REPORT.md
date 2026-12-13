@@ -235,3 +235,5 @@ Rigované GLB Jiskry, dospělého a studenta prošly zpětným importem v Blende
 Blender 4.3.2 načetl 18 skeletálních FBX šesti aut. Ve všech 18 exportech ověřil třináct původních kostí, dvanáct jedinečných morphů a stejný pohyb při vahách 0,35, 0,70 a 1,00. Nejvyšší numerická odchylka aplikované váhy při měření vrcholu byla pod 0,001 mm. Největší rozdíl mezi maximální délkou posunu daného morphu v LOD0 a v některém z nižších LOD byl 3,51 mm u střechy Atlasu.
 
 Porovnání dvanácti nových LOD1 a LOD2 vůči verzi `d4c5752` ověřilo shodné polohy nepoškozených vrcholů, počty trojúhelníků a materiálové sloty po součástech. Stávající soubory LOD0, statických vozů a kolizních podkladů zůstaly v původní revizi. Vyhodnocení přechodu mezi LOD v UE 5.9.0 čeká na editor. [Per-modelové protokoly](Assets/Source/LivingWorld/Vehicles)
+
+Vizuální kontrola používá šest nových snímků z Blender Cycles. Jiskra je zachycená v nepoškozeném stavu a po aplikaci stejného poškození na každé LOD. Atlas porovnává nejvyšší a nejnižší LOD. Kamery a váhy byly mezi LOD shodné. [Srovnávací rendery](Assets/Source/LivingWorld/Previews/Damage/README.md)

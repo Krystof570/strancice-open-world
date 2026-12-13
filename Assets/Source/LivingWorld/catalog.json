@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.5.2",
   "length_unit": "m",
   "front_axis": "+X",
   "up_axis": "+Z",
@@ -519,5 +519,16 @@
       "Web/Rigged/Student_15.glb"
     ],
     "rigged_manifest": "Web/Rigged/rigged.json"
+  },
+  "damage_previews": {
+    "guide": "Previews/Damage/README.md",
+    "images": [
+      "Previews/Damage/Atlas_Cargo_LOD0_Damaged.jpg",
+      "Previews/Damage/Atlas_Cargo_LOD2_Damaged.jpg",
+      "Previews/Damage/Jiskra_City_LOD0_Damaged.jpg",
+      "Previews/Damage/Jiskra_City_LOD0_Intact.jpg",
+      "Previews/Damage/Jiskra_City_LOD1_Damaged.jpg",
+      "Previews/Damage/Jiskra_City_LOD2_Damaged.jpg"
+    ]
   }
 }

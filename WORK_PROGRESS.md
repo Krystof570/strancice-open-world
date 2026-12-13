@@ -63,4 +63,4 @@ Vstupem je `930bd73`. Výstupy V0.5 se obnovily z pracovního prostředí a nav�
 
 Navazuje na `d4c5752`. Všech šest aut nyní obsahuje dvanáct morphů v LOD0, LOD1 a LOD2. Uložené změny tvoří dvanáct FBX pro LOD1 a LOD2 a šest nativních scén. Zpětný import a test zachování neutrální geometrie proběhly v Blenderu.
 
-Přesný další krok v této větvi je uložit vizuální srovnání Jiskry a Atlasu při stejné hodnotě poškození. Pro test v UE použij postup v [předání](LIVING_WORLD_HANDOFF.md).
+Modelový milník je v `294b56f`. Větev obsahuje také šest ověřených srovnávacích renderů Jiskry a Atlasu. Přesný další krok je v Unreal Editoru otestovat `dmg_front_bumper` na Jiskře při vynucení všech tří LOD. [Rendery](Assets/Source/LivingWorld/Previews/Damage/README.md) · [Předání](LIVING_WORLD_HANDOFF.md)

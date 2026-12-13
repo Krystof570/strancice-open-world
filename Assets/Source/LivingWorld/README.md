@@ -13,6 +13,7 @@ Editovatelné modely a zdroje pro výměnu dočasných objektů v simulaci živ�
 | [Zvuky](Audio/audio.json) | Původní jednorázové zvuky a smyčky v PCM16 48 kHz. |
 | [Materiály](Materials/materials.json) | Sdílené PNG pro barvu, roughness a OpenGL normály. |
 | [Rendery](Previews) | Studiové snímky vytvořené z nativních modelů v Blender Cycles. |
+| [Rendery poškození](Previews/Damage/README.md) | Jiskra a Atlas při shodných vahách a různých LOD. |
 
 [Katalog s cestami k jednotlivým souborům](catalog.json) · [Předání pro UE](../../../LIVING_WORLD_HANDOFF.md) · [Výsledky zkoušek](../../../TEST_REPORT.md)
 

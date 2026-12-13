@@ -40,7 +40,7 @@ def model_record(spec):
 
 
 def build():
-    result={"version":"0.5.1","length_unit":"m","front_axis":"+X","up_axis":"+Z","target":"UE 5.9.0",
+    result={"version":"0.5.2","length_unit":"m","front_axis":"+X","up_axis":"+Z","target":"UE 5.9.0",
             "tested_in":"Blender 4.3.2 and FFprobe","ue_integration":"pending"}
     for kind in CATEGORIES:
         result[kind.lower()]=[model_record(p) for p in sorted((ROOT/kind).glob("*/asset.json"))]
@@ -71,6 +71,9 @@ def build():
     rigged=web/"Rigged"
     result["web"]["rigged_manifest"]=existing(rigged/"rigged.json")
     result["web"]["glb"].extend(existing(rigged/x["file"]) for x in load(rigged/"rigged.json")["assets"])
+    damage=ROOT/"Previews"/"Damage"
+    result["damage_previews"]={"guide":existing(damage/"README.md"),
+                              "images":[existing(p) for p in sorted(damage.glob("*.jpg"))]}
     assert all(record["previews"] for kind in CATEGORIES for record in result[kind.lower()])
     return json.dumps(result,indent=2,ensure_ascii=False)+"\n"
 
