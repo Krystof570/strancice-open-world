@@ -213,3 +213,9 @@ FFprobe ověřil všech 27 WAV, PCM16LE při 48 kHz, správný počet kanálů a
 ## V0.5 · obyvatelé a animace
 
 Blender 4.3.2 zpětně načetl 33 FBX postav a devět animačních FBX. U modelů byly ověřeny kosti a rodiče, UV, rozměrová obálka, váhy, maximálně čtyři vlivy a tolerance rozpadlých trojúhelníků při exportu. U klipů kontrola vzorkovala pět okamžiků, vyhodnotila délku a pohyb kostí. Doladění styku bot se zemí a kontaktu rukou či sedu s autem čeká v UE. [Kontrolní skript](Tools/Blender/LivingAssets/review_people.py) · [Manifest klipů](Assets/Source/LivingWorld/People/Animations/animations.json)
+
+## V0.5 · veřejná doprava a doplňky
+
+Blender zpětně načetl devět FBX autobusu a dvojice železničních vozů. Ověřil díly, UV, interiéry, pivoty a rozměry. Souprava se otevřela jako tři instance a kontrolní kolej má rozchod 1 435 mm. Nižší LOD omezuje detaily interiéru a počet sedadel. Patnáct FBX doplňků prošlo zpětným importem s kontrolou geometrie, UV, pivotů a obálek. Rendery zobrazují sestavu, autobus, kabiny, sedadla a samostatné předměty. [Doprava](Assets/Source/LivingWorld/Transit) · [Doplňky](Assets/Source/LivingWorld/Props)
+
+Funkce dveří a nástupu, pohyb po trati, kolize a výkon projektu čekají na ověření v Unreal Engine 5.9.0.

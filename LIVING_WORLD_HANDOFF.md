@@ -65,3 +65,14 @@ Jedenáct nativních zdrojů obsahuje samostatné skupiny geometrie těla, oděv
 
 Vzhled, oblečení a choreografie jsou navrženy pro tento projekt. Anatomie, UV, část proporčních tvarů a výchozí váhy vycházejí z připnutých CC0 dat MakeHuman. [Původ a otisky](Assets/Source/LivingWorld/People/source.json)
 
+
+## Pomezí, Vltava a vybavení
+
+| Asset | Převzetí |
+|---|---|
+| Autobus Pomezí | Samostatná statická geometrie karoserie, kabina, 42 sedadel, kola, čtyři dveřní křídla a světelné sloty. Při importu rozděl díly podle názvů a zachovej jejich lokální transformace. Dveřní díly mají lokální závěs a zkouší se rotací kolem Z. |
+| Vltava | Řídicí vůz přebírá délku 24,67 m a podvozkové kotvy předchozího modelu. Vložený vůz má 19,85 m a 72 sedadel. Soubor `assembly.json` obsahuje sestavu dlouhou 69,97 m mezi krajními čely karoserie. Dveře posouvej lokálně podél X podle jejich manifestu. |
+| Koleje | Jmenovitý rozchod 1 435 mm. Z0 sestavy leží v temeni kolejnice. Ve Strančicích připoj k existující ose kolejí. Výškové usazení a průjezdný profil na obloucích vedle nástupiště změř v editoru. Previz sestavy ukazuje přímou zkušební kolej. |
+| Doplňky | Kola mají nezávislé osy obou kol a samostatný kloub řízení a klik. Mobil, batoh a klíč mají metrické lokální pivoty pro socket. `asset.json` popisuje pozice a jednotlivé FBX. |
+
+Pro transportní dveře, kolečka, sedadla a kabiny mají zdrojové scény editovatelné objekty. Pro slabší počítač vynucuj nižší LOD v dálce a neskládej úplnou kabinu ze samostatných herních aktorů mimo dosah interakce. [Doprava](Assets/Source/LivingWorld/Transit) · [Doplňky](Assets/Source/LivingWorld/Props) · [Katalog](Assets/Source/LivingWorld/catalog.json)

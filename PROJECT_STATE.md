@@ -67,3 +67,5 @@ Zůstávají dvě samostatné detailní mapy. Příprava vizuální mapy nyní �
 ## V0.5 · náhradní modely a zvukové assety
 
 Civilní vozidla jsou uložená na `work/v05-living-assets` jako editovatelné Blender scény, FBX a renderované náhledy. Zpětný import a geometrické kontroly proběhly v Blenderu. Vstup do pokračující integrace je [LIVING_WORLD_HANDOFF.md](LIVING_WORLD_HANDOFF.md).
+
+Living World dodává také rigované obyvatele, animační klipy, veřejnou dopravu, WAV a doplňky. [Katalog V0.5](Assets/Source/LivingWorld/catalog.json)

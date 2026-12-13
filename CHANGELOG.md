@@ -5,6 +5,7 @@
 - Přidáno šest editovatelných aut, FBX tří LOD, statické varianty pro provoz, kolizní obálky a morphy podle kontraktu poškození. [Modely](Assets/Source/LivingWorld/Vehicles)
 - Dodána zvuková banka 27 původních WAV se sedmi smyčkami a reprodukčním skriptem.
 - Přidáno jedenáct rigovaných obyvatel, tři LOD na postavu a devět klipů včetně pohybu, sezení a interakcí s vozem.
+- Přidán autobus Pomezí, třívozová Vltava, pět doplňků a katalog zdrojů s výsledky zpětného importu.
 
 ## 2026-12-13 · V0.5 · pilot chodců a dopravy
 

@@ -43,3 +43,8 @@ Výchozí kontrolní bod je `de2e231`. Samostatný dopravní pilot je uzavřený
 
 - Po zvukovém milníku `930bd73` je hotových jedenáct fiktivních postav s jednou společnou 23kostrovou hierarchií, 33 modelových FBX, devět animačních FBX a vyrenderované portréty. Zpětný import a kontrola animací proběhly v Blenderu. [Předání](LIVING_WORLD_HANDOFF.md) · [Postavy](Assets/Source/LivingWorld/People)
 - Přesný další krok je uložit autobus, Vltavu a vybavení se studiovými snímky. V UE použij nejprve kostru Player_30. Vyzkoušej chůzi a sezení, pak vyrovnej úchop telefonu, kliku a sedadlo.
+
+### Veřejná doprava a vybavení
+
+- Po postavách v `d013778` přibývá regionální autobus Pomezí, nový řídicí a vložený vůz Vltava, sestava tří vozů, městské a horské kolo, školní batoh, mobil a klíč. Převzaté výstupy mají nativní Blender scény, ověřené FBX a rendery. [Katalog](Assets/Source/LivingWorld/catalog.json)
+- Další krok V0.5.1 je doplnit modulární fasády pro zástavbu s existujícími půdorysy RÚIAN a připravit lehké GLB pro web.

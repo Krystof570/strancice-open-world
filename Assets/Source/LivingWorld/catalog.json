@@ -1,0 +1,479 @@
+{
+  "version": "0.5",
+  "length_unit": "m",
+  "front_axis": "+X",
+  "up_axis": "+Z",
+  "target": "UE 5.9.0",
+  "tested_in": "Blender 4.3.2 and FFprobe",
+  "ue_integration": "pending",
+  "vehicles": [
+    {
+      "id": "Atlas_Cargo",
+      "title": "Atlas Cargo",
+      "edit": "Vehicles/Atlas_Cargo/Atlas_Cargo.blend",
+      "manifest": "Vehicles/Atlas_Cargo/asset.json",
+      "reimport": "Vehicles/Atlas_Cargo/verification.json",
+      "fbx": [
+        "Vehicles/Atlas_Cargo/SK_Atlas_Cargo_LOD0.fbx",
+        "Vehicles/Atlas_Cargo/SK_Atlas_Cargo_LOD1.fbx",
+        "Vehicles/Atlas_Cargo/SK_Atlas_Cargo_LOD2.fbx",
+        "Vehicles/Atlas_Cargo/SM_Atlas_Cargo_Traffic.fbx",
+        "Vehicles/Atlas_Cargo/Collision_Guide.fbx"
+      ],
+      "previews": [
+        "Previews/Atlas_Cargo_Front.jpg"
+      ]
+    },
+    {
+      "id": "Boreal_Cross",
+      "title": "Boreal Cross",
+      "edit": "Vehicles/Boreal_Cross/Boreal_Cross.blend",
+      "manifest": "Vehicles/Boreal_Cross/asset.json",
+      "reimport": "Vehicles/Boreal_Cross/verification.json",
+      "fbx": [
+        "Vehicles/Boreal_Cross/SK_Boreal_Cross_LOD0.fbx",
+        "Vehicles/Boreal_Cross/SK_Boreal_Cross_LOD1.fbx",
+        "Vehicles/Boreal_Cross/SK_Boreal_Cross_LOD2.fbx",
+        "Vehicles/Boreal_Cross/SM_Boreal_Cross_Traffic.fbx",
+        "Vehicles/Boreal_Cross/Collision_Guide.fbx"
+      ],
+      "previews": [
+        "Previews/Boreal_Cross_Front.jpg"
+      ]
+    },
+    {
+      "id": "Jiskra_City",
+      "title": "Jiskra City",
+      "edit": "Vehicles/Jiskra_City/Jiskra_City.blend",
+      "manifest": "Vehicles/Jiskra_City/asset.json",
+      "reimport": "Vehicles/Jiskra_City/verification.json",
+      "fbx": [
+        "Vehicles/Jiskra_City/SK_Jiskra_City_LOD0.fbx",
+        "Vehicles/Jiskra_City/SK_Jiskra_City_LOD1.fbx",
+        "Vehicles/Jiskra_City/SK_Jiskra_City_LOD2.fbx",
+        "Vehicles/Jiskra_City/SM_Jiskra_City_Traffic.fbx",
+        "Vehicles/Jiskra_City/Collision_Guide.fbx"
+      ],
+      "previews": [
+        "Previews/Jiskra_City_Front.jpg",
+        "Previews/Jiskra_City_Rear.jpg"
+      ]
+    },
+    {
+      "id": "Mlyn_Classic",
+      "title": "Mlýn Classic",
+      "edit": "Vehicles/Mlyn_Classic/Mlyn_Classic.blend",
+      "manifest": "Vehicles/Mlyn_Classic/asset.json",
+      "reimport": "Vehicles/Mlyn_Classic/verification.json",
+      "fbx": [
+        "Vehicles/Mlyn_Classic/SK_Mlyn_Classic_LOD0.fbx",
+        "Vehicles/Mlyn_Classic/SK_Mlyn_Classic_LOD1.fbx",
+        "Vehicles/Mlyn_Classic/SK_Mlyn_Classic_LOD2.fbx",
+        "Vehicles/Mlyn_Classic/SM_Mlyn_Classic_Traffic.fbx",
+        "Vehicles/Mlyn_Classic/Collision_Guide.fbx"
+      ],
+      "previews": [
+        "Previews/Mlyn_Classic_Front.jpg"
+      ]
+    },
+    {
+      "id": "Morava_Touring",
+      "title": "Morava Touring",
+      "edit": "Vehicles/Morava_Touring/Morava_Touring.blend",
+      "manifest": "Vehicles/Morava_Touring/asset.json",
+      "reimport": "Vehicles/Morava_Touring/verification.json",
+      "fbx": [
+        "Vehicles/Morava_Touring/SK_Morava_Touring_LOD0.fbx",
+        "Vehicles/Morava_Touring/SK_Morava_Touring_LOD1.fbx",
+        "Vehicles/Morava_Touring/SK_Morava_Touring_LOD2.fbx",
+        "Vehicles/Morava_Touring/SM_Morava_Touring_Traffic.fbx",
+        "Vehicles/Morava_Touring/Collision_Guide.fbx"
+      ],
+      "previews": [
+        "Previews/Morava_Touring_Cabin.jpg",
+        "Previews/Morava_Touring_Front.jpg",
+        "Previews/Morava_Touring_Rear.jpg"
+      ]
+    },
+    {
+      "id": "Vela_Executive",
+      "title": "Vela Executive",
+      "edit": "Vehicles/Vela_Executive/Vela_Executive.blend",
+      "manifest": "Vehicles/Vela_Executive/asset.json",
+      "reimport": "Vehicles/Vela_Executive/verification.json",
+      "fbx": [
+        "Vehicles/Vela_Executive/SK_Vela_Executive_LOD0.fbx",
+        "Vehicles/Vela_Executive/SK_Vela_Executive_LOD1.fbx",
+        "Vehicles/Vela_Executive/SK_Vela_Executive_LOD2.fbx",
+        "Vehicles/Vela_Executive/SM_Vela_Executive_Traffic.fbx",
+        "Vehicles/Vela_Executive/Collision_Guide.fbx"
+      ],
+      "previews": [
+        "Previews/Vela_Executive_Front.jpg"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "Father",
+      "title": "Otec",
+      "edit": "People/Father/Father.blend",
+      "manifest": "People/Father/asset.json",
+      "reimport": "People/Father/verification.json",
+      "fbx": [
+        "People/Father/SK_Father_LOD0.fbx",
+        "People/Father/SK_Father_LOD1.fbx",
+        "People/Father/SK_Father_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Father_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Mother",
+      "title": "Matka",
+      "edit": "People/Mother/Mother.blend",
+      "manifest": "People/Mother/asset.json",
+      "reimport": "People/Mother/verification.json",
+      "fbx": [
+        "People/Mother/SK_Mother_LOD0.fbx",
+        "People/Mother/SK_Mother_LOD1.fbx",
+        "People/Mother/SK_Mother_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Mother_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Partner",
+      "title": "Partnerka",
+      "edit": "People/Partner/Partner.blend",
+      "manifest": "People/Partner/asset.json",
+      "reimport": "People/Partner/verification.json",
+      "fbx": [
+        "People/Partner/SK_Partner_LOD0.fbx",
+        "People/Partner/SK_Partner_LOD1.fbx",
+        "People/Partner/SK_Partner_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Partner_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Player_30",
+      "title": "Hráč, 30 let",
+      "edit": "People/Player_30/Player_30.blend",
+      "manifest": "People/Player_30/asset.json",
+      "reimport": "People/Player_30/verification.json",
+      "fbx": [
+        "People/Player_30/SK_Player_30_LOD0.fbx",
+        "People/Player_30/SK_Player_30_LOD1.fbx",
+        "People/Player_30/SK_Player_30_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Player_30_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Police",
+      "title": "Policista",
+      "edit": "People/Police/Police.blend",
+      "manifest": "People/Police/asset.json",
+      "reimport": "People/Police/verification.json",
+      "fbx": [
+        "People/Police/SK_Police_LOD0.fbx",
+        "People/Police/SK_Police_LOD1.fbx",
+        "People/Police/SK_Police_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Police_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Shopkeeper",
+      "title": "Prodavač",
+      "edit": "People/Shopkeeper/Shopkeeper.blend",
+      "manifest": "People/Shopkeeper/asset.json",
+      "reimport": "People/Shopkeeper/verification.json",
+      "fbx": [
+        "People/Shopkeeper/SK_Shopkeeper_LOD0.fbx",
+        "People/Shopkeeper/SK_Shopkeeper_LOD1.fbx",
+        "People/Shopkeeper/SK_Shopkeeper_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Shopkeeper_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Student_15",
+      "title": "Student, 15 let",
+      "edit": "People/Student_15/Student_15.blend",
+      "manifest": "People/Student_15/asset.json",
+      "reimport": "People/Student_15/verification.json",
+      "fbx": [
+        "People/Student_15/SK_Student_15_LOD0.fbx",
+        "People/Student_15/SK_Student_15_LOD1.fbx",
+        "People/Student_15/SK_Student_15_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Student_15_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Teacher",
+      "title": "Učitel",
+      "edit": "People/Teacher/Teacher.blend",
+      "manifest": "People/Teacher/asset.json",
+      "reimport": "People/Teacher/verification.json",
+      "fbx": [
+        "People/Teacher/SK_Teacher_LOD0.fbx",
+        "People/Teacher/SK_Teacher_LOD1.fbx",
+        "People/Teacher/SK_Teacher_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Teacher_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Walker_01",
+      "title": "Chodec 01",
+      "edit": "People/Walker_01/Walker_01.blend",
+      "manifest": "People/Walker_01/asset.json",
+      "reimport": "People/Walker_01/verification.json",
+      "fbx": [
+        "People/Walker_01/SK_Walker_01_LOD0.fbx",
+        "People/Walker_01/SK_Walker_01_LOD1.fbx",
+        "People/Walker_01/SK_Walker_01_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Walker_01_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Walker_02",
+      "title": "Chodkyně 02",
+      "edit": "People/Walker_02/Walker_02.blend",
+      "manifest": "People/Walker_02/asset.json",
+      "reimport": "People/Walker_02/verification.json",
+      "fbx": [
+        "People/Walker_02/SK_Walker_02_LOD0.fbx",
+        "People/Walker_02/SK_Walker_02_LOD1.fbx",
+        "People/Walker_02/SK_Walker_02_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Walker_02_Portrait.jpg"
+      ]
+    },
+    {
+      "id": "Walker_03",
+      "title": "Chodec 03",
+      "edit": "People/Walker_03/Walker_03.blend",
+      "manifest": "People/Walker_03/asset.json",
+      "reimport": "People/Walker_03/verification.json",
+      "fbx": [
+        "People/Walker_03/SK_Walker_03_LOD0.fbx",
+        "People/Walker_03/SK_Walker_03_LOD1.fbx",
+        "People/Walker_03/SK_Walker_03_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Resident_Walker_03_Portrait.jpg"
+      ]
+    }
+  ],
+  "transit": [
+    {
+      "id": "Bus_Pomezi",
+      "title": "Bus_Pomezi",
+      "edit": "Transit/Bus_Pomezi/Bus_Pomezi.blend",
+      "manifest": "Transit/Bus_Pomezi/asset.json",
+      "reimport": "Transit/Bus_Pomezi/verification.json",
+      "fbx": [
+        "Transit/Bus_Pomezi/SM_Bus_Pomezi_LOD0.fbx",
+        "Transit/Bus_Pomezi/SM_Bus_Pomezi_LOD1.fbx",
+        "Transit/Bus_Pomezi/SM_Bus_Pomezi_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Bus_Pomezi_Cab.jpg",
+        "Previews/Bus_Pomezi_Exterior.jpg",
+        "Previews/Bus_Pomezi_Interior.jpg"
+      ]
+    },
+    {
+      "id": "Vltava_Head",
+      "title": "Vltava_Head",
+      "edit": "Transit/Vltava_Head/Vltava_Head.blend",
+      "manifest": "Transit/Vltava_Head/asset.json",
+      "reimport": "Transit/Vltava_Head/verification.json",
+      "fbx": [
+        "Transit/Vltava_Head/SM_Vltava_Head_LOD0.fbx",
+        "Transit/Vltava_Head/SM_Vltava_Head_LOD1.fbx",
+        "Transit/Vltava_Head/SM_Vltava_Head_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Vltava_Head_Cab.jpg"
+      ]
+    },
+    {
+      "id": "Vltava_Middle",
+      "title": "Vltava_Middle",
+      "edit": "Transit/Vltava_Middle/Vltava_Middle.blend",
+      "manifest": "Transit/Vltava_Middle/asset.json",
+      "reimport": "Transit/Vltava_Middle/verification.json",
+      "fbx": [
+        "Transit/Vltava_Middle/SM_Vltava_Middle_LOD0.fbx",
+        "Transit/Vltava_Middle/SM_Vltava_Middle_LOD1.fbx",
+        "Transit/Vltava_Middle/SM_Vltava_Middle_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Vltava_Middle_Interior.jpg"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "Car_Key",
+      "title": "Car_Key",
+      "edit": "Props/Car_Key/Car_Key.blend",
+      "manifest": "Props/Car_Key/asset.json",
+      "reimport": "Props/Car_Key/verification.json",
+      "fbx": [
+        "Props/Car_Key/SM_Car_Key_LOD0.fbx",
+        "Props/Car_Key/SM_Car_Key_LOD1.fbx",
+        "Props/Car_Key/SM_Car_Key_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Prop_Car_Key.jpg"
+      ]
+    },
+    {
+      "id": "City_Bike",
+      "title": "City_Bike",
+      "edit": "Props/City_Bike/City_Bike.blend",
+      "manifest": "Props/City_Bike/asset.json",
+      "reimport": "Props/City_Bike/verification.json",
+      "fbx": [
+        "Props/City_Bike/SM_City_Bike_LOD0.fbx",
+        "Props/City_Bike/SM_City_Bike_LOD1.fbx",
+        "Props/City_Bike/SM_City_Bike_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Prop_City_Bike.jpg"
+      ]
+    },
+    {
+      "id": "Mobile_Phone",
+      "title": "Mobile_Phone",
+      "edit": "Props/Mobile_Phone/Mobile_Phone.blend",
+      "manifest": "Props/Mobile_Phone/asset.json",
+      "reimport": "Props/Mobile_Phone/verification.json",
+      "fbx": [
+        "Props/Mobile_Phone/SM_Mobile_Phone_LOD0.fbx",
+        "Props/Mobile_Phone/SM_Mobile_Phone_LOD1.fbx",
+        "Props/Mobile_Phone/SM_Mobile_Phone_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Prop_Mobile_Phone.jpg"
+      ]
+    },
+    {
+      "id": "Mountain_Bike",
+      "title": "Mountain_Bike",
+      "edit": "Props/Mountain_Bike/Mountain_Bike.blend",
+      "manifest": "Props/Mountain_Bike/asset.json",
+      "reimport": "Props/Mountain_Bike/verification.json",
+      "fbx": [
+        "Props/Mountain_Bike/SM_Mountain_Bike_LOD0.fbx",
+        "Props/Mountain_Bike/SM_Mountain_Bike_LOD1.fbx",
+        "Props/Mountain_Bike/SM_Mountain_Bike_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Prop_Mountain_Bike.jpg"
+      ]
+    },
+    {
+      "id": "School_Backpack",
+      "title": "School_Backpack",
+      "edit": "Props/School_Backpack/School_Backpack.blend",
+      "manifest": "Props/School_Backpack/asset.json",
+      "reimport": "Props/School_Backpack/verification.json",
+      "fbx": [
+        "Props/School_Backpack/SM_School_Backpack_LOD0.fbx",
+        "Props/School_Backpack/SM_School_Backpack_LOD1.fbx",
+        "Props/School_Backpack/SM_School_Backpack_LOD2.fbx"
+      ],
+      "previews": [
+        "Previews/Prop_School_Backpack.jpg"
+      ]
+    }
+  ],
+  "assembly": {
+    "edit": "Transit/Vltava_Unit/Vltava_Unit.blend",
+    "manifest": "Transit/Vltava_Unit/assembly.json",
+    "previews": [
+      "Previews/Vltava_Unit_Unit.jpg"
+    ]
+  },
+  "audio": {
+    "manifest": "Audio/audio.json",
+    "files": [
+      "Audio/Car_Start.wav",
+      "Audio/Car_Idle.wav",
+      "Audio/Car_Acceleration.wav",
+      "Audio/Car_Brake.wav",
+      "Audio/Car_Asphalt_Roll.wav",
+      "Audio/Car_Pass.wav",
+      "Audio/Bus_Pull_Away.wav",
+      "Audio/Vltava_Pass.wav",
+      "Audio/Door_Open.wav",
+      "Audio/Door_Close.wav",
+      "Audio/Body_Impact_Soft.wav",
+      "Audio/Body_Impact_Hard.wav",
+      "Audio/Police_Siren_Wail.wav",
+      "Audio/Step_Asphalt_01.wav",
+      "Audio/Step_Asphalt_02.wav",
+      "Audio/Step_Asphalt_03.wav",
+      "Audio/Step_Gravel_01.wav",
+      "Audio/Step_Gravel_02.wav",
+      "Audio/Step_Gravel_03.wav",
+      "Audio/Step_Grass_01.wav",
+      "Audio/Step_Grass_02.wav",
+      "Audio/Step_Grass_03.wav",
+      "Audio/Wind_Verge.wav",
+      "Audio/Rain_Steady.wav",
+      "Audio/Thunder_Distant.wav",
+      "Audio/Village_Day.wav",
+      "Audio/Village_Night.wav"
+    ]
+  },
+  "animations": {
+    "manifest": "People/Animations/animations.json",
+    "files": [
+      "People/Animations/Idle.fbx",
+      "People/Animations/Walk.fbx",
+      "People/Animations/Run.fbx",
+      "People/Animations/Sit.fbx",
+      "People/Animations/Phone.fbx",
+      "People/Animations/EnterCar.fbx",
+      "People/Animations/ExitCar.fbx",
+      "People/Animations/OpenDoor.fbx",
+      "People/Animations/Talk.fbx"
+    ]
+  },
+  "pbr": {
+    "manifest": "Materials/materials.json",
+    "images": [
+      "Materials/Clearcoat_Color.png",
+      "Materials/Clearcoat_NormalGL.png",
+      "Materials/Clearcoat_Roughness.png",
+      "Materials/Polymer_Color.png",
+      "Materials/Polymer_NormalGL.png",
+      "Materials/Polymer_Roughness.png",
+      "Materials/Textile_Color.png",
+      "Materials/Textile_NormalGL.png",
+      "Materials/Textile_Roughness.png",
+      "Materials/Tire_Color.png",
+      "Materials/Tire_NormalGL.png",
+      "Materials/Tire_Roughness.png"
+    ]
+  }
+}

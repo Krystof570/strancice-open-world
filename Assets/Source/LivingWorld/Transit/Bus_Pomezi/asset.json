@@ -1,0 +1,106 @@
+{
+  "id": "Bus_Pomezi",
+  "size_m": [
+    12.04,
+    2.54,
+    3.24
+  ],
+  "placement_axes": "Blender +X forward,+Y left,+Z up. UE +X forward,+Y right,+Z up",
+  "seat_count": 42,
+  "pivot_ue_cm": {
+    "Door_R1_1": [
+      -119.75,
+      124.5,
+      40.7
+    ],
+    "Door_R1_2": [
+      3.75,
+      124.5,
+      40.7
+    ],
+    "Door_R2_1": [
+      395.19,
+      124.5,
+      40.7
+    ],
+    "Door_R2_2": [
+      508.81,
+      124.5,
+      40.7
+    ],
+    "Wheel_RR": [
+      -329.0,
+      102.0,
+      49.4
+    ],
+    "Wheel_RL": [
+      -329.0,
+      -102.0,
+      49.4
+    ],
+    "Wheel_FR": [
+      283.0,
+      102.0,
+      49.4
+    ],
+    "Wheel_FL": [
+      283.0,
+      -102.0,
+      49.4
+    ]
+  },
+  "door_operations": {
+    "Door_R1_1": {
+      "target": "hinged",
+      "travel_local_x_m": 0,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_R1_2": {
+      "target": "hinged",
+      "travel_local_x_m": 0,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_R2_1": {
+      "target": "hinged",
+      "travel_local_x_m": 0,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    },
+    "Door_R2_2": {
+      "target": "hinged",
+      "travel_local_x_m": 0,
+      "panel_side": "right",
+      "axis": "local Z for bus hinge"
+    }
+  },
+  "lod": [
+    {
+      "level": 0,
+      "fbx": "SM_Bus_Pomezi_LOD0.fbx",
+      "triangles": 54912,
+      "parts": 21,
+      "seats": 42
+    },
+    {
+      "level": 1,
+      "fbx": "SM_Bus_Pomezi_LOD1.fbx",
+      "triangles": 21348,
+      "parts": 19,
+      "seats": 42
+    },
+    {
+      "level": 2,
+      "fbx": "SM_Bus_Pomezi_LOD2.fbx",
+      "triangles": 11434,
+      "parts": 19,
+      "seats": 14
+    }
+  ],
+  "origin": "ground under wheelbase midpoint",
+  "track_gauge_mm": null,
+  "height_source": "fictional regional bus",
+  "headcar_reference": null,
+  "blender_version": "4.3.2"
+}
