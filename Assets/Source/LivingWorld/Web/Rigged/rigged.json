@@ -1,0 +1,72 @@
+{
+  "format": "glTF 2.0 binary",
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "Jiskra_City",
+      "file": "Jiskra_City.glb",
+      "source": "Vehicles/Jiskra_City/Jiskra_City.blend",
+      "lod": "LOD0",
+      "joint_count": 13,
+      "clips": [],
+      "morph_targets": [
+        "dmg_door_fl",
+        "dmg_door_fr",
+        "dmg_door_rl",
+        "dmg_door_rr",
+        "dmg_fender_fl",
+        "dmg_fender_fr",
+        "dmg_fender_rl",
+        "dmg_fender_rr",
+        "dmg_front_bumper",
+        "dmg_hood",
+        "dmg_rear_bumper",
+        "dmg_roof"
+      ],
+      "actor_scale": 1.0,
+      "bytes": 2090900
+    },
+    {
+      "id": "Player_30",
+      "file": "Player_30.glb",
+      "source": "People/Player_30/Player_30.blend",
+      "lod": "LOD2",
+      "joint_count": 23,
+      "clips": [
+        "EnterCar",
+        "ExitCar",
+        "Idle",
+        "OpenDoor",
+        "Phone",
+        "Run",
+        "Sit",
+        "Talk",
+        "Walk"
+      ],
+      "morph_targets": [],
+      "actor_scale": 1.0,
+      "bytes": 626120
+    },
+    {
+      "id": "Student_15",
+      "file": "Student_15.glb",
+      "source": "People/Student_15/Student_15.blend",
+      "lod": "LOD2",
+      "joint_count": 23,
+      "clips": [
+        "EnterCar",
+        "ExitCar",
+        "Idle",
+        "OpenDoor",
+        "Phone",
+        "Run",
+        "Sit",
+        "Talk",
+        "Walk"
+      ],
+      "morph_targets": [],
+      "actor_scale": 0.949,
+      "bytes": 646620
+    }
+  ]
+}

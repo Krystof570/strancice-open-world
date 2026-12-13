@@ -2,7 +2,7 @@
 
 ## 2026-12-13 · V0.5.1 · vizuální assety
 
-- Přidáno jedenáct samostatných GLB pro webové použití.
+- Přidáno jedenáct statických GLB a tři rigované GLB pro webové použití.
 - Přidána knihovna deseti fasádních a zahradních modulů, šest georeferencovaných aproximací a dvě dvojice srovnávacích renderů.
 
 ## 2026-12-13 · V0.5 · civilní vozidla

@@ -90,3 +90,5 @@ Vzhled je označený jako aproximace. Při přidání plotu, vjezdu nebo zahrady
 ## První zkouška vozidla Chaos
 
 Začni modelem `SK_Jiskra_City_LOD0.fbx`. Ve třídách Chaos Wheel použij poloměr 30,2 cm a šířku 19,5 cm. Ověř rozvor 250 cm. Nastav WheelSetups na `wheel_fl`, `wheel_fr`, `wheel_rl` a `wheel_rr`. Nulové přídavné offsety použij až po kontrole transformací kostí a správného směru otáčení v editoru. Zkoušej volant, rejdy, zdvih zavěšení, opření kol o povrch a kontakt dvou kolizních obálek. Potom aplikuj jeden morph v LOD0 a porovnej sloty světel s Claudovým kontraktem. Wheel classes, odpružení a runtime aktor se nastavují v integrační větvi.
+
+Pro webovou interakci je v `Web/Rigged` také Jiskra City s kostrou a dvanácti morphy a obě hráčské postavy s animacemi. V prohlížeči použij jména klipů podle manifestu. Student má stejný skeleton a samostatný měřítkový parametr 0,949. Před nasazením otestuj materiály a animovaný kontakt s objekty ve webovém enginu. [Manifest rigovaných GLB](Assets/Source/LivingWorld/Web/Rigged/rigged.json)

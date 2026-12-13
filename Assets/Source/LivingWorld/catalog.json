@@ -513,7 +513,11 @@
       "Web/City_Bike.glb",
       "Web/Mobile_Phone.glb",
       "Web/Mountain_Bike.glb",
-      "Web/School_Backpack.glb"
-    ]
+      "Web/School_Backpack.glb",
+      "Web/Rigged/Jiskra_City.glb",
+      "Web/Rigged/Player_30.glb",
+      "Web/Rigged/Student_15.glb"
+    ],
+    "rigged_manifest": "Web/Rigged/rigged.json"
   }
 }

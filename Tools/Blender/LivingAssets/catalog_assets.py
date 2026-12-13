@@ -68,6 +68,9 @@ def build():
     web=ROOT/"Web"
     result["web"]={"manifest":existing(web/"web.json"),
          "glb":[existing(web/x["file"]) for x in load(web/"web.json")["assets"]]}
+    rigged=web/"Rigged"
+    result["web"]["rigged_manifest"]=existing(rigged/"rigged.json")
+    result["web"]["glb"].extend(existing(rigged/x["file"]) for x in load(rigged/"rigged.json")["assets"])
     assert all(record["previews"] for kind in CATEGORIES for record in result[kind.lower()])
     return json.dumps(result,indent=2,ensure_ascii=False)+"\n"
 

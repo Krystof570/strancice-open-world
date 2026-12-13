@@ -227,3 +227,5 @@ Blender zpětně otevřel všech 11 GLB a porovnal počet objektů, UV a obálky
 ## V0.5.1 · fasády
 
 Blender zpětně načetl osm FBX. U dvou LOD modulární knihovny a šesti fasád souhlasil počet objektů, UV, trojúhelníky v toleranci a obálky s odchylkou pod 0,05 mm. LOD1 má 1 656 trojúhelníků proti 4 336 v LOD0. Páry renderů mají shodnou polohu, zacílení, ohnisko, rozlišení a vzorkování. Kontrolní otisk původních staveb a terénu se nezměnil. Kontrola vzhledu proběhla na renderu. Přesnost neověřených fasádních prvků a jejich průchozí kolize ve hře nebyly měřeny. [Protokoly a snímky](Assets/Source/LivingWorld/Architecture/Previews)
+
+Rigované GLB Jiskry, dospělého a studenta prošly zpětným importem v Blenderu. Jiskra má třináct kostí a všech dvanáct morphů s měřitelným posunem vrcholů. Každá z obou postav má 23 kostí a devět načitatelných animačních klipů. Běh v prohlížeči čeká na existující webovou hru. [Manifest](Assets/Source/LivingWorld/Web/Rigged/rigged.json)

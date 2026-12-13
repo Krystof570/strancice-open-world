@@ -70,4 +70,4 @@ Civilní vozidla jsou uložená na `work/v05-living-assets` jako editovatelné B
 
 Living World dodává také rigované obyvatele, animační klipy, veřejnou dopravu, WAV a doplňky. [Katalog V0.5](Assets/Source/LivingWorld/catalog.json)
 
-V0.5.1 přidává modulární fasádní knihovnu ve dvou LOD, šest georeferencovaných ukázek a 11 GLB pro web. [Katalog V0.5.1](Assets/Source/LivingWorld/catalog.json) · [Fasády](Assets/Source/LivingWorld/Architecture/README.md)
+V0.5.1 přidává modulární fasádní knihovnu ve dvou LOD, šest georeferencovaných ukázek a 14 GLB pro web. [Katalog V0.5.1](Assets/Source/LivingWorld/catalog.json) · [Fasády](Assets/Source/LivingWorld/Architecture/README.md)
