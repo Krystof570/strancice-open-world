@@ -17,4 +17,6 @@ Atribuci zachovej v ukázkách, popisu geodat a herních poděkováních. Před 
 - Freesound 627062 od KaleidacousticsAudio, 856942 od artemditkovsky a 521588 od Fission9 pod CC0 1.0. Převzaty veřejné HQ MP3 náhledy, upravených devět PCM WAV eviduje [zvukový manifest](Assets/Source/Audio/audio.json). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - Veřejné materiály školy a stavební firmy slouží k doložení historie a hmoty přístavby. Evidují se odkazy, bez redistribuce grafické předlohy. [Původ podkladů školy](Geo/References/Facade/14545942/references.json)
 
-- **Vizuální integrace V0.4** zachovává atribuci souborů z vizuální dodávky. Ukázkový stereo podkres je nahrávka z Vielsalm v Belgii. Výstupní PCM16 se připravuje z verzovaného PCM24. Poloha mapované lavičky pochází z OSM, tři ostatní polohy jsou odhady na základě veřejných referencí. [Zvukový manifest](Assets/Source/Audio/audio.json) · [Mobiliář a zdrojové odkazy](Geo/References/Street/furniture_positions.json)
+## V0.5 · obyvatelé
+
+Nativní zdroje, oděvy a animace V0.5 vznikly pro tento projekt. Obyvatelé využívají upravený anatomický mesh, UV, kostru, váhy a proporční tvary MakeHuman. Byly převzaty pouze základní umělecké podklady pod CC0 1.0 z revize `a8bc2d54ff0ac92e78ff71431b1023eda42bf482`. MakeHuman aplikace se nedistribuuje. [Licence MakeHuman](https://static.makehumancommunity.org/about/license.html) · [Připnutý seznam zdrojů](Assets/Source/LivingWorld/People/source.json)

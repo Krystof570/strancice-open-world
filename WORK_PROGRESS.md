@@ -38,3 +38,8 @@ Výchozí kontrolní bod je `de2e231`. Samostatný dopravní pilot je uzavřený
 
 - Milník aut `2972a99` je na GitHubu. Zvukový milník přidává 27 originálních WAV o celkové délce 96,24 sekund, včetně sedmi ověřených smyček. [Zvukový katalog](Assets/Source/LivingWorld/Audio/audio.json)
 - Přesný další krok je uložit postavy s opraveným zakončením oděvů, nové rendery a ověřené klipy. Pro integraci zvuku přiřaď motorové a povrchové smyčky v UE podle [předání](LIVING_WORLD_HANDOFF.md).
+
+### Obyvatelé
+
+- Po zvukovém milníku `930bd73` je hotových jedenáct fiktivních postav s jednou společnou 23kostrovou hierarchií, 33 modelových FBX, devět animačních FBX a vyrenderované portréty. Zpětný import a kontrola animací proběhly v Blenderu. [Předání](LIVING_WORLD_HANDOFF.md) · [Postavy](Assets/Source/LivingWorld/People)
+- Přesný další krok je uložit autobus, Vltavu a vybavení se studiovými snímky. V UE použij nejprve kostru Player_30. Vyzkoušej chůzi a sezení, pak vyrovnej úchop telefonu, kliku a sedadlo.

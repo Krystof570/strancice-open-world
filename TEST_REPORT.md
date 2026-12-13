@@ -209,3 +209,7 @@ Blender Cycles vyrenderoval exteriér všech šesti aut, druhý pohled na dva vo
 ## V0.5 · zvuk
 
 FFprobe ověřil všech 27 WAV, PCM16LE při 48 kHz, správný počet kanálů a deklarované trvání. U všech souborů souhlasí SHA-256. Sedm smyček má shodný první a poslední vzorek po kvantizaci a ve všech souborech zůstává rezerva pod 0 dBFS. Kontrola se týká souborů a spojů. Zvukový mix ve hře čeká na zkoušku v UE. [Manifest zvuků](Assets/Source/LivingWorld/Audio/audio.json)
+
+## V0.5 · obyvatelé a animace
+
+Blender 4.3.2 zpětně načetl 33 FBX postav a devět animačních FBX. U modelů byly ověřeny kosti a rodiče, UV, rozměrová obálka, váhy, maximálně čtyři vlivy a tolerance rozpadlých trojúhelníků při exportu. U klipů kontrola vzorkovala pět okamžiků, vyhodnotila délku a pohyb kostí. Doladění styku bot se zemí a kontaktu rukou či sedu s autem čeká v UE. [Kontrolní skript](Tools/Blender/LivingAssets/review_people.py) · [Manifest klipů](Assets/Source/LivingWorld/People/Animations/animations.json)

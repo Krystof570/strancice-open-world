@@ -1,0 +1,30 @@
+{
+  "blender": "4.3.2",
+  "bones": 23,
+  "reimported": [
+    {
+      "file": "SK_Walker_03_LOD0.fbx",
+      "triangles": 37658,
+      "removed_degenerate_faces": 0,
+      "weighted_vertices": 19134,
+      "height_m": 1.7421,
+      "max_weight_error": 4.470348358154297e-08
+    },
+    {
+      "file": "SK_Walker_03_LOD1.fbx",
+      "triangles": 19970,
+      "removed_degenerate_faces": 12,
+      "weighted_vertices": 10294,
+      "height_m": 1.7421,
+      "max_weight_error": 4.6566128730773926e-08
+    },
+    {
+      "file": "SK_Walker_03_LOD2.fbx",
+      "triangles": 10195,
+      "removed_degenerate_faces": 10,
+      "weighted_vertices": 5393,
+      "height_m": 1.7421,
+      "max_weight_error": 4.6566128730773926e-08
+    }
+  ]
+}

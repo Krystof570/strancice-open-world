@@ -1,0 +1,30 @@
+{
+  "blender": "4.3.2",
+  "bones": 23,
+  "reimported": [
+    {
+      "file": "SK_Partner_LOD0.fbx",
+      "triangles": 46524,
+      "removed_degenerate_faces": 0,
+      "weighted_vertices": 23542,
+      "height_m": 1.6469,
+      "max_weight_error": 4.470348358154297e-08
+    },
+    {
+      "file": "SK_Partner_LOD1.fbx",
+      "triangles": 24646,
+      "removed_degenerate_faces": 5,
+      "weighted_vertices": 12600,
+      "height_m": 1.6469,
+      "max_weight_error": 4.842877388000488e-08
+    },
+    {
+      "file": "SK_Partner_LOD2.fbx",
+      "triangles": 12543,
+      "removed_degenerate_faces": 12,
+      "weighted_vertices": 6539,
+      "height_m": 1.6469,
+      "max_weight_error": 4.842877388000488e-08
+    }
+  ]
+}

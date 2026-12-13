@@ -1,0 +1,30 @@
+{
+  "blender": "4.3.2",
+  "bones": 23,
+  "reimported": [
+    {
+      "file": "SK_Police_LOD0.fbx",
+      "triangles": 36406,
+      "removed_degenerate_faces": 0,
+      "weighted_vertices": 18583,
+      "height_m": 1.752,
+      "max_weight_error": 4.470348358154297e-08
+    },
+    {
+      "file": "SK_Police_LOD1.fbx",
+      "triangles": 19326,
+      "removed_degenerate_faces": 0,
+      "weighted_vertices": 9959,
+      "height_m": 1.752,
+      "max_weight_error": 5.21540641784668e-08
+    },
+    {
+      "file": "SK_Police_LOD2.fbx",
+      "triangles": 9860,
+      "removed_degenerate_faces": 16,
+      "weighted_vertices": 5207,
+      "height_m": 1.752,
+      "max_weight_error": 4.470348358154297e-08
+    }
+  ]
+}

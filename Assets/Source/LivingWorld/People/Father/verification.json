@@ -1,0 +1,30 @@
+{
+  "blender": "4.3.2",
+  "bones": 23,
+  "reimported": [
+    {
+      "file": "SK_Father_LOD0.fbx",
+      "triangles": 34060,
+      "removed_degenerate_faces": 0,
+      "weighted_vertices": 17190,
+      "height_m": 1.795,
+      "max_weight_error": 4.470348358154297e-08
+    },
+    {
+      "file": "SK_Father_LOD1.fbx",
+      "triangles": 18034,
+      "removed_degenerate_faces": 11,
+      "weighted_vertices": 9177,
+      "height_m": 1.795,
+      "max_weight_error": 4.470348358154297e-08
+    },
+    {
+      "file": "SK_Father_LOD2.fbx",
+      "triangles": 9181,
+      "removed_degenerate_faces": 8,
+      "weighted_vertices": 4743,
+      "height_m": 1.7954,
+      "max_weight_error": 4.98257577419281e-08
+    }
+  ]
+}

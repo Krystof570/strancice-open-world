@@ -53,3 +53,15 @@ Druhy jsou třídveřový městský hatchback Jiskra City, kombi Morava Touring,
 Importuj původní 48kHz PCM16 WAV z [katalogu zvuků](Assets/Source/LivingWorld/Audio/audio.json). Připraveny jsou jednorázové zvuky startu, akcelerace, řazení uvnitř záznamu akcelerace, brzd, průjezdu aut, vlaku a autobusu, dveří a dvou intenzit nárazu. Smyčky zahrnují volnoběh, asfalt, sirénu, vítr, déšť a denní a noční prostředí. Pro kroky vyber náhodně ze tří variant konkrétního povrchu.
 
 V UE označ položky `playback=loop` jako opakované. Jednokanálové předměty umísti prostorově u vozidla nebo dveří. Dvoukanálové prostředí míchej jako ambient. Zvuky obce jsou syntetická stylizace se zpěvem ptáků, nočním hmyzem a vzdálenými ruchy. Zesílení, mix a synchronizaci ověř v běžícím projektu.
+
+## Obyvatelé a animace
+
+Jedenáct nativních zdrojů obsahuje samostatné skupiny geometrie těla, oděvu, vlasů, obuvi a doplňků. Každá postava má tři FBX LOD, UV a čtyři vlivy kostí na vrchol nejvýše. Všech jedenáct postav používá stejné klidové transformace základního modelu a dědí názvy a hierarchii 23 kostí prototypu hráče V0.4.3. Klidové transformace původního prototypu a nové kostry se liší. K připojení starších animací nastav IK retarget. Míru `actor_scale` z manifestu aplikuj až v aktoru. Student má škálu 0,949. [Modely a manifesty](Assets/Source/LivingWorld/People)
+
+1. V UE importuj nejprve `People/Player_30/SK_Player_30_LOD0.fbx` a vytvoř skeleton. Všechny ostatní modely přiřaď po kontrole klidové pózy k téže kostře. Připoj samostatné FBX pro LOD1 a LOD2.
+2. V `People/Animations` importuj devět FBX s volbou pouze animace na daný skeleton. Klipy jsou 30 fps. Stání, chůze a běh posouvej herním systémem a rychlost animace nalaď na skutečnou rychlost agenta. Sezení, telefon a rozhovor lze opakovat.
+3. Pro nastoupení, vystoupení a otevírání dveří doplň korekci vůči sedadlu nebo klice v konkrétním autě. Pozice pánve je lokální. Přicvaknutí ruky k telefonu a klice, korekce kontaktu chodidel, prstů a mimika potřebují další práci.
+4. Oděvy používají textilní PBR mapy. Odstín kůže a vlasů je materiálový parametr. Mikrostruktura kůže a vlasů používá procedurální uzly Blenderu. Při stavbě materiálů v UE převeď roughness, barvu a Subsurface Profile podle zdrojové scény.
+
+Vzhled, oblečení a choreografie jsou navrženy pro tento projekt. Anatomie, UV, část proporčních tvarů a výchozí váhy vycházejí z připnutých CC0 dat MakeHuman. [Původ a otisky](Assets/Source/LivingWorld/People/source.json)
+
