@@ -5,6 +5,7 @@
 #include "StranciceCharacter.generated.h"
 
 class AStranciceWorldAudio;
+class UStranciceWorkContent;
 class UCameraComponent;
 class USpringArmComponent;
 class UStaticMeshComponent;
@@ -23,6 +24,9 @@ public:
 	void ToggleWalk();
 	void ToggleView();
 	void SetSeated(bool bSeated);
+    void SetWorkResident(bool bStudent);
+    float PlayWorkAction(FName Name);
+    void SetWorkPhone(bool bOpen);
 
 protected:
 	virtual void BeginPlay() override;
@@ -46,6 +50,12 @@ private:
 	UPROPERTY()
 	TArray<TObjectPtr<USceneComponent>> Legs;
 
+    UPROPERTY(Transient)
+    TObjectPtr<UStranciceWorkContent> WorkContent;
+    FName CurrentWorkClip;
+    float WorkActionRemaining = 0.f;
+    bool bWorkPhone = false;
+
 	TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
 	FVector PreviousFootLocation = FVector::ZeroVector;
 	float FootDistanceCm = 0.0f;
@@ -56,6 +66,8 @@ private:
 	bool bFirstPerson = false;
 
 	void UpdateDesiredSpeed();
+    void UpdateWorkAnimation(float DeltaTime, float Speed);
+    void SelectWorkClip(FName Name, bool bLoop);
 	void UpdateFootsteps(float Speed, bool bOnGround);
 	void SetFirstPerson(bool bEnabled);
 };

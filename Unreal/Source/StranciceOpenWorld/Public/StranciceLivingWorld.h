@@ -6,6 +6,10 @@
 #include "StranciceLivingWorld.generated.h"
 
 class AStranciceVehiclePawn;
+class AStranciceCharacter;
+class AStranciceWorldAudio;
+class USkeletalMeshComponent;
+class UStranciceWorkContent;
 class UInstancedStaticMeshComponent;
 namespace Strancice::Living { class Simulation; }
 
@@ -17,6 +21,7 @@ class STRANCICEOPENWORLD_API AStranciceLivingWorld : public AActor
 public:
     AStranciceLivingWorld();
     virtual ~AStranciceLivingWorld() override;
+    bool TalkToResident(AStranciceCharacter& Character);
 
 protected:
     virtual void BeginPlay() override;
@@ -57,10 +62,18 @@ private:
     UPROPERTY()
     TObjectPtr<UInstancedStaticMeshComponent> Heads;
 
+    UPROPERTY(Transient)
+    TObjectPtr<UStranciceWorkContent> WorkContent;
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<USkeletalMeshComponent>> Residents;
+    TArray<FName> ResidentAnimation;
+    TArray<double> ResidentTalkingUntil;
+    TWeakObjectPtr<AStranciceWorldAudio> WorkAudio;
+    double NextPassSound = 0.;
+
     TArray<TWeakObjectPtr<AStranciceVehiclePawn>> PlayerVehicles;
     TUniquePtr<Strancice::Living::Simulation> Simulation;
     FTimerHandle SimulationTimer;
     bool bDebug = false;
-    bool AuthoredTraffic[6] = {};
     int32 PresentationTick = 0;
 };

@@ -4,13 +4,15 @@
 #include "WheeledVehiclePawn.h"
 #include "StranciceVehiclePawn.generated.h"
 
+class AStranciceCharacter;
+class UStranciceWorkContent;
 class UAudioComponent;
 class UCameraComponent;
-class UChaosVehicleWheel;
 class UMaterialInterface;
 class UMaterialInstanceDynamic;
 class UPhysicsAsset;
 class USkeletalMesh;
+class USkeletalMeshComponent;
 class USoundWave;
 class USpotLightComponent;
 class UStaticMesh;
@@ -18,21 +20,6 @@ class UStaticMeshComponent;
 class USpringArmComponent;
 class UChaosWheeledVehicleMovementComponent;
 class UPrimitiveComponent;
-
-USTRUCT()
-struct FStranciceFleetModel
-{
-	GENERATED_BODY()
-
-	UPROPERTY() FString Title;
-	UPROPERTY() TObjectPtr<USkeletalMesh> Body;
-	UPROPERTY() TObjectPtr<UPhysicsAsset> Physics;
-	UPROPERTY() TSubclassOf<UChaosVehicleWheel> FrontWheel;
-	UPROPERTY() TSubclassOf<UChaosVehicleWheel> RearWheel;
-	UPROPERTY() TArray<FVector> WheelCenters;
-	UPROPERTY() FVector Dimensions = FVector(415, 176, 145);
-	UPROPERTY() FVector DriverEye = FVector::ZeroVector;
-};
 
 UCLASS()
 class STRANCICEOPENWORLD_API AStranciceVehiclePawn : public AWheeledVehiclePawn
@@ -60,22 +47,20 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Strancice|Vehicle")
 	bool ConfigureCabinView(FVector EyeOnChassis, UMaterialInterface* Glass);
 
+    UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+    bool ConfigureWorkVehicle(UStranciceWorkContent* Content, FName Model);
+
+    bool UsesWorkBody() const { return WorkContent != nullptr; }
+    void PlayWorkDoor(FName Door = TEXT("door_fl"));
+    bool OpenClosestWorkDoor(const FVector& Position);
+    void SeatWorkDriver(const AStranciceCharacter* Character);
+    float WorkDoorAngle() const { return DoorAngle; }
+    FName WorkDoorBone() const { return DoorBone; }
+
 	bool HasCabinView() const { return bHasCabinView; }
 
 	UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
 	bool ConfigureVehicleLoops(const TArray<USoundWave*>& Sounds);
-
-	UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
-	bool RegisterFleetModel(FName Id, const FString& Title, USkeletalMesh* Body,
-		TSubclassOf<UChaosVehicleWheel> FrontWheel, TSubclassOf<UChaosVehicleWheel> RearWheel,
-		const TArray<FVector>& Centers, FVector Dimensions, FVector Eye);
-
-	const TMap<FName, FStranciceFleetModel>& GetFleetModels() const { return FleetModels; }
-	FName GetFleetModel() const { return FleetModel; }
-	FString GetFleetTitle() const;
-	bool SelectFleetModel(FName Id);
-	void PlayDriverDoor();
-	float DriverDoorAngle() const;
 
 	void ConfigureLifeDamage(const TMap<FString, int32>& Prices);
 	const TMap<FString, int32>& GetLifeCondition() const { return LifeCondition; }
@@ -102,19 +87,33 @@ private:
 		FVector NormalImpulse, const FHitResult& Hit);
 	void ApplyLifeVisuals();
 	void UpdateLifeSmoke(float DeltaSeconds);
-	UPROPERTY()
-	TMap<FName, FStranciceFleetModel> FleetModels;
-	UPROPERTY(Transient)
-	FStranciceFleetModel LipaModel;
-	FName FleetModel = TEXT("Lipa_16");
-	FVector Dimensions = FVector(415, 176, 145);
-	double DoorOpenedAt = -10.;
+    void PlayWorkCue(FName Cue, float Volume) const;
+
+    UPROPERTY()
+    TObjectPtr<UStranciceWorkContent> WorkContent;
+    UPROPERTY()
+    FName WorkModel;
+    UPROPERTY()
+    TObjectPtr<UAudioComponent> WorkTire;
+    UPROPERTY()
+    TObjectPtr<USkeletalMeshComponent> WorkDriver;
+    UPROPERTY(Transient)
+    TObjectPtr<UMaterialInstanceDynamic> WorkFrontLamp;
+    UPROPERTY(Transient)
+    TObjectPtr<UMaterialInstanceDynamic> WorkRearLamp;
+    FName DoorBone = TEXT("door_fl");
+    float DoorAngle = 0.f;
+    float DoorHold = 0.f;
+    bool bDoorClosingCue = false;
+    bool bAcceleratorHeld = false;
+    bool bBrakeHeld = false;
+    double NextAccelerationCue = 0.;
+    double NextBrakeCue = 0.;
+
 	TMap<FString, int32> LifeRepairPrices;
 	TMap<FString, int32> LifeCondition;
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> LifeGlass;
-	UPROPERTY()
-	TObjectPtr<UMaterialInterface> CabinGlass;
 	UPROPERTY(VisibleAnywhere)
 	TArray<TObjectPtr<USpotLightComponent>> LifeHeadlights;
 	UPROPERTY()

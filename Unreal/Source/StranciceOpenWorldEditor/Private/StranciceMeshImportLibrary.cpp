@@ -1,12 +1,13 @@
 #include "StranciceMeshImportLibrary.h"
 
-#include "Animation/MorphTarget.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
-#include "PhysicsEngine/BodySetup.h"
+#include "Animation/MorphTarget.h"
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "PhysicsEngine/SkeletalBodySetup.h"
+#include "PhysicsEngine/BodySetup.h"
 #include "ReferenceSkeleton.h"
+#include "Sound/SoundWave.h"
 
 bool UStranciceMeshImportLibrary::ConfigureStaticCollision(UStaticMesh* Mesh, bool bDoubleSided)
 {
@@ -81,47 +82,83 @@ bool UStranciceMeshImportLibrary::ValidateCharacterRig(USkeletalMesh* Mesh, cons
     return true;
 }
 
-bool UStranciceMeshImportLibrary::ConfigureFleetCollision(USkeletalMesh* Mesh, const TArray<FVector>& ChassisHull,
-    const TArray<FVector>& CabinHull)
+bool UStranciceMeshImportLibrary::ConfigureWorkVehiclePhysics(USkeletalMesh* Mesh,
+    const TArray<FVector>& Centers, const TArray<FVector>& Dimensions)
 {
-    const FName Chassis(TEXT("chassis"));
-    UPhysicsAsset* Physics = Mesh ? Mesh->GetPhysicsAsset() : nullptr;
-    if (!Physics || Mesh->GetRefSkeleton().FindBoneIndex(Chassis) == INDEX_NONE
-        || ChassisHull.Num() < 4 || CabinHull.Num() < 4)
+    if (!Mesh || Mesh->GetRefSkeleton().FindBoneIndex(TEXT("chassis")) != 0
+        || Centers.Num() != 2 || Dimensions.Num() != Centers.Num())
+    {
         return false;
+    }
+
+    UPhysicsAsset* Physics = Mesh->GetPhysicsAsset();
+    if (!Physics)
+    {
+        return false;
+    }
+    for (int32 Index = 0; Index < Centers.Num(); ++Index)
+    {
+        if (Centers[Index].ContainsNaN() || Dimensions[Index].ContainsNaN() || Dimensions[Index].GetMin() <= 0.)
+        {
+            return false;
+        }
+    }
 
     Physics->Modify();
-    auto* Body = NewObject<USkeletalBodySetup>(Physics, NAME_None, RF_Transactional);
-    Body->BoneName = Chassis;
-    Body->PhysicsType = PhysType_Simulated;
+    const int32 BodyIndex = Physics->FindBodyIndex(TEXT("chassis"));
+    USkeletalBodySetup* Body = BodyIndex != INDEX_NONE ? Physics->SkeletalBodySetups[BodyIndex].Get()
+        : NewObject<USkeletalBodySetup>(Physics, NAME_None, RF_Transactional);
+    Body->Modify();
+    Body->BoneName = TEXT("chassis");
+    Body->PhysicsType = PhysType_Default;
+    Body->RemoveSimpleCollision();
     Body->CollisionTraceFlag = CTF_UseSimpleAsComplex;
-    for (const TArray<FVector>* Hull : {&ChassisHull, &CabinHull})
+    for (int32 Index = 0; Index < Centers.Num(); ++Index)
     {
-        FKConvexElem& Convex = Body->AggGeom.ConvexElems.AddDefaulted_GetRef();
-        Convex.VertexData = *Hull;
-        Convex.UpdateElemBox();
+        FKBoxElem Box;
+        Box.Center = Centers[Index];
+        Box.X = Dimensions[Index].X;
+        Box.Y = Dimensions[Index].Y;
+        Box.Z = Dimensions[Index].Z;
+        Body->AggGeom.BoxElems.Add(Box);
     }
     Body->InvalidatePhysicsData();
     Body->CreatePhysicsMeshes();
-    if (!Body->bCreatedPhysicsMeshes || Body->bFailedToCreatePhysicsMeshes)
-        return false;
     Physics->SkeletalBodySetups.Reset();
     Physics->SkeletalBodySetups.Add(Body);
     Physics->ConstraintSetup.Reset();
     Physics->UpdateBodySetupIndexMap();
     Physics->UpdateBoundsBodiesArray();
     Physics->MarkPackageDirty();
+    return Physics->FindBodyIndex(TEXT("chassis")) == 0;
+}
+
+bool UStranciceMeshImportLibrary::ValidateWorkMorphs(USkeletalMesh* Mesh, const TArray<FName>& TargetNames,
+    int32 LODCount)
+{
+    if (!Mesh || Mesh->GetLODNum() != LODCount)
+    {
+        return false;
+    }
+    for (FName Name : TargetNames)
+    {
+        const UMorphTarget* Target = Mesh->FindMorphTarget(Name);
+        if (!Target)
+        {
+            return false;
+        }
+        for (int32 Index = 0; Index < LODCount; ++Index)
+        {
+            if (!Target->HasDataForLOD(Index))
+            {
+                return false;
+            }
+        }
+    }
     return true;
 }
 
-bool UStranciceMeshImportLibrary::ValidateFleetMorphs(USkeletalMesh* Mesh, const TArray<FName>& Names, int32 NumLODs)
+bool UStranciceMeshImportLibrary::ValidateWorkSound(USoundWave* Sound, int32 Channels)
 {
-    if (!Mesh || Mesh->GetLODNum() != NumLODs) return false;
-    for (const FName Name : Names)
-    {
-        const UMorphTarget* Target = Mesh->FindMorphTarget(Name);
-        for (int32 Lod = 0; Lod < NumLODs; ++Lod)
-            if (!Target || !Target->HasDataForLOD(Lod)) return false;
-    }
-    return true;
+    return Sound && Sound->NumChannels == Channels && Sound->GetDuration() > 0.f;
 }

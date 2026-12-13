@@ -7,6 +7,7 @@
 
 class AStranciceCharacter;
 class AStranciceVehiclePawn;
+class AStranciceWorldAudio;
 class ADirectionalLight;
 class AExponentialHeightFog;
 class APointLight;
@@ -32,8 +33,6 @@ public:
     FText Status() const;
     FText PhoneSummary() const;
     TArray<TPair<FString, FString>> JobChoices() const;
-    TArray<TPair<FString, FString>> VehicleChoices() const;
-    bool ChangeVehicle(FName Model, FText& Message);
     bool ChangeJob(const FString& Job, FText& Message);
     bool EndPartnership(FText& Message);
     bool MoveOut(FText& Message);
@@ -66,6 +65,8 @@ private:
     TArray<FRoom> Rooms;
     TArray<FPoint> RoomPoints;
     FTimerHandle TimeTimer;
+    FTimerHandle AdultCarTimer;
+    TWeakObjectPtr<AStranciceWorldAudio> WorkAudio;
     FVector RoomOrigin = FVector::ZeroVector;
     FString ActiveRoom;
     TSet<FString> OpenDoors;

@@ -9,10 +9,9 @@ import unreal
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import import_shells
 from editor_asset_import import fbx_options, import_asset
-from import_prototype_vehicle import import_vehicle, skeletal_mesh_options
 from import_visual import VisualAssets, check_bounds, slot_name
-from import_life_assets import import_life, life_glass, life_smoke
-from import_living_assets import LivingAssets
+from import_life_assets import import_life
+from import_work_assets import install as install_work_assets
 from prepare_playable import GeneratedActors, MAPS, TAG, spawn_points, spawn_splines
 from strancice_materials import save_asset
 from visual_materials import MAPPED, Palette
@@ -96,64 +95,6 @@ def import_world(staged, data, actors, palette):
         actor.set_editor_property("tags", [TAG, "V043_Foliage"])
 
 
-def prepare_ik_rig(mesh, content):
-    path = f"{CONTENT}/Player"
-    required = ("IKRigDefinition", "IKRigDefinitionFactory", "IKRigController")
-    if not all(hasattr(unreal, name) for name in required):
-        unreal.log_warning("IK Rig Python tools are unavailable. Use content.json to prepare the player retarget chains.")
-        return
-    rig = unreal.EditorAssetLibrary.load_asset(f"{path}/IK_Strancice_Player")
-    if rig is None:
-        rig = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-            "IK_Strancice_Player", path, unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
-    if not rig:
-        raise RuntimeError("Could not create the player IK Rig")
-    controller = unreal.IKRigController.get_controller(rig)
-    controller.set_skeletal_mesh(mesh)
-    controller.set_retarget_root(content["retarget_root"])
-    existing = {str(chain.chain_name) for chain in controller.get_retarget_chains()}
-    for name, (first, last) in content["chains"].items():
-        if name not in existing and str(controller.add_retarget_chain(name, first, last, "None")) != name:
-            raise RuntimeError(f"Unable to create player retarget chain {name}")
-    save_asset(rig)
-
-
-def player_and_audio(staged, actors, car):
-    content = read(staged / "content.json")
-    path = f"{CONTENT}/Player"
-    source = DELIVERY / "Player" / content["rig"]["file"]
-    options = skeletal_mesh_options()
-    options.set_editor_property("create_physics_asset", False)
-    options.set_editor_property("import_materials", True)
-    mesh = import_asset(source, path, source.stem, unreal.SkeletalMesh, options)
-    parents = {name: parent or "None" for name, parent in content["rig"]["bone_parents"].items()}
-    if not unreal.StranciceMeshImportLibrary.validate_character_rig(mesh, parents):
-        raise RuntimeError("Player FBX did not produce the authored 23-bone hierarchy")
-    position = actors.current["PlayerStart_Namesti"].get_actor_location()
-    settings = actors.upsert("V043_PlayerVisual", unreal.StrancicePlayerVisual, (position.x, position.y, position.z))
-    settings.set_editor_property("body", mesh)
-    anim_path = f"{path}/ABP_StrancicePlayer"
-    if unreal.EditorAssetLibrary.does_asset_exist(anim_path):
-        settings.set_editor_property("retargeted_animation", unreal.EditorAssetLibrary.load_blueprint_class(anim_path))
-    else:
-        settings.set_editor_property("retargeted_animation", None)
-    save_asset(mesh.get_editor_property("skeleton"))
-    save_asset(mesh)
-    prepare_ik_rig(mesh, content)
-
-    sounds = []
-    for row in content["audio"]:
-        source = staged / "Audio" / row["file"]
-        sound = import_asset(source, f"{CONTENT}/Audio", source.stem, unreal.SoundWave)
-        sound.set_editor_property("looping", True)
-        sound.set_editor_property("virtualization_mode", unreal.VirtualizationMode.PLAY_WHEN_SILENT)
-        save_asset(sound)
-        sounds.append(sound)
-    if not car.configure_vehicle_loops(sounds):
-        raise RuntimeError("Expected eight valid mono Lípa loops")
-    return settings
-
-
 def main():
     saved = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir())) / "Strancice"
     marker = saved / "complete_import.ok"
@@ -171,7 +112,6 @@ def main():
     import_world(staged, data, actors, palette_for(visual))
     import_shells.run(save_level=False, level=LEVEL, visible=False)
 
-    prototype, _ = import_vehicle(saved)
     minimap = import_asset(saved / "Geo/T_StranciceMinimap.png", MAPS, "T_StranciceMinimap", unreal.Texture2D)
     save_asset(minimap)
     spawn_splines(world["splines"], actors)
@@ -182,24 +122,9 @@ def main():
     witness.set_editor_property("point_name", "Fiktivní policejní dohled")
     witness.set_editor_property("description", "Herní kontrolní bod. Událost vyžaduje viditelné jedoucí vozidlo.")
     car = actors.current["Car"]
-    try:
-        visual.apply_vehicle(car, prototype, damage_source=ROOT / "Assets/StranciceLife/Damage/SK_Lipa_16_Damage.fbx")
-    except RuntimeError as error:
-        unreal.log_warning(f"V0.6 damage mesh failed checks, using the established Lípa mesh: {error}")
-        visual.apply_vehicle(car, prototype)
-    visual.environment.place_cabin(actors, car)
-    eye = visual.environment.manifest["driver_eye_cm"]
-    if not car.configure_cabin_view(unreal.Vector(*eye), life_glass()):
-        raise RuntimeError("The installed Lípa mesh does not have a compatible glass slot")
-    car.set_life_smoke_material(life_smoke())
     import_life(saved / "Life", actors, visual)
-    visual.place_audio(actors)
-    art = player_and_audio(staged, actors, car)
-    living = LivingAssets(saved / "LivingAssets")
-    art.set_editor_property("traffic_meshes", living.traffic())
-    living.facades(actors, visual, data["buildings"])
-    living.static_parts("FacadeKit")
-    living.fleet(car)
+    editor_world=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    install_work_assets(saved / "Work",actors,car,editor_world)
     actors.remove_stale()
     if not level.save_current_level() or not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("Unable to save the complete map and its external actors")

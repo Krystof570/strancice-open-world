@@ -1,5 +1,9 @@
 #include "StranciceCharacter.h"
 
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSingleNodeInstance.h"
+#include "StranciceWorkContent.h"
+
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -99,6 +103,12 @@ void AStranciceCharacter::BeginPlay()
 	Super::BeginPlay();
 	for (TActorIterator<AStrancicePlayerVisual> It(GetWorld()); It; ++It)
 	{
+        if (It->WorkContent)
+        {
+            WorkContent = It->WorkContent;
+            SetWorkResident(false);
+            break;
+        }
 		if (It->Body && It->RetargetedAnimation)
 		{
 			GetMesh()->SetSkeletalMeshAsset(It->Body);
@@ -123,6 +133,11 @@ void AStranciceCharacter::Tick(float DeltaSeconds)
 	const float Speed = GetVelocity().Size2D();
 	const bool bOnGround = GetCharacterMovement()->IsMovingOnGround();
 	UpdateFootsteps(Speed, bOnGround);
+    if (WorkContent && GetMesh()->GetSkeletalMeshAsset())
+    {
+        UpdateWorkAnimation(DeltaSeconds,Speed);
+        return;
+    }
 	const float Weight = FMath::Clamp(Speed / RunSpeed, 0.0f, 1.0f);
 	StepPhase = FMath::Fmod(StepPhase + DeltaSeconds * FMath::Lerp(6.0f, 13.0f, Weight), 2.0f * UE_PI);
 	const float Swing = bOnGround ? FMath::Sin(StepPhase) * 32.0f * Weight : 13.0f;
@@ -221,4 +236,73 @@ void AStranciceCharacter::SetSeated(bool bSeated)
 	{
 		GetCharacterMovement()->SetMovementMode(MOVE_Falling);
 	}
+}
+
+void AStranciceCharacter::SetWorkResident(bool bStudent)
+{
+    if (!WorkContent)
+        return;
+    const FName Id = bStudent ? TEXT("Student_15") : TEXT("Player_30");
+    if (USkeletalMesh* Body = WorkContent->Residents.FindRef(Id))
+    {
+        GetMesh()->SetSkeletalMeshAsset(Body);
+        GetMesh()->SetRelativeLocation(FVector(0,0,-GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+        GetMesh()->SetRelativeRotation(FRotator::ZeroRotator);
+        GetMesh()->SetRelativeScale3D(FVector(WorkContent->ResidentScales.FindRef(Id)));
+        GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        CurrentWorkClip = NAME_None;
+        WorkActionRemaining = 0.f;
+        bWorkPhone = false;
+        SelectWorkClip(TEXT("Idle"),true);
+        SetFirstPerson(bFirstPerson);
+    }
+}
+
+void AStranciceCharacter::SelectWorkClip(FName Name, bool bLoop)
+{
+    if (WorkContent)
+    {
+        if (auto* Clip = WorkContent->Animation(Name))
+        {
+            GetMesh()->PlayAnimation(Clip,bLoop);
+            CurrentWorkClip = Name;
+        }
+    }
+}
+
+float AStranciceCharacter::PlayWorkAction(FName Name)
+{
+    const auto* Clip = WorkContent ? WorkContent->Animation(Name) : nullptr;
+    if (!Clip)
+        return 0.f;
+    SelectWorkClip(Name,false);
+    WorkActionRemaining = Clip->GetPlayLength();
+    return WorkActionRemaining;
+}
+
+void AStranciceCharacter::SetWorkPhone(bool bOpen)
+{
+    if (!WorkContent || bWorkPhone == bOpen)
+        return;
+    bWorkPhone = bOpen;
+    WorkActionRemaining = 0.f;
+    SelectWorkClip(bOpen ? TEXT("Phone") : TEXT("Idle"),true);
+    if (bOpen)
+        if (auto* Player = GetMesh()->GetSingleNodeInstance())
+            Player->SetPosition(.28f,false);
+}
+
+void AStranciceCharacter::UpdateWorkAnimation(float DeltaTime, float Speed)
+{
+    WorkActionRemaining = FMath::Max(0.f,WorkActionRemaining-DeltaTime);
+    if (bWorkPhone || WorkActionRemaining>0.)
+        return;
+    const FName Wanted = Speed>260.f ? TEXT("Run") : Speed>20.f ? TEXT("Walk") : TEXT("Idle");
+    if (Wanted != CurrentWorkClip)
+        SelectWorkClip(Wanted,true);
+    if (auto* Player=GetMesh()->GetSingleNodeInstance())
+    {
+        const float Rate = Speed>260.f ? Speed/450.f : Speed>20.f ? Speed/155.f : 1.f;
+        Player->SetPlayRate(FMath::Clamp(Rate,.60f,1.5f));
+    }
 }

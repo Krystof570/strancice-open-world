@@ -1,5 +1,12 @@
 #include "StranciceVehiclePawn.h"
 
+#include "StranciceCharacter.h"
+#include "StranciceWorkContent.h"
+#include "Animation/AnimSequence.h"
+#include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+
 #include "Camera/CameraComponent.h"
 #include "ChaosWheeledVehicleMovementComponent.h"
 #include "Components/AudioComponent.h"
@@ -124,6 +131,13 @@ AStranciceVehiclePawn::AStranciceVehiclePawn(const FObjectInitializer& ObjectIni
 	EngineAudio->SetRelativeLocation(FVector(144, 0, 65));
 	EngineAudio->bAutoActivate = false;
 	EngineAudio->SetVolumeMultiplier(0.18f);
+    WorkTire = CreateDefaultSubobject<UAudioComponent>(TEXT("WorkRoadLoop"));
+    WorkTire->SetupAttachment(GetMesh());
+    WorkTire->bAutoActivate = false;
+    WorkDriver = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WorkDriver"));
+    WorkDriver->SetupAttachment(GetMesh());
+    WorkDriver->SetHiddenInGame(true);
+    WorkDriver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> SmokeSphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 	LifeSmokeMesh = SmokeSphere.Object;
 	for (int32 Side = 0; Side < 2; ++Side)
@@ -179,19 +193,26 @@ void AStranciceVehiclePawn::BeginPlay()
 {
 	Super::BeginPlay();
 	ApplyPrototypeAssets();
+    if (WorkContent)
+    {
+        FString Override;
+        if (FParse::Value(FCommandLine::Get(), TEXT("WorkCar="), Override)
+            && !ConfigureWorkVehicle(WorkContent, FName(*Override)))
+        {
+            UE_LOG(LogTemp, Warning, TEXT("WorkCar %s is unavailable. Keeping the map vehicle."), *Override);
+        }
+        const int32 Front=GetMesh()->GetMaterialIndex(TEXT("Headlight"));
+        const int32 Rear=GetMesh()->GetMaterialIndex(TEXT("Taillight"));
+        if (Front!=INDEX_NONE) WorkFrontLamp=GetMesh()->CreateDynamicMaterialInstance(Front);
+        if (Rear!=INDEX_NONE) WorkRearLamp=GetMesh()->CreateDynamicMaterialInstance(Rear);
+        SetLifeHeadlights(false);
+    }
 	if (!HasUsableVehicleSetup())
 	{
 		UE_LOG(LogTemp, Error, TEXT("%s: vehicle mesh, chassis physics asset or wheel axes are invalid. Run the vehicle import and check the map."), *GetName());
 		return;
 	}
 	InitialParkedPose = GetActorTransform();
-	LipaModel.Title = TEXT("Lípa 1.6");
-	LipaModel.Body = GetMesh()->GetSkeletalMeshAsset();
-	LipaModel.Physics = GetMesh()->GetPhysicsAsset();
-	LipaModel.FrontWheel = GetWheeledMovement()->WheelSetups[0].WheelClass;
-	LipaModel.RearWheel = GetWheeledMovement()->WheelSetups[2].WheelClass;
-	LipaModel.WheelCenters.Append(WheelCenters, UE_ARRAY_COUNT(WheelCenters));
-	LipaModel.DriverEye = CabinCamera->GetRelativeLocation();
 	GetWheeledMovement()->SetParked(GetController() == nullptr);
 }
 
@@ -199,7 +220,13 @@ void AStranciceVehiclePawn::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 	GetWheeledMovement()->SetParked(false);
-	if (LayerAudio[0]->Sound)
+    if (WorkContent)
+    {
+        PlayWorkCue(TEXT("Car_Start"), .35f);
+        EngineAudio->Play();
+        WorkTire->Play();
+    }
+	else if (LayerAudio[0]->Sound)
 	{
 		for (UAudioComponent* Layer : LayerAudio)
 		{
@@ -217,6 +244,9 @@ void AStranciceVehiclePawn::UnPossessed()
 	ClearDriveInput();
 	GetWheeledMovement()->SetParked(true);
 	EngineAudio->Stop();
+    WorkTire->Stop();
+    SeatWorkDriver(nullptr);
+    bAcceleratorHeld = bBrakeHeld = false;
 	for (UAudioComponent* Layer : LayerAudio)
 	{
 		Layer->Stop();
@@ -228,6 +258,23 @@ void AStranciceVehiclePawn::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	if (!LifeCondition.IsEmpty()) UpdateLifeSmoke(DeltaSeconds);
+    if (WorkContent)
+    {
+        DoorHold = FMath::Max(0.f, DoorHold - DeltaSeconds);
+        DoorAngle = FMath::FInterpTo(DoorAngle, DoorHold > 0.f ? 66.f : 0.f, DeltaSeconds, 8.f);
+        if (bDoorClosingCue && DoorHold <= 0.f && DoorAngle <= 8.f)
+        {
+            bDoorClosingCue = false;
+            PlayWorkCue(TEXT("Door_Close"), .36f);
+        }
+        const float Speed = GetSpeedKmh();
+        if (WorkTire->IsPlaying())
+        {
+            WorkTire->SetVolumeMultiplier(FMath::GetMappedRangeValueClamped(
+                FVector2D(4.,65.),FVector2D(0.,.20),Speed));
+            WorkTire->SetPitchMultiplier(FMath::Clamp(Speed / 48.f,.65f,1.35f));
+        }
+    }
 	if (EngineAudio->IsPlaying())
 	{
 		const float RPM = GetWheeledMovement()->GetEngineRotationSpeed();
@@ -300,90 +347,6 @@ bool AStranciceVehiclePawn::ConfigureVehicleLoops(const TArray<USoundWave*>& Sou
 	return true;
 }
 
-bool AStranciceVehiclePawn::RegisterFleetModel(FName Id, const FString& Title, USkeletalMesh* Body,
-	TSubclassOf<UChaosVehicleWheel> FrontWheel, TSubclassOf<UChaosVehicleWheel> RearWheel,
-	const TArray<FVector>& Centers, FVector Bounds, FVector Eye)
-{
-	if (Id.IsNone() || Id == TEXT("Lipa_16") || Title.IsEmpty() || !Body || !Body->GetPhysicsAsset()
-		|| !FrontWheel || !RearWheel || Centers.Num() != UE_ARRAY_COUNT(WheelBones)
-		|| Bounds.GetMin() <= 0. || Bounds.ContainsNaN() || Eye.ContainsNaN())
-		return false;
-	for (int32 Index = 0; Index < Centers.Num(); ++Index)
-	{
-		const int32 Bone = Body->GetRefSkeleton().FindBoneIndex(WheelBones[Index]);
-		if (Bone == INDEX_NONE || !Body->GetComposedRefPoseMatrix(Bone).GetOrigin().Equals(Centers[Index], 1.0))
-			return false;
-	}
-	const FMatrix Chassis = Body->GetComposedRefPoseMatrix(ChassisBone);
-	if (!Chassis.GetOrigin().IsNearlyZero(1.0) || !Chassis.GetScaledAxis(EAxis::X).Equals(FVector::ForwardVector, .01)
-		|| !Chassis.GetScaledAxis(EAxis::Y).Equals(FVector::RightVector, .01)
-		|| !Chassis.GetScaledAxis(EAxis::Z).Equals(FVector::UpVector, .01))
-		return false;
-	Modify();
-	auto& Model = FleetModels.FindOrAdd(Id);
-	Model.Title = Title;
-	Model.Body = Body;
-	Model.Physics = Body->GetPhysicsAsset();
-	Model.FrontWheel = FrontWheel;
-	Model.RearWheel = RearWheel;
-	Model.WheelCenters = Centers;
-	Model.Dimensions = Bounds;
-	Model.DriverEye = Eye;
-	return true;
-}
-
-FString AStranciceVehiclePawn::GetFleetTitle() const
-{
-	const auto* Model = FleetModels.Find(FleetModel);
-	return Model ? Model->Title : TEXT("Lípa 1.6");
-}
-
-bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
-{
-	if (Id == FleetModel) return true;
-	const auto* Model = Id == TEXT("Lipa_16") ? &LipaModel : FleetModels.Find(Id);
-	if (!Model || !Model->Body || !Model->Physics || GetController() || GetSpeedKmh() > SafeExitMaximumKmh)
-		return false;
-
-	auto* Mesh = GetMesh();
-	auto* Movement = GetWheeledMovement();
-	Mesh->EmptyOverrideMaterials();
-	Mesh->SetSkeletalMeshAsset(Model->Body);
-	Mesh->SetPhysicsAsset(Model->Physics, true);
-	LifeGlass = nullptr;
-	FleetModel = Id;
-	Dimensions = Model->Dimensions;
-	Movement->ChassisWidth = Dimensions.Y;
-	Movement->ChassisHeight = Dimensions.Z;
-	for (int32 Index = 0; Index < Movement->WheelSetups.Num(); ++Index)
-		Movement->WheelSetups[Index].WheelClass = Index < 2 ? Model->FrontWheel : Model->RearWheel;
-	Movement->RecreatePhysicsState();
-	Movement->SetParked(true);
-	if (CabinGlass) ConfigureCabinView(Model->DriverEye, CabinGlass);
-	LifeCondition.Reset();
-	ConfigureLifeDamage(LifeRepairPrices);
-	ApplyLifeVisuals();
-
-	for (int32 Index = 0; Index < LifeHeadlights.Num(); ++Index)
-	{
-		const double Side = Index == 0 ? -1 : 1;
-		LifeHeadlights[Index]->SetRelativeLocation(
-			FVector(Dimensions.X * .49, Side * Dimensions.Y * .35, Dimensions.Z * .37));
-	}
-	return true;
-}
-
-void AStranciceVehiclePawn::PlayDriverDoor()
-{
-	DoorOpenedAt = GetWorld()->GetTimeSeconds();
-}
-
-float AStranciceVehiclePawn::DriverDoorAngle() const
-{
-	const double Time = (GetWorld()->GetTimeSeconds() - DoorOpenedAt) / 1.2;
-	return Time >= 0. && Time < 1. ? -66.f * FMath::Sin(UE_PI * Time) : 0.f;
-}
-
 void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrake)
 {
 	auto* Movement = GetWheeledMovement();
@@ -396,6 +359,26 @@ void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrak
 	Movement->SetBrakeInput(FMath::Clamp(-Throttle, 0.0f, 1.0f) * FMath::Lerp(.30f, 1.f, Condition(TEXT("brakes"))));
 	Movement->SetSteeringInput(FMath::Clamp(Steering, -1.0f, 1.0f) * FMath::Lerp(.55f, 1.f, Condition(TEXT("wheels"))));
 	Movement->SetHandbrakeInput(bHandbrake);
+    if (WorkContent && GetController())
+    {
+        const double Now = GetWorld()->GetTimeSeconds();
+        if (Throttle > .7f && !bAcceleratorHeld && Now >= NextAccelerationCue)
+        {
+            PlayWorkCue(TEXT("Car_Acceleration"), .12f);
+            NextAccelerationCue = Now + 4.;
+        }
+        if (Throttle < -.5f && !bBrakeHeld && GetSpeedKmh() > 15.f && Now >= NextBrakeCue)
+        {
+            PlayWorkCue(TEXT("Car_Brake"), .38f);
+            NextBrakeCue = Now + 2.5;
+        }
+        bAcceleratorHeld = Throttle > .7f;
+        bBrakeHeld = Throttle < -.5f;
+        if (WorkRearLamp)
+            WorkRearLamp->SetScalarParameterValue(TEXT("WorkLight"),
+                LifeCondition.FindRef(TEXT("lights")) < 40 && LifeCondition.Contains(TEXT("lights"))
+                ? 0.f : (bBrakeHeld ? 1.7f : (bLifeHeadlightsEnabled ? .7f : .07f)));
+    }
 }
 
 void AStranciceVehiclePawn::ClearDriveInput()
@@ -425,6 +408,7 @@ void AStranciceVehiclePawn::ToggleView()
 		const bool bShowCabin = !CabinCamera->IsActive();
 		DrivingCamera->SetActive(!bShowCabin);
 		CabinCamera->SetActive(bShowCabin);
+        WorkDriver->SetHiddenInGame(bShowCabin || !GetController() || !WorkDriver->GetSkeletalMeshAsset());
 		return;
 	}
 	bFarChaseView = !bFarChaseView;
@@ -444,7 +428,6 @@ bool AStranciceVehiclePawn::ConfigureCabinView(FVector EyeOnChassis, UMaterialIn
 	CabinCamera->SetRelativeLocation(EyeOnChassis);
 	GetMesh()->Modify();
 	GetMesh()->SetMaterial(GlassIndex, Glass);
-	CabinGlass = Glass;
 	bHasCabinView = true;
 	return true;
 }
@@ -487,10 +470,12 @@ bool AStranciceVehiclePawn::HasUsableVehicleSetup() const
 		return false;
 	}
 
+    const FStranciceWorkVehicle* Model = WorkContent ? WorkContent->Vehicles.Find(WorkModel) : nullptr;
+    if (Model && Model->WheelCenters.Num() != UE_ARRAY_COUNT(WheelBones))
+        return false;
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(WheelBones); ++Index)
 	{
-		const auto* Model = FleetModels.Find(FleetModel);
-		const FVector Expected = Model ? Model->WheelCenters[Index] : WheelCenters[Index];
+        const FVector Expected = Model ? Model->WheelCenters[Index] : WheelCenters[Index];
 		const int32 BoneIndex = GetMesh()->GetBoneIndex(WheelBones[Index]);
 		if (BoneIndex == INDEX_NONE || !SkeletalMesh->GetComposedRefPoseMatrix(BoneIndex).GetOrigin().Equals(Expected, 1.0))
 		{
@@ -519,8 +504,9 @@ bool AStranciceVehiclePawn::FindSafeExit(float CapsuleRadius, float CapsuleHalfH
 	const FCollisionObjectQueryParams FloorObjects(ECC_WorldStatic);
 	const FRotator Yaw(0.0, GetActorRotation().Yaw, 0.0);
 	const FVector Origin = GetActorLocation();
-	const double SideDistance = Dimensions.Y * .5 + 26.0 + CapsuleRadius;
-	const double EndDistance = Dimensions.X * .5 + 28.5 + CapsuleRadius;
+    const auto* Model = WorkContent ? WorkContent->Vehicles.Find(WorkModel) : nullptr;
+    const double SideDistance = (Model ? Model->BodySize.Y * .5 + 29. : 114.) + CapsuleRadius;
+    const double EndDistance = (Model ? Model->BodySize.X * .5 + 24. : 236.) + CapsuleRadius;
 	const FVector LocalCandidates[] = {
 		FVector(22, -SideDistance, 0), FVector(22, SideDistance, 0),
 		FVector(-86, -SideDistance, 0), FVector(-86, SideDistance, 0),
@@ -613,8 +599,9 @@ void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UP
     const int32 Loss = Strancice::Life::DamageLoss(DeltaKmh);
     if (Loss == 0 || Now - LastLifeImpact < .25) return;
     LastLifeImpact = Now;
-    const FVector Local = GetActorTransform().InverseTransformPosition(Hit.ImpactPoint)
-        * FVector(415, 176, 145) / Dimensions;
+    PlayWorkCue(Loss >= 28 ? TEXT("Body_Impact_Hard") : TEXT("Body_Impact_Soft"), .55f);
+    const auto* Model = WorkContent ? WorkContent->Vehicles.Find(WorkModel) : nullptr;
+    const FVector Local = GetActorTransform().InverseTransformPosition(Hit.ImpactPoint);
     const auto Damage = [this, DeltaKmh](const FString& Part, double Weight)
     {
         if (int32* Condition = LifeCondition.Find(Part))
@@ -626,17 +613,18 @@ void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UP
         int32& Condition = LifeCondition.FindChecked(Name);
         Condition = FMath::Max(0, Condition - Loss);
     };
-    if (Local.Z > 128.)
+    if (Local.Z > (Model ? Model->BodySize.Z * .87 : 128.))
     {
         Damage(TEXT("roof"), 1.0);
         Damage(TEXT("glass"), .35);
         Morph(TEXT("dmg_roof"));
     }
-    else if (FMath::Abs(Local.Y) > 65. && FMath::Abs(Local.X) < 196.)
+    else if (FMath::Abs(Local.Y) > (Model ? Model->BodySize.Y * .37 : 65.)
+        && FMath::Abs(Local.X) < (Model ? Model->BodySize.X * .44 : 196.))
     {
         const FString Side = Local.Y < 0. ? TEXT("l") : TEXT("r");
         const FString Axle = Local.X >= 0. ? TEXT("f") : TEXT("r");
-        const bool bWheelArea = FMath::Abs(Local.X) > 102.;
+        const bool bWheelArea = FMath::Abs(Local.X) > (Model ? Model->BodySize.X * .24 : 102.);
         Damage(bWheelArea ? TEXT("fenders") : TEXT("doors"), 1.0);
         Morph((bWheelArea ? FString(TEXT("dmg_fender_")) : FString(TEXT("dmg_door_"))) + Axle + Side);
         if (bWheelArea)
@@ -669,7 +657,10 @@ void AStranciceVehiclePawn::ApplyLifeVisuals()
 {
     for (const auto& Pair : LifeCondition)
         if (Pair.Key.StartsWith(TEXT("dmg_")))
-            GetMesh()->SetMorphTarget(FName(*Pair.Key), (100.f - Pair.Value) / 100.f);
+        {
+            const float Weight = Pair.Value >= 75 ? 0.f : Pair.Value >= 50 ? .35f : Pair.Value >= 25 ? .70f : 1.f;
+            GetMesh()->SetMorphTarget(FName(*Pair.Key), Weight);
+        }
     if (LifeGlass)
         LifeGlass->SetScalarParameterValue(TEXT("LifeCrackAmount"),
             FMath::GetMappedRangeValueClamped(FVector2D(60., 0.), FVector2D(0., .82),
@@ -692,7 +683,13 @@ void AStranciceVehiclePawn::ApplyLifeVisuals()
 void AStranciceVehiclePawn::SetLifeHeadlights(bool bEnabled)
 {
     bLifeHeadlightsEnabled = bEnabled;
-    const int32 Health = LifeCondition.FindRef(TEXT("lights"));
+    const int32* SavedHealth = LifeCondition.Find(TEXT("lights"));
+    const int32 Health = SavedHealth ? *SavedHealth : 100;
+    if (WorkFrontLamp)
+        WorkFrontLamp->SetScalarParameterValue(TEXT("WorkLight"), bEnabled && Health >= 40 ? Health * .025f : 0.f);
+    if (WorkRearLamp)
+        WorkRearLamp->SetScalarParameterValue(TEXT("WorkLight"),
+            Health<40 ? 0.f : (bBrakeHeld ? 1.7f : (bEnabled ? .7f : .07f)));
     for (const auto& Light : LifeHeadlights)
     {
         Light->SetVisibility(bEnabled && Health >= 40);
@@ -735,4 +732,98 @@ void AStranciceVehiclePawn::UpdateLifeSmoke(float DeltaSeconds)
                                          91 + Phase * 134));
         Puff->SetRelativeScale3D(FVector((Health < 15 ? .35 : .20) + Phase * .55));
     }
+}
+
+bool AStranciceVehiclePawn::ConfigureWorkVehicle(UStranciceWorkContent* Content, FName Model)
+{
+    const FStranciceWorkVehicle* Spec = Content ? Content->Vehicles.Find(Model) : nullptr;
+    if (!Spec || !Spec->Body || !Spec->Body->GetPhysicsAsset() || !Content->VehicleGlass
+        || !Spec->FrontWheel || !Spec->RearWheel || Spec->WheelCenters.Num() != 4)
+    {
+        return false;
+    }
+    const auto PreviousContent = WorkContent;
+    const FName PreviousModel = WorkModel;
+    auto* Movement = GetWheeledMovement();
+    const auto PreviousWheels = Movement->WheelSetups;
+    Modify();
+    Movement->Modify();
+    WorkContent = Content;
+    WorkModel = Model;
+    for (int32 I = 0; I < Movement->WheelSetups.Num(); ++I)
+    {
+        Movement->WheelSetups[I].WheelClass = I < 2 ? Spec->FrontWheel : Spec->RearWheel;
+    }
+    if (!SetVisualBody(Spec->Body, Spec->Body->GetPhysicsAsset()))
+    {
+        WorkContent = PreviousContent;
+        WorkModel = PreviousModel;
+        Movement->WheelSetups = PreviousWheels;
+        Movement->RecreatePhysicsState();
+        return false;
+    }
+    Movement->ChassisWidth = Spec->BodySize.Y;
+    Movement->ChassisHeight = Spec->BodySize.Z;
+    Movement->CenterOfMassOverride.Z = Spec->BodySize.Z * .35;
+    Movement->RecreatePhysicsState();
+    ConfigureCabinView(Spec->DriverEye, Content->VehicleGlass);
+    EngineAudio->SetSound(Content->Sound(TEXT("Car_Idle")));
+    WorkTire->SetSound(Content->Sound(TEXT("Car_Asphalt_Roll")));
+    WorkTire->SetVolumeMultiplier(0.f);
+    for (int32 Side = 0; Side < LifeHeadlights.Num(); ++Side)
+        LifeHeadlights[Side]->SetRelativeLocation(FVector(Spec->BodySize.X * .49,
+            Spec->BodySize.Y * (Side == 0 ? -.38 : .38), Spec->BodySize.Z * .43));
+    return true;
+}
+
+void AStranciceVehiclePawn::PlayWorkCue(FName Cue, float Volume) const
+{
+    if (WorkContent)
+        if (auto* Sound = WorkContent->Sound(Cue))
+            UGameplayStatics::PlaySoundAtLocation(this, Sound, GetActorLocation(), Volume);
+}
+
+void AStranciceVehiclePawn::PlayWorkDoor(FName Door)
+{
+    if (!WorkContent)
+        return;
+    if (Door!=DoorBone)
+        DoorAngle=0.f;
+    if (DoorHold<=0.f || Door!=DoorBone)
+        PlayWorkCue(TEXT("Door_Open"),.36f);
+    DoorBone=Door;
+    DoorHold=1.25f;
+    bDoorClosingCue=true;
+}
+
+bool AStranciceVehiclePawn::OpenClosestWorkDoor(const FVector& Position)
+{
+    if (!WorkContent || GetController() || GetSpeedKmh()>SafeExitMaximumKmh)
+        return false;
+    const FVector Local=GetActorTransform().InverseTransformPosition(Position);
+    if (FMath::Abs(Local.Y)<70. || FMath::Abs(Local.Y)>230. || FMath::Abs(Local.X)>145.)
+        return false;
+    const bool bFront=Local.X>-24. || WorkModel==TEXT("Jiskra_City");
+    const bool bLeft=Local.Y<0.;
+    PlayWorkDoor(bFront ? (bLeft ? TEXT("door_fl") : TEXT("door_fr"))
+                        : (bLeft ? TEXT("door_rl") : TEXT("door_rr")));
+    return true;
+}
+
+void AStranciceVehiclePawn::SeatWorkDriver(const AStranciceCharacter* Character)
+{
+    const auto* Spec = WorkContent ? WorkContent->Vehicles.Find(WorkModel) : nullptr;
+    if (!Character || !Spec || !Character->GetMesh()->GetSkeletalMeshAsset())
+    {
+        WorkDriver->SetHiddenInGame(true);
+        WorkDriver->SetSkeletalMeshAsset(nullptr);
+        return;
+    }
+    const double Scale = Character->GetMesh()->GetRelativeScale3D().Z;
+    WorkDriver->SetSkeletalMeshAsset(Character->GetMesh()->GetSkeletalMeshAsset());
+    WorkDriver->SetRelativeScale3D(FVector(Scale));
+    WorkDriver->SetRelativeLocation(Spec->DriverSeat - WorkContent->SeatedPelvis * Scale);
+    WorkDriver->SetHiddenInGame(CabinCamera->IsActive());
+    if (auto* Sit = WorkContent->Animation(TEXT("Sit")))
+        WorkDriver->PlayAnimation(Sit, true);
 }

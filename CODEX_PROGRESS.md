@@ -53,6 +53,8 @@ Commit `6cd926b` rozšířil zdrojové napojení o proměnlivou viditelnost a no
 
 První skutečné ověření vyžaduje Windows s UE 5.9.0. Po `-CompileOnly` a lehkém centru spusť `Build-Windows.ps1 -RunAutomation -Launch` a podle protokolu projdi novou hru, školu, BALA, návrat, uložení a načtení. Potom ověř kolize prahů, morphy a výkon. Autobusy, vlaky, další ověřené dopravní úseky a mobilní policejní pronásledování zůstávají otevřené. [Protokol průchodu](LIFE_SIMULATION.md)
 
-## V0.6.1 · převzetí Worku
+## V0.6.1 · integrace Worku
 
-Vzdálená větev už obsahovala `138586c`, který přenesl produkční dodávku `60db676` nad `e64706d`. Kontrola potvrdila shodu katalogu, podkladů a zdrojových nástrojů. Nový import napojuje statické varianty šesti aut na stávající okruh Codexu a osazuje šest fasád přesně na existující kotvy RÚIAN. Ověření katalogu prošlo pro 284 odkazů a 27 kontrolních součtů WAV. Kolize a běh mapy čekají na UE.
+- Pracovní větev `codex/v061-complete-integration` vychází z `e64706d`. Zdrojové assety Worku `60db676` jsou převzaty v `138586c`. Samostatný dopravní pilot Worku se nepřebírá.
+- Příprava Blenderu vytváří FBX se sjednocenou orientací chassis, jednou kostrou obyvatel, místními pivoty dílů dopravy a polohami kol u náměstí. Data zůstávají v metrickém kontraktu projektu.
+- Existující kompletní mapa volá nový import a připravuje registr `/Game/Strancice/Work/DA_StranciceWork`. Přehled ověření, sestavení v UE a praktický průchod budou v integračním přehledu. Unreal Engine 5.9.0 na tomto stroji není.

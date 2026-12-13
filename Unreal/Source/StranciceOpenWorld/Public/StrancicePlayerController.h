@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
+#include "Engine/TimerHandle.h"
 #include "StrancicePlayerController.generated.h"
 
 class AStranciceCharacter;
@@ -59,7 +60,6 @@ public:
 	FText LifeStatus() const;
 	FText LifePhone() const;
 	TArray<TPair<FString, FString>> LifeJobChoices() const;
-	TArray<TPair<FString, FString>> LifeVehicleChoices() const;
 	void TakeLifeAction(const FString& Action);
 	void LifeNotice(const FText& Message);
 	double LifeWorldMinute() const;
@@ -92,6 +92,7 @@ private:
 	TWeakObjectPtr<AStranciceInformationPoint> OpenInformation;
 
 	TOptional<FTransform> LastSafeOnFoot;
+    FTimerHandle VehicleEntryTimer;
 	FVector2D VehicleAxes = FVector2D::ZeroVector;
 	FText Notice;
 	FText MenuNotice;
@@ -121,6 +122,7 @@ private:
 	void SendDriveInput();
 	void RefreshNearby();
 	void EnterVehicle(AStranciceVehiclePawn& Vehicle);
+    void FinishVehicleEntry(AStranciceVehiclePawn& Vehicle);
 	void ExitVehicle(AStranciceVehiclePawn& Vehicle);
 	void RecoverFootPawn();
 	void SetNotice(const FText& InNotice);

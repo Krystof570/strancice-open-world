@@ -17,6 +17,8 @@
 #include "StranciceGameUserSettings.h"
 #include "StranciceInformationPoint.h"
 #include "StranciceLifeDirector.h"
+#include "StranciceLivingWorld.h"
+#include "TimerManager.h"
 #include "StranciceMenu.h"
 #include "StranciceVehiclePawn.h"
 
@@ -79,6 +81,7 @@ void AStrancicePlayerController::BeginPlay()
 
 void AStrancicePlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    GetWorldTimerManager().ClearTimer(VehicleEntryTimer);
 	if (Menu.IsValid())
 	{
 		if (UGameViewportClient* Viewport = GetWorld() ? GetWorld()->GetGameViewport() : nullptr)
@@ -175,6 +178,10 @@ void AStrancicePlayerController::SetScreen(EStranciceScreen InScreen)
 		return;
 	}
 
+    if (InScreen != EStranciceScreen::None)
+        GetWorldTimerManager().ClearTimer(VehicleEntryTimer);
+    if (auto* Character=Cast<AStranciceCharacter>(GetPawn()))
+        Character->SetWorkPhone(InScreen==EStranciceScreen::Phone);
 	Screen = InScreen;
 	if (Screen == EStranciceScreen::None)
 	{
@@ -294,11 +301,6 @@ TArray<TPair<FString, FString>> AStrancicePlayerController::LifeJobChoices() con
 	return LifeDirector ? LifeDirector->JobChoices() : TArray<TPair<FString, FString>>{};
 }
 
-TArray<TPair<FString, FString>> AStrancicePlayerController::LifeVehicleChoices() const
-{
-	return LifeDirector ? LifeDirector->VehicleChoices() : TArray<TPair<FString, FString>>{};
-}
-
 void AStrancicePlayerController::TakeLifeAction(const FString& Action)
 {
 	if (!LifeDirector || Screen != EStranciceScreen::Phone) return;
@@ -307,7 +309,6 @@ void AStrancicePlayerController::TakeLifeAction(const FString& Action)
 	else if (Action == TEXT("move")) bChanged = LifeDirector->MoveOut(MenuNotice);
 	else if (Action == TEXT("break_up")) bChanged = LifeDirector->EndPartnership(MenuNotice);
 	else if (Action.StartsWith(TEXT("job:"))) bChanged = LifeDirector->ChangeJob(Action.Mid(4), MenuNotice);
-	else if (Action.StartsWith(TEXT("car:"))) bChanged = LifeDirector->ChangeVehicle(FName(*Action.Mid(4)), MenuNotice);
 	if (bChanged)
 	{
 		const auto* Character = Cast<AStranciceCharacter>(GetPawn());
@@ -376,7 +377,23 @@ void AStrancicePlayerController::Interact()
 			return;
 		}
 	}
-	RefreshNearby();
+    RefreshNearby();
+    if (auto* Character=Cast<AStranciceCharacter>(GetPawn()))
+    {
+        if (auto* Vehicle=NearbyVehicle.Get(); Vehicle && Vehicle->OpenClosestWorkDoor(Character->GetActorLocation()))
+        {
+            Character->PlayWorkAction(TEXT("OpenDoor"));
+            return;
+        }
+        for (TActorIterator<AStranciceLivingWorld> It(GetWorld()); It; ++It)
+        {
+            if (It->TalkToResident(*Character))
+            {
+                SetNotice(NSLOCTEXT("Strancice","WorkTalk","Pozdravil jsi kolemjdoucího."));
+                return;
+            }
+        }
+    }
 	if (OpenInformation.IsValid())
 	{
 		OpenInformation.Reset();
@@ -389,6 +406,8 @@ void AStrancicePlayerController::Interact()
 
 void AStrancicePlayerController::ToggleVehicle()
 {
+    if (GetWorldTimerManager().IsTimerActive(VehicleEntryTimer))
+        return;
 	if (AStranciceVehiclePawn* Vehicle = Driving.Get())
 	{
 		ExitVehicle(*Vehicle);
@@ -414,6 +433,30 @@ void AStrancicePlayerController::EnterVehicle(AStranciceVehiclePawn& Vehicle)
 		SetNotice(NSLOCTEXT("Strancice", "CannotEnter", "Nastoupit lze do stojícího volného vozu."));
 		return;
 	}
+    if (Vehicle.UsesWorkBody())
+    {
+        Vehicle.PlayWorkDoor();
+        Character->PlayWorkAction(TEXT("EnterCar"));
+        const TWeakObjectPtr<AStranciceVehiclePawn> Pending(&Vehicle);
+        GetWorldTimerManager().SetTimer(VehicleEntryTimer,FTimerDelegate::CreateWeakLambda(this,[this,Pending]
+        {
+            auto* Target=Pending.Get();
+            auto* Walker=Cast<AStranciceCharacter>(GetPawn());
+            if (Screen==EStranciceScreen::None && Target && Walker && !Target->GetController()
+                && Target->GetSpeedKmh()<=StranciceEntrySpeedKmh
+                && FindVisibleActor<AStranciceVehiclePawn>(*Walker,StranciceVehicleReach)==Target)
+                FinishVehicleEntry(*Target);
+        }),.82f,false);
+        return;
+    }
+    FinishVehicleEntry(Vehicle);
+}
+
+void AStrancicePlayerController::FinishVehicleEntry(AStranciceVehiclePawn& Vehicle)
+{
+    auto* Character=Cast<AStranciceCharacter>(GetPawn());
+    if (!Character)
+        return;
 	if (Character->GetCharacterMovement()->CurrentFloor.IsWalkableFloor())
 	{
 		LastSafeOnFoot = Character->GetActorTransform();
@@ -431,8 +474,8 @@ void AStrancicePlayerController::EnterVehicle(AStranciceVehiclePawn& Vehicle)
 		Possess(Character);
 		return;
 	}
-	if (LifeDirector) LifeDirector->RecordDrive(Vehicle);
-	Vehicle.PlayDriverDoor();
+    Vehicle.SeatWorkDriver(Character);
+    if (LifeDirector) LifeDirector->RecordDrive(Vehicle);
 	SetControlRotation(FRotator(-8.0, Vehicle.GetActorRotation().Yaw, 0.0));
 	ClearDriveInput();
 }
@@ -453,12 +496,13 @@ void AStrancicePlayerController::ExitVehicle(AStranciceVehiclePawn& Vehicle)
 	}
 
 	ClearDriveInput();
-	Vehicle.PlayDriverDoor();
 	Driving.Reset();
 	const FRotator Yaw(0, Vehicle.GetActorRotation().Yaw, 0);
 	Character->SetActorLocationAndRotation(Position, Yaw, false, nullptr, ETeleportType::TeleportPhysics);
 	Character->SetSeated(false);
 	Possess(Character);
+    Vehicle.PlayWorkDoor();
+    Character->PlayWorkAction(TEXT("ExitCar"));
 	FootPawn.Reset();
 	SetControlRotation(FRotator(-8, Yaw.Yaw, 0));
 }

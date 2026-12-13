@@ -1,4 +1,5 @@
 #include "StranciceLifeDirector.h"
+#include "StranciceWorldAudio.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
@@ -342,30 +343,25 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
             }
         }
         PlayerCar->ConfigureLifeDamage(Prices);
-        if (!bContinue)
-        {
-            PlayerCar->SelectFleetModel(TEXT("Lipa_16"));
-            PlayerCar->RepairLifeCondition();
-        }
+        if (!bContinue) PlayerCar->RepairLifeCondition();
     }
     if (bContinue && State->bVehicleRecorded && PlayerCar.IsValid())
     {
-        PlayerCar->SelectFleetModel(State->VehicleModel);
         PlayerCar->SetActorTransform(State->VehiclePosition, false, nullptr, ETeleportType::TeleportPhysics);
-        const FName Model = PlayerCar->GetFleetModel();
-        if (const auto* Saved = State->FleetConditions.Find(Model))
-            PlayerCar->RestoreLifeCondition(Saved->Parts);
-        else if (Model == State->VehicleModel)
-            PlayerCar->RestoreLifeCondition(State->VehicleCondition);
+        PlayerCar->RestoreLifeCondition(State->VehicleCondition);
     }
     GetWorldTimerManager().SetTimer(TimeTimer, this, &AStranciceLifeDirector::AdvanceClock, 1.f, true);
     float TimeRate = 1.f;
     if (FParse::Value(FCommandLine::Get(), TEXT("LifeMinuteRate="), TimeRate) && FMath::IsFinite(TimeRate))
         WorldMinutesPerSecond = FMath::Clamp(TimeRate, .05f, 20.f);
+    GetWorldTimerManager().ClearTimer(AdultCarTimer);
     if (!bContinue && State->Scenario == TEXT("adult_30"))
+        GetWorldTimerManager().SetTimer(AdultCarTimer, this, &AStranciceLifeDirector::PlaceAdultCar, 2.f, false);
+    Character.SetWorkResident(State->Scenario == TEXT("student_15"));
+    for (TActorIterator<AStranciceWorldAudio> It(GetWorld()); It; ++It)
     {
-        FTimerHandle PendingCar;
-        GetWorldTimerManager().SetTimer(PendingCar, this, &AStranciceLifeDirector::PlaceAdultCar, 2.f, false);
+        WorkAudio=*It;
+        break;
     }
     for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
     {
@@ -393,6 +389,7 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
 void AStranciceLifeDirector::EndPlay(const EEndPlayReason::Type Reason)
 {
     GetWorldTimerManager().ClearTimer(TimeTimer);
+    GetWorldTimerManager().ClearTimer(AdultCarTimer);
     if (RoomStream) RoomStream->CancelHandle();
     Super::EndPlay(Reason);
 }
@@ -406,8 +403,6 @@ bool AStranciceLifeDirector::Save(const AStranciceCharacter* Character)
     {
         State->VehiclePosition = Vehicle->GetActorTransform();
         State->VehicleCondition = Vehicle->GetLifeCondition();
-        State->VehicleModel = Vehicle->GetFleetModel();
-        State->FleetConditions.FindOrAdd(State->VehicleModel).Parts = State->VehicleCondition;
         State->bVehicleRecorded = true;
     }
     return UGameplayStatics::SaveGameToSlot(State, LifeSlot, 0);
@@ -567,6 +562,8 @@ void AStranciceLifeDirector::AssessDriver()
     {
         WitnessSeconds = 0;
         State->WantedUntil = Now + FMath::CeilToInt(60.f * WorldMinutesPerSecond);
+        if (auto* Audio = WorkAudio.Get())
+            Audio->PlayWorkCue(TEXT("Police_Siren_Wail"),Vehicle->GetActorLocation(),.34f,2.4f);
         if (Controller)
             Controller->LifeNotice(FText::FromString(TEXT("Herní kontrola · zastav v dohledu kontrolního bodu.")));
         Save(nullptr);
@@ -580,6 +577,8 @@ void AStranciceLifeDirector::UpdateDaylight()
     const double Elevation = 58. * FMath::Sin((Fraction - .25) * 2. * UE_PI);
     const double Daylight = FMath::Clamp((Elevation + 5.) / 24., 0., 1.);
     const auto Weather = Strancice::Life::LocalWeather(State->Minute);
+    if (auto* Audio=WorkAudio.Get())
+        Audio->UpdateWorkAmbience(Daylight,.06f + .30f * (1.f - static_cast<float>(Weather.Sunlight)));
     const auto* Settings = GEngine ? GEngine->GetGameUserSettings() : nullptr;
     const bool bEffects = !Settings || Settings->GetVisualEffectQuality() > 0;
     if (auto* Light = Sun.Get())
@@ -810,6 +809,8 @@ void AStranciceLifeDirector::OpenDoor(const FString& Id)
         (*Component)->SetWorldRotation(FRotator(0, bClockwise ? 86.f : -86.f, 0));
         (*Component)->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         OpenDoors.Add(Id);
+        if (auto* Audio=WorkAudio.Get())
+            Audio->PlayWorkCue(TEXT("Door_Open"),(*Component)->GetComponentLocation(),.47f);
     }
 }
 
@@ -860,13 +861,19 @@ bool AStranciceLifeDirector::Interact(AStranciceCharacter& Character, FText& Mes
             if (DoorLeaves.Contains(Point->Id) && !OpenDoors.Contains(Point->Id))
             {
                 OpenDoor(Point->Id);
+                Character.PlayWorkAction(TEXT("OpenDoor"));
                 Message = FText::FromString(TEXT("Dveře jsou otevřené. Stiskni znovu pro odchod."));
                 return true;
             }
             if (Leave(Character, Message)) Save(&Character);
             return true;
         }
-        if (DoAction(*Point, Message)) Save(&Character);
+        if (DoAction(*Point, Message))
+        {
+            if (Point->Action==TEXT("customer"))
+                Character.PlayWorkAction(TEXT("Talk"));
+            Save(&Character);
+        }
         return true;
     }
     if (const auto* Room = NearbyRoom(Position))
@@ -1162,50 +1169,10 @@ FText AStranciceLifeDirector::PhoneSummary() const
     if (const auto* Vehicle = PlayerCar.Get())
     {
         const auto& Condition = Vehicle->GetLifeCondition();
-        Display += FString::Printf(TEXT("\n\n%s · motor %d %% · brzdy %d %%\nOdhad opravy %d Kč"),
-            *Vehicle->GetFleetTitle(), Condition.FindRef(TEXT("engine")), Condition.FindRef(TEXT("brakes")),
-            Vehicle->GetLifeRepairCost());
+        Display += FString::Printf(TEXT("\n\nLípa 1.6 · motor %d %% · brzdy %d %%\nOdhad opravy %d Kč"),
+            Condition.FindRef(TEXT("engine")), Condition.FindRef(TEXT("brakes")), Vehicle->GetLifeRepairCost());
     }
     return FText::FromString(Display);
-}
-
-TArray<TPair<FString, FString>> AStranciceLifeDirector::VehicleChoices() const
-{
-    TArray<TPair<FString, FString>> Choices;
-    const auto* Vehicle = PlayerCar.Get();
-    const auto* Character = Cast<AStranciceCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
-    if (!State || !Vehicle || !Character || !ActiveRoom.IsEmpty() || Vehicle->GetController()
-        || FVector::DistSquared(Character->GetActorLocation(), Vehicle->GetActorLocation()) > FMath::Square(420.))
-        return Choices;
-    if (Vehicle->GetFleetModel() != TEXT("Lipa_16"))
-        Choices.Emplace(TEXT("Lipa_16"), TEXT("Lípa 1.6"));
-    for (const auto& Pair : Vehicle->GetFleetModels())
-        if (Pair.Key != Vehicle->GetFleetModel())
-            Choices.Emplace(Pair.Key.ToString(), Pair.Value.Title);
-    Choices.Sort([](const auto& A, const auto& B) { return A.Key < B.Key; });
-    return Choices;
-}
-
-bool AStranciceLifeDirector::ChangeVehicle(FName Model, FText& Message)
-{
-    const bool bAvailable = VehicleChoices().ContainsByPredicate([Model](const auto& Choice) {
-        return FName(*Choice.Key) == Model;
-    });
-    if (!bAvailable)
-    {
-        Message = FText::FromString(TEXT("Vůz lze vybrat jen pěšky u zaparkovaného auta."));
-        return false;
-    }
-    State->FleetConditions.FindOrAdd(PlayerCar->GetFleetModel()).Parts = PlayerCar->GetLifeCondition();
-    if (!PlayerCar->SelectFleetModel(Model))
-    {
-        Message = FText::FromString(TEXT("Zvolený vůz zatím nelze připravit."));
-        return false;
-    }
-    if (const auto* Saved = State->FleetConditions.Find(Model))
-        PlayerCar->RestoreLifeCondition(Saved->Parts);
-    Message = FText::FromString(PlayerCar->GetFleetTitle());
-    return true;
 }
 
 bool AStranciceLifeDirector::SetWorkplace(const FString& JobId)

@@ -154,17 +154,16 @@ if (-not $BaselineOnly) {
 }
 
 if ($includeComplete) {
-    Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'living_asset_source.py'))
     $complete = Join-Path $saved 'CompleteWorld'
     $snapshot = Join-Path $repo 'Geo/CompleteWorld/.Strancice_BuildWorld.blend'
     Invoke-Checked $venvPython @((Join-Path $repo 'Tools/Blender/CompleteWorld/package_scene.py'), '--file', $snapshot)
     Invoke-Checked $BlenderExe (@('-b', $snapshot, '--factory-startup', '--python-exit-code', '1', '--python',
         (Join-Path $repo 'Tools/Blender/CompleteWorld/export_unreal_layers.py'), '--', '--out', $complete))
-    Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'prepare_complete_content.py'), '--out', $complete)
+    Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
+        (Join-Path $PSScriptRoot 'stage_work_assets.py'), '--', '--out', (Join-Path $saved 'Work'),
+        '--world', $snapshot))
     Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
         (Join-Path $PSScriptRoot 'export_life_assets.py'), '--', '--out', (Join-Path $saved 'Life')))
-    Invoke-Checked $BlenderExe ($blenderOptions + @('--python',
-        (Join-Path $PSScriptRoot 'export_living_parts.py'), '--', '--out', (Join-Path $saved 'LivingAssets')))
 }
 
 Invoke-Checked $editorCmd (@($project, '-run=StranciceTerrain', '-Area=detail', "-GeoRoot=$geoRoot", '-NullRHI',

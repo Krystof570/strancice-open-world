@@ -5,6 +5,7 @@
 
 class UStaticMesh;
 class USkeletalMesh;
+class USoundWave;
 
 UCLASS()
 class STRANCICEOPENWORLDEDITOR_API UStranciceMeshImportLibrary : public UBlueprintFunctionLibrary
@@ -20,9 +21,12 @@ public:
     static bool ValidateCharacterRig(USkeletalMesh* Mesh, const TMap<FName, FName>& BoneParents);
 
     UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
-    static bool ConfigureFleetCollision(USkeletalMesh* Mesh, const TArray<FVector>& ChassisHull,
-        const TArray<FVector>& CabinHull);
+    static bool ConfigureWorkVehiclePhysics(USkeletalMesh* Mesh, const TArray<FVector>& Centers,
+        const TArray<FVector>& Dimensions);
 
     UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
-    static bool ValidateFleetMorphs(USkeletalMesh* Mesh, const TArray<FName>& Names, int32 NumLODs);
+    static bool ValidateWorkMorphs(USkeletalMesh* Mesh, const TArray<FName>& TargetNames, int32 LODCount);
+
+    UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+    static bool ValidateWorkSound(USoundWave* Sound, int32 Channels);
 };

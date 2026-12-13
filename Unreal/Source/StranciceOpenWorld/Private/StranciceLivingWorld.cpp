@@ -1,5 +1,12 @@
 #include "StranciceLivingWorld.h"
 
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSingleNodeInstance.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "StranciceCharacter.h"
+#include "StranciceWorkContent.h"
+#include "StranciceWorldAudio.h"
+
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
 #include "Dom/JsonObject.h"
@@ -18,7 +25,6 @@
 #include "Serialization/JsonSerializer.h"
 #include "StranciceVehiclePawn.h"
 #include "StrancicePlayerController.h"
-#include "StrancicePlayerVisual.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -26,6 +32,11 @@ namespace
 {
 using namespace Strancice::Living;
 constexpr int32 Styles = 6;
+const FName CarModels[Styles] = {TEXT("Jiskra_City"),TEXT("Morava_Touring"),TEXT("Vela_Executive"),
+    TEXT("Boreal_Cross"),TEXT("Atlas_Cargo"),TEXT("Mlyn_Classic")};
+const FName ResidentModels[] = {TEXT("Walker_01"),TEXT("Walker_02"),TEXT("Walker_03"),TEXT("Teacher"),
+    TEXT("Mother"),TEXT("Father"),TEXT("Shopkeeper"),TEXT("Partner"),TEXT("Police"),
+    TEXT("Student_15"),TEXT("Player_30")};
 const FLinearColor Colours[Styles] = {{.14f,.22f,.34f}, {.38f,.17f,.11f}, {.12f,.33f,.21f},
     {.38f,.37f,.33f}, {.30f,.19f,.32f}, {.11f,.12f,.14f}};
 
@@ -82,8 +93,7 @@ AStranciceLivingWorld::AStranciceLivingWorld()
     for (int32 I = 0; I < Styles; ++I)
     {
         PedestrianBodies.Add(MakePart(*FString::Printf(TEXT("Residents%d"), I), Sphere.Object));
-        const FName TrafficName(*FString::Printf(TEXT("Traffic%d"), I));
-        CarBodies.Add(MakePart(TrafficName, Cube.Object));
+        CarBodies.Add(MakePart(*FString::Printf(TEXT("Traffic%d"), I), Cube.Object));
     }
     Heads = MakePart(TEXT("Heads"), Sphere.Object);
 }
@@ -207,6 +217,8 @@ bool AStranciceLivingWorld::ReadPilotRoutes()
 void AStranciceLivingWorld::BeginPlay()
 {
     Super::BeginPlay();
+    if (FParse::Param(FCommandLine::Get(),TEXT("NoLivingWorld")))
+        return;
     if (!ReadPilotRoutes())
     {
         UE_LOG(LogTemp, Warning, TEXT("Living World disabled on this map because route validation failed"));
@@ -215,21 +227,39 @@ void AStranciceLivingWorld::BeginPlay()
     for (TActorIterator<AStranciceVehiclePawn> It(GetWorld()); It; ++It)
         PlayerVehicles.Add(*It);
 
-    for (TActorIterator<AStrancicePlayerVisual> It(GetWorld()); It; ++It)
-    {
-        if (It->TrafficMeshes.Num() != Styles) continue;
-        for (int32 Index = 0; Index < Styles; ++Index)
-        {
-            if (!It->TrafficMeshes[Index]) continue;
-            CarBodies[Index]->SetStaticMesh(It->TrafficMeshes[Index]);
-            AuthoredTraffic[Index] = true;
-        }
-        break;
-    }
-
     bDebug = FParse::Param(FCommandLine::Get(), TEXT("LivingWorldDebug"));
     if (Simulation->People().empty() && Simulation->Cars().empty() && !bDebug)
         return;
+    if (GetWorld()->GetMapName().Contains(TEXT("L_Strancice_CompleteWorld")))
+        WorkContent = UStranciceWorkContent::Load();
+    if (WorkContent)
+    {
+        for (int32 I=0; I<Styles; ++I)
+            if (const auto* Model=WorkContent->Vehicles.Find(CarModels[I]))
+                CarBodies[I]->SetStaticMesh(Model->Traffic);
+        for (std::size_t I=0; I<Simulation->People().size(); ++I)
+        {
+            const FName Id=ResidentModels[I % UE_ARRAY_COUNT(ResidentModels)];
+            auto* Component=NewObject<USkeletalMeshComponent>(this);
+            Component->SetSkeletalMeshAsset(WorkContent->Residents.FindRef(Id));
+            Component->SetupAttachment(GetRootComponent());
+            Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            Component->SetCanEverAffectNavigation(false);
+            Component->SetCastShadow(false);
+            Component->bEnableUpdateRateOptimizations=true;
+            Component->SetVisibility(false);
+            Component->RegisterComponent();
+            Residents.Add(Component);
+            ResidentAnimation.Add(NAME_None);
+            ResidentTalkingUntil.Add(0.);
+        }
+        for (TActorIterator<AStranciceWorldAudio> It(GetWorld()); It; ++It)
+        {
+            WorkAudio=*It;
+            break;
+        }
+    }
+
     const auto Colour = [](UInstancedStaticMeshComponent& Part, FLinearColor Tint)
     {
         if (auto* Material = Part.CreateDynamicMaterialInstance(0))
@@ -238,7 +268,7 @@ void AStranciceLivingWorld::BeginPlay()
     for (int32 I = 0; I < Styles; ++I)
     {
         Colour(*PedestrianBodies[I], Colours[I]);
-        if (!AuthoredTraffic[I]) Colour(*CarBodies[I], Colours[(I + 2) % Styles]);
+        if (!WorkContent) Colour(*CarBodies[I], Colours[(I + 2) % Styles]);
     }
     Colour(*Heads, FLinearColor(.51f, .37f, .30f));
     GetWorldTimerManager().SetTimer(SimulationTimer, this, &AStranciceLivingWorld::UpdateSimulation,
@@ -273,21 +303,57 @@ void AStranciceLivingWorld::UpdatePresentation()
 {
     TArray<FTransform> People[Styles], Traffic[Styles], Faces;
     int32 ActivePeople = 0, ActiveCars = 0;
+    const double Now=GetWorld()->GetTimeSeconds();
+    int32 Index=0;
     for (const auto& Walker : Simulation->People())
     {
-        const double Sway = Walker.Speed > 0 ? 2.8 * FMath::Sin(Walker.Along * 9.) : 0.;
-        const float Height = .90f + .038f * Walker.Style;
-        People[Walker.Style].Add(Transform(Walker.Position, Walker.Forward, 78 * Height + Sway,
-                                           FVector(.34, .40, 1.44) * Height, Walker.Active));
-        Faces.Add(Transform(Walker.Position, Walker.Forward, 157 * Height + Sway,
-                            FVector(.25, .23, .27) * Height, Walker.Active));
+        if (Residents.IsValidIndex(Index))
+        {
+            auto* Mesh=Residents[Index].Get();
+            const FName Id=ResidentModels[Index % UE_ARRAY_COUNT(ResidentModels)];
+            Mesh->SetVisibility(Walker.Active);
+            Mesh->SetComponentTickEnabled(Walker.Active);
+            if (Walker.Active)
+            {
+                Mesh->SetWorldTransform(Transform(Walker.Position,Walker.Forward,0.,
+                    FVector(WorkContent->ResidentScales.FindRef(Id)),true));
+                const FName Clip=Now<ResidentTalkingUntil[Index] ? TEXT("Talk") :
+                    Walker.Speed>.12 ? TEXT("Walk") : TEXT("Idle");
+                if (Clip!=ResidentAnimation[Index])
+                {
+                    if (auto* Animation=WorkContent->Animation(Clip))
+                        Mesh->PlayAnimation(Animation,true);
+                    ResidentAnimation[Index]=Clip;
+                }
+                if (auto* Anim=Mesh->GetSingleNodeInstance())
+                    Anim->SetPlayRate(Clip==TEXT("Walk") ? FMath::Clamp(Walker.Speed/1.35,.65,1.45) : 1.);
+            }
+        }
+        else
+        {
+            const double Sway = Walker.Speed > 0 ? 2.8 * FMath::Sin(Walker.Along * 9.) : 0.;
+            const float Height = .90f + .038f * Walker.Style;
+            People[Walker.Style].Add(Transform(Walker.Position, Walker.Forward, 78 * Height + Sway,
+                                               FVector(.34, .40, 1.44) * Height, Walker.Active));
+            Faces.Add(Transform(Walker.Position, Walker.Forward, 157 * Height + Sway,
+                                FVector(.25, .23, .27) * Height, Walker.Active));
+        }
+        ++Index;
         ActivePeople += Walker.Active ? 1 : 0;
     }
+    const auto* Player = GetWorld()->GetFirstPlayerController();
+    const APawn* Listener = Player ? Player->GetPawn() : nullptr;
     for (const auto& Car : Simulation->Cars())
     {
-        const bool bAuthored = AuthoredTraffic[Car.Style];
-        Traffic[Car.Style].Add(Transform(Car.Position, Car.Forward, bAuthored ? 0. : 54.,
-            bAuthored ? FVector::OneVector : FVector(3.64 + .14 * Car.Style, 1.72, .94), Car.Active));
+        const bool bRealMesh = WorkContent && WorkContent->Vehicles.Contains(CarModels[Car.Style]);
+        Traffic[Car.Style].Add(Transform(Car.Position, Car.Forward,bRealMesh ? 0. : 54.,
+            bRealMesh ? FVector(1.) : FVector(3.64 + .14 * Car.Style, 1.72, .94),Car.Active));
+        if (Car.Active && Car.Speed>6.5 && Now>=NextPassSound && Listener && WorkAudio.IsValid()
+            && FVector::DistSquared(Listener->GetActorLocation(),ToUE(Car.Position))<FMath::Square(1650.))
+        {
+            WorkAudio->PlayWorkCue(TEXT("Car_Pass"),ToUE(Car.Position),.28f);
+            NextPassSound=Now+8.;
+        }
         ActiveCars += Car.Active ? 1 : 0;
     }
     for (int32 I = 0; I < Styles; ++I)
@@ -312,4 +378,33 @@ void AStranciceLivingWorld::UpdatePresentation()
     if (GEngine)
         GEngine->AddOnScreenDebugMessage(43120, 1.2f, FColor::White,
             FString::Printf(TEXT("Živý svět: %d chodců, %d aut"), ActivePeople, ActiveCars));
+}
+
+bool AStranciceLivingWorld::TalkToResident(AStranciceCharacter& Character)
+{
+    int32 Best=INDEX_NONE;
+    double Distance=FMath::Square(185.);
+    for (int32 I=0; I<Residents.Num(); ++I)
+    {
+        const auto* Resident=Residents[I].Get();
+        if (!Resident->IsVisible())
+            continue;
+        const FVector Target=Resident->GetComponentLocation()+FVector(0,0,85);
+        const double Separation=FVector::DistSquared(Character.GetActorLocation(),Target);
+        FHitResult Hit;
+        const FCollisionQueryParams Query(SCENE_QUERY_STAT(WorkResidentTalk),true,&Character);
+        if (Separation<Distance && !GetWorld()->LineTraceSingleByChannel(Hit,Character.GetActorLocation(),
+            Target,ECC_Visibility,Query))
+        {
+            Best=I;
+            Distance=Separation;
+        }
+    }
+    if (Best==INDEX_NONE)
+        return false;
+    const float Duration=Character.PlayWorkAction(TEXT("Talk"));
+    if (Duration<=0.f)
+        return false;
+    ResidentTalkingUntil[Best]=GetWorld()->GetTimeSeconds()+Duration;
+    return true;
 }

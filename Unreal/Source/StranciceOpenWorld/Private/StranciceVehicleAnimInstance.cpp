@@ -34,10 +34,14 @@ namespace
 			{
 				return;
 			}
-			const float DoorAngle = Vehicle->DriverDoorAngle();
-			if (!FMath::IsNearlyZero(DoorAngle))
-				WheelPoses.Add({TEXT("door_fl"), FQuat(FVector::UpVector, FMath::DegreesToRadians(DoorAngle)),
-					FVector::ZeroVector});
+
+            if (Vehicle->UsesWorkBody())
+            {
+                const FName Door=Vehicle->WorkDoorBone();
+                const bool bLeft=Door==TEXT("door_fl") || Door==TEXT("door_rl");
+                WheelPoses.Add({Door, FRotator(0.f,(bLeft ? 1.f : -1.f)*Vehicle->WorkDoorAngle(),0.f).Quaternion(),
+                    FVector::ZeroVector});
+            }
 
 			const auto* Movement = Cast<UChaosWheeledVehicleMovementComponent>(Vehicle->GetVehicleMovementComponent());
 			if (!Movement || !Movement->HasValidPhysicsState())
@@ -69,7 +73,6 @@ namespace
 			for (const FWheelPose& Wheel : WheelPoses)
 			{
 				const int32 MeshBone = Bones.GetPoseBoneIndexForBoneName(Wheel.BoneName);
-				if (MeshBone == INDEX_NONE) continue;
 				const FCompactPoseBoneIndex Bone = Bones.MakeCompactPoseIndex(FMeshPoseBoneIndex(MeshBone));
 				if (!Output.Pose.IsValidIndex(Bone))
 				{
@@ -90,7 +93,7 @@ namespace
 		}
 
 	private:
-		TArray<FWheelPose, TInlineAllocator<4>> WheelPoses;
+		TArray<FWheelPose, TInlineAllocator<5>> WheelPoses;
 	};
 }
 
