@@ -276,3 +276,9 @@ Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal En
 - Blender 4.3.2 vytvořil osm snímků výchozího světa. Metadata ukládají kameru a SHA-256 pro 2 984 původních georeferencovaných meshů.
 - Zdrojová sada procedurálních povrchů vytvořila 21 PNG v rozlišení 768 × 768.
 - Unreal Editor a Windows sestavení v této iteraci zatím neověřeny.
+
+## V0.7 · fasády
+
+- V čisté scéně Blenderu 4.3.2 proběhl reimport všech 100 FBX ze 50 dlaždic. Souhlasí počty trojúhelníků, počty meshů, materiálové sloty a přítomnost UV.
+- LOD0 celé sady má 1 152 260 trojúhelníků. LOD1 má 417 276. U 19 hustších dlaždic je druhá úroveň zjednodušená, zbývající už mají úspornou variantu v obou souborech.
+- Binární zdroj `Streetscape.blend` byl obnoven z dílů s kontrolou SHA-256. Výpis reimportů obsahuje `Geo/RealisticWorld/facades_roundtrip.json`.

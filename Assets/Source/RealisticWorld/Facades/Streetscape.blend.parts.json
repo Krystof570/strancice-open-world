@@ -1,0 +1,51 @@
+{
+  "file": "Streetscape.blend",
+  "sha256": "2f4ffcfddf490555577f55dca2e9227a255db483a398f4852f0676df682eb176",
+  "parts": [
+    {
+      "file": "Streetscape.blend.part00",
+      "bytes": 2000000,
+      "sha256": "8a2600fc33057fc32a3bbeff7acaf49634a7a2cc0d197150275e1c7eb8ff4cb0"
+    },
+    {
+      "file": "Streetscape.blend.part01",
+      "bytes": 2000000,
+      "sha256": "0b094162d3a0b08d337ac5cd17e7ab6820b1ba94f72bdc481f09e819f23ce004"
+    },
+    {
+      "file": "Streetscape.blend.part02",
+      "bytes": 2000000,
+      "sha256": "d7ec70218fd036673c90cf7e6b88ba7ad523592672899e78073acd494f01161f"
+    },
+    {
+      "file": "Streetscape.blend.part03",
+      "bytes": 2000000,
+      "sha256": "84e169c448a2d9dd56d9c934cd7becf7e92ab99f697e4d88556c10014e509b08"
+    },
+    {
+      "file": "Streetscape.blend.part04",
+      "bytes": 2000000,
+      "sha256": "d33efbde28dd95449608a3c0a05172348728666f186e62821e6464b0678e2cbc"
+    },
+    {
+      "file": "Streetscape.blend.part05",
+      "bytes": 2000000,
+      "sha256": "a66ef8d610073585c4a2de0ea0e1161b8ae93b337da5f134d3610a804a3ff447"
+    },
+    {
+      "file": "Streetscape.blend.part06",
+      "bytes": 2000000,
+      "sha256": "d0a1b98dfde7e0e81bfae7446d73ec39b2d667fa867ede536c598240cd4339c5"
+    },
+    {
+      "file": "Streetscape.blend.part07",
+      "bytes": 2000000,
+      "sha256": "f0717411527c1c5d1a640763bc8a3d6bd7f00c9be1785ae93003adb7f70c1da4"
+    },
+    {
+      "file": "Streetscape.blend.part08",
+      "bytes": 1522955,
+      "sha256": "e3ffd58f421f2d0b684536d3a65c3879259233a7b0311e38d1a7505b49daaed9"
+    }
+  ]
+}

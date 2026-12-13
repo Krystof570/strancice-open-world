@@ -1,0 +1,705 @@
+{
+  "blender": "4.3.2",
+  "files": [
+    {
+      "file": "Facades/Facade_00_03_LOD0.fbx",
+      "triangles": 984,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 55196
+    },
+    {
+      "file": "Facades/Facade_00_03_LOD1.fbx",
+      "triangles": 984,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 55196
+    },
+    {
+      "file": "Facades/Facade_00_04_LOD0.fbx",
+      "triangles": 2652,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 99500
+    },
+    {
+      "file": "Facades/Facade_00_04_LOD1.fbx",
+      "triangles": 2652,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 99500
+    },
+    {
+      "file": "Facades/Facade_00_05_LOD0.fbx",
+      "triangles": 386,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 40172
+    },
+    {
+      "file": "Facades/Facade_00_05_LOD1.fbx",
+      "triangles": 386,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 40172
+    },
+    {
+      "file": "Facades/Facade_00_06_LOD0.fbx",
+      "triangles": 1214,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 62156
+    },
+    {
+      "file": "Facades/Facade_00_06_LOD1.fbx",
+      "triangles": 1214,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 62156
+    },
+    {
+      "file": "Facades/Facade_01_02_LOD0.fbx",
+      "triangles": 274,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 36652
+    },
+    {
+      "file": "Facades/Facade_01_02_LOD1.fbx",
+      "triangles": 274,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 36652
+    },
+    {
+      "file": "Facades/Facade_01_03_LOD0.fbx",
+      "triangles": 2124,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 89068
+    },
+    {
+      "file": "Facades/Facade_01_03_LOD1.fbx",
+      "triangles": 2124,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 89068
+    },
+    {
+      "file": "Facades/Facade_01_04_LOD0.fbx",
+      "triangles": 15010,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 448156
+    },
+    {
+      "file": "Facades/Facade_01_04_LOD1.fbx",
+      "triangles": 15010,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 448156
+    },
+    {
+      "file": "Facades/Facade_01_05_LOD0.fbx",
+      "triangles": 1428,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 71196
+    },
+    {
+      "file": "Facades/Facade_01_05_LOD1.fbx",
+      "triangles": 1428,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 71196
+    },
+    {
+      "file": "Facades/Facade_01_06_LOD0.fbx",
+      "triangles": 2770,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 101964
+    },
+    {
+      "file": "Facades/Facade_01_06_LOD1.fbx",
+      "triangles": 2770,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 101964
+    },
+    {
+      "file": "Facades/Facade_02_02_LOD0.fbx",
+      "triangles": 2594,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 101468
+    },
+    {
+      "file": "Facades/Facade_02_02_LOD1.fbx",
+      "triangles": 2594,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 101468
+    },
+    {
+      "file": "Facades/Facade_02_03_LOD0.fbx",
+      "triangles": 586,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 46732
+    },
+    {
+      "file": "Facades/Facade_02_03_LOD1.fbx",
+      "triangles": 586,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 46732
+    },
+    {
+      "file": "Facades/Facade_02_04_LOD0.fbx",
+      "triangles": 11860,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 357292
+    },
+    {
+      "file": "Facades/Facade_02_04_LOD1.fbx",
+      "triangles": 11860,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 357292
+    },
+    {
+      "file": "Facades/Facade_02_05_LOD0.fbx",
+      "triangles": 43406,
+      "meshes": 6,
+      "status": "reimported",
+      "size_bytes": 1112508
+    },
+    {
+      "file": "Facades/Facade_02_05_LOD1.fbx",
+      "triangles": 14042,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 417772
+    },
+    {
+      "file": "Facades/Facade_02_06_LOD0.fbx",
+      "triangles": 22686,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 592860
+    },
+    {
+      "file": "Facades/Facade_02_06_LOD1.fbx",
+      "triangles": 10256,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 306524
+    },
+    {
+      "file": "Facades/Facade_03_02_LOD0.fbx",
+      "triangles": 13740,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 394060
+    },
+    {
+      "file": "Facades/Facade_03_02_LOD1.fbx",
+      "triangles": 13740,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 394060
+    },
+    {
+      "file": "Facades/Facade_03_03_LOD0.fbx",
+      "triangles": 13502,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 401708
+    },
+    {
+      "file": "Facades/Facade_03_03_LOD1.fbx",
+      "triangles": 13502,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 401708
+    },
+    {
+      "file": "Facades/Facade_03_04_LOD0.fbx",
+      "triangles": 12608,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 372908
+    },
+    {
+      "file": "Facades/Facade_03_04_LOD1.fbx",
+      "triangles": 8032,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 256828
+    },
+    {
+      "file": "Facades/Facade_03_05_LOD0.fbx",
+      "triangles": 113000,
+      "meshes": 7,
+      "status": "reimported",
+      "size_bytes": 2805612
+    },
+    {
+      "file": "Facades/Facade_03_05_LOD1.fbx",
+      "triangles": 20050,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 604780
+    },
+    {
+      "file": "Facades/Facade_03_06_LOD0.fbx",
+      "triangles": 53046,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 1293068
+    },
+    {
+      "file": "Facades/Facade_03_06_LOD1.fbx",
+      "triangles": 9288,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 287804
+    },
+    {
+      "file": "Facades/Facade_03_07_LOD0.fbx",
+      "triangles": 6728,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 201500
+    },
+    {
+      "file": "Facades/Facade_03_07_LOD1.fbx",
+      "triangles": 6728,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 201500
+    },
+    {
+      "file": "Facades/Facade_03_08_LOD0.fbx",
+      "triangles": 316,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 38828
+    },
+    {
+      "file": "Facades/Facade_03_08_LOD1.fbx",
+      "triangles": 316,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 38828
+    },
+    {
+      "file": "Facades/Facade_04_02_LOD0.fbx",
+      "triangles": 13658,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 397388
+    },
+    {
+      "file": "Facades/Facade_04_02_LOD1.fbx",
+      "triangles": 13658,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 397388
+    },
+    {
+      "file": "Facades/Facade_04_03_LOD0.fbx",
+      "triangles": 31534,
+      "meshes": 6,
+      "status": "reimported",
+      "size_bytes": 840876
+    },
+    {
+      "file": "Facades/Facade_04_03_LOD1.fbx",
+      "triangles": 16164,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 472780
+    },
+    {
+      "file": "Facades/Facade_04_04_LOD0.fbx",
+      "triangles": 94399,
+      "meshes": 6,
+      "status": "reimported",
+      "size_bytes": 2132156
+    },
+    {
+      "file": "Facades/Facade_04_04_LOD1.fbx",
+      "triangles": 14768,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 407660
+    },
+    {
+      "file": "Facades/Facade_04_05_LOD0.fbx",
+      "triangles": 78267,
+      "meshes": 6,
+      "status": "reimported",
+      "size_bytes": 1917660
+    },
+    {
+      "file": "Facades/Facade_04_05_LOD1.fbx",
+      "triangles": 13620,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 409644
+    },
+    {
+      "file": "Facades/Facade_04_06_LOD0.fbx",
+      "triangles": 30170,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 812684
+    },
+    {
+      "file": "Facades/Facade_04_06_LOD1.fbx",
+      "triangles": 12316,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 375116
+    },
+    {
+      "file": "Facades/Facade_04_07_LOD0.fbx",
+      "triangles": 18356,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 498780
+    },
+    {
+      "file": "Facades/Facade_04_07_LOD1.fbx",
+      "triangles": 18356,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 498780
+    },
+    {
+      "file": "Facades/Facade_04_08_LOD0.fbx",
+      "triangles": 20386,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 541612
+    },
+    {
+      "file": "Facades/Facade_04_08_LOD1.fbx",
+      "triangles": 20386,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 541612
+    },
+    {
+      "file": "Facades/Facade_05_02_LOD0.fbx",
+      "triangles": 4176,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 144060
+    },
+    {
+      "file": "Facades/Facade_05_02_LOD1.fbx",
+      "triangles": 4176,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 144060
+    },
+    {
+      "file": "Facades/Facade_05_03_LOD0.fbx",
+      "triangles": 8502,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 264380
+    },
+    {
+      "file": "Facades/Facade_05_03_LOD1.fbx",
+      "triangles": 8502,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 264380
+    },
+    {
+      "file": "Facades/Facade_05_04_LOD0.fbx",
+      "triangles": 43124,
+      "meshes": 6,
+      "status": "reimported",
+      "size_bytes": 1087212
+    },
+    {
+      "file": "Facades/Facade_05_04_LOD1.fbx",
+      "triangles": 10862,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 332460
+    },
+    {
+      "file": "Facades/Facade_05_05_LOD0.fbx",
+      "triangles": 125452,
+      "meshes": 6,
+      "status": "reimported",
+      "size_bytes": 3022876
+    },
+    {
+      "file": "Facades/Facade_05_05_LOD1.fbx",
+      "triangles": 22084,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 648460
+    },
+    {
+      "file": "Facades/Facade_05_06_LOD0.fbx",
+      "triangles": 73648,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 1756476
+    },
+    {
+      "file": "Facades/Facade_05_06_LOD1.fbx",
+      "triangles": 15550,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 453596
+    },
+    {
+      "file": "Facades/Facade_05_07_LOD0.fbx",
+      "triangles": 15168,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 429148
+    },
+    {
+      "file": "Facades/Facade_05_07_LOD1.fbx",
+      "triangles": 7022,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 225132
+    },
+    {
+      "file": "Facades/Facade_05_08_LOD0.fbx",
+      "triangles": 24564,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 668140
+    },
+    {
+      "file": "Facades/Facade_05_08_LOD1.fbx",
+      "triangles": 24564,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 668140
+    },
+    {
+      "file": "Facades/Facade_06_03_LOD0.fbx",
+      "triangles": 8532,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 253036
+    },
+    {
+      "file": "Facades/Facade_06_03_LOD1.fbx",
+      "triangles": 8532,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 253036
+    },
+    {
+      "file": "Facades/Facade_06_04_LOD0.fbx",
+      "triangles": 31060,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 810828
+    },
+    {
+      "file": "Facades/Facade_06_04_LOD1.fbx",
+      "triangles": 10254,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 318444
+    },
+    {
+      "file": "Facades/Facade_06_05_LOD0.fbx",
+      "triangles": 83972,
+      "meshes": 6,
+      "status": "reimported",
+      "size_bytes": 2070668
+    },
+    {
+      "file": "Facades/Facade_06_05_LOD1.fbx",
+      "triangles": 15590,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 474012
+    },
+    {
+      "file": "Facades/Facade_06_06_LOD0.fbx",
+      "triangles": 27568,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 709388
+    },
+    {
+      "file": "Facades/Facade_06_06_LOD1.fbx",
+      "triangles": 5286,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 184188
+    },
+    {
+      "file": "Facades/Facade_06_07_LOD0.fbx",
+      "triangles": 7414,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 226556
+    },
+    {
+      "file": "Facades/Facade_06_07_LOD1.fbx",
+      "triangles": 4324,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 151212
+    },
+    {
+      "file": "Facades/Facade_06_08_LOD0.fbx",
+      "triangles": 10904,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 327148
+    },
+    {
+      "file": "Facades/Facade_06_08_LOD1.fbx",
+      "triangles": 10904,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 327148
+    },
+    {
+      "file": "Facades/Facade_07_03_LOD0.fbx",
+      "triangles": 8672,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 255980
+    },
+    {
+      "file": "Facades/Facade_07_03_LOD1.fbx",
+      "triangles": 8672,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 255980
+    },
+    {
+      "file": "Facades/Facade_07_04_LOD0.fbx",
+      "triangles": 23514,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 619772
+    },
+    {
+      "file": "Facades/Facade_07_04_LOD1.fbx",
+      "triangles": 5078,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 178444
+    },
+    {
+      "file": "Facades/Facade_07_05_LOD0.fbx",
+      "triangles": 46784,
+      "meshes": 5,
+      "status": "reimported",
+      "size_bytes": 1141516
+    },
+    {
+      "file": "Facades/Facade_07_05_LOD1.fbx",
+      "triangles": 7250,
+      "meshes": 4,
+      "status": "reimported",
+      "size_bytes": 228652
+    },
+    {
+      "file": "Facades/Facade_07_06_LOD0.fbx",
+      "triangles": 386,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 41212
+    },
+    {
+      "file": "Facades/Facade_07_06_LOD1.fbx",
+      "triangles": 386,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 41212
+    },
+    {
+      "file": "Facades/Facade_07_07_LOD0.fbx",
+      "triangles": 196,
+      "meshes": 2,
+      "status": "reimported",
+      "size_bytes": 28236
+    },
+    {
+      "file": "Facades/Facade_07_07_LOD1.fbx",
+      "triangles": 196,
+      "meshes": 2,
+      "status": "reimported",
+      "size_bytes": 28236
+    },
+    {
+      "file": "Facades/Facade_08_04_LOD0.fbx",
+      "triangles": 196,
+      "meshes": 2,
+      "status": "reimported",
+      "size_bytes": 28188
+    },
+    {
+      "file": "Facades/Facade_08_04_LOD1.fbx",
+      "triangles": 196,
+      "meshes": 2,
+      "status": "reimported",
+      "size_bytes": 28188
+    },
+    {
+      "file": "Facades/Facade_08_05_LOD0.fbx",
+      "triangles": 418,
+      "meshes": 2,
+      "status": "reimported",
+      "size_bytes": 37612
+    },
+    {
+      "file": "Facades/Facade_08_05_LOD1.fbx",
+      "triangles": 418,
+      "meshes": 2,
+      "status": "reimported",
+      "size_bytes": 37612
+    },
+    {
+      "file": "Facades/Facade_08_07_LOD0.fbx",
+      "triangles": 246,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 35868
+    },
+    {
+      "file": "Facades/Facade_08_07_LOD1.fbx",
+      "triangles": 246,
+      "meshes": 3,
+      "status": "reimported",
+      "size_bytes": 35868
+    },
+    {
+      "file": "Facades/Facade_08_08_LOD0.fbx",
+      "triangles": 80,
+      "meshes": 1,
+      "status": "reimported",
+      "size_bytes": 18060
+    },
+    {
+      "file": "Facades/Facade_08_08_LOD1.fbx",
+      "triangles": 80,
+      "meshes": 1,
+      "status": "reimported",
+      "size_bytes": 18060
+    }
+  ]
+}
