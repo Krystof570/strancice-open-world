@@ -45,6 +45,54 @@ bool ReadPoint(const TSharedPtr<FJsonValue>& Value, Point& Result)
         && FMath::IsFinite(Result.X) && FMath::IsFinite(Result.Y) && FMath::IsFinite(Result.Z);
 }
 
+bool ReadTrafficPath(const TArray<TSharedPtr<FJsonValue>>& Entries, std::vector<Waypoint>& Path)
+{
+    if (Entries.Num() < 3) return false;
+    for (const auto& Entry : Entries)
+    {
+        const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
+        if (!Entry || !Entry->TryGetArray(Items) || Items->Num() != 6) return false;
+        double Values[6];
+        for (int32 Index = 0; Index < 6; ++Index)
+            if (!(*Items)[Index]->TryGetNumber(Values[Index]) || !FMath::IsFinite(Values[Index])) return false;
+        if (Values[3] < 5. || Values[3] > 50. || Values[4] < 0. || Values[4] > 65535.
+            || Values[5] < 0. || Values[5] > 2. || Values[4] != FMath::FloorToDouble(Values[4]))
+            return false;
+        Path.push_back({{Values[0], Values[1], Values[2]}, Values[3] / 3.6, false,
+            static_cast<unsigned>(Values[4]), static_cast<int>(Values[5])});
+    }
+    return Distance(Path.front().Position, Path.back().Position) <= .075;
+}
+
+bool ReadRoadNetwork(std::vector<Waypoint>& Pilot, std::vector<Route>& Routes)
+{
+    FString Text;
+    TSharedPtr<FJsonObject> Root;
+    if (!FFileHelper::LoadFileToString(Text, *FPaths::Combine(FPaths::ProjectContentDir(), TEXT("LivingWorld/RoadNetwork.json")))
+        || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Root) || !Root
+        || Root->GetIntegerField(TEXT("schema")) != 1)
+        return false;
+    const TArray<TSharedPtr<FJsonValue>> *Paths = nullptr, *Legacy = nullptr;
+    if (!Root->TryGetArrayField(TEXT("routes"), Paths) || !Root->TryGetArrayField(TEXT("pilot"), Legacy)
+        || Paths->IsEmpty() || Paths->Num() > 32)
+        return false;
+    std::vector<Waypoint> ExtendedPilot;
+    if (!ReadTrafficPath(*Legacy, ExtendedPilot)) return false;
+    std::vector<Route> ExtendedRoutes;
+    for (const auto& Value : *Paths)
+    {
+        const auto Entry = Value->AsObject();
+        const TArray<TSharedPtr<FJsonValue>>* Points = nullptr;
+        std::vector<Waypoint> Path;
+        if (!Entry || !Entry->TryGetArrayField(TEXT("points"), Points) || !ReadTrafficPath(*Points, Path))
+            return false;
+        ExtendedRoutes.emplace_back(MoveTemp(Path));
+    }
+    Pilot = MoveTemp(ExtendedPilot);
+    Routes = MoveTemp(ExtendedRoutes);
+    return true;
+}
+
 FTransform Transform(Point Position, Point Heading, double Height, FVector Scale, bool bActive)
 {
     const FVector Offset = ToUE(Position) + FVector(0, 0, Height);
@@ -198,13 +246,17 @@ bool AStranciceLivingWorld::ReadPilotRoutes()
         return false;
 
     const TCHAR* CommandLine = FCommandLine::Get();
+    std::vector<Route> Extended;
+    const bool bWide = GetWorld()->GetMapName().EndsWith(TEXT("L_Strancice_CompleteWorld"));
+    if (bWide && !FParse::Param(CommandLine, TEXT("PilotTraffic")) && !ReadRoadNetwork(Road, Extended))
+        UE_LOG(LogTemp, Warning, TEXT("Strancice road network data failed validation. Using the original pilot."));
     const Configuration Config{
         bEnablePedestrians && !FParse::Param(CommandLine, TEXT("NoPedestrians")) ? PedestrianCount : 0,
         bEnableTraffic && !FParse::Param(CommandLine, TEXT("NoTraffic")) ? CarCount : 0,
         static_cast<unsigned>(Seed), FMath::Clamp(SimulationRadiusMetres, 20.f, 500.f),
         FMath::Clamp(StartMinute, 0.f, 1439.f)};
     Simulation = MakeUnique<Strancice::Living::Simulation>(
-        Route(MoveTemp(Road)), MoveTemp(Trips), Route(MoveTemp(Parking)), Config);
+        Route(MoveTemp(Road)), MoveTemp(Trips), Route(MoveTemp(Parking)), Config, MoveTemp(Extended));
     return true;
 }
 
@@ -384,6 +436,7 @@ void AStranciceLivingWorld::UpdatePresentation()
         }
     };
     Draw(Simulation->Road(), FColor::Cyan);
+    for (const auto& Path : Simulation->Roads()) Draw(Path, FColor::Cyan);
     for (const auto& Trip : Simulation->Trips()) Draw(Trip.Outbound, FColor::Green);
     if (GEngine)
         GEngine->AddOnScreenDebugMessage(43120, 1.2f, FColor::White,

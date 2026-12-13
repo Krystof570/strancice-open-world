@@ -2,6 +2,7 @@
 
 // Engine-independent, metre-based simulation. UE only provides real obstacles and presentation.
 #include <cstddef>
+#include <map>
 #include <vector>
 
 namespace Strancice::Living
@@ -21,6 +22,15 @@ struct Waypoint
     Point Position;
     double Limit = 0; // m/s for cars
     bool Crossing = false; // applies to the segment starting at this point
+    unsigned Junction = 0;
+    int Priority = 0;
+};
+
+struct JunctionApproach
+{
+    unsigned Id = 0;
+    int Priority = 0;
+    double Ahead = 0.;
 };
 
 class Route
@@ -34,6 +44,7 @@ public:
     Point CrossingCentre(double DistanceAlong) const;
     double SpeedLimit(double DistanceAlong) const;
     double Project(Point Position) const;
+    JunctionApproach JunctionWithin(double Along, double Range) const;
     const std::vector<Waypoint>& Points() const { return Knots; }
 
 private:
@@ -88,6 +99,8 @@ struct Car
     double Speed = 0, Along = 0, BayProgress = 0, Pause = 0, Driver = 1;
     unsigned Style = 0;
     bool Active = false;
+    std::size_t Trip = 0; // 0 is the original pilot and its parking bay
+    double YieldSeconds = 0.;
 };
 
 struct Obstacle
@@ -100,18 +113,22 @@ class Simulation
 {
 public:
     static constexpr double StepSeconds = .1;
-    Simulation(Route Loop, std::vector<Commute> Commutes, Route Parking, Configuration Settings);
+    Simulation(Route Loop, std::vector<Commute> Commutes, Route Parking, Configuration Settings,
+               std::vector<Route> RoadTrips = {});
     void Step(Point Observer, const std::vector<Obstacle>& External);
     void SetWorldMinute(double Minute) { WorldMinute = Minute; }
     const std::vector<Person>& People() const { return Residents; }
     const std::vector<Car>& Cars() const { return Traffic; }
     const Route& Road() const { return Loop; }
+    const std::vector<Route>& Roads() const { return RoadTrips; }
     const std::vector<Commute>& Trips() const { return Commutes; }
 
 private:
     bool Blocked(Point Position, Point Heading, double LookAhead, double Radius,
                  const std::vector<Obstacle>& Objects) const;
-    double Wrapped(double Metres) const;
+    const Route& CarRoute(const Car& Vehicle) const;
+    bool InRange(const Car& Vehicle, std::size_t Index, Point Observer) const;
+    void ReserveJunctions(Point Observer);
     double MinuteOfDay() const;
     unsigned Random();
     void StepPerson(std::size_t Index, Point Observer, const std::vector<Obstacle>& External);
@@ -119,6 +136,7 @@ private:
                  const std::vector<Car>& Previous);
 
     Route Loop, Parking;
+    std::vector<Route> RoadTrips;
     std::vector<Commute> Commutes;
     Configuration Settings;
     std::vector<Person> Residents, PreviousResidents;
@@ -128,5 +146,6 @@ private:
     int BayOwner = -1;
     double BayAt = 0;
     double WorldMinute = -1.;
+    std::map<unsigned, std::size_t> JunctionOwners;
 };
 }

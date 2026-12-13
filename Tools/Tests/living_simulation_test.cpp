@@ -83,5 +83,42 @@ int main()
         }
     }
     assert(UsedCrossing);
+
+    const Route WestEast({{{-24, 0, 0}, 6}, {{-5, 0, 0}, 6, false, 1, 2},
+                          {{5, 0, 0}, 6}, {{24, 0, 0}, 6}, {{24, -45, 0}, 6},
+                          {{-24, -45, 0}, 6}, {{-24, 0, 0}, 6}});
+    const Route SouthNorth({{{0, -22, 0}, 5}, {{0, -5, 0}, 5, false, 1, 1},
+                            {{0, 5, 0}, 5}, {{0, 23, 0}, 5}, {{45, 23, 0}, 5},
+                            {{45, -22, 0}, 5}, {{0, -22, 0}, 5}});
+    Simulation Network(WestEast, {}, Route{}, {0, 12, 432, 160, 490}, {SouthNorth});
+    Simulation NetworkReplay(WestEast, {}, Route{}, {0, 12, 432, 160, 490}, {SouthNorth});
+    int Passed[2]{};
+    bool YieldFound = false;
+    for (int Tick = 0; Tick < 1500; ++Tick)
+    {
+        int InJunction = 0;
+        Network.Step({0, 0, 0}, {});
+        NetworkReplay.Step({0, 0, 0}, {});
+        for (std::size_t Index = 0; Index < Network.Cars().size(); ++Index)
+        {
+            const auto& Driver = Network.Cars()[Index];
+            const auto& Same = NetworkReplay.Cars()[Index];
+            assert(Driver.Position.X == Same.Position.X && Driver.Position.Y == Same.Position.Y);
+            const auto& Trip = Driver.Trip == 0 ? WestEast : SouthNorth;
+            if (Trip.JunctionWithin(Driver.Along, 0.).Id != 0)
+            {
+                ++InJunction;
+                ++Passed[Driver.Trip];
+            }
+            YieldFound |= Driver.YieldSeconds > 0.;
+        }
+        assert(InJunction <= 1);
+    }
+    assert(Passed[0] > 0 && Passed[1] > 0 && YieldFound);
+    Network.SetWorldMinute(120.);
+    Network.Step({0, 0, 0}, {});
+    unsigned NightTraffic = 0;
+    for (const auto& Driver : Network.Cars()) NightTraffic += Driver.Active;
+    assert(NightTraffic > 0 && NightTraffic < Network.Cars().size());
     std::cout << "PASS routing, schedules, crossing priority, obstacle yield, parking, activation and seeded replay\n";
 }

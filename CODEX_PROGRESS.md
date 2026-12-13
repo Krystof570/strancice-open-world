@@ -70,3 +70,5 @@ Souběžné commity `822928f` a `b030a16` doplnily nativní materiály, pozice k
 ## V0.7 · audit výchozí hry
 
 Výchozí `e80af9b` jsem ověřil proti GitHubu. Nová větev je `codex/v07-advanced-living-world`. Audit reprodukoval přijetí chybné otevírací doby a našel přetečení při srovnání krajních časů. C++ pravidla byla opravena, načítání odmítá nečíselný čas a poškozené transformace. Formát existujícího uložení zůstává čitelný. Příkaz `python3 Tools/Tests/run_portable_checks.py` sdružuje kontrolu zdrojů, dat a nativních pravidel. Šablona vlastního Windows runneru nově umí spustit jen kompilaci obou cílů. V cloudu chybí Unreal Engine i Windows toolchain.
+
+V plné mapě používá stávající simulátor šest průjezdových itinerářů přes 23 směrových pruhů. Generátor kontroluje opačné směry, společné uzly OSM, asfalt a dlažbu, bariéry, koleje a sklon. Řidiči používají odlišné itineráře a u křižovatek sdílejí přednostní rezervaci. Původní parkovací příjezd je zapojený přes pilotní trasu. Argument `-PilotTraffic` zachovává srovnávací provoz. Přenositelné testy ověřily výlučné obsazení syntetické křižovatky, průjezdy obou směrů, noční hustotu a determinismus.
