@@ -75,10 +75,12 @@ FString TextValue(const TSharedPtr<FJsonObject>& Object, const TCHAR* Key)
 
 int32 LifeMinute(const FString& Time)
 {
-    FString Hours, Minutes;
-    if (!Time.Split(TEXT(":"), &Hours, &Minutes) || !Hours.IsNumeric() || !Minutes.IsNumeric())
+    const auto Digit = [&Time](int32 Index) { return Time[Index] >= '0' && Time[Index] <= '9'; };
+    if (Time.Len() != 5 || Time[2] != ':' || !Digit(0) || !Digit(1) || !Digit(3) || !Digit(4))
         return -1;
-    return FCString::Atoi(*Hours) * 60 + FCString::Atoi(*Minutes);
+    const int32 Hour = (Time[0] - '0') * 10 + Time[1] - '0';
+    const int32 Minute = (Time[3] - '0') * 10 + Time[4] - '0';
+    return (Hour < 24 && Minute < 60) || (Hour == 24 && Minute == 0) ? Hour * 60 + Minute : -1;
 }
 
 const TCHAR* DayName(int32 Day) { return Weekdays[Day % UE_ARRAY_COUNT(Weekdays)]; }
@@ -213,7 +215,9 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
     }
     auto* NewState = bContinue ? Cast<UStranciceLifeSave>(UGameplayStatics::LoadGameFromSlot(LifeSlot, 0))
         : Cast<UStranciceLifeSave>(UGameplayStatics::CreateSaveGameObject(UStranciceLifeSave::StaticClass()));
-    if (!NewState || NewState->Version != 1)
+    if (!NewState || NewState->Version != 1 || !Strancice::Life::IsCalendarMinute(NewState->Minute)
+        || (bContinue && (NewState->FootPosition.ContainsNaN() || NewState->Outside.ContainsNaN()
+            || (NewState->bVehicleRecorded && NewState->VehiclePosition.ContainsNaN()))))
     {
         Message = FText::FromString(TEXT("Uloženou hru nelze načíst."));
         return false;
@@ -443,7 +447,7 @@ void AStranciceLifeDirector::AdvanceClock()
 
 void AStranciceLifeDirector::AdvanceTo(double Minute)
 {
-    if (!State || Minute <= State->Minute) return;
+    if (!State || Minute <= State->Minute || !Strancice::Life::IsCalendarMinute(Minute)) return;
     const double Elapsed = Minute - State->Minute;
     State->Satiety = FMath::Max(0.f, State->Satiety - static_cast<float>(Elapsed * .07));
     State->Energy = FMath::Max(0.f, State->Energy - static_cast<float>(Elapsed * .065));

@@ -2,17 +2,24 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <limits>
 
 namespace Strancice::Life
 {
 int Day(int AbsoluteMinute) { return std::max(0, AbsoluteMinute) / MinutesPerDay; }
 int MinuteOfDay(int AbsoluteMinute) { return std::max(0, AbsoluteMinute) % MinutesPerDay; }
+bool IsCalendarMinute(double Minute)
+{
+    return std::isfinite(Minute) && Minute >= 0. && Minute <= std::numeric_limits<int>::max() - MinutesPerDay;
+}
 
 int LateReturn(int AwaySince, int Arrival, int CurfewMinute)
 {
     if (AwaySince < 0 || CurfewMinute < 0 || CurfewMinute >= MinutesPerDay || Arrival < AwaySince)
         return 0;
-    return std::max(0, Arrival - (Day(AwaySince) * MinutesPerDay + CurfewMinute));
+    const std::int64_t Deadline = static_cast<std::int64_t>(Day(AwaySince)) * MinutesPerDay + CurfewMinute;
+    return static_cast<int>(std::max<std::int64_t>(0, Arrival - Deadline));
 }
 
 int DamageLoss(double ImpactKmh, double ZoneWeight)
@@ -30,6 +37,8 @@ int RepairPrice(int Condition, int FullPrice)
 
 bool WithinOpeningHours(int Now, int Start, int End)
 {
+    if (Now < 0 || Now >= MinutesPerDay || Start < 0 || Start >= MinutesPerDay || End < 0 || End > MinutesPerDay)
+        return false;
     return Start <= End ? Start <= Now && Now < End : Start <= Now || Now < End;
 }
 

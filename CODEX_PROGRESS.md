@@ -66,3 +66,7 @@ Commity `0938a0b` a `b420808` jsou na integrační větvi. Staging sjednotil pom
 První skutečný krok na Windows je příprava obou cílů pomocí `-CompileOnly`, pak `-Lightweight -RunAutomation` a `-PrepareOnly -RunAutomation` pro plnou mapu. Před vytvořením balíku zkontroluj osy, dosednutí a fyziku v praxi, odchoď celý studentský den a ulož a znovu načti poškozený vůz. Provoz autobusů a vlaků čeká na ověřený průjezdný profil a návaznou trasu. [Protokol a stav testů](TEST_REPORT.md)
 
 Souběžné commity `822928f` a `b030a16` doplnily nativní materiály, pozice kol u stojanu, sedícího řidiče, světelné materiály a diagnostické volby. Sloučení zachovává obě historie, jednu dávku pro import plné mapy a existující simulátor. Používá zkoušenou polohu kol u stojanu, nativní paletu Worku a výpočet sedadla. Porovnání názvů a morphů platí pro sjednocený staging.
+
+## V0.7 · audit výchozí hry
+
+Výchozí `e80af9b` jsem ověřil proti GitHubu. Nová větev je `codex/v07-advanced-living-world`. Audit reprodukoval přijetí chybné otevírací doby a našel přetečení při srovnání krajních časů. C++ pravidla byla opravena, načítání odmítá nečíselný čas a poškozené transformace. Formát existujícího uložení zůstává čitelný. Příkaz `python3 Tools/Tests/run_portable_checks.py` sdružuje kontrolu zdrojů, dat a nativních pravidel. Šablona vlastního Windows runneru nově umí spustit jen kompilaci obou cílů. V cloudu chybí Unreal Engine i Windows toolchain.
