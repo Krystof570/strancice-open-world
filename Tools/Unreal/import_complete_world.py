@@ -12,6 +12,7 @@ from editor_asset_import import fbx_options, import_asset
 from import_prototype_vehicle import import_vehicle, skeletal_mesh_options
 from import_visual import VisualAssets, check_bounds, slot_name
 from import_life_assets import import_life, life_glass, life_smoke
+from import_living_assets import LivingAssets
 from prepare_playable import GeneratedActors, MAPS, TAG, spawn_points, spawn_splines
 from strancice_materials import save_asset
 from visual_materials import MAPPED, Palette
@@ -150,6 +151,7 @@ def player_and_audio(staged, actors, car):
         sounds.append(sound)
     if not car.configure_vehicle_loops(sounds):
         raise RuntimeError("Expected eight valid mono Lípa loops")
+    return settings
 
 
 def main():
@@ -192,7 +194,10 @@ def main():
     car.set_life_smoke_material(life_smoke())
     import_life(saved / "Life", actors, visual)
     visual.place_audio(actors)
-    player_and_audio(staged, actors, car)
+    art = player_and_audio(staged, actors, car)
+    living = LivingAssets()
+    art.set_editor_property("traffic_meshes", living.traffic())
+    living.facades(actors, visual, data["buildings"])
     actors.remove_stale()
     if not level.save_current_level() or not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("Unable to save the complete map and its external actors")

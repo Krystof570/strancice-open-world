@@ -18,6 +18,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "StranciceVehiclePawn.h"
 #include "StrancicePlayerController.h"
+#include "StrancicePlayerVisual.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -81,7 +82,8 @@ AStranciceLivingWorld::AStranciceLivingWorld()
     for (int32 I = 0; I < Styles; ++I)
     {
         PedestrianBodies.Add(MakePart(*FString::Printf(TEXT("Residents%d"), I), Sphere.Object));
-        CarBodies.Add(MakePart(*FString::Printf(TEXT("Traffic%d"), I), Cube.Object));
+        const FName TrafficName(*FString::Printf(TEXT("Traffic%d"), I));
+        CarBodies.Add(MakePart(TrafficName, Cube.Object));
     }
     Heads = MakePart(TEXT("Heads"), Sphere.Object);
 }
@@ -213,6 +215,18 @@ void AStranciceLivingWorld::BeginPlay()
     for (TActorIterator<AStranciceVehiclePawn> It(GetWorld()); It; ++It)
         PlayerVehicles.Add(*It);
 
+    for (TActorIterator<AStrancicePlayerVisual> It(GetWorld()); It; ++It)
+    {
+        if (It->TrafficMeshes.Num() != Styles) continue;
+        for (int32 Index = 0; Index < Styles; ++Index)
+        {
+            if (!It->TrafficMeshes[Index]) continue;
+            CarBodies[Index]->SetStaticMesh(It->TrafficMeshes[Index]);
+            AuthoredTraffic[Index] = true;
+        }
+        break;
+    }
+
     bDebug = FParse::Param(FCommandLine::Get(), TEXT("LivingWorldDebug"));
     if (Simulation->People().empty() && Simulation->Cars().empty() && !bDebug)
         return;
@@ -224,7 +238,7 @@ void AStranciceLivingWorld::BeginPlay()
     for (int32 I = 0; I < Styles; ++I)
     {
         Colour(*PedestrianBodies[I], Colours[I]);
-        Colour(*CarBodies[I], Colours[(I + 2) % Styles]);
+        if (!AuthoredTraffic[I]) Colour(*CarBodies[I], Colours[(I + 2) % Styles]);
     }
     Colour(*Heads, FLinearColor(.51f, .37f, .30f));
     GetWorldTimerManager().SetTimer(SimulationTimer, this, &AStranciceLivingWorld::UpdateSimulation,
@@ -271,8 +285,9 @@ void AStranciceLivingWorld::UpdatePresentation()
     }
     for (const auto& Car : Simulation->Cars())
     {
-        Traffic[Car.Style].Add(Transform(Car.Position, Car.Forward, 54,
-                                         FVector(3.64 + .14 * Car.Style, 1.72, .94), Car.Active));
+        const bool bAuthored = AuthoredTraffic[Car.Style];
+        Traffic[Car.Style].Add(Transform(Car.Position, Car.Forward, bAuthored ? 0. : 54.,
+            bAuthored ? FVector::OneVector : FVector(3.64 + .14 * Car.Style, 1.72, .94), Car.Active));
         ActiveCars += Car.Active ? 1 : 0;
     }
     for (int32 I = 0; I < Styles; ++I)

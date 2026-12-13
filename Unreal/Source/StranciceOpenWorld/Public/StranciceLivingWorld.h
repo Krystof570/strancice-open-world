@@ -61,5 +61,6 @@ private:
     TUniquePtr<Strancice::Living::Simulation> Simulation;
     FTimerHandle SimulationTimer;
     bool bDebug = false;
+    bool AuthoredTraffic[6] = {};
     int32 PresentationTick = 0;
 };

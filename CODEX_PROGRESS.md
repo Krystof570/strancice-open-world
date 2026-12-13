@@ -52,3 +52,7 @@ Další milník přidal načítání místností na vyžádání, společný ča
 Commit `6cd926b` rozšířil zdrojové napojení o proměnlivou viditelnost a noční lampy, svědeckou výzvu k zastavení, světlomety a průběh poškození vozidla, dostupnost pokračování z hlavního menu a konfigurovatelný čas. Následná kontrola opravila zápis cesty v pravidlech UBT a zachování venkovní pozice při načtení hry. Referenční sada má 15 scénářů a opakovaný Blender export vytvořil totožný manifest. Prošly přenositelné C++ testy pod UBSan, GIS a kontrola pravidel stagingu v samostatném C# překladači. [Výsledky](TEST_REPORT.md)
 
 První skutečné ověření vyžaduje Windows s UE 5.9.0. Po `-CompileOnly` a lehkém centru spusť `Build-Windows.ps1 -RunAutomation -Launch` a podle protokolu projdi novou hru, školu, BALA, návrat, uložení a načtení. Potom ověř kolize prahů, morphy a výkon. Autobusy, vlaky, další ověřené dopravní úseky a mobilní policejní pronásledování zůstávají otevřené. [Protokol průchodu](LIFE_SIMULATION.md)
+
+## V0.6.1 · převzetí Worku
+
+Vzdálená větev už obsahovala `138586c`, který přenesl produkční dodávku `60db676` nad `e64706d`. Kontrola potvrdila shodu katalogu, podkladů a zdrojových nástrojů. Nový import napojuje statické varianty šesti aut na stávající okruh Codexu a osazuje šest fasád přesně na existující kotvy RÚIAN. Ověření katalogu prošlo pro 284 odkazů a 27 kontrolních součtů WAV. Kolize a běh mapy čekají na UE.

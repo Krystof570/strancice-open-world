@@ -154,6 +154,7 @@ if (-not $BaselineOnly) {
 }
 
 if ($includeComplete) {
+    Invoke-Checked $venvPython @((Join-Path $PSScriptRoot 'living_asset_source.py'))
     $complete = Join-Path $saved 'CompleteWorld'
     $snapshot = Join-Path $repo 'Geo/CompleteWorld/.Strancice_BuildWorld.blend'
     Invoke-Checked $venvPython @((Join-Path $repo 'Tools/Blender/CompleteWorld/package_scene.py'), '--file', $snapshot)
