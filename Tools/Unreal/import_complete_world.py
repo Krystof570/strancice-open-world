@@ -64,6 +64,8 @@ def static_mesh(path, record, palette):
 def import_world(staged, data, actors, palette):
     for record in data["tiles"]:
         layer = record["layer"]
+        if layer == "Vltava":
+            continue  # The scheduled visual service supplies the rolling stock.
         source = DELIVERY / "SquareFBX" if layer == "Square" else staged
         path = source / record["file"]
         mesh = static_mesh(path, record, palette)

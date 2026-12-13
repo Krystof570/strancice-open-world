@@ -40,6 +40,7 @@ def main():
         run(sys.executable, "Tools/Unreal/prepare_living_world.py", "--verify")
         run(sys.executable, "Tools/Tests/test_living_world_routes.py")
         run(sys.executable, "Tools/Tests/test_road_network.py")
+        run(sys.executable, "Tools/Unreal/prepare_transit_services.py", "--verify")
 
 
 if __name__ == "__main__":

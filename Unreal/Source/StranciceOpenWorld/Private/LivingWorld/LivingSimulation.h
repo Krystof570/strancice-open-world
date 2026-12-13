@@ -64,6 +64,22 @@ struct WalkEdge
 Route FindWalkRoute(const std::vector<Point>& Nodes, const std::vector<WalkEdge>& Edges,
                     std::size_t Start, std::size_t End);
 
+struct TransitSchedule
+{
+    double First = 360., Last = 1320., Headway = 24., Travel = 16., Dwell = 4.;
+    double Intermediate = 0.; // zero for the two-stop shuttle, positive for a through service
+};
+
+struct TransitFrame
+{
+    bool Present = false, Reverse = false, Boarding = false;
+    double Progress = 0., Arrival = -1.;
+    int Stop = -1, Passengers = 0;
+};
+
+TransitFrame TransitAt(const TransitSchedule& Schedule, double Minute);
+double NextTransitVisit(const TransitSchedule& Schedule, double Minute, int Stop);
+
 struct Commute
 {
     Route Outbound, Inbound;

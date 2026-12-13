@@ -39,6 +39,9 @@ public:
     bool EndPartnership(FText& Message);
     bool MoveOut(FText& Message);
     bool Eat(FText& Message);
+    int32 BusFare() const;
+    bool BuyBusTicket(FText& Message);
+    bool UseBusTicket(bool bConsume);
     FText Interaction(const AStranciceCharacter& Character) const;
     bool Interact(AStranciceCharacter& Character, FText& Message);
     void RecordDrive(AStranciceVehiclePawn& Vehicle);

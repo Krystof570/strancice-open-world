@@ -23,6 +23,7 @@
 #include "StrancicePlayerController.h"
 #include "StrancicePlayerVisual.h"
 #include "StranciceWorldAudio.h"
+#include "StranciceTransitPreview.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -355,6 +356,11 @@ void AStranciceLivingWorld::UpdateSimulation()
     {
         if (const auto* Car = Vehicle.Get(); Car && Car != Pawn)
             External.push_back({FromUE(Car->GetActorLocation()), 1.65});
+    }
+    for (TActorIterator<AStranciceTransitPreview> It(GetWorld()); It; ++It)
+    {
+        FVector Bus;
+        if (It->RoadObstacle(Bus)) External.push_back({FromUE(Bus), 3.8});
     }
     if (const auto* LifePlayer = Cast<AStrancicePlayerController>(Controller))
         Simulation->SetWorldMinute(LifePlayer->LifeWorldMinute());

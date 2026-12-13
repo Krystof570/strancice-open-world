@@ -161,6 +161,71 @@ Route FindWalkRoute(const std::vector<Point>& Nodes, const std::vector<WalkEdge>
     return Route(std::move(Points));
 }
 
+namespace
+{
+bool ValidTransit(const TransitSchedule& S)
+{
+    return S.First >= 0. && S.Last < 1440. && S.Last >= S.First && S.Dwell > 0.
+        && S.Intermediate >= 0. && S.Intermediate < 1. && S.Travel > 0.
+        && S.Headway >= S.Travel + S.Dwell * (S.Intermediate == 0. ? 2. : 1.)
+        && S.Last + S.Headway <= 1440.;
+}
+}
+
+TransitFrame TransitAt(const TransitSchedule& S, double Minute)
+{
+    if (!ValidTransit(S) || !std::isfinite(Minute) || Minute < 0.) return {};
+    const double Today = std::fmod(Minute, 1440.);
+    if (Today < S.First) return {};
+    const int Run = static_cast<int>((Today - S.First) / S.Headway);
+    const double Start = S.First + Run * S.Headway;
+    if (Start > S.Last) return {};
+    const double Elapsed = Today - Start;
+    const bool Rail = S.Intermediate != 0.;
+    const bool Reverse = !Rail && Run % 2 == 1;
+    const auto Smooth = [](double X) {
+        const double T = std::clamp(X, 0., 1.);
+        return T * T * (3. - 2. * T);
+    };
+    if (Rail)
+    {
+        const double ByStation = S.Travel * S.Intermediate;
+        if (Elapsed < ByStation)
+            return {true, false, false, S.Intermediate * Smooth(Elapsed / ByStation), -1., -1, 21 + Run % 13};
+        if (Elapsed < ByStation + S.Dwell)
+            return {true, false, false, S.Intermediate, -1., 0, 21 + Run % 13};
+        if (Elapsed >= S.Travel + S.Dwell) return {};
+        const double Part = (Elapsed - ByStation - S.Dwell) / (S.Travel - ByStation);
+        return {true, false, false, S.Intermediate + (1. - S.Intermediate) * Smooth(Part), -1., -1, 18 + Run % 13};
+    }
+    const double Arrival = Minute - Today + Start + S.Travel + S.Dwell;
+    const int Passengers = (Start >= 390. && Start <= 550. ? 11 : 4) + Run % 5;
+    if (Elapsed < S.Dwell)
+        return {true, Reverse, true, Reverse ? 1. : 0., Arrival, Reverse ? 1 : 0, Passengers};
+    if (Elapsed >= S.Dwell + S.Travel)
+        return {true, Reverse, false, Reverse ? 0. : 1., Arrival,
+            Elapsed < S.Travel + 2. * S.Dwell ? (Reverse ? 0 : 1) : -1, 0};
+    const double Fraction = Smooth((Elapsed - S.Dwell) / S.Travel);
+    return {true, Reverse, false, Reverse ? 1. - Fraction : Fraction, Arrival, -1, Passengers};
+}
+
+double NextTransitVisit(const TransitSchedule& S, double Minute, int Stop)
+{
+    if (!ValidTransit(S) || !std::isfinite(Minute) || Minute < 0. || Stop < 0 || Stop > (S.Intermediate == 0. ? 1 : 0))
+        return -1.;
+    const double Day = Minute - std::fmod(Minute, 1440.);
+    for (double Date : {Day, Day + 1440.})
+    {
+        for (int Run = 0; S.First + Run * S.Headway <= S.Last; ++Run)
+        {
+            if (S.Intermediate == 0. && Run % 2 != Stop) continue;
+            const double Boards = Date + S.First + Run * S.Headway + S.Travel * S.Intermediate;
+            if (Minute < Boards + S.Dwell) return std::max(Minute, Boards);
+        }
+    }
+    return -1.;
+}
+
 Simulation::Simulation(Route Road, std::vector<Commute> Trips, Route Bay, Configuration Config, std::vector<Route> Paths)
     : Loop(std::move(Road)), Parking(std::move(Bay)), RoadTrips(std::move(Paths)), Commutes(std::move(Trips)), Settings(Config),
       State(Settings.Seed ? Settings.Seed : 1)

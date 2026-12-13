@@ -33,6 +33,7 @@ public:
     UPROPERTY(SaveGame) FString Job;
     UPROPERTY(SaveGame) int32 Money = 0;
     UPROPERTY(SaveGame) int32 UnpaidWages = 0;
+    UPROPERTY(SaveGame) int32 BusTickets = 0;
     UPROPERTY(SaveGame) float Satiety = 100.f;
     UPROPERTY(SaveGame) float Energy = 100.f;
     UPROPERTY(SaveGame) double Minute = 7 * 60 + 50;

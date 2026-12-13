@@ -120,5 +120,21 @@ int main()
     unsigned NightTraffic = 0;
     for (const auto& Driver : Network.Cars()) NightTraffic += Driver.Active;
     assert(NightTraffic > 0 && NightTraffic < Network.Cars().size());
+
+    const TransitSchedule Bus;
+    assert(!TransitAt(Bus, 359.999).Present);
+    const auto Board = TransitAt(Bus, 361.);
+    assert(Board.Boarding && Board.Stop == 0 && Board.Arrival == 380. && Board.Passengers > 0);
+    const auto Ride = TransitAt(Bus, 372.);
+    assert(Ride.Stop == -1 && Ride.Progress == .5 && !Ride.Reverse);
+    const auto Return = TransitAt(Bus, 384.);
+    assert(Return.Reverse && Return.Boarding && Return.Stop == 1 && Return.Progress == 1.);
+    assert(NextTransitVisit(Bus, 373., 1) == 384.);
+    assert(NextTransitVisit(Bus, 1400., 0) == 1800.);
+    const TransitSchedule Train{390, 1320, 58., 49., 5., .60};
+    const auto Station = TransitAt(Train, 421.);
+    assert(Station.Present && Station.Stop == 0 && !Station.Boarding && Station.Progress == .6);
+    assert(NextTransitVisit(Train, 390., 0) == 419.4);
+    assert(!TransitAt(Train, 447.).Present);
     std::cout << "PASS routing, schedules, crossing priority, obstacle yield, parking, activation and seeded replay\n";
 }

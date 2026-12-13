@@ -34,6 +34,7 @@
 #include "StrancicePlayerController.h"
 #include "StranciceVehiclePawn.h"
 #include "StranciceWorldAudio.h"
+#include "StranciceTransitPreview.h"
 #include "TimerManager.h"
 
 namespace
@@ -1146,6 +1147,16 @@ FText AStranciceLifeDirector::PhoneSummary() const
     Display += FString::Printf(TEXT("\nPočasí · %s"), Conditions);
     if (State->WantedUntil > State->Minute)
         Display += TEXT("\nHerní kontrola · aktivní výzva k zastavení");
+    bool bAnyService = false;
+    for (TActorIterator<AStranciceTransitPreview> It(GetWorld()); It; ++It)
+    {
+        const FString Summary = It->ServiceSummary(State->Minute);
+        if (Summary.IsEmpty()) continue;
+        if (!bAnyService) Display += TEXT("\n\nDoprava");
+        bAnyService = true;
+        Display += TEXT("\n") + Summary;
+    }
+    if (BusFare() > 0) Display += FString::Printf(TEXT("\nAutobusové jízdenky %d"), State->BusTickets);
     if (State->Flags.Contains(TEXT("parents_called")))
         Display += TEXT("\n\nZpráva od rodičů · Ozvi se, volali nám z kontroly.");
     const auto NPCs = Child(Input.FindRef(TEXT("npcs")), TEXT("npcs"));
@@ -1212,6 +1223,42 @@ FText AStranciceLifeDirector::PhoneSummary() const
             Vehicle->GetLifeRepairCost());
     }
     return FText::FromString(Display);
+}
+
+int32 AStranciceLifeDirector::BusFare() const
+{
+    if (!State) return 0;
+    const auto Expenses = Child(Input.FindRef(TEXT("economy")), TEXT("expenses_czk"));
+    if (!Expenses) return 0;
+    for (TActorIterator<AStranciceTransitPreview> It(GetWorld()); It; ++It)
+        if (It->CanSellTickets()) return Expenses->GetIntegerField(TEXT("bus_ticket"));
+    return 0;
+}
+
+bool AStranciceLifeDirector::BuyBusTicket(FText& Message)
+{
+    const int32 Price = BusFare();
+    if (Price <= 0 || !State || State->BusTickets >= 20 || State->Money < Price)
+    {
+        Message = FText::FromString(TEXT("Jízdenku teď nelze koupit."));
+        return false;
+    }
+    State->Money -= Price;
+    ++State->BusTickets;
+    Message = FText::FromString(TEXT("Autobusová jízdenka byla přidána do telefonu."));
+    return true;
+}
+
+bool AStranciceLifeDirector::UseBusTicket(bool bConsume)
+{
+    if (!State || State->BusTickets <= 0) return false;
+    if (bConsume)
+    {
+        --State->BusTickets;
+        ApplyEvent(TEXT("used_transport"));
+        Save(Cast<AStranciceCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)));
+    }
+    return true;
 }
 
 TArray<TPair<FString, FString>> AStranciceLifeDirector::VehicleChoices() const
