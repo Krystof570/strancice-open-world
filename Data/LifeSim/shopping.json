@@ -1,0 +1,109 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "items": {
+  "rohlík": {
+   "price_czk": 4,
+   "satiety": 2,
+   "min_age": 0
+  },
+  "chléb": {
+   "price_czk": 45,
+   "satiety": 25,
+   "min_age": 0
+  },
+  "mléko": {
+   "price_czk": 26,
+   "satiety": 15,
+   "min_age": 0
+  },
+  "jablko": {
+   "price_czk": 10,
+   "satiety": 8,
+   "min_age": 0
+  },
+  "voda": {
+   "price_czk": 15,
+   "satiety": 0,
+   "min_age": 0
+  },
+  "svačina": {
+   "price_czk": 59,
+   "satiety": 40,
+   "min_age": 0
+  },
+  "energetický nápoj": {
+   "price_czk": 35,
+   "satiety": 10,
+   "min_age": 0
+  },
+  "pivo": {
+   "price_czk": 25,
+   "satiety": 0,
+   "min_age": 18
+  },
+  "cigarety": {
+   "price_czk": 150,
+   "satiety": 0,
+   "min_age": 18
+  }
+ },
+ "shops": {
+  "str-benea": {
+   "name": "Pekařství a cukrárna BENEA",
+   "sells": [
+    "rohlík",
+    "chléb",
+    "mléko",
+    "voda"
+   ]
+  },
+  "str-billa": {
+   "name": "BILLA",
+   "sells": [
+    "rohlík",
+    "chléb",
+    "mléko",
+    "jablko",
+    "voda",
+    "svačina",
+    "energetický nápoj",
+    "pivo"
+   ]
+  },
+  "str-kamil-potraviny": {
+   "name": "Kamil Potraviny",
+   "sells": [
+    "rohlík",
+    "chléb",
+    "mléko",
+    "jablko",
+    "voda",
+    "svačina",
+    "energetický nápoj",
+    "pivo"
+   ]
+  },
+  "str-potraviny-bala": {
+   "name": "Potraviny BALA",
+   "sells": [
+    "rohlík",
+    "chléb",
+    "mléko",
+    "jablko",
+    "voda",
+    "svačina",
+    "energetický nápoj",
+    "pivo"
+   ]
+  },
+  "str-tabak-valmont": {
+   "name": "Tabák Valmont",
+   "sells": [
+    "cigarety",
+    "voda"
+   ]
+  }
+ },
+ "note": "sortiment a ceny jsou herní návrh"
+}

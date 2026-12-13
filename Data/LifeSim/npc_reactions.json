@@ -1,0 +1,62 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "reactions": [
+  {
+   "event": "came_home_late",
+   "role": "parent",
+   "trust_at_least": 60,
+   "line": "Kde ses zdržel? Příště aspoň napiš.",
+   "action": "talk"
+  },
+  {
+   "event": "came_home_late",
+   "role": "parent",
+   "trust_at_least": 0,
+   "line": "Tohle jsi přehnal. Zítra zůstaneš doma.",
+   "action": "ground"
+  },
+  {
+   "event": "skipped_school",
+   "role": "teacher",
+   "trust_at_least": 0,
+   "line": "Chybí ti omluvenka.",
+   "action": "note_to_parents"
+  },
+  {
+   "event": "damaged_family_car",
+   "role": "parent",
+   "trust_at_least": 0,
+   "line": "Hlavně že se ti nic nestalo. O opravě si ještě promluvíme.",
+   "action": "pay_repair_share"
+  },
+  {
+   "event": "driving_without_licence_detected",
+   "role": "police",
+   "trust_at_least": 0,
+   "line": "Zastavte motor. Voláme rodičům.",
+   "action": "call_parents"
+  },
+  {
+   "event": "missed_work",
+   "role": "employer",
+   "trust_at_least": 40,
+   "line": "Příště dejte vědět předem.",
+   "action": "warn"
+  },
+  {
+   "event": "missed_work",
+   "role": "employer",
+   "trust_at_least": 0,
+   "line": "Takhle to dál nepůjde.",
+   "action": "dismiss_if_below_threshold"
+  },
+  {
+   "event": "ended_partnership",
+   "role": "partner",
+   "trust_at_least": 0,
+   "line": "Chápu. Potřebuju čas.",
+   "action": "move_apart"
+  }
+ ]
+}

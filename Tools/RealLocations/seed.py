@@ -50,7 +50,7 @@ WEB = [
        jobs=["číšník/servírka", "pomocná síla v kuchyni"], web="www.umilotu.cz", flags=["business"])),
  ("cukrarna-u-moucku", "Cukrárna U Moučků", "cafe", "Revoluční 383", 49.949243, 14.678418, FE + "13110491-cukrarna-u-moucku-strancice.html",
   dict(hours=week(None, span(("10:00", "17:00")), span(("10:00", "17:00")), thu=span(("10:00", "17:00")), fri=span(("10:00", "17:00"))),
-       services=["cukrárna", "venkovní sezení", "bezbariérově", "jen hotově"], inter=["dát si zákusek", "rande"],
+       services=["cukrárna", "venkovní sezení", "bezbariérově", "jen hotově"], inter=["dát si zákusek", "posedět s někým"],
        jobs=["brigáda v cukrárně"], flags=["business"])),
  ("kebab", "Kebab Strančice", "fast_food", "Zahradní 572", 49.948107, 14.675540, FE + "13653107-kebab-strancice-strancice.html",
   dict(services=["kebab"], inter=["koupit jídlo s sebou"], jobs=["obsluha"], flags=["business"])),

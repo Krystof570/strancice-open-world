@@ -1,0 +1,55 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "duties": [
+  {
+   "id": "duty-homework",
+   "scenario": "student_15",
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri"
+   ],
+   "deadline": "20:00",
+   "npc": "npc-mother",
+   "reward_trust": 1,
+   "penalty_trust": -4
+  },
+  {
+   "id": "duty-shopping",
+   "scenario": "student_15",
+   "days": [
+    "wed"
+   ],
+   "deadline": "18:00",
+   "npc": "npc-father",
+   "reward_trust": 3,
+   "penalty_trust": -3,
+   "location_id": "str-potraviny-bala"
+  },
+  {
+   "id": "duty-bins",
+   "scenario": "student_15",
+   "days": [
+    "tue"
+   ],
+   "deadline": "21:00",
+   "npc": "npc-father",
+   "reward_trust": 1,
+   "penalty_trust": -2
+  },
+  {
+   "id": "duty-household",
+   "scenario": "adult_30",
+   "days": [
+    "sat"
+   ],
+   "deadline": "18:00",
+   "npc": "npc-partner",
+   "reward_trust": 3,
+   "penalty_trust": -5
+  }
+ ]
+}

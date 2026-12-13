@@ -1,0 +1,109 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "note": "herní pracovní místa; nejde o nabídky ani mzdy skutečných subjektů",
+ "jobs": {
+  "job-shop-assistant": {
+   "location_id": "str-billa",
+   "title": "Prodavač/ka",
+   "wage_czk_hour": 180,
+   "shift": {
+    "start": "06:45",
+    "end": "15:15",
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "unpaid_break_min": 30
+   },
+   "workplace_interior": "workplace",
+   "can_quit": true,
+   "min_age": 18
+  },
+  "job-mechanic-helper": {
+   "location_id": "str-autoservis-voboril",
+   "title": "Pomocný mechanik",
+   "wage_czk_hour": 190,
+   "shift": {
+    "start": "08:00",
+    "end": "17:00",
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "unpaid_break_min": 30
+   },
+   "workplace_interior": "workplace",
+   "can_quit": true,
+   "min_age": 18
+  },
+  "job-waiter": {
+   "location_id": "str-u-milotu",
+   "title": "Číšník/servírka",
+   "wage_czk_hour": 165,
+   "shift": {
+    "start": "10:30",
+    "end": "19:00",
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "unpaid_break_min": 30
+   },
+   "workplace_interior": "workplace",
+   "can_quit": true,
+   "min_age": 18
+  },
+  "job-baker": {
+   "location_id": "str-benea",
+   "title": "Prodavač/ka v pekárně",
+   "wage_czk_hour": 170,
+   "shift": {
+    "start": "06:00",
+    "end": "14:30",
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "unpaid_break_min": 30
+   },
+   "workplace_interior": "workplace",
+   "can_quit": true,
+   "min_age": 18
+  },
+  "job-courier": {
+   "location_id": "str-posta",
+   "title": "Doručovatel/ka",
+   "wage_czk_hour": 175,
+   "shift": {
+    "start": "08:00",
+    "end": "16:30",
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "unpaid_break_min": 30
+   },
+   "workplace_interior": "workplace",
+   "can_quit": true,
+   "min_age": 18
+  }
+ },
+ "payday_day_of_month": 10,
+ "net_pay_factor": 0.8
+}

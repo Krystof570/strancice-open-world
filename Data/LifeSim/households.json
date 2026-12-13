@@ -1,0 +1,26 @@
+{
+ "schema_version": 1,
+ "fictional": true,
+ "households": {
+  "household-student": {
+   "interior": "student_home",
+   "members": [
+    "npc-mother",
+    "npc-father"
+   ],
+   "rent_czk_month": 0
+  },
+  "household-adult": {
+   "interior": "adult_flat",
+   "members": [
+    "npc-partner"
+   ],
+   "rent_czk_month": 14500,
+   "utilities_czk_month": 3800,
+   "moving_out": {
+    "allowed": true,
+    "deposit_months": 2
+   }
+  }
+ }
+}

@@ -1,186 +1,25 @@
-# Zpráva o testování
+# Testovací zpráva (2026-12-13, Linux, bez Unreal Engine)
 
-## V0.4 · Integrační větev
-
-Kontrola proběhla na Debianu 13 x86-64 s Blenderem 4.3.2, Pythonem 3.12.14 a 3.13.5, GDAL a PowerShellem 7.5.4. UE 5.7, Unreal Editor, UBT, UAT, MSVC, Windows SDK ani grafické zařízení `/dev/dri` v instanci nebyly dostupné.
-
-| Provedená kontrola | Výsledek |
-|---|---|
-| Původ zdrojů | `8857fcdde646d1e857df37bab84dd3d6cdd74ac2` obsahuje základ `9dbf688` z `codex/first-playable`. Zdrojové binární soubory dodávky byly načtené jako skutečná data. |
-| Souborové modely | Blender otevřel všech **37** ověřovaných FBX Worku včetně exteriérů, příloh, obou dvojic stromových LOD a Lípy 1.6. Sedm obvodů se vešlo do tolerance 2 mm vůči půdorysům datové dodávky. Ověřeno pojmenování pěti kostí, osy, dosedy a izolovaná rotace předního levého kola v Blenderu. |
-| Zachované pláště | Filtrace odstranila jen sedm RÚIAN ID. Blender znovu načetl 164 zbývajících plášťů v 16 FBX, GLB a zdrojové Blender scéně. Největší rozdíl obálky ve FBX byl 0,0168 cm. |
-| Souřadnice | Všech sedm kotev a osm poloh stromů prošlo přepočtem v toleranci 0,2 cm. Jeden strom je mapovaný bod kmene, sedm poloh vychází z korun. Přepočet ověřuje soubory a transformaci souřadnic. |
-| Mobiliář | Prošly čtyři polohy mimo půdorysy budov a jízdní povrch v plošné kontrole. Jeden bod lavičky pochází z OSM, tři referenční polohy a natočení jsou odhady. |
-| Zvuk a materiály | 11 PBR PNG kanálů, listový RGBA atlas a 9 WAV PCM24/48 kHz prošly kontrolou. Příprava dočasných PCM16 zachovala vzorkovací frekvenci, počty kanálů a délky. Stereo smyčka má 16 s a rozdíl krajních vzorků PCM16 je nejvýše dva kódy. |
-| Příprava a opakovatelnost | PowerShell a Python prošly syntaktickou kontrolou. Dvě čisté přípravy poskytly shodný soubor `visual_import.json`, filtrovaný seznam plášťů a všech devět WAV mezisouborů. Linuxová kontrola PowerShellu skončila očekávanou chybou požadovaného prostředí. |
-
-### Napojení staveb na terén
-
-Z hodnot `anchor_ue_cm` byl odečten bilineárně interpolovaný terén R16 přímo v XY pivotu. Rozdíl kladný směrem nahoru. Pomocný údaj minima srovnává dolní mez modelu s terénem v pivotu, takže neměří spáru po celé fasádě.
-
-| Budova | Pivot nad R16 v cm | Dolní mez modelu vůči R16 v pivotu v cm |
-|---|---:|---:|
-| Sokolovna | −85,9 | −277,9 |
-| ZŠ Emila Kolbena | +32,1 | −287,9 |
-| Obecní dům | +27,4 | −152,6 |
-| Náměstí, východní blok | +5,2 | −174,8 |
-| Náměstí, jižní blok | +95,9 | −84,1 |
-| Náměstí, severní blok | −35,9 | −215,9 |
-| Nádraží | +26,2 | −45,8 |
-
-Kontrola prahů, přístřešků, schodů, výškových skoků a částečně zahloubených stěn se provádí v UE z pohledu hráče. Ukotvení se automaticky neposouvá.
-
-### Kontroly V0.4 čekající na Unreal a Windows
-
-| Kontrola | Stav |
-|---|---|
-| C++ kompilace, dávkový import, opakovaný import bez duplicit a vizuální zarovnání budov a komunikací | Neprovedeno. Skript spouští kontrolu mapy a kontrolu assetů. |
-| Vizuální ověření Nanite, Lumen, VSM, denní expozice, PBR, střídání stromových LOD a větru | Neprovedeno. Vyzkoušet všechny čtyři profily ze stejné kamery. |
-| Průchod z náměstí k nádraží, přepínání kamer, kolize a soulad starých kolizí s novými fasádami | Neprovedeno. Ověřit zejména arkády, vstupy, sokolovnu a schodiště. |
-| Lípa 1.6, nastupování, zkušební jízda, brzdy, zatáčení, otáčení kol, odpružení a vystoupení | Neprovedeno. Kontrola kostí v Blenderu je uvedená výše. |
-| Poslech stereo smyčky, změna povrchu při chůzi a prostorové podání mono kroků | Neprovedeno. Při poslechu porovnat zpevněný povrch s terénem. Štěrkové kroky jsou dočasnou náhradou pro ostatní povrchy. |
-| FPS a frametime, skutečné herní screenshoty a hratelnost Windows EXE | Neprovedeno. Distribuční balík zatím nevznikl. |
-
-V běžící hře pro srovnání použij `stat fps` a `stat unit`, zaznamenej profil grafiky, rozlišení, CPU/GPU a stejný pohyb hráče od náměstí k nádraží. Pořiď herní snímky náměstí, sokolovny, přístupu k nádraží a auta ve třetí osobě. [Postup sestavení a spuštění](BUILD_WINDOWS.md)
-
-## Archiv výsledků V0.3 a podkladů Worku
-
-11. prosince 2026 · větev `codex/first-playable`. Testovací prostředí Debian 13 Linux x86_64, Python 3.13.5, GDAL 3.10.3, Blender 4.3.2, GNU g++ 14.2.0. Instance měla 7,5 GiB volného disku a 9,7 GiB RAM. K dispozici chyběly UE 5.7, UnrealEditor, UnrealEditor-Cmd, Unreal Build Tool, Automation Tool, Visual Studio, Windows SDK a grafické zařízení `/dev/dri`.
-
-## Provedené kontroly dat
-
-| Kontrola | Výsledek |
-|---|---|
-| Geografický snapshot | Prošlo `/usr/bin/python3 Tools/GIS/verify.py`. Oba rastry a jejich pozice odpovídají manifestu. |
-| Široký terén | 1009 × 1009, 2 m krok, 381,077–470,481 m Bpv, EPSG:25833. |
-| Terén centra | 505 × 505, krok 0,99206349 m, 407,633–450,220 m Bpv. Zdroj byl převzorkován z 2 m kroku. |
-| Kódování pro Unreal | 16bitový odstínový PNG a little-endian R16 mají stejné vzorky. Největší numerická chyba převodu výšky je 0,977 mm. |
-| GeoPackage a polohopis | Dvě databáze prošly SQLite integrity check a kontrolou platné neprázdné geometrie. Tři cílové ulice, koleje a nádražní bod jsou přítomny. |
-| Stavební objekty a síť | Podklady obsahují 959 stavebních objektů v širším výřezu a 195 zasahujících do detailu. OSM obsahuje 57 silničních, 52 pěších a 10 kolejových objektů zasahujících do detailu. Kontrola prošla pro 384 terénních profilů. |
-| Ortofoto | Ověřená transformace a orientace, 2 000 × 2 000 px a 0,25 m na pixel. Původní vizuální kontrola Worku pokryla trať, Revoluční, Sokolskou a obrysy. |
-| 3D export a import zpět | Prošlo `blender -b --python-exit-code 1 --python Tools/Blender/verify_exports.py`. Všech 19 FBX se otevřelo v čistých scénách s největší odchylkou obálky proti manifestu 0,0168 cm. Prošla metrická UV, vnější orientace, kontrola materiálových slotů a 171 uzavřených plášťů se střechami vůči ploše půdorysů. |
-| Textury | Načteno a ověřeno 6 JPEG 1 024² pro 2 materiály. |
-| Prototyp auta | Blender 4.3.2 potvrdil export i zpětné načtení skeletálního FBX o rozměrech 4,2765 × 2,000 × 1,444 m, 5 352 vrcholech a osmi materiálových slotech. Prošly UV, plná váha jedné kosti pro každý vrchol a centra všech kol. Syntetický WAV má 2,0 s, mono PCM 16 bit a 44,1 kHz. Import a jízdní fyzika v Unreal čekají na ověření. |
-| Zdrojová síť komunikací | Prošlo `Tools/Unreal/prepare_world.py`. Okruh z 8 OSM linií měří 493,65 m, největší vzorkovaný sklon je 16,79 % a nejmenší vzdálenost střednice od půdorysu 4,59 m. Výstup má 100 spline záznamů, 6 umístění a 8 vyloučených cest. Dva čisté běhy vytvořily bajtově shodné importní mezisoubory. |
-| Silniční dlaždice | Blender 4.3.2 exportoval a zpětně načetl 54 FBX. U všech je jedna UV vrstva. Kontrola normál směřujících nahoru prošla na 107 830 horních plochách. Největší rozdíl obálky vůči importnímu manifestu je 0,006173 cm. Vygenerovaný povrch pokrývá celou střednici zkušebního okruhu a žádná uzávěra ji nekříží. |
-| Skript sestavení | PowerShell 7.5.4 provedl syntaktickou kontrolu a ověřil, že skript na Linuxu skončí s hláškou o požadovaném Windows x64, UE 5.7 a C++ toolchainu. Ověřena dostupnost všech tří verzovaných balíčků pro Python 3.12 na Windows x64. |
-
-Snapshot obsahuje zdroje změřené v předchozí iteraci Worku, včetně DMR 5G, DMP 1G, RÚIAN VFR, OSM a ortofota. Kontrolní součty zdrojů jsou v [manifestu](Geo/Processed/geodata_manifest.json).
-
-## Číselné kontroly zdrojového terénu
-
-Sever je první řádek R16. Krajní vzorky centra pokrývají přesně 50 000 cm v obou osách. Následující hodnoty pocházejí ze zdrojového R16 a mají sloužit k porovnání s pozdějším měřením Landscape v UE.
-
-| Kontrolní bod | X v cm | Y v cm | Z ze vzorku centra v cm | Široký − detail v cm |
-|---|---:|---:|---:|---:|
-| Severozápadní vrchol | 65 300 | 79 300 | +0,977 | |
-| Severovýchodní vrchol | 115 300 | 79 300 | −1 263,867 | |
-| Jihozápadní vrchol | 65 300 | 129 300 | +582,031 | |
-| Jihovýchodní vrchol | 115 300 | 129 300 | +2 504,883 | |
-| Střed výřezu | 90 300 | 104 300 | −859,961 | |
-| Náměstí Emila Kolbena | 93 700 | 96 800 | −1 143,945 | +0,391 |
-| Nádražní bod OSM 24589182 | 90 190 | 86 580 | −1 537,695 | +1,172 |
-| Těžiště sokolovny RÚIAN 14544661 | 83 933,54 | 93 558,74 | −960,352 | +0,195 |
-
-U kontrolních bodů se čte nejbližší terénní vrchol. Rozdíl mezi dvěma rastry se počítá z nejbližšího vzorku každého výřezu. Hodnoty v bodě sokolovny zachycují úroveň terénu. Postup pro ověření os, měřítka a překryvu je v [předání](HANDOFF.md).
-
-Druhá nezávislá kontrola pracovala s bilineární interpolací v nepřepočítaných pozicích. Detail vůči širokému výřezu se lišil u nádražního bodu OSM o −0,872 cm při (90 191,50, 86 584,65), u náměstí o −0,917 cm a u sokolovny o +0,061 cm. Mapování ortofota dává NW (0,0), střed (0,5; 0,5) a SE (1,1) v normalizovaných UV. Půdorysy sokolovny OSM a RÚIAN se překrývají z 54,7 % podle IoU a těžiště se liší o 3,23 m. Plášť používá půdorys RÚIAN o ploše 692,86 m². Hranice obálky sokolovny ve strojovém manifestu mají proti transformované obálce GPKG největší odchylku 0,0483 cm v důsledku exportního zaokrouhlení. Konflikt podkladů je důvod k vizuálnímu ověření na aktuálních veřejných snímcích.
-
-## Kontroly v Unreal a balíku Windows
-
-| Kontrola | Stav | Doklad k převzetí |
+| Kontrola | Nástroj | Výsledek |
 |---|---|---|
-| Kompilace cíle editoru a hry | Neprovedeno | Výstup UBT, přesné verze UE a toolchainu |
-| Interaktivní start editoru a podpora pluginů | Neprovedeno | Načtená úroveň, log a dostupná diagnostika projektu |
-| Import Landscape, souřadnice, orientace a výšky | Neprovedeno | Log pro oba výřezy, rohy a tři body, kontrolní překryv s ortofotem |
-| Import FBX, normály, UV, materiály, Nanite a opakovaný import | Neprovedeno | Log pro 19 FBX a druhý průchod, porovnání počtů aktorů, vizuální kontrola |
-| Kolize budov a volné mezery | Neprovedeno | Průchod u stěn a průjezd volnými mezerami, kontrola stopy kolize v editoru |
-| Sjízdnost a pěší přístup | Neprovedeno | Projet každý spoj ve zkušebním okruhu, vrátit se pěšky, ověřit uzavřené nebo prototypové úseky |
-| Pohyb, sprint, skok, kamery a návrat po propadnutí | Neprovedeno | Pěší zkouška v obou pohledech včetně zdi, svažitého povrchu a obnovy pozice |
-| Nastoupení, jízda a vystoupení | Neprovedeno | Test brzd, zpátečky, ruční brzdy a odpružení. Nastoupit a vystoupit na rovině, u zdi a poblíž překážky. |
-| Menu, pauza, minimapa, tachometr a nastavení | Neprovedeno | Ve hře ověř LMB a klávesy, pozici na mapě, režimy kvality, hlasitost a remap po restartu |
-| Automatické testy Unreal | Neprovedeno | Výsledek testů nastavení vstupu, minimapy, postavy a mapy. Mapový test kontroluje Landscape, povrch okruhu, spawny, kolizi sokolovny a komponenty auta. |
-| Stabilita a výkon | Neprovedeno | Model CPU/GPU, RAM/VRAM, rozlišení, profil grafiky, FPS a frame time, vytížení stínů a materiálů, počet objektů, doba načtení |
-| Letecký pohled, ulice, kamera hráče, jízda a propracovaný detail | Neprovedeno | Skutečné snímky z editoru nebo běžící hry |
-| Win64 Development export a start mimo editor | Neprovedeno | Log UAT, distribuční ZIP, běh EXE, správná mapa, funkční ovládání a zkouška jízdy |
+| Databáze míst: ID, JSON/GeoJSON, transformace, budovy, herní mapa, zdroje, časy, kotvy | `validate_locations.py` | 1542 kontrol, 0 chyb |
+| HTML mapa: načtení, hledání, detail, šířky 1200 a 390 px | Playwright/Chromium (jednorázově) | bez chyb v konzoli |
+| 33 modulů a 7 interiérů: nové načtení GLB, rozměry, vložené textury, překryvy nábytku, dosažitelnost interakcí | `Tools/Interiors/verify.py` | 0 chyb (první běh našel 2 vadné dispozice, opraveno) |
+| Spawny: povrch a volný prostor proti vizuální scéně | `spawns.py` | 5 bodů; bezpečnost kolizí čeká na engine |
+| Poškození: kostra, rozměry, kola, nulové výchozí váhy, posun morphů | `build_damage.py` | 0 chyb |
+| Konfigurace: odkazy a 11 scénářů | `run_scenarios.py` | 0 chyb |
 
-Postup sestavení je v [návodu pro Windows](BUILD_WINDOWS.md).
+## Interiéry
 
-## Kontrola work/visual-quality
+| Interiér | Trojúhelníky | Interakce | Průchozí plocha m² | GLB |
+|---|---|---|---|---|
+| grocery | 10352 | 22 | 79.5 | 507 kB |
+| classroom | 2960 | 30 | 32.2 | 385 kB |
+| waiting_room | 1412 | 13 | 34.1 | 390 kB |
+| student_home | 3248 | 24 | 38.9 | 596 kB |
+| adult_flat | 2072 | 17 | 24.2 | 510 kB |
+| workplace | 2280 | 14 | 28.0 | 399 kB |
+| garage | 2996 | 10 | 62.0 | 402 kB |
 
-Ověřeno v Blenderu 4.3.2 na Linuxu. Testovaný vstup mechanik a geodat je commit 9dbf688b580c413e93741620a409b538e38f4c18.
-
-| Kontrola | Výsledek |
-|---|---|
-| Sedm exteriérů v 1:1 | Všechny vrcholy obvodových stěn po reimportu FBX odpovídají lokálnímu půdorysu RÚIAN v toleranci 2 mm. Jde o shodu souborů, ne přesnost zaměření reality. Převody anchor_ue_cm odpovídají UTM a Bpv vstupům. |
-| Blender a FBX | Otevřeny zdrojové .blend a zpětně načteno 37 FBX. U výstupů s porovnávanými hranicemi je tolerance 2 mm. Kontroly zahrnuly UV, nenulové plochy, normály, samostatné modely přístřešků, vstupu sokolovny a kolizní obálky. |
-| Nádraží a průčelí | Strana k ulici a ke kolejím posouzena proti samostatným pohledům. Dva přístřešky mají vlastní soubory. Geometrické detaily podle snímků z roku 2015 nejsou potvrzené pro všechny následné úpravy. |
-| Vegetace a vybavení | Dvojice LOD na každém stromu. LOD1 mají méně než 65 % počtu trojúhelníků LOD0. Geometrie mobiliáře prošla stejnou kontrolou jednotek a UV. Mapové pozice mají nejistotu a pocházejí z jednoho bodu OSM a ze sedmi viditelných korun na ortofotu. |
-| Lípa 1.6 | Reimport zachoval 5 kostí, hierarchii, osy kol a rigidní váhy vrcholů. Středy se shodují v toleranci 1 mm, pneumatiky odpovídají 0,324 m poloměru a 0,212 m šířky. Rotace levého předního kola v Blenderu nepohnula vrcholy karoserie ani jiných kol. |
-| PBR | Ověřeno 11 PNG kanálů a 1 RGBA listový atlas. Tři sady 2048², autolak 1024², alfa 1024². Všechny relativní obrazové cesty ve zdrojových .blend jsou platné. |
-| Zvuk | FFprobe ověřil 9 WAV PCM, 48 kHz/24 bit a počet kanálů. Smyčka má 16 s, stereo a numericky zkontrolovaný spoj, kroky jsou samostatné mono výřezy. |
-| Kontrolní render | Pokryto devět Blender pohledů. Render využívá neutrální studiové prostředí. |
-| Stávající pláště | Filtrace odstranila jen sedm RÚIAN ID s vizuální náhradou a zachovala dalších 164. Výchozí seznam a hráčská kolize se neupravují. |
-| Unreal | Ověření editorového importu, výsledného osvětlení, gameplay kolizí a zavěšení v Chaos Vehicles čeká na běžící UE 5.7. |
-
-[Předání modelů a postup reprodukce](VISUAL_HANDOFF.md)
-
-## Rozšíření prostředí V0.4.2
-
-Vstupem je `8857fcdde646d1e857df37bab84dd3d6cdd74ac2`. Kontroly používají Blender 4.3.2, nezávislý GIS skript nad daty projektu a FFprobe. Přehledy jsou v [Geo/Environment](Geo/Environment/).
-
-| Kontrola | Výsledek |
-|---|---|
-| Editovatelné soubory a FBX | Otevřeno 8 zdrojů `.blend` a zpětně načteno 76 FBX do čistých scén. Ověřené metrické jednotky, UV, relativní cesty, nenulové plochy, normály, sloty a geometrické obálky. Maximální rozdíl obálky byl 0,0123 mm. [Blender audit](Geo/Environment/blender_audit.json) |
-| Silnice | 2 245 trojúhelníků značení, oprav a trhlin přeměřeno přímo proti rovinám původního TIN. Největší numerický rozdíl 0,0012 mm. Chodník, sjezdy a travní pásy jsou ořezány vůči původnímu povrchu. Okruh zůstal dlouhý 493,65 m s největším vzorkovaným sklonem 16,79 %. |
-| Půdorysy a koleje | U 12 domů jsou skutečné vrcholy fasád z FBX do 0,004 mm od exportních půdorysů. Ty se od geometrie GPKG RÚIAN liší nejvýše o 0,61 mm kvůli zaokrouhlení. Vyhodnoceno pět půdorysných os a dva polygony nástupišť. Absolutní výška železničních prvků zůstává prázdná. [GIS audit](Geo/Environment/geo_audit.json) |
-| Vozidla | Ověřené samostatné části a jejich lokální obálky. Kabina obsahuje zachovaný zdrojový materiál tenkého skla a deklarovanou kotvu kamery. Vlak má dva podvozky, čtyři dvojkolí a čtyři díly dveří. Tyto nové díly jsou statické komponenty. |
-| Vegetace | LOD1 stromů má 22,7–25,5 % trojúhelníků LOD0. LOD0 jednotlivých stromů má přibližně 25–57 tisíc trojúhelníků. Liší se siluetou, větvením a tvarem listů. Materiály listů při převzetí zapni jako oboustranné. |
-| PNG a audio | 12 PNG v rozlišení 2 048², osm PCM24 WAV ve 48 kHz, celkem 93,45 s. Zjištěná maximální amplituda zvuku je 0,67 FS, skok na spoji tří smyček pod 0,00023 FS. [Kontrola médií](Geo/Environment/media_audit.json) |
-| Referenční a obrazová kontrola | Dva protilehlé snímky železnice a samostatná fotografie nadchodu z roku 2026 sloužily k porovnání hran, vodicích pásů, kolejových rozestupů a vzhledu přístupů. Starší uliční fotografie a ortofoto sloužily k orientaci. Po prvních náhledech proběhla úprava koruny stromů, scény v měřítku ulice a kontroly tenkého skla. [Rendery](Geo/Environment/Previews/) |
-| UE 5.7 a výkon | V aktuálním prostředí není editor ani cílový Windows build. Stav importu, výsledná průhlednost materiálu v UE, chování kolizí a propustnost zůstávají k ověření. |
-
-Součet prověřených exportů činí asi 700 550 trojúhelníků včetně všech LOD a samostatně použitelných modulů, z toho tratě 162 216, nástupiště 45 032 a 12 domů 89 476. Součet neodpovídá počtu trojúhelníků renderovaných v jednom záběru. Pokud bude potřeba snížit počet sekcí domů, začni sloučením ověřených instancí sdílených neprůhledných materiálů. Čtyři nové 2K sady při plných mipmapách odhadem využijí 53,3 MiB VRAM podle `4 × 2048² × (1 + 1 + 0,5) × 4/3` pro BC7 Color, BC5 Normal a BC4 Roughness. Odhad nezahrnuje starší textury, materiálová přepojení, GPU struktury Nanite a režii enginu.
-
-Největší soubor má 10 159 853 B. Nové zdrojové soubory mají výjimku z děděných pravidel LFS přes vlastní `.gitattributes`. Leží pod limitem 100 MiB na soubor pro běžný GitHub a převzetí těchto nových souborů nespotřebovává LFS kvótu. [Limit GitHubu](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
-
-## 12. prosince 2026 — V0.4.2 v Linux cloudu
-
-| Kontrola | Výsledek |
-|---|---|
-| GIS a georeference | PASS. R16 detail 505², široký výřez 1009², kontrolní body v Bpv, 384 profilů, dva GeoPackage. |
-| Zdrojový jízdní okruh | PASS. Vygenerovaný okruh 493,65 m, 54 ploch a 100 spline záznamů, max. sklon 16,79 %, min. odstup střednice od budovy 4,59 m. Praktická jízda neprovedena. |
-| Vazba vrstev V0.4.2 | PASS. 2 245 road-overlay trojúhelníků proti nezávislé ploše, maximální odchylka výšky 0,0011 mm. Dvanáct půdorysů proti RÚIAN, nejhorší odchylka 0,606 mm. Pět kolejových tras; absolutní výška obou nástupišť zůstává pracovní. |
-| Blender a média | PASS. Osm zdrojových .blend, 76 čerstvých reimportů FBX a nejhorší rozdíl obálky 0,01224 mm. Ověřeno 12 PNG, osm PCM24 WAV a osm existujících náhledů podkladů. |
-| Staging | PASS. Pozadí 152 plášťů, 12 unikátních náhrad, 53 světových instancí, šest dílů kabiny, osm připravených PCM16 zvuků. Dvě přípravy vytvořily shodné výstupy. Převod řádků vstupu LF/CRLF zachoval otisk silničního podkladu a záměrně nesouladný otisk import zastavil. Blender vyexportoval 152 plášťů v 16 skupinách se shodnými ID, 54 dlaždic povrchu i prototyp vozidla. |
-| Kontrola jižního bloku | Pivot +95,9 cm proti R16. Vzorkování obvodu po 0,25 m dalo nejmenší krytí dolní roviny základu terénem +10,2 cm. Skutečný kontakt fasády v editoru čeká na vizuální kontrolu. |
-| PowerShell a projekt | PASS. Syntaktická kontrola PowerShell 7.6.8, očekávaný blok při spuštění ve Windows-nekompatibilním prostředí, platná syntaxe Pythonu a JSON s asociací 5.9. |
-| Kompilace a UE runtime | Neprovedeno. Bez UE 5.9.0, UnrealEditor, UBT, UAT, MSVC a Windows SDK. Kompatibilita C++ a pluginů v 5.9.0, Landscape commandlet, Interchange/legacy FBX, oba importy, PIE, Chaos Vehicles, Enhanced Input, World Partition, PCG, Nanite a Lumen čekají na ověření. |
-| Praktická kontrola a Win64 | Neprovedeno. FPS, frame time, RAM a VRAM nebyly měřeny. Snímky z UE, distribuční složka ani Win64 EXE nevznikly. |
-## V0.4.3 · work/complete-world · 12. prosince 2026
-
-Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Windows, Unreal Editor a Unreal Build Tool v této relaci nebyly k dispozici.
-
-| Kontrola | Výsledek |
-|---|---|
-| Geografický plán a měřítko | 959 identit RÚIAN po přípravě a 959 po novém otevření souboru. Původní CRS, Bpv a počátek byly potvrzeny. U půdorysů nebyl zjištěn průnik nad 0,04 m². [GIS audit](Geo/CompleteWorld/geo_audit.json) |
-| Šev terénu | 2 658 společných vrcholů terénních dlaždic, největší rozdíl 0 m. [Audit souboru](Geo/CompleteWorld/reopen_audit.json) |
-| Povrchy | 6 573 vzorků středů polygonů asfaltu, dlažby, chodníků, náměstí, štěrku a kolejí. Nejnižší změřený odstup vzorku asfaltu od terénu po korekci je 0,033 m. Kontrola pokrývá vybrané vzorky. |
-| Fasády a vozidla | Geografické kotvy původních detailů byly zachovány. Dům RÚIAN 14545101 má doplněných 54 segmentů soklu, nejvyšší záplata 0,69 m. Čtyři svislé paprsky u kol Lípy protly povrch a dva u Vltavy protly běhouny kolejí. [Audit sestavení](Geo/CompleteWorld/blender_audit.json) |
-| Vizuální doplnění | 362 kandidátů korun z ortofota ČÚZK a 63 ploch hran vozovek a chodníků dotažených k terénu. Tentýž audit byl zopakován po úpravách. |
-| Stávající příprava trasy | Znovu prošel zdrojový `prepare_world.py`. Výstup má 54 mesh dlaždic a kontrolní trasu 493,65 m. Jízda ve hře nebyla součástí tohoto testu. |
-| Balení | Nativní scéna má 34 929 410 B, je uložená ve dvanácti částech a po rekonstrukci se shodla po bajtech. Kontrolní SHA-256 je v [manifestu](Geo/CompleteWorld/Scene/manifest.json). |
-| FBX a WAV | Blender znovu načetl tři statické FBX náměstí s rozdílem obálek nejvýše 0,00001 m a hráče s 23 kostmi, 1 450 váženými vrcholy a výškou 1,78 m. Ohnutí levého lokte modelu pohnulo 120 váženými vrcholy. Všech osm WAV prošlo kontrolou formátu pomocí FFprobe a numerickou kontrolou spoje smyček. |
-| Finální rendery | Blender Cycles vykreslil pět pojmenovaných kamer v rozlišení 1 296 × 810. Galerie pokrývá chodce, kabinu, nádraží, centrum shora a celý široký výřez. Náhrady sedmi normal map použité pouze v náhledech uvádí [předání](Geo/CompleteWorld/README.md). [Rendery](Geo/CompleteWorld/Previews) |
-| UE 5.9.0 a Win64 | Stav je připravený zdrojový profil a výstupy pro import. Kompilace, kompatibilita v editoru, retarget, skutečný průchod, jízda a výkon nebyly ověřeny. |
-
-## 12. prosince 2026 — integrace Codexu V0.4.3
-
-| Kontrola | Výsledek |
-|---|---|
-| Otevření a georeference Blenderu | PASS. Rekonstrukce 34 929 410 B ze 12 částí s kontrolou SHA-256. Čerstvý audit ověřil 2 658 společných terénních vrcholů. |
-| Dlaždice a umístění | PASS. 235 exportovaných položek včetně 16 terénních dlaždic a tří FBX náměstí. Evidováno 959 identit RÚIAN a 5 985 vegetačních transformací ve 438 skupinách a 14 šablonách. Kolejové a vodní vrstvy mají v manifestu vypnuté kolize. |
-| FBX a materiály | PASS. 24 čerstvých kontrolních reimportů v Blenderu, včetně tří FBX náměstí, všech 14 vegetačních šablon a jednoho reprezentanta z ostatních vrstev. Největší rozdíl lokální obálky 0,012 cm. Pro terén ověřena vrcholová barva. V klonu dostupných 23 odkazovaných původních textur, z nich sedm normal map. |
-| Hráč a zvuk | PASS mimo UE. Po čerstvém Blender FBX importu shodné názvy a rodiče všech 23 kostí. Připraveno deset retargetovacích řetězců. Osm PCM16 výstupů má mono, 48 kHz a 115 200 vzorků. |
-| Nástroje pro Windows | PASS syntax PowerShell a očekávaná platformní ochrana obou skriptů na Linuxu. Ověřen JSON projektu a deklarace pluginů. Předpoklady pro runner zkontrolovány v dokumentaci GitHubu, runner nebyl registrován ani spuštěn. |
-| UE 5.9.0, výkon a hra | Neprovedeno. Chybí UE 5.9.0 a Windows toolchain. World Partition za běhu, shoda kolizí, UE FBX a IK Rig, audio mix, DX11/12, Low/Ultra a fyzika při jízdě čekají na Windows. EXE ani benchmark nevznikly. |
+Scénáře ověřuje referenční interpret v Pythonu; chování herního kódu tím ověřeno není.
+Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal Engine ověřen není.
