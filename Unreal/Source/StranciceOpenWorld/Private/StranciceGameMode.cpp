@@ -4,8 +4,11 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerStart.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "StranciceCharacter.h"
 #include "StranciceHUD.h"
+#include "StranciceLivingWorld.h"
 #include "StrancicePlayerController.h"
 
 AStranciceGameMode::AStranciceGameMode()
@@ -14,6 +17,20 @@ AStranciceGameMode::AStranciceGameMode()
 	PlayerControllerClass = AStrancicePlayerController::StaticClass();
 	HUDClass = AStranciceHUD::StaticClass();
 	bPauseable = true;
+}
+
+void AStranciceGameMode::StartPlay()
+{
+	Super::StartPlay();
+	const FString Map = GetWorld()->GetMapName();
+	const bool bComplete = Map.EndsWith(TEXT("L_Strancice_CompleteWorld"));
+	const bool bCentre = Map.EndsWith(TEXT("L_Strancice_GeoTest")) || Map.EndsWith(TEXT("L_Strancice_VisualTest"));
+	const TCHAR* CommandLine = FCommandLine::Get();
+	if (!FParse::Param(CommandLine, TEXT("NoLivingWorld"))
+		&& (bComplete || (bCentre && FParse::Param(CommandLine, TEXT("LivingWorld")))))
+	{
+		GetWorld()->SpawnActor<AStranciceLivingWorld>();
+	}
 }
 
 AActor* AStranciceGameMode::ChoosePlayerStart_Implementation(AController* Player)

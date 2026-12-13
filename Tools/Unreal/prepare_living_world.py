@@ -1,4 +1,4 @@
-"""Compile the V0.5 pilot routes from the existing OSM and terrain snapshot."""
+"""Compile the V0.5 pedestrian and traffic pilot from the local GIS snapshot."""
 import argparse
 import json
 import math
@@ -161,30 +161,18 @@ def generate():
     features = json.loads((REPO / "Geo/Environment/placements.geojson").read_text(encoding="utf-8"))["features"]
     nodes, edges, crossings, excluded = footways(terrain, physical["Walk"], driving, barrier, features)
 
-    tracks = next(f for f in features if f["properties"]["kind"] == "track_axis"
-                  and f["properties"]["osm_id"] == "49532513")
-    rail = LineString([(e - 475997, 5533933 - n) for e, n in tracks["geometry"]["coordinates"]])
-    samples = [rail.interpolate(i / 48, normalized=True) for i in range(49)]
-    # Display-only rail grade follows the prepared platform-area terrain reference.
-    rail_points = [xyz(terrain, point, .32) for point in samples]
     anchors = [("square", "Náměstí", (918, 962)), ("station", "Nádraží", (908, 890)),
-               ("hall", "Sokolovna", (846, 913)), ("market", "Tržiště", (914, 959))]
+               ("hall", "Sokolovna", (846, 913)), ("square_edge", "Okraj náměstí", (934, 975))]
     sites = site_nodes(terrain, nodes, lane, anchors, barrier)
     return dict(schema=1, origin_en_bpv=[475997, 5533933, 425], route_m=audit["length_m"],
                 provenance="ČÚZK CC BY 4.0 · © OpenStreetMap contributors ODbL 1.0",
                 lanes=lane, parking=parking(terrain, lane, driving, barrier),
                 walk_nodes=[xyz(terrain, p, .21) for p in nodes], walk_edges=edges,
                 crossings=crossings, excluded_crossings=excluded, sites=sites,
-                transit=[
-                    dict(id="bus", title="Okružní autobus", first=360, last=1379, every=18, travel=5, return_minutes=9, dwell=1,
-                         from_site="square", to_site="station"),
-                    dict(id="rail", title="Vltava", first=340, last=1390, every=20, travel=3, return_minutes=3, dwell=1,
-                         from_site="station", to_site="station", points=rail_points, status="visual_only")],
                 residents=[
                     dict(home="hall", work="station", depart=430, return_at=1020, mode="walk"),
-                    dict(home="market", work="square", depart=500, return_at=1010, mode="walk"),
-                    dict(home="square", work="station", depart=470, return_at=1005, mode="bus"),
-                    dict(home="station", work="station", depart=455, return_at=1050, mode="rail")])
+                    dict(home="square_edge", work="square", depart=500, return_at=1010, mode="walk"),
+                    dict(home="station", work="hall", depart=455, return_at=1050, mode="walk")])
 
 
 def main():

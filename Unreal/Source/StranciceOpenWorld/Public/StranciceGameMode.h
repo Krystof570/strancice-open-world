@@ -11,6 +11,7 @@ class STRANCICEOPENWORLD_API AStranciceGameMode : public AGameModeBase
 
 public:
 	AStranciceGameMode();
+	virtual void StartPlay() override;
 
 protected:
 	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;

@@ -1,0 +1,59 @@
+#include "LivingSimulation.h"
+
+#include <cassert>
+#include <cmath>
+#include <iostream>
+
+using namespace Strancice::Living;
+
+int main()
+{
+    const std::vector<Point> Nodes{{0, -6, 0}, {0, -2, 0}, {0, 2, 0}, {0, 6, 0}, {40, 40, 0}};
+    const std::vector<WalkEdge> Edges{{0, 1, {0, -4, 0}, true}, {1, 2, {}, false, true}, {2, 3, {}, false}};
+    const Route Out = FindWalkRoute(Nodes, Edges, 0, 3);
+    const Route Back = FindWalkRoute(Nodes, Edges, 3, 0);
+    assert(Out.Length() == 12 && Back.Length() == 12);
+    assert(Out.IsCrossing(6) && Back.IsCrossing(6) && !Out.IsCrossing(1));
+    assert(FindWalkRoute(Nodes, Edges, 0, 4).Length() == 0);
+    const Route Road({{{-24, 0, 0}, 6}, {{24, 0, 0}, 6}, {{24, 20, 0}, 5},
+                      {{-24, 20, 0}, 5}, {{-24, 0, 0}, 6}});
+    assert(Road.Length() == 136);
+    assert(std::abs(Road.Project({0, 2, 0}) - 24) < .001);
+    const Route Bay({{{-15, 0, 0}}, {{-14, -3, 0}}});
+    const Configuration Settings{8, 5, 31415, 160, 470};
+    Simulation First(Road, {{Out, Back, 430, 1020}}, Bay, Settings);
+    Simulation Replay(Road, {{Out, Back, 430, 1020}}, Bay, Settings);
+    bool CarStoppedForObstacle = false, WalkerMoved = false, SeenParking = false, SeenMerging = false;
+    bool SeenCrossing = false;
+    for (int Tick = 0; Tick < 900; ++Tick)
+    {
+        const std::vector<Obstacle> Player = Tick < 400 ? std::vector<Obstacle>{{{4, 0, 0}, 1.1}}
+                                                        : std::vector<Obstacle>{};
+        First.Step({0, 0, 0}, Player);
+        Replay.Step({0, 0, 0}, Player);
+        for (std::size_t I = 0; I < First.Cars().size(); ++I)
+        {
+            const auto& A = First.Cars()[I];
+            const auto& B = Replay.Cars()[I];
+            assert(Distance(A.Position, B.Position) < .000001 && A.Speed == B.Speed && A.State == B.State);
+            assert(A.Speed >= 0 && A.Speed <= 6.01);
+            SeenParking |= A.State == Motion::Parked;
+            SeenMerging |= A.State == Motion::Merging;
+            CarStoppedForObstacle |= Tick < 400 && A.State == Motion::Yielding && A.Speed < .3
+                && A.Position.X < 4 && std::abs(A.Position.Y) < .1;
+        }
+        for (std::size_t I = 0; I < First.People().size(); ++I)
+        {
+            const auto& A = First.People()[I];
+            const auto& B = Replay.People()[I];
+            assert(Distance(A.Position, B.Position) < .000001 && A.State == B.State);
+            WalkerMoved |= A.Speed > 0;
+            SeenCrossing |= A.State == Motion::Crossing;
+        }
+    }
+    assert(CarStoppedForObstacle && WalkerMoved && SeenParking && SeenMerging && SeenCrossing);
+    First.Step({500, 500, 0}, {});
+    for (const auto& Car : First.Cars()) assert(!Car.Active && Car.Speed == 0);
+    for (const auto& Walker : First.People()) assert(!Walker.Active && Walker.Speed == 0);
+    std::cout << "PASS routing, disconnection, crossings, traffic yield, parking, activation and seeded replay\n";
+}

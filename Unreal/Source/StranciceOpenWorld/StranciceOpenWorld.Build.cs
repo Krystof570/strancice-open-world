@@ -9,6 +9,7 @@ public class StranciceOpenWorld : ModuleRules
         {
             "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "ChaosVehicles"
         });
-        PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "PhysicsCore" });
+        PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "PhysicsCore", "Json" });
+        RuntimeDependencies.Add("$(ProjectDir)/Content/LivingWorld/Routes.json", StagedFileType.NonUFS);
     }
 }

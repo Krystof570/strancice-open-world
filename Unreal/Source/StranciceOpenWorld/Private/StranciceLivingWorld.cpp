@@ -1,0 +1,295 @@
+#include "StranciceLivingWorld.h"
+
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/SceneComponent.h"
+#include "Dom/JsonObject.h"
+#include "DrawDebugHelpers.h"
+#include "Engine/Engine.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
+#include "LivingWorld/LivingSimulation.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonSerializer.h"
+#include "StranciceVehiclePawn.h"
+#include "TimerManager.h"
+#include "UObject/ConstructorHelpers.h"
+
+namespace
+{
+using namespace Strancice::Living;
+constexpr int32 Styles = 6;
+const FLinearColor Colours[Styles] = {{.14f,.22f,.34f}, {.38f,.17f,.11f}, {.12f,.33f,.21f},
+    {.38f,.37f,.33f}, {.30f,.19f,.32f}, {.11f,.12f,.14f}};
+
+Point FromUE(FVector Position) { return {Position.X / 100, Position.Y / 100, Position.Z / 100}; }
+FVector ToUE(Point Position) { return FVector(Position.X, Position.Y, Position.Z) * 100.; }
+
+bool ReadPoint(const TSharedPtr<FJsonValue>& Value, Point& Result)
+{
+    const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
+    return Value && Value->TryGetArray(Items) && Items->Num() == 3
+        && (*Items)[0]->TryGetNumber(Result.X) && (*Items)[1]->TryGetNumber(Result.Y)
+        && (*Items)[2]->TryGetNumber(Result.Z)
+        && FMath::IsFinite(Result.X) && FMath::IsFinite(Result.Y) && FMath::IsFinite(Result.Z);
+}
+
+FTransform Transform(Point Position, Point Heading, double Height, FVector Scale, bool bActive)
+{
+    const FVector Offset = ToUE(Position) + FVector(0, 0, Height);
+    const FRotator Rotation(0., FMath::RadiansToDegrees(FMath::Atan2(Heading.Y, Heading.X)), 0.);
+    return FTransform(Rotation, bActive ? Offset : FVector::ZeroVector, bActive ? Scale : FVector::ZeroVector);
+}
+
+void Present(UInstancedStaticMeshComponent& Mesh, const TArray<FTransform>& Instances)
+{
+    if (Mesh.GetInstanceCount() != Instances.Num())
+    {
+        Mesh.ClearInstances();
+        Mesh.AddInstances(Instances, false, true, false);
+    }
+    else if (!Instances.IsEmpty())
+    {
+        Mesh.BatchUpdateInstancesTransforms(0, Instances, true, true, true);
+    }
+}
+}
+
+AStranciceLivingWorld::AStranciceLivingWorld()
+{
+    PrimaryActorTick.bCanEverTick = false;
+    SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
+    const auto MakePart = [this](const FName Name, UStaticMesh* Mesh)
+    {
+        auto* Part = CreateDefaultSubobject<UInstancedStaticMeshComponent>(Name);
+        Part->SetupAttachment(GetRootComponent());
+        Part->SetMobility(EComponentMobility::Movable);
+        Part->SetStaticMesh(Mesh);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Part->SetCastShadow(false);
+        Part->SetCanEverAffectNavigation(false);
+        return Part;
+    };
+    for (int32 I = 0; I < Styles; ++I)
+    {
+        PedestrianBodies.Add(MakePart(*FString::Printf(TEXT("Residents%d"), I), Sphere.Object));
+        CarBodies.Add(MakePart(*FString::Printf(TEXT("Traffic%d"), I), Cube.Object));
+    }
+    Heads = MakePart(TEXT("Heads"), Sphere.Object);
+}
+
+AStranciceLivingWorld::~AStranciceLivingWorld() = default;
+
+bool AStranciceLivingWorld::ReadPilotRoutes()
+{
+    FString Text;
+    const FString Filename = FPaths::Combine(FPaths::ProjectContentDir(), TEXT("LivingWorld/Routes.json"));
+    TSharedPtr<FJsonObject> Root;
+    if (!FFileHelper::LoadFileToString(Text, *Filename)
+        || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Root) || !Root)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Strancice Living World route data is unavailable: %s"), *Filename);
+        return false;
+    }
+
+    const TArray<TSharedPtr<FJsonValue>> *Lanes = nullptr, *WalkNodes = nullptr, *WalkEdges = nullptr,
+        *Sites = nullptr, *Residents = nullptr, *Bays = nullptr;
+    if (Root->GetIntegerField(TEXT("schema")) != 1 || !Root->TryGetArrayField(TEXT("lanes"), Lanes)
+        || !Root->TryGetArrayField(TEXT("walk_nodes"), WalkNodes) || !Root->TryGetArrayField(TEXT("walk_edges"), WalkEdges)
+        || !Root->TryGetArrayField(TEXT("sites"), Sites) || !Root->TryGetArrayField(TEXT("residents"), Residents)
+        || !Root->TryGetArrayField(TEXT("parking"), Bays) || Lanes->Num() != 8)
+    {
+        return false;
+    }
+    std::vector<Waypoint> Road;
+    for (const auto& Entry : *Lanes)
+    {
+        const auto Lane = Entry->AsObject();
+        if (!Lane) return false;
+        const double Limit = Lane->GetNumberField(TEXT("speed_kmh")) / 3.6;
+        if (Limit <= 0 || !FMath::IsFinite(Limit)) return false;
+        for (const auto& Value : Lane->GetArrayField(TEXT("points")))
+        {
+            Point P;
+            if (!ReadPoint(Value, P)) return false;
+            if (!Road.empty() && Distance(Road.back().Position, P) < .001)
+                Road.back().Limit = Limit;
+            else
+                Road.push_back({P, Limit});
+        }
+    }
+
+    std::vector<Point> Nodes;
+    std::vector<WalkEdge> Edges;
+    for (const auto& Value : *WalkNodes)
+    {
+        Point P;
+        if (!ReadPoint(Value, P)) return false;
+        Nodes.push_back(P);
+    }
+    for (const auto& Value : *WalkEdges)
+    {
+        const auto& Array = Value->AsArray();
+        if (Array.Num() != 4) return false;
+        const int32 A = static_cast<int32>(Array[0]->AsNumber());
+        const int32 B = static_cast<int32>(Array[1]->AsNumber());
+        if (A < 0 || B < 0 || static_cast<std::size_t>(A) >= Nodes.size() || static_cast<std::size_t>(B) >= Nodes.size())
+            return false;
+        Point P;
+        const bool bPortal = ReadPoint(Array[2], P);
+        Edges.push_back({static_cast<std::size_t>(A), static_cast<std::size_t>(B), P, bPortal,
+                         !Array[3]->AsString().IsEmpty()});
+    }
+
+    TMap<FString, int32> Stops;
+    for (const auto& Value : *Sites)
+    {
+        const auto Site = Value->AsObject();
+        if (!Site) return false;
+        Stops.Add(Site->GetStringField(TEXT("id")), Site->GetIntegerField(TEXT("walk_node")));
+    }
+    std::vector<Commute> Trips;
+    for (const auto& Value : *Residents)
+    {
+        const auto Resident = Value->AsObject();
+        if (!Resident) return false;
+        const FString Home = Resident->GetStringField(TEXT("home"));
+        const FString Work = Resident->GetStringField(TEXT("work"));
+        const auto* Start = Stops.Find(Home);
+        const auto* End = Stops.Find(Work);
+        if (!Start || !End) return false;
+        auto Out = FindWalkRoute(Nodes, Edges, *Start, *End);
+        auto Back = FindWalkRoute(Nodes, Edges, *End, *Start);
+        if (Out.Length() == 0 || Back.Length() == 0)
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Living World ignored a disconnected walk route %s to %s"), *Home, *Work);
+            continue;
+        }
+        Trips.push_back({MoveTemp(Out), MoveTemp(Back), Resident->GetNumberField(TEXT("depart")),
+                         Resident->GetNumberField(TEXT("return_at"))});
+    }
+    std::vector<Waypoint> Parking;
+    if (!Bays->IsEmpty())
+    {
+        const auto Bay = (*Bays)[0]->AsObject();
+        if (!Bay) return false;
+        for (const auto& Value : Bay->GetArrayField(TEXT("points")))
+        {
+            Point P;
+            if (!ReadPoint(Value, P)) return false;
+            Parking.push_back({P});
+        }
+    }
+    if (Road.size() < 3 || Distance(Road.front().Position, Road.back().Position) > .075)
+        return false;
+
+    const TCHAR* CommandLine = FCommandLine::Get();
+    const Configuration Config{
+        bEnablePedestrians && !FParse::Param(CommandLine, TEXT("NoPedestrians")) ? PedestrianCount : 0,
+        bEnableTraffic && !FParse::Param(CommandLine, TEXT("NoTraffic")) ? CarCount : 0,
+        static_cast<unsigned>(Seed), FMath::Clamp(SimulationRadiusMetres, 20.f, 500.f),
+        FMath::Clamp(StartMinute, 0.f, 1439.f)};
+    Simulation = MakeUnique<Strancice::Living::Simulation>(
+        Route(MoveTemp(Road)), MoveTemp(Trips), Route(MoveTemp(Parking)), Config);
+    return true;
+}
+
+void AStranciceLivingWorld::BeginPlay()
+{
+    Super::BeginPlay();
+    if (!ReadPilotRoutes())
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Living World disabled on this map because route validation failed"));
+        return;
+    }
+    for (TActorIterator<AStranciceVehiclePawn> It(GetWorld()); It; ++It)
+        PlayerVehicles.Add(*It);
+
+    const auto Colour = [this](UInstancedStaticMeshComponent& Part, FLinearColor Tint)
+    {
+        if (auto* Material = Part.CreateDynamicMaterialInstance(0))
+            Material->SetVectorParameterValue(TEXT("Color"), Tint);
+    };
+    for (int32 I = 0; I < Styles; ++I)
+    {
+        Colour(*PedestrianBodies[I], Colours[I]);
+        Colour(*CarBodies[I], Colours[(I + 2) % Styles]);
+    }
+    Colour(*Heads, FLinearColor(.51f, .37f, .30f));
+    bDebug = FParse::Param(FCommandLine::Get(), TEXT("LivingWorldDebug"));
+    GetWorldTimerManager().SetTimer(SimulationTimer, this, &AStranciceLivingWorld::UpdateSimulation,
+                                   Strancice::Living::Simulation::StepSeconds, true);
+}
+
+void AStranciceLivingWorld::EndPlay(const EEndPlayReason::Type Reason)
+{
+    GetWorldTimerManager().ClearTimer(SimulationTimer);
+    Super::EndPlay(Reason);
+}
+
+void AStranciceLivingWorld::UpdateSimulation()
+{
+    const auto* Controller = GetWorld()->GetFirstPlayerController();
+    const auto* Pawn = Controller ? Controller->GetPawn() : nullptr;
+    if (!Simulation || !Pawn) return;
+    const auto Position = FromUE(Pawn->GetActorLocation());
+    std::vector<Obstacle> External{{Position, Pawn->IsA<AStranciceVehiclePawn>() ? 1.65 : .45}};
+    for (const auto& Vehicle : PlayerVehicles)
+    {
+        if (const auto* Car = Vehicle.Get(); Car && Car != Pawn)
+            External.push_back({FromUE(Car->GetActorLocation()), 1.65});
+    }
+    Simulation->Step(Position, External);
+    UpdatePresentation();
+}
+
+void AStranciceLivingWorld::UpdatePresentation()
+{
+    TArray<FTransform> People[Styles], Traffic[Styles], Faces;
+    int32 ActivePeople = 0, ActiveCars = 0;
+    for (const auto& Walker : Simulation->People())
+    {
+        const double Sway = Walker.Speed > 0 ? 2.8 * FMath::Sin(Walker.Along * 9.) : 0.;
+        const float Height = .90f + .038f * Walker.Style;
+        People[Walker.Style].Add(Transform(Walker.Position, Walker.Forward, 78 * Height + Sway,
+                                           FVector(.34, .40, 1.44) * Height, Walker.Active));
+        Faces.Add(Transform(Walker.Position, Walker.Forward, 157 * Height + Sway,
+                            FVector(.25, .23, .27) * Height, Walker.Active));
+        ActivePeople += Walker.Active ? 1 : 0;
+    }
+    for (const auto& Car : Simulation->Cars())
+    {
+        Traffic[Car.Style].Add(Transform(Car.Position, Car.Forward, 54,
+                                         FVector(3.64 + .14 * Car.Style, 1.72, .94), Car.Active));
+        ActiveCars += Car.Active ? 1 : 0;
+    }
+    for (int32 I = 0; I < Styles; ++I)
+    {
+        Present(*PedestrianBodies[I], People[I]);
+        Present(*CarBodies[I], Traffic[I]);
+    }
+    Present(*Heads, Faces);
+    if (!bDebug || ++PresentationTick % 10 != 1) return;
+    const auto Draw = [this](const Route& Path, FColor Colour)
+    {
+        const auto& Points = Path.Points();
+        for (std::size_t I = 1; I < Points.size(); ++I)
+        {
+            const FVector Offset(0, 0, 12);
+            DrawDebugLine(GetWorld(), ToUE(Points[I - 1].Position) + Offset, ToUE(Points[I].Position) + Offset,
+                          Points[I - 1].Crossing ? FColor::Yellow : Colour, false, 1.1f, 0, 2.f);
+        }
+    };
+    Draw(Simulation->Road(), FColor::Cyan);
+    for (const auto& Trip : Simulation->Trips()) Draw(Trip.Outbound, FColor::Green);
+    if (GEngine)
+        GEngine->AddOnScreenDebugMessage(43120, 1.2f, FColor::White,
+            FString::Printf(TEXT("Živý svět: %d chodců, %d aut"), ActivePeople, ActiveCars));
+}
