@@ -1,5 +1,12 @@
 # Změny
 
+## 2026-12-13 · V0.6.1 · Zdrojová integrace Worku
+
+- Připravena šestice řiditelných modelů se samostatnou konfigurací kol a kolize, výběrem u zaparkovaného auta a uložením poškození pro každý model. Dopravní simulace používá jejich statické varianty.
+- Přidáno jedenáct postav, devět animačních klipů, šest fasád na existujících kotvách RÚIAN, deset stavebních modulů a 27 zvuků. Zachovány původní scénáře a lehký grafický profil.
+- Připojena dvě kola a samostatné prohlídky stojícího autobusu Pomezí a třívozové Vltavy. Provoz na tratích a linkách čeká na ověřené podklady.
+- Sestavovací postup kontroluje správnou osu koster, všechny morphy, LOD a délku klipů ve stagingu. Testy mimo Unreal prošly. [Výsledky](TEST_REPORT.md)
+
 ## 2026-12-13 · V0.6 · Zdrojová integrace života
 
 - Převzata dodávka `claude/real-strancice` s 67 místy, 118 kotvami, pěti startovními body, 33 moduly, sedmi interiéry, výbavou náměstí a 12 morphy karoserie.

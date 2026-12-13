@@ -1,5 +1,28 @@
 # Zpráva o testování
 
+## V0.6.1 · Integrační audit
+
+Větev začala na vzdáleném `138586c` z původního `e64706d` se zdroji Worku `60db676`. Porovnání potvrdilo shodu převzatých podkladů se zdrojovou větví Worku. Integrace používá stávající dopravní simulátor Codexu. Cloud je Linux x86_64 s 5 vCPU, 33 GiB RAM a 59 GiB volného disku. K dispozici byl Blender 4.3.2, Python, GNU C++ a přenosný PowerShell. Unreal Engine 5.9.0, dostupné GPU a Windows toolchain chybějí.
+
+| Provedená kontrola | Výsledek |
+|---|---|
+| Katalog Worku | 284 existujících odkazů. Všech 27 WAV má očekávaný otisk, PCM16 a 48 kHz. Sedm je označeno jako smyčka. |
+| Auta a kolizní podklady | Čerstvý Blender reimport všech 18 připravených LOD šesti vozů. V každém zachováno 13 kostí, 12 unikátních morphů, neutrální geometrie a odezva na váhy 0,35, 0,70 a 1,00. Připraveny dvě konvexní obálky pro každý vůz. Osa kostí v připravených FBX odpovídá původní orientaci pro Chaos. |
+| Postavy a animace | Znovu načteno 33 LOD postav a devět animací ze souborů připravených pro import. Ověřena shodná klidová kostra a 23 kostí, měřítka, zdrojová výška chodidel a délky klipů. Dosednutí bot při pohybu, ruce u rekvizit a poloha pánve při nastupování vyžadují UE. |
+| Budovy a doprava | Šest kotev fasád přesně odpovídá stávajícím RÚIAN identitám. Připraveno deset fasádních modulů. Blender ověřil pivoty obou jízdních kol, pivoty dveří a geometrii podlah pro nástup do Pomezí a Vltavy i sestavení tří vozů. |
+| Regrese V0.6 a V0.5 | Patnáct referenčních scénářů, tři testy obsahu života, tři testy GIS a samostatné C++ testy životních pravidel a dopravní simulace pod UBSan prošly. |
+| Skripty | Změněný Python se přeložil a oba Windows skripty prošly PowerShell parserem. Samostatný C# test pravidel modulu s náhradami UBT typů zkontroloval 28 stagingových cest. |
+
+### Kontroly pro první skutečné sestavení
+
+1. Zkompiluj editorový a herní cíl přes `-CompileOnly`. Projdi lehké centrum, ověř chůzi, nastupování, jízdu Lípy a kontrolu profilu Ultra Low.
+2. Připrav plnou mapu s `-PrepareOnly -RunAutomation`. Vyhodnoť editorový test `Strancice.Editor.CompleteIntegration` a chyby importu. V PIE zkontroluj všech šest vozů, vizuální a fyzické poškození při přepnutí LOD, dveře, výhled řidiče, kolize a odstup vozidla od okolí. Po přepnutí a načtení jednoho vozu se nesmí změnit stav jiného.
+3. Projdi všechny tři životní scénáře. U studenta ověř pokoj, dveře, školu, BALA, návrat, telefon a opakované načtení. U dospělého zkontroluj byt a směnu. U Free Life ověř oba starty. Zkontroluj také dosednutí fasád, pohyb chodců, nové zvuky a oba typy kol.
+4. U nádraží ověř prohlídku Pomezí a všech tří vozů Vltavy, dveře, podlahy a návrat ven. Zvuky odjezdu autobusu a průjezdu vlaku jsou v bance pro budoucí spoje.
+5. Zabal a spusť Win64 po rozbalení mimo pracovní kopii. Změř FPS a využití RAM a VRAM na všech pěti profilech na stejné trase.
+
+Editorové testy, ověření skutečných kolizí a hratelnosti, Win64 EXE a měření výkonu v této relaci neproběhly. [Postup sestavení](BUILD_WINDOWS.md) · [Herní průchod](LIFE_SIMULATION.md)
+
 ## 13. prosince 2026 · Integrace života V0.6
 
 Kontrola proběhla v Linux cloudu s 5 vCPU Intel Xeon Platinum 8573C, 33 GiB RAM a 59 GiB volného prostoru. Instanci chybělo dostupné GPU, UE 5.9.0, editor, Unreal Build Tool, Visual Studio, MSVC a Windows SDK. Uživatelský počítač v relaci nebyl přístupný. K dispozici byly Blender 4.3.2, Python 3.12.14 a 3.13.5, Git 2.56.1, Git LFS 3.6.1 a PowerShell 7 z dřívějšího pracovního adresáře.

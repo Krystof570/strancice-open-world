@@ -4,7 +4,7 @@ Cílový nástroj je Unreal Engine 5.9.0 a cílový balík Win64 Development. P�
 
 ## Nejkratší postup
 
-V PowerShellu v kořeni klonu větve `codex/v06-life-simulation` spusť postupně následující příkazy.
+V PowerShellu v kořeni klonu větve `codex/v061-complete-integration` spusť postupně následující příkazy.
 
 ```powershell
 .\Tools\Unreal\Test-WindowsReadiness.ps1
@@ -34,7 +34,7 @@ Ze stávajícího klonu spusť příkazy z kořene.
 ```powershell
 git lfs install
 git fetch origin
-git switch codex/v06-life-simulation
+git switch codex/v061-complete-integration
 git lfs pull
 ```
 
@@ -113,3 +113,9 @@ Při sestavení větve `codex/v05-living-world` zůstávají stejné profily a p
 Po lehkém centru spusť plnou variantu s `Build-Windows.ps1 -RunAutomation -Launch`. Pro scénáře použij `Play Complete World.cmd`. Argument `-NoLife` spouští původní hru na stejné mapě. Pokud potřebuješ po plném importu ověřit minimální balík, sestav lehkou variantu v čistém pracovním adresáři, aby se dříve vygenerované místnosti nepřidaly při cooku.
 
 Při chybě kompilace začni u `UBT-Editor.log` a `UBT-Game.log`. Blender export místností a editorový import zapisují výstupy pod `Unreal/Saved/Strancice`. `Complete-Import.log` a soubor `complete_import.ok` ukazují, zda import dokončil mapu. Automatizace kontroluje stávající mapové a základní herní kontrakty. Studentský den se ověřuje samostatným průchodem. [Postup kontroly V0.6](LIFE_SIMULATION.md)
+
+## Integrační kontrola V0.6.1
+
+Po první zkoušce lehkého centra spusť `Build-Windows.ps1 -PrepareOnly -RunAutomation`. Příprava ověří katalog Worku, vytvoří kopie skeletů s orientací pro Chaos, připraví díly kol a dopravy v Blenderu a importuje plnou mapu. Kontrola plné mapy ověřuje šest řiditelných modelů a jejich morphy ve všech LOD, šest modelů okolní dopravy, postavy, animace, kola, prohlídky dopravy, zvukovou banku a serializaci rozlišeného poškození vozů. Chybu importu hledej nejdřív v `Complete-Import.log` a výsledek automatizace v `Automation/index.json`.
+
+Po přípravě ověř v Play In Editor všechny tři scénáře a interakce podle testovacího protokolu. Potom spusť `Build-Windows.ps1 -RunAutomation -Launch`. Ověř opětovné spuštění EXE z rozbaleného archivu. Při měření použij stejnou trasu, startovní čas a rozlišení na Ultra Low, Low, Medium, High a Ultra. Zachyť FPS a časy snímků pomocí `stat unit`, údaje o grafické paměti pomocí `stat RHI` a využití RAM včetně výsledku `memreport -full`. Zapiš také CPU, GPU, režim DX11 či DX12, rozlišení a commit. [Testovací protokol](TEST_REPORT.md)

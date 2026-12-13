@@ -1,5 +1,11 @@
 # Stav projektu
 
+## V0.6.1 · Integrace modelů Worku
+
+Vývoj pokračuje na `codex/v061-complete-integration` s cílovým UE 5.9.0 na Windows. V plné mapě se stávající simulátor provozu připojuje k šesti novým modelům aut a kosterním postavám. U zaparkované Lípy může hráč v telefonu vybrat jeden ze šesti vozů. Převzaté interiéry, stav dílů, řízení, škola, nákupy a životní scénáře používají stávající herní systémy. Nové zdrojové příkazy obsahují dvě jízdní kola a prohlídky stojícího Pomezí a třívozové Vltavy s dveřmi a nástupem. Trasy pravidelných spojů a skutečné výšky nástupišť čekají na ověření. [Ovládání a rozsah](LIFE_SIMULATION.md)
+
+Blender a datový audit prošly včetně přenastavených automobilových koster, morphů a podlah pro nástup do prohlídek. Kompilace obou cílů, interakce a fyzika v Unreal Enginu, praktické uložení a načtení, Win64 EXE a měření výkonu zůstávají otevřené. [Testy](TEST_REPORT.md) · [Sestavení](BUILD_WINDOWS.md)
+
 ## V0.6 · Simulace života
 
 Aktualizace 13. prosince 2026 · `codex/v06-life-simulation` · cílový Unreal Engine 5.9.0 na Windows.

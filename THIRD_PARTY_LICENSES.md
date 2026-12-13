@@ -7,6 +7,7 @@
 - **Vývojové nástroje** GDAL/OGR, NumPy, SciPy, Pillow, Matplotlib, Shapely, Blender a případně QGIS jsou samostatně instalované závislosti. Unreal Editor, BasicShapes a základní font enginu podléhají podmínkám Epic Games. [Podmínky Epic Games](https://www.unrealengine.com/eula/unreal).
 - **Odvozená minimapa, povrchy a herní terén** mají autory stejných použitých datových vrstev jako zdroje uvedené výše. Ortofoto terénu je výřez a rasterizace pro vizuální materiál. Ve hře zachovej atribuci ČÚZK a OSM u minimapy a v menu.
 - **Prototyp vozidla a motorová smyčka** vznikají v původním týmovém generátoru bez převzatého modelu nebo nahrávky. [Generátor](Tools/Blender/export_prototype_vehicle.py)
+- **MakeHuman** CC0 1.0 poskytl základ anatomie, UV, proporční tvary a výchozí váhy pro postavy V0.6.1. Fiktivní postavy, jejich oděvy a choreografii připravil Work pro Strančice Open World. [Původ a otisky](Assets/Source/LivingWorld/People/source.json) · [Podmínky MakeHuman](https://static.makehumancommunity.org/about/license.html)
 
 Atribuci zachovej v ukázkách, popisu geodat a herních poděkováních. Před veřejným vydáním hotové mapy zkontroluj konkrétní kombinaci databází a herních assetů.
 
