@@ -24,6 +24,7 @@ private:
 	FText BindingNotice;
 
 	TSharedRef<SWidget> MakeMainPanel(bool bPaused);
+	TSharedRef<SWidget> MakeLifePanel();
 	TSharedRef<SWidget> MakeSettingsPanel();
 	TSharedRef<SWidget> MakeKeyBindingRow(FName Id, const FText& Label);
 };

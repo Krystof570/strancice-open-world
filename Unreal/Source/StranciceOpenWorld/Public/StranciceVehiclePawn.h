@@ -12,6 +12,7 @@ class USkeletalMesh;
 class USoundWave;
 class USpringArmComponent;
 class UChaosWheeledVehicleMovementComponent;
+class UPrimitiveComponent;
 
 UCLASS()
 class STRANCICEOPENWORLD_API AStranciceVehiclePawn : public AWheeledVehiclePawn
@@ -44,6 +45,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
 	bool ConfigureVehicleLoops(const TArray<USoundWave*>& Sounds);
 
+	void ConfigureLifeDamage(const TMap<FString, int32>& Prices);
+	const TMap<FString, int32>& GetLifeCondition() const { return LifeCondition; }
+	void RestoreLifeCondition(const TMap<FString, int32>& Condition);
+	int32 GetLifeRepairCost() const;
+	void RepairLifeCondition();
+
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
@@ -54,6 +61,13 @@ protected:
 private:
 	void ApplyPrototypeAssets();
 	UChaosWheeledVehicleMovementComponent* GetWheeledMovement() const;
+	UFUNCTION()
+	void OnLifeImpact(UPrimitiveComponent* Component, AActor* Other, UPrimitiveComponent* OtherComponent,
+		FVector NormalImpulse, const FHitResult& Hit);
+	void ApplyLifeVisuals();
+	TMap<FString, int32> LifeRepairPrices;
+	TMap<FString, int32> LifeCondition;
+	double LastLifeImpact = -10.;
 
 	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
 	TObjectPtr<USpringArmComponent> CameraBoom;

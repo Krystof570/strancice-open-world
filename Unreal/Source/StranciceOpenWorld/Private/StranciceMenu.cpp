@@ -52,7 +52,8 @@ void SStranciceMenu::Show(EStranciceScreen InScreen)
 	PendingBinding = NAME_None;
 	BindingNotice = FText::GetEmpty();
 	const bool bSettings = InScreen == EStranciceScreen::Settings;
-	const TSharedRef<SWidget> Panel = bSettings ? MakeSettingsPanel() : MakeMainPanel(InScreen == EStranciceScreen::Pause);
+	const TSharedRef<SWidget> Panel = bSettings ? MakeSettingsPanel()
+		: InScreen == EStranciceScreen::LifeSelection ? MakeLifePanel() : MakeMainPanel(InScreen == EStranciceScreen::Pause);
 	ChildSlot
 	[
 		SNew(SOverlay)
@@ -82,6 +83,7 @@ void SStranciceMenu::Show(EStranciceScreen InScreen)
 
 TSharedRef<SWidget> SStranciceMenu::MakeMainPanel(bool bPaused)
 {
+	const bool bLife = Controller.IsValid() && Controller->HasLifeSimulation();
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 19)
 		[
@@ -90,7 +92,8 @@ TSharedRef<SWidget> SStranciceMenu::MakeMainPanel(bool bPaused)
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
 		[
-			MenuButton(bPaused ? LOCTEXT("Resume", "Pokračovat") : LOCTEXT("Play", "Hrát"),
+			MenuButton(bPaused ? LOCTEXT("Resume", "Pokračovat")
+				: bLife ? LOCTEXT("LifeNew", "Nová hra") : LOCTEXT("Play", "Hrát"),
 				FOnClicked::CreateLambda([Owner = Controller]()
 				{
 					if (AStrancicePlayerController* Player = Owner.Get())
@@ -99,6 +102,17 @@ TSharedRef<SWidget> SStranciceMenu::MakeMainPanel(bool bPaused)
 					}
 					return FReply::Handled();
 				}), true)
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
+		[
+			SNew(SBox).Visibility(bPaused && bLife ? EVisibility::Visible : EVisibility::Collapsed)
+			[
+				MenuButton(LOCTEXT("LifeSave", "Uložit život"), FOnClicked::CreateLambda([Owner = Controller]()
+				{
+					if (auto* Player = Owner.Get()) Player->SaveLife();
+					return FReply::Handled();
+				}))
+			]
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 7)
 		[
@@ -124,9 +138,50 @@ TSharedRef<SWidget> SStranciceMenu::MakeMainPanel(bool bPaused)
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 17, 0, 0)
 		[
-			MenuText(LOCTEXT("Attribution", "© OpenStreetMap contributors · ČÚZK\nopenstreetmap.org/copyright"),
-				10, MenuMuted)
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				MenuText(bPaused && Controller.IsValid() ? Controller->GetMenuNotice() : FText::GetEmpty(), 12, MenuInk)
+			]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				MenuText(LOCTEXT("Attribution", "© OpenStreetMap contributors · ČÚZK\nopenstreetmap.org/copyright"),
+					10, MenuMuted)
+			]
 		];
+}
+
+TSharedRef<SWidget> SStranciceMenu::MakeLifePanel()
+{
+	TSharedRef<SVerticalBox> Panel = SNew(SVerticalBox);
+	Panel->AddSlot().AutoHeight().Padding(0, 0, 0, 12)[MenuText(LOCTEXT("LifeTitle", "Vyber životní scénář"), 22, MenuInk, true)];
+	const auto ScenarioButton = [&](const FText& Label, const FString& Id, bool bContinue)
+	{
+		Panel->AddSlot().AutoHeight().Padding(0, 0, 0, 7)
+		[
+			MenuButton(Label, FOnClicked::CreateLambda([Owner = Controller, Id, bContinue]()
+			{
+				if (auto* Player = Owner.Get()) Player->StartLife(Id, bContinue);
+				return FReply::Handled();
+			}), !bContinue)
+		];
+	};
+	if (Controller.IsValid() && Controller->HasLifeSave())
+		ScenarioButton(LOCTEXT("LifeLoad", "Načíst uložený život"), FString(), true);
+	ScenarioButton(LOCTEXT("LifeStudent", "Student · 15 let"), TEXT("student_15"), false);
+	ScenarioButton(LOCTEXT("LifeAdult", "Dospělý · 30 let"), TEXT("adult_30"), false);
+	ScenarioButton(LOCTEXT("LifeFree", "Free Life"), TEXT("free_life"), false);
+	Panel->AddSlot().AutoHeight()
+	[
+		MenuButton(LOCTEXT("LifeBack", "Zpět"), FOnClicked::CreateLambda([Owner = Controller]()
+		{
+			if (auto* Player = Owner.Get()) Player->CloseLifeSelection();
+			return FReply::Handled();
+		}))
+	];
+	if (Controller.IsValid() && !Controller->GetMenuNotice().IsEmpty())
+		Panel->AddSlot().AutoHeight().Padding(0, 8, 0, 0)[MenuText(Controller->GetMenuNotice(), 12, MenuInk)];
+	return Panel;
 }
 
 TSharedRef<SWidget> SStranciceMenu::MakeSettingsPanel()
@@ -416,6 +471,11 @@ FReply SStranciceMenu::OnPreviewKeyDown(const FGeometry& Geometry, const FKeyEve
 
 	if (Key == EKeys::Escape)
 	{
+		if (Player->GetScreen() == EStranciceScreen::LifeSelection)
+		{
+			Player->CloseLifeSelection();
+			return FReply::Handled();
+		}
 		if (Player->GetScreen() == EStranciceScreen::Settings)
 		{
 			Player->CloseSettings();

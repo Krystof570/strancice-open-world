@@ -8,6 +8,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Life/LifeRules.h"
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "Sound/SoundWave.h"
 #include "StranciceVehicleAnimInstance.h"
@@ -273,9 +274,13 @@ void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrak
 {
 	auto* Movement = GetWheeledMovement();
 	PedalInput = FMath::Clamp(FMath::Abs(Throttle), 0.0f, 1.0f);
-	Movement->SetThrottleInput(FMath::Clamp(Throttle, 0.0f, 1.0f));
-	Movement->SetBrakeInput(FMath::Clamp(-Throttle, 0.0f, 1.0f));
-	Movement->SetSteeringInput(FMath::Clamp(Steering, -1.0f, 1.0f));
+	const auto Condition = [this](const TCHAR* Part) {
+		const int32* Value = LifeCondition.Find(Part);
+		return Value ? *Value / 100.f : 1.f;
+	};
+	Movement->SetThrottleInput(FMath::Clamp(Throttle, 0.0f, 1.0f) * FMath::Lerp(.15f, 1.f, Condition(TEXT("engine"))));
+	Movement->SetBrakeInput(FMath::Clamp(-Throttle, 0.0f, 1.0f) * FMath::Lerp(.30f, 1.f, Condition(TEXT("brakes"))));
+	Movement->SetSteeringInput(FMath::Clamp(Steering, -1.0f, 1.0f) * FMath::Lerp(.55f, 1.f, Condition(TEXT("wheels"))));
 	Movement->SetHandbrakeInput(bHandbrake);
 }
 
@@ -437,4 +442,104 @@ bool AStranciceVehiclePawn::FindSafeExit(float CapsuleRadius, float CapsuleHalfH
 UChaosWheeledVehicleMovementComponent* AStranciceVehiclePawn::GetWheeledMovement() const
 {
 	return CastChecked<UChaosWheeledVehicleMovementComponent>(GetVehicleMovementComponent());
+}
+
+void AStranciceVehiclePawn::ConfigureLifeDamage(const TMap<FString, int32>& Prices)
+{
+    LifeRepairPrices = Prices;
+    for (const auto& Pair : Prices)
+        if (!LifeCondition.Contains(Pair.Key)) LifeCondition.Add(Pair.Key, 100);
+    if (!Prices.IsEmpty())
+    {
+        GetMesh()->SetNotifyRigidBodyCollision(true);
+        GetMesh()->OnComponentHit.AddUniqueDynamic(this, &AStranciceVehiclePawn::OnLifeImpact);
+    }
+}
+
+void AStranciceVehiclePawn::RestoreLifeCondition(const TMap<FString, int32>& Condition)
+{
+    for (const auto& Pair : Condition)
+        if (LifeRepairPrices.Contains(Pair.Key) || Pair.Key.StartsWith(TEXT("dmg_")))
+            LifeCondition.Add(Pair.Key, FMath::Clamp(Pair.Value, 0, 100));
+    ApplyLifeVisuals();
+}
+
+int32 AStranciceVehiclePawn::GetLifeRepairCost() const
+{
+    int32 Cost = 0;
+    for (const auto& Pair : LifeRepairPrices)
+        Cost += Strancice::Life::RepairPrice(LifeCondition.FindRef(Pair.Key), Pair.Value);
+    return Cost;
+}
+
+void AStranciceVehiclePawn::RepairLifeCondition()
+{
+    for (auto& Pair : LifeCondition) Pair.Value = 100;
+    ApplyLifeVisuals();
+}
+
+void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UPrimitiveComponent*,
+    FVector NormalImpulse, const FHitResult& Hit)
+{
+    if (!Other || Other == this || LifeRepairPrices.IsEmpty()) return;
+    const double Now = GetWorld()->GetTimeSeconds();
+    const double DeltaKmh = NormalImpulse.Size() / FMath::Max(1., static_cast<double>(GetMesh()->GetMass())) * .036;
+    const int32 Loss = Strancice::Life::DamageLoss(DeltaKmh);
+    if (Loss == 0 || Now - LastLifeImpact < .25) return;
+    LastLifeImpact = Now;
+    const FVector Local = GetActorTransform().InverseTransformPosition(Hit.ImpactPoint);
+    const auto Damage = [this, DeltaKmh](const FString& Part, double Weight)
+    {
+        if (int32* Condition = LifeCondition.Find(Part))
+            *Condition = FMath::Max(0, *Condition - Strancice::Life::DamageLoss(DeltaKmh, Weight));
+    };
+    const auto Morph = [this, Loss](const FString& Name)
+    {
+        if (!LifeCondition.Contains(Name)) LifeCondition.Add(Name, 100);
+        int32& Condition = LifeCondition.FindChecked(Name);
+        Condition = FMath::Max(0, Condition - Loss);
+    };
+    if (Local.Z > 128.)
+    {
+        Damage(TEXT("roof"), 1.0);
+        Damage(TEXT("glass"), .35);
+        Morph(TEXT("dmg_roof"));
+    }
+    else if (FMath::Abs(Local.Y) > 65. && FMath::Abs(Local.X) < 196.)
+    {
+        const FString Side = Local.Y < 0. ? TEXT("l") : TEXT("r");
+        const FString Axle = Local.X >= 0. ? TEXT("f") : TEXT("r");
+        const bool bWheelArea = FMath::Abs(Local.X) > 102.;
+        Damage(bWheelArea ? TEXT("fenders") : TEXT("doors"), 1.0);
+        Morph((bWheelArea ? FString(TEXT("dmg_fender_")) : FString(TEXT("dmg_door_"))) + Axle + Side);
+        if (bWheelArea)
+        {
+            Damage(TEXT("wheels"), .65);
+            Damage(TEXT("suspension"), .35);
+        }
+    }
+    else if (Local.X >= 0.)
+    {
+        Damage(TEXT("front_bumper"), 1.0);
+        Damage(TEXT("hood"), .35);
+        Damage(TEXT("engine"), .35);
+        Damage(TEXT("brakes"), .35);
+        Damage(TEXT("lights"), .35);
+        Morph(TEXT("dmg_front_bumper"));
+        if (Local.Z > 58.) Morph(TEXT("dmg_hood"));
+    }
+    else
+    {
+        Damage(TEXT("rear_bumper"), 1.0);
+        Damage(TEXT("lights"), .35);
+        Morph(TEXT("dmg_rear_bumper"));
+    }
+    ApplyLifeVisuals();
+}
+
+void AStranciceVehiclePawn::ApplyLifeVisuals()
+{
+    for (const auto& Pair : LifeCondition)
+        if (Pair.Key.StartsWith(TEXT("dmg_")))
+            GetMesh()->SetMorphTarget(FName(*Pair.Key), (100.f - Pair.Value) / 100.f);
 }

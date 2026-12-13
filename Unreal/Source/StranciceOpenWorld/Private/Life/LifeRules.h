@@ -1,0 +1,12 @@
+#pragma once
+
+namespace Strancice::Life
+{
+constexpr int MinutesPerDay = 1440;
+int Day(int AbsoluteMinute);
+int MinuteOfDay(int AbsoluteMinute);
+int LateReturn(int AwaySince, int Arrival, int CurfewMinute);
+int DamageLoss(double ImpactKmh, double ZoneWeight = 1.0);
+int RepairPrice(int Condition, int FullPrice);
+bool WithinOpeningHours(int Now, int Start, int End);
+}

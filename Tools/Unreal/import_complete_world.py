@@ -11,6 +11,7 @@ import import_shells
 from editor_asset_import import fbx_options, import_asset
 from import_prototype_vehicle import import_vehicle, skeletal_mesh_options
 from import_visual import VisualAssets, check_bounds, slot_name
+from import_life_assets import import_life
 from prepare_playable import GeneratedActors, MAPS, TAG, spawn_points, spawn_splines
 from strancice_materials import save_asset
 from visual_materials import MAPPED, Palette
@@ -174,8 +175,13 @@ def main():
     spawn_splines(world["splines"], actors)
     spawn_points(world["placements"], actors)
     car = actors.current["Car"]
-    visual.apply_vehicle(car, prototype)
+    try:
+        visual.apply_vehicle(car, prototype, damage_source=ROOT / "Assets/StranciceLife/Damage/SK_Lipa_16_Damage.fbx")
+    except RuntimeError as error:
+        unreal.log_warning(f"V0.6 damage mesh failed checks, using the established Lípa mesh: {error}")
+        visual.apply_vehicle(car, prototype)
     visual.environment.place_cabin(actors, car)
+    import_life(saved / "Life", actors, visual)
     visual.place_audio(actors)
     player_and_audio(staged, actors, car)
     actors.remove_stale()

@@ -1,0 +1,44 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/SaveGame.h"
+#include "StranciceLifeSave.generated.h"
+
+USTRUCT()
+struct FStranciceRelationship
+{
+    GENERATED_BODY()
+
+    UPROPERTY(SaveGame) float Trust = 50;
+    UPROPERTY(SaveGame) float Mood = 0;
+    UPROPERTY(SaveGame) TArray<FString> Memories;
+};
+
+UCLASS()
+class UStranciceLifeSave : public USaveGame
+{
+    GENERATED_BODY()
+
+public:
+    UPROPERTY(SaveGame) int32 Version = 1;
+    UPROPERTY(SaveGame) FString Scenario;
+    UPROPERTY(SaveGame) FString Job;
+    UPROPERTY(SaveGame) int32 Money = 0;
+    UPROPERTY(SaveGame) double Minute = 7 * 60 + 50;
+    UPROPERTY(SaveGame) int32 AwaySince = -1;
+    UPROPERTY(SaveGame) int32 AttendedDay = -1;
+    UPROPERTY(SaveGame) int32 PaidWorkDay = -1;
+    UPROPERTY(SaveGame) int32 LastSettledDay = -1;
+    UPROPERTY(SaveGame) int32 HomeworkDay = -1;
+    UPROPERTY(SaveGame) int32 ShoppingDay = -1;
+    UPROPERTY(SaveGame) int32 ReturnedDay = -1;
+    UPROPERTY(SaveGame) TMap<FString, int32> Inventory;
+    UPROPERTY(SaveGame) TMap<FString, FStranciceRelationship> Relationships;
+    UPROPERTY(SaveGame) TArray<FString> Flags;
+    UPROPERTY(SaveGame) FString Interior;
+    UPROPERTY(SaveGame) FTransform FootPosition;
+    UPROPERTY(SaveGame) FTransform Outside;
+    UPROPERTY(SaveGame) bool bVehicleRecorded = false;
+    UPROPERTY(SaveGame) FTransform VehiclePosition;
+    UPROPERTY(SaveGame) TMap<FString, int32> VehicleCondition;
+};

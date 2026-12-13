@@ -21,6 +21,7 @@
 
 # Re-download separately. Processed map deliverables are versioned.
 Geo/Raw/
+Unreal/Content/LifeInput/
 Geo/CompleteWorld/Strancice_Complete_World.blend
 Geo/CompleteWorld/.Strancice_BuildWorld.blend
 *.gpkg-wal

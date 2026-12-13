@@ -35,6 +35,9 @@ void AStranciceHUD::DrawHUD()
 	DrawMinimap(*Player);
 	DrawDriving(*Player);
 	DrawInteraction(*Player);
+	const FText Life = Player->LifeStatus();
+	if (!Life.IsEmpty())
+		DrawText(Life.ToString(), HudPaper, 20.f, 24.f, GEngine->GetSmallFont(), 1.f);
 }
 
 FVector2D AStranciceHUD::MapUV(const FVector& WorldLocation)

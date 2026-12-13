@@ -6,6 +6,7 @@
 
 class AStranciceCharacter;
 class AStranciceInformationPoint;
+class AStranciceLifeDirector;
 class AStranciceVehiclePawn;
 class UInputAction;
 class UInputMappingContext;
@@ -17,6 +18,7 @@ enum class EStranciceScreen : uint8
 {
 	None,
 	Main,
+	LifeSelection,
 	Pause,
 	Settings
 };
@@ -47,6 +49,14 @@ public:
 	void ExitGame();
 	void ApplyMasterVolume();
 	void RebuildMappings();
+	bool HasLifeSimulation() const;
+	bool HasLifeSave() const;
+	void OpenLifeSelection();
+	void CloseLifeSelection();
+	void StartLife(const FString& Scenario, bool bContinue = false);
+	void SaveLife();
+	FText LifeStatus() const;
+	FText GetMenuNotice() const { return MenuNotice; }
 
 private:
 	UPROPERTY(Transient)
@@ -57,6 +67,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> LookAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AStranciceLifeDirector> LifeDirector;
 
 	UPROPERTY(Transient)
 	TMap<FName, TObjectPtr<UInputAction>> ButtonActions;
@@ -73,6 +86,7 @@ private:
 	TOptional<FTransform> LastSafeOnFoot;
 	FVector2D VehicleAxes = FVector2D::ZeroVector;
 	FText Notice;
+	FText MenuNotice;
 	double NoticeUntil = 0.0;
 	double NextScan = 0.0;
 	double NextGroundRecord = 0.0;

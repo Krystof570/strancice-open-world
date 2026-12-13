@@ -134,11 +134,13 @@ class VisualAssets:
             self.place_mesh(actors, f"Furniture_{record['id']}", meshes[record["model"]], record["ue_cm"],
                             yaw=record["yaw_ue"], tags=(evidence,))
 
-    def apply_vehicle(self, car, prototype):
+    def apply_vehicle(self, car, prototype, damage_source=None):
         record = self.manifest["vehicle"]
-        file = SOURCE / "Vehicles/Lipa_16" / record["fbx"]
+        file = damage_source or SOURCE / "Vehicles/Lipa_16" / record["fbx"]
         options = skeletal_mesh_options()
         options.set_editor_property("create_physics_asset", False)
+        if damage_source:
+            options.get_editor_property("skeletal_mesh_import_data").set_editor_property("import_morph_targets", True)
         mesh = import_asset(file, f"{ROOT}/Vehicles", file.stem, unreal.SkeletalMesh, options)
         slots = list(mesh.get_editor_property("materials"))
         if {slot_name(s) for s in slots} != set(record["materials"]):

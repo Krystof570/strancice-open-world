@@ -16,6 +16,7 @@
 #include "StranciceCharacter.h"
 #include "StranciceGameUserSettings.h"
 #include "StranciceInformationPoint.h"
+#include "StranciceLifeDirector.h"
 #include "StranciceMenu.h"
 #include "StranciceVehiclePawn.h"
 
@@ -60,6 +61,8 @@ void AStrancicePlayerController::BeginPlay()
 	Super::BeginPlay();
 	if (IsLocalController())
 	{
+		if (GetWorld()->GetMapName().EndsWith(TEXT("L_Strancice_CompleteWorld")))
+			LifeDirector = GetWorld()->SpawnActor<AStranciceLifeDirector>();
 		if (UStranciceGameUserSettings* Settings = GetStranciceSettings())
 		{
 			if (FParse::Param(FCommandLine::Get(), TEXT("StranciceUltraLow")))
@@ -219,7 +222,55 @@ void AStrancicePlayerController::CloseSettings()
 
 void AStrancicePlayerController::ResumeGame()
 {
+	if (Screen == EStranciceScreen::Main && LifeDirector)
+	{
+		OpenLifeSelection();
+		return;
+	}
 	SetScreen(EStranciceScreen::None);
+}
+
+bool AStrancicePlayerController::HasLifeSimulation() const { return LifeDirector != nullptr; }
+bool AStrancicePlayerController::HasLifeSave() const { return LifeDirector && LifeDirector->HasSave(); }
+
+void AStrancicePlayerController::OpenLifeSelection()
+{
+	MenuNotice = FText::GetEmpty();
+	SetScreen(EStranciceScreen::LifeSelection);
+}
+
+void AStrancicePlayerController::CloseLifeSelection()
+{
+	SetScreen(EStranciceScreen::Main);
+}
+
+void AStrancicePlayerController::StartLife(const FString& Scenario, bool bContinue)
+{
+	auto* Character = Cast<AStranciceCharacter>(GetPawn());
+	if (!LifeDirector || !Character) return;
+	if (LifeDirector->Start(*Character, Scenario, bContinue, MenuNotice))
+	{
+		LastSafeOnFoot = Character->GetActorTransform();
+		SetScreen(EStranciceScreen::None);
+		SetNotice(MenuNotice);
+	}
+	else
+	{
+		SetScreen(EStranciceScreen::LifeSelection);
+	}
+}
+
+void AStrancicePlayerController::SaveLife()
+{
+	const auto* Character = Cast<AStranciceCharacter>(GetPawn());
+	const bool bSaved = LifeDirector && LifeDirector->Save(Character ? Character : FootPawn.Get());
+	MenuNotice = FText::FromString(bSaved ? TEXT("Hra uložena.") : TEXT("Rozehraný život se nepodařilo uložit."));
+	SetScreen(EStranciceScreen::Pause);
+}
+
+FText AStrancicePlayerController::LifeStatus() const
+{
+	return LifeDirector ? LifeDirector->Status() : FText::GetEmpty();
 }
 
 void AStrancicePlayerController::ExitGame()
@@ -248,6 +299,17 @@ void AStrancicePlayerController::RefreshNearby()
 
 void AStrancicePlayerController::Interact()
 {
+	if (auto* Character = Cast<AStranciceCharacter>(GetPawn()); Character && LifeDirector)
+	{
+		FText Result;
+		if (LifeDirector->Interact(*Character, Result))
+		{
+			LastSafeOnFoot = Character->GetActorTransform();
+			if (!Result.IsEmpty()) SetNotice(Result);
+			OpenInformation.Reset();
+			return;
+		}
+	}
 	RefreshNearby();
 	if (OpenInformation.IsValid())
 	{
@@ -281,6 +343,7 @@ void AStrancicePlayerController::EnterVehicle(AStranciceVehiclePawn& Vehicle)
 		SetNotice(NSLOCTEXT("Strancice", "VehicleUnavailable", "Vozidlo není připravené k jízdě."));
 		return;
 	}
+	if (LifeDirector) LifeDirector->RecordDrive(Vehicle);
 	if (!Character || Vehicle.GetController() || Vehicle.GetSpeedKmh() > StranciceEntrySpeedKmh)
 	{
 		SetNotice(NSLOCTEXT("Strancice", "CannotEnter", "Nastoupit lze do stojícího volného vozu."));
@@ -409,6 +472,12 @@ FText AStrancicePlayerController::GetInteractionPrompt() const
 	{
 		return FText::Format(NSLOCTEXT("Strancice", "ExitPrompt", "[{0}] Vystoupit"),
 			KeyFor(TEXT("Vehicle")).GetDisplayName());
+	}
+	if (const auto* Character = Cast<AStranciceCharacter>(GetPawn()); Character && LifeDirector)
+	{
+		const FText Action = LifeDirector->Interaction(*Character);
+		if (!Action.IsEmpty())
+			return FText::Format(FText::FromString(TEXT("[{0}] {1}")), KeyFor(TEXT("Interact")).GetDisplayName(), Action);
 	}
 	if (NearbyVehicle.IsValid())
 	{

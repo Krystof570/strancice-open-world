@@ -44,3 +44,5 @@ Ověřeno mimo engine: regenerace GIS dat, 340 pěších uzlů, pět přechodů,
 ## V0.6 · převzetí dodávky
 
 Větev `codex/v06-life-simulation` spojuje `dccd8c7` a dodávku `9762a54`. Původní kód chodců, dopravy, řízení a sestavení zůstal při sloučení zachován. Společná testovací zpráva obsahuje i původní výsledky Clauda. Další krok je zapojení scénářů a fiktivních interiérů přímo do hry.
+
+Zdrojový milník zapojil výběr scénáře a start doma, návštěvu učebny, skutečně umístěný obchod, návrat, uložení a ceny oprav do existujícího okruhu hry. Blender vytvořil 7 interiérů, 8 samostatných dveří, 33 modulů a 63 umístění výbavy náměstí. Prošlo 13 referenčních scénářů včetně nákupu a návratu po půlnoci a nativní test pravidel pod UBSan. Mapy ani kompilace UE zatím ověřeny nebyly.
