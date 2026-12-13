@@ -4,10 +4,11 @@ Cílový nástroj je Unreal Engine 5.9.0 a cílový balík Win64 Development. P�
 
 ## Nejkratší postup
 
-V PowerShellu v kořeni klonu větve `codex/v05-living-world`:
+V PowerShellu v kořeni klonu větve `codex/v06-life-simulation` spusť postupně následující příkazy.
 
 ```powershell
 .\Tools\Unreal\Test-WindowsReadiness.ps1
+.\Tools\Unreal\Build-Windows.ps1 -CompileOnly
 .\Tools\Unreal\Build-Windows.ps1 -Lightweight -RunAutomation
 ```
 
@@ -33,7 +34,7 @@ Ze stávajícího klonu spusť příkazy z kořene.
 ```powershell
 git lfs install
 git fetch origin
-git switch codex/v05-living-world
+git switch codex/v06-life-simulation
 git lfs pull
 ```
 
@@ -106,3 +107,9 @@ Po kompilaci obou cílů připrav oba detailní levely. V režimu s vizuální m
 ## Pilot V0.5
 
 Při sestavení větve `codex/v05-living-world` zůstávají stejné profily a příkazy. Nejprve ověř obě kompilace pomocí `-CompileOnly`. Lehká mapa spustí pilot až po přidání `-LivingWorld` při přímém spuštění EXE. Ve široké mapě lze oba systémy vypnout argumentem `-NoLivingWorld`. Pro ověření tras přidej `-LivingWorldDebug`. [Popis pilotu a testy](LIVING_WORLD.md)
+
+## Životní scénáře V0.6
+
+Po lehkém centru spusť plnou variantu s `Build-Windows.ps1 -RunAutomation -Launch`. Pro scénáře použij `Play Complete World.cmd`. Argument `-NoLife` spouští původní hru na stejné mapě. Pokud potřebuješ po plném importu ověřit minimální balík, sestav lehkou variantu v čistém pracovním adresáři, aby se dříve vygenerované místnosti nepřidaly při cooku.
+
+Při chybě kompilace začni u `UBT-Editor.log` a `UBT-Game.log`. Blender export místností a editorový import zapisují výstupy pod `Unreal/Saved/Strancice`. `Complete-Import.log` a soubor `complete_import.ok` ukazují, zda import dokončil mapu. Automatizace kontroluje stávající mapové a základní herní kontrakty. Studentský den se ověřuje samostatným průchodem. [Postup kontroly V0.6](LIFE_SIMULATION.md)

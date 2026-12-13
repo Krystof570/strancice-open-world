@@ -1,5 +1,12 @@
 # Změny
 
+## 2026-12-13 · V0.6 · Zdrojová integrace života
+
+- Převzata dodávka `claude/real-strancice` s 67 místy, 118 kotvami, pěti startovními body, 33 moduly, sedmi interiéry, výbavou náměstí a 12 morphy karoserie.
+- Plná mapa má nové scénáře, načítání interiérů na vyžádání, školní den, nákup v BALA, reakce rodičů, společný herní čas a pokračování uložené hry. Telefon zobrazuje stav hraného scénáře včetně orientace k cíli, kontaktů, rozvrhu, směny, peněz, nákupu a vozidla.
+- Zdrojově připojeny denní světlo, mlha, pouliční lampy, svědecká herní kontrola a opravy Lípy podle stavu dílů. Původní síť chodců, automobilový okruh a Ultra Low zůstávají dostupné.
+- Prošlo 15 referenčních scénářů, přenositelné C++ testy a kontrola GIS a Blender stagingu. UE kompilace, praktický průchod a EXE čekají na Windows ověření. [Výsledky](TEST_REPORT.md)
+
 ## V0.4 · Zdrojová integrace
 
 - Převzata dodávka `8857fcd` na `codex/visual-integration`.

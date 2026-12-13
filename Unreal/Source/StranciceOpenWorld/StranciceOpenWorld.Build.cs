@@ -17,7 +17,7 @@ public class StranciceOpenWorld : ModuleRules
             string source = Path.Combine(ModuleDirectory, "..", "..", "..", folder);
             foreach (string file in Directory.GetFiles(source, "*.json", SearchOption.AllDirectories))
             {
-                string destination = folder + "/" + Path.GetRelativePath(source, file).Replace('\', '/');
+                string destination = folder + "/" + Path.GetRelativePath(source, file).Replace('\\', '/');
                 RuntimeDependencies.Add("$(ProjectDir)/Content/LifeInput/" + destination,
                     "$(ProjectDir)/../" + destination, StagedFileType.NonUFS);
             }

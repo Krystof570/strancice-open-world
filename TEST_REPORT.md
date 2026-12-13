@@ -1,5 +1,20 @@
 # Zpráva o testování
 
+## 13. prosince 2026 · Integrace života V0.6
+
+Kontrola proběhla v Linux cloudu s 5 vCPU Intel Xeon Platinum 8573C, 33 GiB RAM a 59 GiB volného prostoru. Instanci chybělo dostupné GPU, UE 5.9.0, editor, Unreal Build Tool, Visual Studio, MSVC a Windows SDK. Uživatelský počítač v relaci nebyl přístupný. K dispozici byly Blender 4.3.2, Python 3.12.14 a 3.13.5, Git 2.56.1, Git LFS 3.6.1 a PowerShell 7 z dřívějšího pracovního adresáře.
+
+| Provedená kontrola | Výsledek |
+|---|---|
+| Sloučení | Výchozí `dccd8c7` a dodávka `9762a54` jsou předky pracovní větve. Vzdálené větve Claude, Work a V0.5 byly zkontrolovány. Push mířil pouze do `codex/v06-life-simulation`. |
+| `Tools/LifeSim/run_scenarios.py` | 15 scénářů, 0 chyb. Jednodenní referenční průchod ukončil školu, nákup v BALA a návrat domů s 296 Kč. Prošly návrat po půlnoci, opakovaný náraz na nulové zdraví dílu a jízda bez pokuty při chybějící detekci. Scénář veřejné dopravy zkouší konfiguraci a cenu jízdenky v Pythonu. |
+| Blender a `test_life_content.py` | Dva exporty vytvořily stejný soubor `assets.json`. Druhý export a tři nezávislé vstupní kontroly prošly pro sedm místností, osm dveří, 33 modulů a 63 umístění výbavy náměstí. Kontroly pokryly 67 míst, přepočet 118 kotev, pět startů a názvy 12 morphů ve zdroji. |
+| `LifeRules` a `LivingSimulation` | Oba samostatné C++ testy prošly s `-Wall -Wextra -Werror -pedantic` a UBSan. Pokryly čas, otevírací dobu, nárazy, ceny oprav, přechody počasí, pěší síť, reakce dopravy a shodný přehratelný průběh. |
+| GIS dopravy | Ověřeno 493,65 m okruhu, osm pruhů, 340 pěších uzlů, pět propojených přechodů a jeden parkovací příjezd. Prošly všechny tři testy `test_living_world_routes.py`. |
+| Skripty | Prošel Python překlad změněných skriptů a PowerShell parser obou Windows skriptů. Pravidla modulu byla samostatně zkompilována v C# s náhradami typů UBT a vyhodnotila 28 závislostí pro staging. |
+
+Zbývá kompilace obou cílů v UE 5.9.0, import, editorové automatizační testy, ověření hry po zabalení, kolize a grafika v praxi, uložení a následné načtení, kontrola morphů a měření výkonu. Win64 EXE nevzniklo. [Průchod V0.6](LIFE_SIMULATION.md) · [Příkazy sestavení](BUILD_WINDOWS.md)
+
 ## V0.4 · Integrační větev
 
 Kontrola proběhla na Debianu 13 x86-64 s Blenderem 4.3.2, Pythonem 3.12.14 a 3.13.5, GDAL a PowerShellem 7.5.4. UE 5.7, Unreal Editor, UBT, UAT, MSVC, Windows SDK ani grafické zařízení `/dev/dri` v instanci nebyly dostupné.

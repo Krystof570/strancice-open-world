@@ -280,15 +280,27 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
                 }
             }
         }
+        const FTransform SavedOutside = State->Outside;
         if (bContinue || bHaveHomeSpawn)
             bPlaced = Enter(Character, *Room, bHaveHomeSpawn ? &HomeSpawn : nullptr, Message);
         if (bContinue && bPlaced)
+        {
+            State->Outside = SavedOutside;
             MoveLifePawn(Character, State->FootPosition.GetLocation(), State->FootPosition.Rotator().Yaw);
+        }
     }
     else if (Requested.IsEmpty())
     {
         if (bContinue)
-            bPlaced = FindOutdoorFoot(Character, State->FootPosition.GetLocation(), State->FootPosition.Rotator().Yaw);
+        {
+            const FVector Position = State->FootPosition.GetLocation();
+            const float Yaw = State->FootPosition.Rotator().Yaw;
+            bPlaced = FindOutdoorFoot(Character, Position, Yaw);
+            // Moving the player to the stored position also moves the World Partition streaming source.
+            // A remote cell can still be unloaded while the save menu is open.
+            if (!bPlaced)
+                bPlaced = MoveLifePawn(Character, Position, Yaw);
+        }
         if (!bPlaced)
         {
             const FString SpawnId = bStationArrival ? TEXT("spawn-station-arrival") : TextValue(Config, TEXT("spawn"));

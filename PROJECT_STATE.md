@@ -1,5 +1,13 @@
 # Stav projektu
 
+## V0.6 · Simulace života
+
+Aktualizace 13. prosince 2026 · `codex/v06-life-simulation` · cílový Unreal Engine 5.9.0 na Windows.
+
+Plná mapa ve zdrojích spojuje výběr scénáře, sedm fiktivních interiérů, denní režim, inventář, následky a uložení. Studentský průchod spojuje domov, ZŠ Emila Kolbena a Potraviny BALA podle předaných veřejných kotev. Import přebírá 33 modulů, výbavu náměstí a model poškození Lípy. Údaje o místech a scénářích vycházejí ze sloučené dodávky Clauda. Osobní domácnosti jsou fiktivní.
+
+Referenční scénáře, přenositelné C++ testy, GIS a staging v Blenderu prošly. Editor, kolize prahů, průchod hráče, vizuální poškození, výkon a Win64 sestavení čekají na stroj s UE 5.9.0. Autobusy, vlaky, rozšíření ověřené dopravní sítě a mobilní policejní pronásledování zůstávají otevřené. [Průchod a známá omezení](LIFE_SIMULATION.md) · [Testy](TEST_REPORT.md)
+
 ## V0.4.3 · Sestavený svět v Blenderu
 
 Aktualizace 12. prosince 2026 · větev `codex/v043-complete-world` · cílový Unreal Engine 5.9.0 na Windows.

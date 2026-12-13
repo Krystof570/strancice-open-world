@@ -10,6 +10,7 @@ Originální PC hra zasazená do Strančic. V0.4.3 v této větvi obsahuje edito
 - [Stav vývoje](PROJECT_STATE.md) a [roadmapa](ROADMAP.md)
 - [Kontrolní mapa](Geo/References/Strancice_kontrola_mapy.png) a [provedené testy](TEST_REPORT.md)
 - [Geografická data](Geo/Processed), [3D podklady](Assets/Generated) a [materiály](Assets/Materials)
+- [Životní scénáře V0.6 a ověření studentského dne](LIFE_SIMULATION.md)
 - [Zdroje dat](DATA_SOURCES.md), [inventář modelů](ASSET_MANIFEST.md) a [licence](THIRD_PARTY_LICENSES.md)
 - [Sestavení pro Windows](BUILD_WINDOWS.md) a [zadání pro Work](WORK_REQUESTS.md)
 
