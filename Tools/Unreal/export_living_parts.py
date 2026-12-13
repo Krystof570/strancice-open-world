@@ -17,6 +17,8 @@ from mesh import fbx, select
 
 sys.path.insert(0, str(HERE.parent / "Blender/LivingAssets"))
 from asset_util import export as export_work_fbx
+from build_cars import Car, FLEET
+from stage_work_assets import bicycle_placements, mesh_palette
 
 
 def ue_cm(vector):
@@ -100,16 +102,27 @@ def resident_rig(source, destination, animation=False):
         scene.frame_start, scene.frame_end = (round(value) for value in action.frame_range)
     destination.parent.mkdir(parents=True, exist_ok=True)
     export_work_fbx(destination, objects, skeletal=True, animation=animation)
+    if animation:
+        bpy.context.scene.frame_set(bpy.context.scene.frame_start)
+        return ue_cm(rig.matrix_world @ rig.pose.bones["pelvis"].head)
+
+
+def native_palette(path):
+    bpy.ops.wm.open_mainfile(filepath=str(path))
+    palette = {}
+    mesh_palette(bpy.context.scene.objects, palette)
+    return palette
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--world", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     dest = args.out.resolve()
     dest.mkdir(parents=True, exist_ok=True)
     catalog = read(SOURCE / "catalog.json")
-    staged = {"hulls": {}, "parts": {}}
+    staged = {"hulls": {}, "parts": {}, "materials": {}, "driver_seats_cm": {}}
     for row in catalog["vehicles"]:
         manifest = SOURCE / row["manifest"]
         spec = read(manifest)
@@ -122,19 +135,28 @@ def main():
         for lod in spec["lods"]:
             filename = lod["fbx"]
             chaos_rig(manifest.parent / filename, dest / row["id"] / filename, spec)
+        model = Car(row["id"], FLEET[row["id"]], 0)
+        floor = .43 if row["id"] == "Boreal_Cross" else .35
+        staged["driver_seats_cm"][row["id"]] = ue_cm(Vector((model.center_door + .39, model.d.width * .235, floor + .306)))
+        staged["materials"][row["id"]] = native_palette(SOURCE / row["edit"])
 
     for row in catalog["people"]:
         manifest = SOURCE / row["manifest"]
         for lod in read(manifest)["lod"]:
             filename = lod["file"]
             resident_rig(manifest.parent / filename, dest / "People" / row["id"] / filename)
+        staged["materials"][row["id"]] = native_palette(SOURCE / row["edit"])
     for filename in catalog["animations"]["files"]:
-        resident_rig(SOURCE / filename, dest / filename, animation=True)
+        pelvis = resident_rig(SOURCE / filename, dest / filename, animation=True)
+        if Path(filename).stem == "Sit":
+            staged["seated_pelvis_cm"] = pelvis
 
     facade = SOURCE / catalog["architecture"]["manifest"]
     levels = read(facade)["kit"]["lods"]
     staged["parts"]["FacadeKit"] = [parts(facade.parent / level["file"], dest / "FacadeKit", lod)
                                       for lod, level in enumerate(levels)]
+    staged["materials"]["FacadeKit"] = native_palette(facade.parent / "Facade_Kit.blend")
+    staged["materials"]["Facades"] = native_palette(facade.parent / "Facade_Overrides.blend")
 
     for row in catalog["transit"] + [row for row in catalog["props"] if row["id"].endswith("_Bike")]:
         manifest = SOURCE / row["manifest"]
@@ -142,6 +164,9 @@ def main():
         levels = data.get("lod", data.get("lods"))
         staged["parts"][row["id"]] = [parts(manifest.parent / level.get("fbx", level.get("file")),
                                             dest / row["id"], lod) for lod, level in enumerate(levels)]
+        staged["materials"][row["id"]] = native_palette(SOURCE / row["edit"])
+    if args.world is not None:
+        staged["bike_placements"] = bicycle_placements(args.world.resolve())
     (dest / "parts.json").write_text(json.dumps(staged, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print(f"PASS staged {len(staged['hulls'])} pairs of hulls and {len(staged['parts'])} part sets")
 

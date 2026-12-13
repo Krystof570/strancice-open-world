@@ -20,6 +20,8 @@ class USpringArmComponent;
 class UChaosWheeledVehicleMovementComponent;
 class UPrimitiveComponent;
 class AStranciceWorldAudio;
+class AStranciceCharacter;
+class USkeletalMeshComponent;
 
 USTRUCT()
 struct FStranciceFleetModel
@@ -34,6 +36,8 @@ struct FStranciceFleetModel
 	UPROPERTY() TArray<FVector> WheelCenters;
 	UPROPERTY() FVector Dimensions = FVector(415, 176, 145);
 	UPROPERTY() FVector DriverEye = FVector::ZeroVector;
+	UPROPERTY() FVector DriverSeat = FVector::ZeroVector;
+	UPROPERTY() FVector SeatedPelvis = FVector::ZeroVector;
 };
 
 UCLASS()
@@ -70,7 +74,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
 	bool RegisterFleetModel(FName Id, const FString& Title, USkeletalMesh* Body,
 		TSubclassOf<UChaosVehicleWheel> FrontWheel, TSubclassOf<UChaosVehicleWheel> RearWheel,
-		const TArray<FVector>& Centers, FVector Dimensions, FVector Eye);
+		const TArray<FVector>& Centers, FVector Dimensions, FVector Eye, FVector Seat, FVector Pelvis);
 
 	const TMap<FName, FStranciceFleetModel>& GetFleetModels() const { return FleetModels; }
 	FName GetFleetModel() const { return FleetModel; }
@@ -81,6 +85,7 @@ public:
 	FName NearbyDoor(const FVector& Position) const;
 	void PlayDoor(FName Door);
 	float DoorAngle(FName Door) const;
+	void SeatFleetDriver(const AStranciceCharacter* Character);
 
 	void ConfigureLifeDamage(const TMap<FString, int32>& Prices);
 	const TMap<FString, int32>& GetLifeCondition() const { return LifeCondition; }
@@ -135,7 +140,11 @@ private:
 	TArray<TObjectPtr<UStaticMeshComponent>> LifeSmoke;
 	float SmokeTimer = 0.f;
 	bool bLifeHeadlightsEnabled = false;
+	bool bFleetBraking = false;
 	double LastLifeImpact = -10.;
+	UPROPERTY() TObjectPtr<USkeletalMeshComponent> FleetDriver;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> FleetFrontLights;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> FleetRearLights;
 
 	UPROPERTY(VisibleAnywhere, Category = "Strancice|Vehicle")
 	TObjectPtr<USpringArmComponent> CameraBoom;

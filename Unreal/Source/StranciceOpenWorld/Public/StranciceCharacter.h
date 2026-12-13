@@ -7,6 +7,7 @@
 class AStranciceWorldAudio;
 class AStrancicePlayerVisual;
 class AStranciceBicycle;
+class UAnimSequence;
 class UCameraComponent;
 class USpringArmComponent;
 class UStaticMeshComponent;
@@ -27,6 +28,7 @@ public:
 	void SetSeated(bool bSeated);
 	void SetResidentProfile(FName Id);
 	float PlayResidentAction(FName Clip, bool bLoop = false, float HoldPoseAt = -1.f);
+	UAnimSequence* ResidentAnimation(FName Clip) const;
 	bool IsRidingBicycle() const { return Bicycle.IsValid(); }
 	void SetBicycle(AStranciceBicycle* Bike);
 	bool DismountBicycle();

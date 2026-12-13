@@ -9,7 +9,7 @@ Větev začala na vzdáleném `138586c` z původního `e64706d` se zdroji Worku 
 | Katalog Worku | 284 existujících odkazů. Všech 27 WAV má očekávaný otisk, PCM16 a 48 kHz. Sedm je označeno jako smyčka. |
 | Auta a kolizní podklady | Čerstvý Blender reimport všech 18 připravených LOD šesti vozů. V každém zachováno 13 kostí, 12 unikátních morphů, neutrální geometrie a odezva na váhy 0,35, 0,70 a 1,00. Připraveny dvě konvexní obálky pro každý vůz. Osa kostí v připravených FBX odpovídá původní orientaci pro Chaos. |
 | Postavy a animace | Znovu načteno 33 LOD postav a devět animací ze souborů připravených pro import. Ověřena shodná klidová kostra a 23 kostí, měřítka, zdrojová výška chodidel a délky klipů. Dosednutí bot při pohybu, ruce u rekvizit a poloha pánve při nastupování vyžadují UE. |
-| Budovy a doprava | Šest kotev fasád přesně odpovídá stávajícím RÚIAN identitám. Připraveno deset fasádních modulů. Blender ověřil pivoty obou jízdních kol, pivoty dveří a geometrii podlah pro nástup do Pomezí a Vltavy i sestavení tří vozů. |
+| Budovy a doprava | Šest kotev fasád přesně odpovídá stávajícím RÚIAN identitám. Připraveno deset fasádních modulů. Blender ověřil pivoty obou jízdních kol a povrch na obou pozicích u stojanu, pivoty dveří a geometrii podlah pro nástup do Pomezí a Vltavy i sestavení tří vozů. |
 | Regrese V0.6 a V0.5 | Patnáct referenčních scénářů, tři testy obsahu života, tři testy GIS a samostatné C++ testy životních pravidel a dopravní simulace pod UBSan prošly. |
 | Skripty | Změněný Python se přeložil a oba Windows skripty prošly PowerShell parserem. Samostatný C# test pravidel modulu s náhradami UBT typů zkontroloval 28 stagingových cest. |
 
@@ -257,3 +257,16 @@ Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Win
 
 Scénáře ověřuje referenční interpret v Pythonu; chování herního kódu tím ověřeno není.
 Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal Engine ověřen není.
+
+## Původní audit souběžné integrace Worku
+
+| Kontrola | Skutečný výsledek |
+|---|---|
+| Vozidla | Zpětný import 18 FBX v Blenderu 4.3.2 potvrdil souřadnice a orientaci 13 kostí, geometrii všech LOD a všech dvanáct morphů v každém LOD. |
+| Postavy a animace | 33 FBX má shodné klidové transformace a hierarchii. Devět animačních FBX se zpětně načetlo s očekávanými kostmi a délkami. |
+| Doprava a svět | Otevřeno 210 vycentrovaných FBX dílů autobusu a dvojice železničních vozů s kontrolou pivotů podle manifestů. Svázáno šest existujících kotev fasád a vzorkována zem pod oběma koly. |
+| Zvuk | U všech 27 WAV souhlasí SHA-256, PCM16 a 48 kHz. Importní skript při běhu v UE navíc vyžaduje odpovídající kanály. |
+| Původní simulace | Prošlo 15 datových scénářů a oba C++ testy zkompilované pomocí g++ s `-Wall -Wextra -Werror -pedantic`. Prošly tři GIS testy stávajícího okruhu, parkování a pěší sítě. |
+| Původní interiéry | Obnoven export 7 místností, 8 samostatných dveří, 33 modulů a 63 umístění výbavy náměstí. Souběžný běh narazil na chybějící lokální kopii `SK_Lipa_16_Damage.glb`. Při ověření sjednocené větve byl zdroj dostupný a prošly všechny tři testy obsahu. |
+| Zdrojové skripty | Prošla syntaktická kontrola Pythonu a kontrola katalogu Worku. Kompletní geografická scéna se obnovila z verzovaných dílů s ověřeným SHA-256. |
+| UE 5.9.0 a Win64 | Kompilace, automatizace editoru, cook a první spuštění čekají na Windows. [Reprodukce a průchod](INTEGRATION_V061.md) |

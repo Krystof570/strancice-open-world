@@ -5,6 +5,7 @@
 
 class UStaticMesh;
 class USkeletalMesh;
+class USoundWave;
 
 UCLASS()
 class STRANCICEOPENWORLDEDITOR_API UStranciceMeshImportLibrary : public UBlueprintFunctionLibrary
@@ -25,4 +26,7 @@ public:
 
     UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
     static bool ValidateFleetMorphs(USkeletalMesh* Mesh, const TArray<FName>& Names, int32 NumLODs);
+
+    UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
+    static bool ValidateWorkSound(USoundWave* Sound, int32 Channels);
 };

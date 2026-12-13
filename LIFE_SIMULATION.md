@@ -25,7 +25,7 @@ V0.6 má jeden společný uložený život. Výběr nového scénáře vyžaduje
 ## Nové vozy, kola a prohlídky V0.6.1
 
 - Přistoupením k zaparkované Lípě zpřístupníš v telefonu **Přistavit vůz**. Na stávajícím parkovacím místě se použije zvolený model. Při výměně auta zůstává stav jednotlivých modelů samostatný. `F` nastupuje a vystupuje, `E` u dveří provede jejich pohyb. Zkus také výhled řidiče. Přesné usazení postavy na sedadle a ruku u kliky ověř v editoru.
-- Městské kolo používá bod u okraje náměstí a horské bod u nádraží. `F` nasedá a sesedá, `W` šlape, `S` brzdí a `A/D` zatáčí. Kola jsou přístupná i studentovi. Animují se oba ráfky, řízení a kliky. Při uložení se zaznamená poloha hráče a při načtení se pokračuje pěšky.
+- Obě kola jsou u stojanu na náměstí. `F` nasedá a sesedá, `W` šlape, `S` brzdí a `A/D` zatáčí. Kola jsou přístupná i studentovi. Animují se oba ráfky, řízení a kliky. Při uložení se zaznamená poloha hráče a při načtení se pokračuje pěšky.
 - Dva body u nádraží otevřou prohlídku stojícího Pomezí nebo Vltavy klávesou `E`. U Vltavy další interakce projde všechny tři vozy a poté vrátí hráče k nádraží. Uložená hra použije polohu před nástupem. Prohlídky jsou oddělené od kolejiště. Mapové podklady určují polohu zastávek. Průjezdný profil a výšky nástupiště vyžadují další ověření. Jízda autobusů a vlaků a jejich jízdní řády jsou otevřené.
 
 ## Kontroly dostupné bez Unreal Enginu

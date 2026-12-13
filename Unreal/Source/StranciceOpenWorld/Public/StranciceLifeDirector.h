@@ -67,6 +67,7 @@ private:
     TArray<FRoom> Rooms;
     TArray<FPoint> RoomPoints;
     FTimerHandle TimeTimer;
+    FTimerHandle AdultCarTimer;
     FVector RoomOrigin = FVector::ZeroVector;
     FString ActiveRoom;
     TSet<FString> OpenDoors;

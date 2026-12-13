@@ -1,6 +1,7 @@
 #include "StranciceVehiclePawn.h"
 
 #include "Camera/CameraComponent.h"
+#include "Animation/AnimSequence.h"
 #include "ChaosWheeledVehicleMovementComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -16,9 +17,12 @@
 #include "GameFramework/GameUserSettings.h"
 #include "Life/LifeRules.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "Sound/SoundWave.h"
 #include "StranciceVehicleAnimInstance.h"
+#include "StranciceCharacter.h"
 #include "StranciceVehicleWheel.h"
 #include "StranciceWorldAudio.h"
 #include "TimerManager.h"
@@ -122,6 +126,12 @@ AStranciceVehiclePawn::AStranciceVehiclePawn(const FObjectInitializer& ObjectIni
 	CabinCamera->SetAutoActivate(false);
 	CabinCamera->SetFieldOfView(85.0f);
 
+	FleetDriver = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("FleetDriver"));
+	FleetDriver->SetupAttachment(GetMesh(), ChassisBone);
+	FleetDriver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	FleetDriver->SetHiddenInGame(true);
+	FleetDriver->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+
 	EngineAudio = CreateDefaultSubobject<UAudioComponent>(TEXT("EngineLoop"));
 	EngineAudio->SetupAttachment(GetMesh());
 	EngineAudio->SetRelativeLocation(FVector(144, 0, 65));
@@ -203,6 +213,11 @@ void AStranciceVehiclePawn::BeginPlay()
 		break;
 	}
 	GetWheeledMovement()->SetParked(GetController() == nullptr);
+	FString Requested;
+	const TCHAR* CommandLine = FCommandLine::Get();
+	if (FParse::Param(CommandLine, TEXT("NoLife"))
+		&& FParse::Value(CommandLine, TEXT("WorkCar="), Requested))
+		SelectFleetModel(FName(*Requested));
 }
 
 void AStranciceVehiclePawn::PossessedBy(AController* NewController)
@@ -226,6 +241,7 @@ void AStranciceVehiclePawn::PossessedBy(AController* NewController)
 void AStranciceVehiclePawn::UnPossessed()
 {
 	ClearDriveInput();
+	SeatFleetDriver(nullptr);
 	GetWheeledMovement()->SetParked(true);
 	EngineAudio->Stop();
 	for (UAudioComponent* Layer : LayerAudio)
@@ -313,11 +329,12 @@ bool AStranciceVehiclePawn::ConfigureVehicleLoops(const TArray<USoundWave*>& Sou
 
 bool AStranciceVehiclePawn::RegisterFleetModel(FName Id, const FString& Title, USkeletalMesh* Body,
 	TSubclassOf<UChaosVehicleWheel> FrontWheel, TSubclassOf<UChaosVehicleWheel> RearWheel,
-	const TArray<FVector>& Centers, FVector Bounds, FVector Eye)
+	const TArray<FVector>& Centers, FVector Bounds, FVector Eye, FVector Seat, FVector Pelvis)
 {
 	if (Id.IsNone() || Id == TEXT("Lipa_16") || Title.IsEmpty() || !Body || !Body->GetPhysicsAsset()
 		|| !FrontWheel || !RearWheel || Centers.Num() != UE_ARRAY_COUNT(WheelBones)
-		|| Bounds.GetMin() <= 0. || Bounds.ContainsNaN() || Eye.ContainsNaN())
+		|| Bounds.GetMin() <= 0. || Bounds.ContainsNaN() || Eye.ContainsNaN()
+		|| Seat.ContainsNaN() || Pelvis.ContainsNaN())
 		return false;
 	for (int32 Index = 0; Index < Centers.Num(); ++Index)
 	{
@@ -340,6 +357,8 @@ bool AStranciceVehiclePawn::RegisterFleetModel(FName Id, const FString& Title, U
 	Model.WheelCenters = Centers;
 	Model.Dimensions = Bounds;
 	Model.DriverEye = Eye;
+	Model.DriverSeat = Seat;
+	Model.SeatedPelvis = Pelvis;
 	return true;
 }
 
@@ -380,11 +399,22 @@ bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
 			Part->SetActorHiddenInGame(Id != TEXT("Lipa_16"));
 	Movement->ChassisWidth = Dimensions.Y;
 	Movement->ChassisHeight = Dimensions.Z;
+	Movement->CenterOfMassOverride.Z = Dimensions.Z * .35;
 	for (int32 Index = 0; Index < Movement->WheelSetups.Num(); ++Index)
 		Movement->WheelSetups[Index].WheelClass = Index < 2 ? FrontWheel : RearWheel;
 	Movement->RecreatePhysicsState();
 	Movement->SetParked(true);
 	if (CabinGlass) ConfigureCabinView(Model->DriverEye, CabinGlass);
+	FleetFrontLights = nullptr;
+	FleetRearLights = nullptr;
+	bFleetBraking = false;
+	if (Id != TEXT("Lipa_16"))
+	{
+		const int32 Front = Mesh->GetMaterialIndex(TEXT("Headlight"));
+		const int32 Rear = Mesh->GetMaterialIndex(TEXT("Taillight"));
+		if (Front != INDEX_NONE) FleetFrontLights = Mesh->CreateDynamicMaterialInstance(Front);
+		if (Rear != INDEX_NONE) FleetRearLights = Mesh->CreateDynamicMaterialInstance(Rear);
+	}
 	if (const auto* Audio = WorldAudio.Get())
 	{
 		if (auto* Loop = Id == TEXT("Lipa_16") ? LipaIdleLoop.Get() : Audio->FindCue(TEXT("Car_Idle")))
@@ -403,6 +433,24 @@ bool AStranciceVehiclePawn::SelectFleetModel(FName Id)
 			FVector(Dimensions.X * .49, Side * Dimensions.Y * .35, Dimensions.Z * .37));
 	}
 	return true;
+}
+
+void AStranciceVehiclePawn::SeatFleetDriver(const AStranciceCharacter* Character)
+{
+	const auto* Model = FleetModels.Find(FleetModel);
+	auto* Sequence = Character ? Character->ResidentAnimation(TEXT("Sit")) : nullptr;
+	if (!Character || !Model || !Sequence || !Character->GetMesh()->GetSkeletalMeshAsset())
+	{
+		FleetDriver->SetHiddenInGame(true);
+		FleetDriver->SetSkeletalMeshAsset(nullptr);
+		return;
+	}
+	const double Scale = Character->GetMesh()->GetRelativeScale3D().Z;
+	FleetDriver->SetSkeletalMeshAsset(Character->GetMesh()->GetSkeletalMeshAsset());
+	FleetDriver->SetRelativeScale3D(FVector(Scale));
+	FleetDriver->SetRelativeLocation(Model->DriverSeat - Model->SeatedPelvis * Scale);
+	FleetDriver->SetHiddenInGame(CabinCamera->IsActive());
+	FleetDriver->PlayAnimation(Sequence, true);
 }
 
 bool AStranciceVehiclePawn::HasFleetClearance(FName Id) const
@@ -478,6 +526,12 @@ void AStranciceVehiclePawn::Drive(float Throttle, float Steering, bool bHandbrak
 	Movement->SetBrakeInput(FMath::Clamp(-Throttle, 0.0f, 1.0f) * FMath::Lerp(.30f, 1.f, Condition(TEXT("brakes"))));
 	Movement->SetSteeringInput(FMath::Clamp(Steering, -1.0f, 1.0f) * FMath::Lerp(.55f, 1.f, Condition(TEXT("wheels"))));
 	Movement->SetHandbrakeInput(bHandbrake);
+	const bool bBrake = Throttle < -.15f || bHandbrake;
+	if (bBrake != bFleetBraking)
+	{
+		bFleetBraking = bBrake;
+		if (FleetRearLights) SetLifeHeadlights(bLifeHeadlightsEnabled);
+	}
 	if (auto* Audio = WorldAudio.Get(); Audio && GetController() && NextDriveCue < GetWorld()->GetTimeSeconds())
 	{
 		FName Cue;
@@ -519,6 +573,7 @@ void AStranciceVehiclePawn::ToggleView()
 		const bool bShowCabin = !CabinCamera->IsActive();
 		DrivingCamera->SetActive(!bShowCabin);
 		CabinCamera->SetActive(bShowCabin);
+		FleetDriver->SetHiddenInGame(bShowCabin || !FleetDriver->GetSkeletalMeshAsset());
 		return;
 	}
 	bFarChaseView = !bFarChaseView;
@@ -789,6 +844,10 @@ void AStranciceVehiclePawn::SetLifeHeadlights(bool bEnabled)
 {
     bLifeHeadlightsEnabled = bEnabled;
     const int32 Health = LifeCondition.FindRef(TEXT("lights"));
+    const float Power = Health >= 40 ? Health / 100.f : 0.f;
+    if (FleetFrontLights) FleetFrontLights->SetScalarParameterValue(TEXT("WorkLight"), bEnabled ? 2.f * Power : 0.f);
+    if (FleetRearLights) FleetRearLights->SetScalarParameterValue(TEXT("WorkLight"),
+        Power * (bFleetBraking ? 3.f : bEnabled ? .65f : 0.f));
     for (const auto& Light : LifeHeadlights)
     {
         Light->SetVisibility(bEnabled && Health >= 40);

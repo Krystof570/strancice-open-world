@@ -498,6 +498,7 @@ void AStrancicePlayerController::FinishVehicleEntry(AStranciceVehiclePawn& Vehic
 		return;
 	}
 	if (LifeDirector) LifeDirector->RecordDrive(Vehicle);
+	Vehicle.SeatFleetDriver(Character);
 	SetControlRotation(FRotator(-8.0, Vehicle.GetActorRotation().Yaw, 0.0));
 	ClearDriveInput();
 }

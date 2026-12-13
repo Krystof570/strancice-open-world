@@ -7,6 +7,7 @@ import unreal
 from editor_asset_import import fbx_options, import_asset
 from import_prototype_vehicle import skeletal_mesh_options
 from import_visual import slot_name
+from import_work_assets import WorkMaterials
 from living_asset_source import ROOT, SOURCE, read
 from strancice_materials import load_asset, save_asset
 from visual_materials import Palette
@@ -26,6 +27,7 @@ class LivingAssets:
         self.catalog = read(SOURCE / "catalog.json")
         self.staged = staged
         self.parts = read(staged / "parts.json")
+        self.material_sets = {name: WorkMaterials(rows, name) for name, rows in self.parts["materials"].items()}
         textures = {group: {"files": {part: f"Materials/{group}_{part}.png"
                     for part in ("Color", "Roughness", "NormalGL")}}
                     for group in ("Clearcoat", "Polymer", "Textile", "Tire")}
@@ -40,10 +42,13 @@ class LivingAssets:
             self.palette.mapping[slot] = "Clearcoat"
         return self.palette.material(slot) if slot in self.palette.swatches else None
 
-    def static(self, path, group, paint=None):
+    def static(self, path, group, paint=None, material_key=None):
         options = fbx_options(import_normals=True)
         options.set_editor_property("import_materials", True)
         mesh = import_asset(path, f"{DESTINATION}/{group}", path.stem, unreal.StaticMesh, options)
+        if material_key in self.material_sets:
+            self.material_sets[material_key].assign(mesh)
+            return mesh
         for index, slot in enumerate(mesh.get_editor_property("static_materials")):
             material = self.material(slot_name(slot), paint)
             if material:
@@ -57,11 +62,11 @@ class LivingAssets:
             manifest = SOURCE / row["manifest"]
             data = read(manifest)
             mesh = self.static(manifest.parent / data["traffic_static"], f"Traffic/{row['id']}",
-                               data["paint_srgb"][data["default_paint"]])
+                               data["paint_srgb"][data["default_paint"]], row["id"])
             meshes.append(mesh)
         return meshes
 
-    def skeletal(self, directory, levels, group, skeleton=None, morphs=False, paint=None):
+    def skeletal(self, directory, levels, group, skeleton=None, morphs=False, material_key=None):
         source = directory / levels[0]["file"]
         options = skeletal_mesh_options()
         options.set_editor_property("create_physics_asset", morphs)
@@ -70,15 +75,11 @@ class LivingAssets:
             options.set_editor_property("skeleton", skeleton)
         options.get_editor_property("skeletal_mesh_import_data").set_editor_property("import_morph_targets", morphs)
         mesh = import_asset(source, f"{DESTINATION}/{group}", source.stem, unreal.SkeletalMesh, options)
-        slots = list(mesh.get_editor_property("materials"))
-        for slot in slots:
-            material = self.material(slot_name(slot), paint)
-            if material:
-                slot.set_editor_property("material_interface", material)
-        mesh.set_editor_property("materials", slots)
         editor = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
         for index, row in enumerate(levels[1:], 1):
             self.import_lod(editor, mesh, directory / row["file"], index)
+        if material_key in self.material_sets:
+            self.material_sets[material_key].assign(mesh, skeletal=True)
         save_asset(mesh.get_editor_property("skeleton"))
         save_asset(mesh)
         return mesh
@@ -119,8 +120,7 @@ class LivingAssets:
             manifest = SOURCE / row["manifest"]
             data = read(manifest)
             lods = [{"file": lod["fbx"]} for lod in data["lods"]]
-            body = self.skeletal(self.staged / name, lods, f"Vehicles/{name}", morphs=True,
-                                 paint=data["paint_srgb"][data["default_paint"]])
+            body = self.skeletal(self.staged / name, lods, f"Vehicles/{name}", morphs=True, material_key=name)
             library = unreal.StranciceMeshImportLibrary
             if not library.validate_fleet_morphs(body, data["morph_targets"], len(lods)):
                 raise RuntimeError(f"{name}: the engine did not preserve all morph targets on every LOD")
@@ -135,7 +135,9 @@ class LivingAssets:
             x, y, z = data["player_driver_eye_blender_m"]
             if not car.register_fleet_model(name, row["title"], body, self.wheel_class(name, "Front", metres),
                                             self.wheel_class(name, "Rear", metres), centers, dimensions,
-                                            unreal.Vector(100*x, -100*y, 100*z)):
+                                            unreal.Vector(100*x, -100*y, 100*z),
+                                            unreal.Vector(*self.parts["driver_seats_cm"][name]),
+                                            unreal.Vector(*self.parts["seated_pelvis_cm"])):
                 raise RuntimeError(f"{name}: Chaos wheel positions or chassis axes differ from the authored FBX")
 
     def static_parts(self, name):
@@ -143,7 +145,7 @@ class LivingAssets:
         levels = self.parts["parts"][name]
         result = {}
         for part, row in levels[0].items():
-            mesh = self.static(self.staged / name / row["file"], f"Parts/{name}")
+            mesh = self.static(self.staged / name / row["file"], f"Parts/{name}", material_key=name)
             for index, level in enumerate(levels[1:], 1):
                 if part in level:
                     self.import_lod(editor, mesh, self.staged / name / level[part]["file"], index)
@@ -160,7 +162,8 @@ class LivingAssets:
             name = row["id"]
             manifest = SOURCE / row["manifest"]
             data = read(manifest)
-            body = self.skeletal(self.staged / "People" / name, data["lod"], f"People/{name}", skeleton=skeleton)
+            body = self.skeletal(self.staged / "People" / name, data["lod"], f"People/{name}", skeleton=skeleton,
+                                 material_key=name)
             expected = {bone: parent or "None" for bone, parent in data["rig_bones"].items()}
             if not unreal.StranciceMeshImportLibrary.validate_character_rig(body, expected):
                 raise RuntimeError(f"{name}: imported character hierarchy differs from the Work rig")
@@ -194,6 +197,8 @@ class LivingAssets:
         for row in read(manifest)["files"]:
             source = manifest.parent / row["file"]
             clip = import_asset(source, f"{DESTINATION}/Audio", source.stem, unreal.SoundWave)
+            if not unreal.StranciceMeshImportLibrary.validate_work_sound(clip, row["channels"]):
+                raise RuntimeError(f"{source.name}: incompatible sound channels after import")
             clip.set_editor_property("looping", row["playback"] == "loop")
             save_asset(clip)
             clips[source.stem] = clip
@@ -205,8 +210,9 @@ class LivingAssets:
         for name, title, site in (("City_Bike", "Městské kolo", "square_edge"),
                                   ("Mountain_Bike", "Horské kolo", "station")):
             parts = self.static_parts(name)
-            point = [100 * value for value in sites[site]["nearest_walk"]]
-            bike = actors.upsert(f"V061_{name}", unreal.StranciceBicycle, point)
+            placement = self.parts.get("bike_placements", {}).get(name)
+            point = placement["ue_cm"] if placement else [100 * value for value in sites[site]["nearest_walk"]]
+            bike = actors.upsert(f"V061_{name}", unreal.StranciceBicycle, point, placement["yaw"] if placement else 0)
             meshes = {part: row[0] for part, row in parts.items()}
             pivots = {part: unreal.Vector(*row[1]) for part, row in parts.items()}
             if not bike.configure(title, parts["FrontWheel"][1][2], meshes, pivots):
@@ -267,6 +273,6 @@ class LivingAssets:
             anchor = buildings.get(row["ruian_id"])
             if anchor is None or any(abs(a - b) > .02 for a, b in zip(anchor, row["anchor_ue_cm"], strict=True)):
                 raise RuntimeError(f"Facade {row['id']} does not match the Complete World anchor")
-            mesh = self.static(path.parent / row["file"], "Architecture/Overlays")
+            mesh = self.static(path.parent / row["file"], "Architecture/Overlays", material_key="Facades")
             actor = visual.place_mesh(actors, f"V061_Facade_{row['id']}", mesh, anchor, tags=("V061_Facade",))
             actor.set_editor_property("is_spatially_loaded", True)

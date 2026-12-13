@@ -188,8 +188,7 @@ void AStranciceCharacter::SetResidentProfile(FName Id)
 
 float AStranciceCharacter::PlayResidentAction(FName Clip, bool bLoop, float HoldPoseAt)
 {
-	const auto* Art = ResidentArt.Get();
-	auto* Sequence = Art ? Art->ResidentClips.FindRef(Clip).Get() : nullptr;
+	auto* Sequence = ResidentAnimation(Clip);
 	if (!Sequence) return 0.f;
 	const float Length = Sequence->GetPlayLength();
 	GetMesh()->PlayAnimation(Sequence, bLoop);
@@ -199,6 +198,12 @@ float AStranciceCharacter::PlayResidentAction(FName Clip, bool bLoop, float Hold
 		if (auto* Instance = GetMesh()->GetSingleNodeInstance())
 			Instance->SetPosition(FMath::Min(HoldPoseAt, Length), false);
 	return Length;
+}
+
+UAnimSequence* AStranciceCharacter::ResidentAnimation(FName Clip) const
+{
+	const auto* Art = ResidentArt.Get();
+	return Art ? Art->ResidentClips.FindRef(Clip).Get() : nullptr;
 }
 
 void AStranciceCharacter::UpdateFootsteps(float Speed, bool bOnGround)

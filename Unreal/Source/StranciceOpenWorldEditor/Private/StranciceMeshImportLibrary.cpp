@@ -7,6 +7,7 @@
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "PhysicsEngine/SkeletalBodySetup.h"
 #include "ReferenceSkeleton.h"
+#include "Sound/SoundWave.h"
 
 bool UStranciceMeshImportLibrary::ConfigureStaticCollision(UStaticMesh* Mesh, bool bDoubleSided)
 {
@@ -124,4 +125,9 @@ bool UStranciceMeshImportLibrary::ValidateFleetMorphs(USkeletalMesh* Mesh, const
             if (!Target || !Target->HasDataForLOD(Lod)) return false;
     }
     return true;
+}
+
+bool UStranciceMeshImportLibrary::ValidateWorkSound(USoundWave* Sound, int32 Channels)
+{
+    return Sound && Sound->NumChannels == Channels && Sound->Duration > 0.f;
 }

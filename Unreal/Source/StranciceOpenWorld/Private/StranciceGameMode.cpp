@@ -29,7 +29,9 @@ void AStranciceGameMode::StartPlay()
 	if (!FParse::Param(CommandLine, TEXT("NoLivingWorld"))
 		&& (bComplete || (bCentre && FParse::Param(CommandLine, TEXT("LivingWorld")))))
 	{
-		GetWorld()->SpawnActor<AStranciceLivingWorld>();
+        // Old editor maps may already contain the runtime actor.
+        if (!TActorIterator<AStranciceLivingWorld>(GetWorld()))
+            GetWorld()->SpawnActor<AStranciceLivingWorld>();
 	}
 }
 

@@ -41,6 +41,14 @@ namespace
 const TCHAR* LifeSlot = TEXT("StranciceLifeV1");
 const TCHAR* Weekdays[] = {TEXT("mon"), TEXT("tue"), TEXT("wed"), TEXT("thu"), TEXT("fri"), TEXT("sat"), TEXT("sun")};
 
+Strancice::Life::WeatherState LifeWeather(double Minute)
+{
+    const TCHAR* CommandLine = FCommandLine::Get();
+    if (FParse::Param(CommandLine, TEXT("WorkStorm"))) return Strancice::Life::LocalWeather(1440.);
+    if (FParse::Param(CommandLine, TEXT("WorkRain"))) return Strancice::Life::LocalWeather(1080.);
+    return Strancice::Life::LocalWeather(Minute);
+}
+
 TSharedPtr<FJsonObject> LoadLifeFile(const FString& Relative)
 {
     FString Text;
@@ -346,7 +354,10 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         PlayerCar->ConfigureLifeDamage(Prices);
         if (!bContinue)
         {
-            PlayerCar->SelectFleetModel(TEXT("Lipa_16"));
+            FString Preset;
+            if (!FParse::Value(FCommandLine::Get(), TEXT("WorkCar="), Preset)
+                || !PlayerCar->SelectFleetModel(FName(*Preset)))
+                PlayerCar->SelectFleetModel(TEXT("Lipa_16"));
             PlayerCar->RepairLifeCondition();
         }
     }
@@ -364,10 +375,10 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
     float TimeRate = 1.f;
     if (FParse::Value(FCommandLine::Get(), TEXT("LifeMinuteRate="), TimeRate) && FMath::IsFinite(TimeRate))
         WorldMinutesPerSecond = FMath::Clamp(TimeRate, .05f, 20.f);
+    GetWorldTimerManager().ClearTimer(AdultCarTimer);
     if (!bContinue && State->Scenario == TEXT("adult_30"))
     {
-        FTimerHandle PendingCar;
-        GetWorldTimerManager().SetTimer(PendingCar, this, &AStranciceLifeDirector::PlaceAdultCar, 2.f, false);
+        GetWorldTimerManager().SetTimer(AdultCarTimer, this, &AStranciceLifeDirector::PlaceAdultCar, 2.f, false);
     }
     for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
     {
@@ -400,6 +411,7 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
 void AStranciceLifeDirector::EndPlay(const EEndPlayReason::Type Reason)
 {
     GetWorldTimerManager().ClearTimer(TimeTimer);
+    GetWorldTimerManager().ClearTimer(AdultCarTimer);
     if (RoomStream) RoomStream->CancelHandle();
     Super::EndPlay(Reason);
 }
@@ -592,7 +604,7 @@ void AStranciceLifeDirector::UpdateDaylight()
     const double Fraction = FMath::Fmod(State->Minute, 1440.) / 1440.;
     const double Elevation = 58. * FMath::Sin((Fraction - .25) * 2. * UE_PI);
     const double Daylight = FMath::Clamp((Elevation + 5.) / 24., 0., 1.);
-    const auto Weather = Strancice::Life::LocalWeather(State->Minute);
+    const auto Weather = LifeWeather(State->Minute);
     const auto* Settings = GEngine ? GEngine->GetGameUserSettings() : nullptr;
     const bool bEffects = !Settings || Settings->GetVisualEffectQuality() > 0;
     if (auto* Light = Sun.Get())
@@ -1117,7 +1129,7 @@ FText AStranciceLifeDirector::PhoneSummary() const
     FString Display = Status().ToString();
     Display += FString::Printf(TEXT("\nSytost %d %% · energie %d %%"), FMath::RoundToInt(State->Satiety),
                                FMath::RoundToInt(State->Energy));
-    const auto Weather = Strancice::Life::LocalWeather(State->Minute).Kind;
+    const auto Weather = LifeWeather(State->Minute).Kind;
     const TCHAR* Conditions = TEXT("jasno");
     switch (Weather)
     {
