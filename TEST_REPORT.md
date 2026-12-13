@@ -184,3 +184,11 @@ Ověřeno na Linuxu x86_64 s Blenderem 4.3.2, Pythonem 3.12 a Shapely 2.1.2. Win
 | Hráč a zvuk | PASS mimo UE. Po čerstvém Blender FBX importu shodné názvy a rodiče všech 23 kostí. Připraveno deset retargetovacích řetězců. Osm PCM16 výstupů má mono, 48 kHz a 115 200 vzorků. |
 | Nástroje pro Windows | PASS syntax PowerShell a očekávaná platformní ochrana obou skriptů na Linuxu. Ověřen JSON projektu a deklarace pluginů. Předpoklady pro runner zkontrolovány v dokumentaci GitHubu, runner nebyl registrován ani spuštěn. |
 | UE 5.9.0, výkon a hra | Neprovedeno. Chybí UE 5.9.0 a Windows toolchain. World Partition za běhu, shoda kolizí, UE FBX a IK Rig, audio mix, DX11/12, Low/Ultra a fyzika při jízdě čekají na Windows. EXE ani benchmark nevznikly. |
+
+## 13. prosince 2026 — pilot NPC a dopravy V0.5
+
+| Kontrola | Výsledek |
+|---|---|
+| GIS | PASS. Tři testy nad verzovanými daty. Ověřená reprodukovatelnost, návaznost osmi úseků, bezpečnost 90cm pásu po obou stranách osy vůči překážkám ve zdrojové geometrii, jeden příjezd na parkoviště a dostupnost všech tří harmonogramů. Pěší graf má 340 uzlů a pět připojených přechodů. |
+| Nativní C++17 | PASS. Testovací scénář pokrývá obousměrné pěší plánování, nepřipojený cíl, čekání do času odchodu, přednost chodce při překročení vozovky, reakci auta na překážku, stání a opuštění parkoviště, deaktivaci mimo dosah a deterministické přehrání 900 kroků. Finální běh prošel s UBSan. |
+| Unreal Engine 5.9.0 a Win64 | Neprovedeno. Bez dostupného editoru, UBT a Windows toolchainu. Tvarová reprezentace, relativní výšky, chování při skutečné hře a balení JSON čekají na cílový stroj. |

@@ -212,7 +212,10 @@ void AStranciceLivingWorld::BeginPlay()
     for (TActorIterator<AStranciceVehiclePawn> It(GetWorld()); It; ++It)
         PlayerVehicles.Add(*It);
 
-    const auto Colour = [this](UInstancedStaticMeshComponent& Part, FLinearColor Tint)
+    bDebug = FParse::Param(FCommandLine::Get(), TEXT("LivingWorldDebug"));
+    if (Simulation->People().empty() && Simulation->Cars().empty() && !bDebug)
+        return;
+    const auto Colour = [](UInstancedStaticMeshComponent& Part, FLinearColor Tint)
     {
         if (auto* Material = Part.CreateDynamicMaterialInstance(0))
             Material->SetVectorParameterValue(TEXT("Color"), Tint);
@@ -223,7 +226,6 @@ void AStranciceLivingWorld::BeginPlay()
         Colour(*CarBodies[I], Colours[(I + 2) % Styles]);
     }
     Colour(*Heads, FLinearColor(.51f, .37f, .30f));
-    bDebug = FParse::Param(FCommandLine::Get(), TEXT("LivingWorldDebug"));
     GetWorldTimerManager().SetTimer(SimulationTimer, this, &AStranciceLivingWorld::UpdateSimulation,
                                    Strancice::Living::Simulation::StepSeconds, true);
 }

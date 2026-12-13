@@ -55,5 +55,33 @@ int main()
     First.Step({500, 500, 0}, {});
     for (const auto& Car : First.Cars()) assert(!Car.Active && Car.Speed == 0);
     for (const auto& Walker : First.People()) assert(!Walker.Active && Walker.Speed == 0);
-    std::cout << "PASS routing, disconnection, crossings, traffic yield, parking, activation and seeded replay\n";
+
+    Simulation Scheduled(Road, {{Out, Back, 430, 1020}}, Route{}, {1, 0, 7, 160, 429.99});
+    for (int Tick = 0; Tick < 5; ++Tick)
+    {
+        Scheduled.Step({0, 0, 0}, {});
+        assert(Scheduled.People().front().State == Motion::Waiting);
+        assert(Scheduled.People().front().Along == 0);
+    }
+    for (int Tick = 0; Tick < 10; ++Tick)
+        Scheduled.Step({0, 0, 0}, {});
+    assert(Scheduled.People().front().Along > 0);
+
+    // Let walkers approach the crossing while vehicles are circulating at their set speed.
+    Simulation PriorityTest(Road, {{Out, Back, 430, 1020}}, Route{}, {3, 5, 283, 160, 429.80});
+    bool UsedCrossing = false;
+    for (int Tick = 0; Tick < 500; ++Tick)
+    {
+        PriorityTest.Step({0, 0, 0}, {});
+        for (const auto& Walker : PriorityTest.People())
+        {
+            if (Walker.State != Motion::Crossing || std::abs(Walker.Position.Y) > .7)
+                continue;
+            UsedCrossing = true;
+            for (const auto& Car : PriorityTest.Cars())
+                assert(std::abs(Car.Position.Y) > 1.5 || std::abs(Car.Position.X - Walker.Position.X) > 2.3);
+        }
+    }
+    assert(UsedCrossing);
+    std::cout << "PASS routing, schedules, crossing priority, obstacle yield, parking, activation and seeded replay\n";
 }

@@ -34,3 +34,9 @@ Audit složené scény prošel a zdrojový export vygeneroval 235 položek, 959 
 Zdrojový milník `1bd10ed` ukládá streamovanou mapu, oddělené lehké centrum, grafické profily a detekci Windows. Windows sestavení počítá s normálním profilem s kvalitními efekty i s režimem Ultra Low a se samostatným DX11 spouštěčem. [Windows](BUILD_WINDOWS.md) · [Vzdálené sestavení](BUILD_REMOTE.md)
 
 Přesný další krok je na licencovaném Windows stroji spustit `Test-WindowsReadiness.ps1`, `Build-Windows.ps1 -CompileOnly` a `Build-Windows.ps1 -Lightweight -RunAutomation`. Po ověření startu a průchodu lehkého centra spustit plnou přípravu s `Build-Windows.ps1 -RunAutomation -Launch`. Při první poruše začít příslušným UBT, Complete nebo UAT logem. Žádné skutečné EXE ani snímky z Unreal Engine zatím nemáme.
+
+## V0.5 · 13. prosince 2026
+
+Výchozí bod je `11d8ab33a584131c0afd2d1d6451d2fa6a2a1720`. Na `codex/v05-living-world` byl uložen export ověřeného okruhu a pěší sítě. Commit `2451b51` přidal přenositelnou simulaci v C++ a její zdrojové napojení do UE. Priorita byla zúžena na základ chodců a automobilové dopravy bez placených služeb.
+
+Ověřeno mimo engine: regenerace GIS dat, 340 pěších uzlů, pět přechodů, jeden parkovací příjezd, dostupnost všech tří harmonogramů a deterministické přehrání 900 kroků. Další krok je kompilace obou projektových cílů v UE 5.9.0, následovaná praktickou kontrolou v lehkém centru s `-LivingWorld -LivingWorldDebug` a ve velké mapě. Veřejná doprava, osvětlení a počasí čekají na další iteraci.

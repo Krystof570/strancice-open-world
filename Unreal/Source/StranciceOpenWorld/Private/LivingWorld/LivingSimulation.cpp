@@ -66,6 +66,13 @@ Point Route::Direction(double Metres) const
 bool Route::IsCrossing(double Metres) const { return !Knots.empty() && Knots[Segment(Metres)].Crossing; }
 double Route::SpeedLimit(double Metres) const { return Knots.empty() ? 0 : Knots[Segment(Metres)].Limit; }
 
+Point Route::CrossingCentre(double Metres) const
+{
+    if (Knots.size() < 2) return At(Metres);
+    const auto I = Segment(Metres);
+    return (Knots[I].Position + Knots[I + 1].Position) * .5;
+}
+
 double Route::Project(Point Position) const
 {
     double Best = std::numeric_limits<double>::infinity(), Result = 0;
@@ -228,6 +235,7 @@ void Simulation::StepPerson(std::size_t Index, Point Observer, const std::vector
 {
     auto& Walker = Residents[Index];
     Walker.Active = Distance(Observer, Walker.Position) <= Settings.ActivationRadius;
+    Walker.CrossingRequested = false;
     if (!Walker.Active) { Walker.Speed = 0; return; }
     const auto& Trip = Commutes[Walker.Trip];
     const double Minute = std::fmod(Settings.StartMinute + Ticks * StepSeconds / 60., 1440.);
@@ -251,6 +259,11 @@ void Simulation::StepPerson(std::size_t Index, Point Observer, const std::vector
     const double Ahead = std::min(Path->Length(), Walker.Along + .18);
     const bool InCrossing = Path->IsCrossing(Walker.Along) && Walker.State == Motion::Crossing;
     const bool Entering = Path->IsCrossing(Ahead) && !InCrossing;
+    if (InCrossing || Entering)
+    {
+        Walker.CrossingRequested = true;
+        Walker.CrossingPoint = Path->CrossingCentre(InCrossing ? Walker.Along : Ahead);
+    }
     const Point Heading = Path->Direction(Walker.Along);
     const auto OtherWalker = [&](const Person& Other) {
         const auto* Self = &PreviousResidents[Index];
@@ -258,13 +271,20 @@ void Simulation::StepPerson(std::size_t Index, Point Observer, const std::vector
             return false;
         if (Distance(Walker.Position, Other.Position) < .04)
             return &Other < Self;
-        return InFront(Walker.Position, Heading, Other.Position, .65, .29);
+        return Dot(Other.Position - Walker.Position, Heading) > 0
+            && InFront(Walker.Position, Heading, Other.Position, .65, .29);
     };
     const bool CarNear = Entering && std::any_of(PreviousTraffic.begin(), PreviousTraffic.end(), [&](const Car& Driver) {
-        return Driver.Active && InFront(Driver.Position, Driver.Forward, Path->At(Ahead),
-                                        4. + Driver.Speed * .65, 2.8);
+        const double StoppingRange = 4.8 + Driver.Speed * Driver.Speed / 7. + Driver.Speed * .45;
+        const bool TooClose = Distance(Driver.Position, Walker.CrossingPoint) < 3.2;
+        return Driver.Active && (Driver.Speed > .2 || TooClose)
+            && InFront(Driver.Position, Driver.Forward, Walker.CrossingPoint, StoppingRange, 2.8);
     });
-    if (CarNear || Blocked(Walker.Position, Heading, .6, .28, External)
+    const bool ExternalOnCrossing = Entering && std::any_of(External.begin(), External.end(), [&](const Obstacle& Item) {
+        return Distance(Item.Position, Walker.CrossingPoint) < Item.Radius + 1.3
+            && std::abs(Item.Position.Z - Walker.CrossingPoint.Z) < 2.2;
+    });
+    if (CarNear || ExternalOnCrossing || Blocked(Walker.Position, Heading, .6, .28, External)
         || std::any_of(PreviousResidents.begin(), PreviousResidents.end(), OtherWalker))
     {
         Walker.Speed = 0;
@@ -296,8 +316,12 @@ void Simulation::StepCar(std::size_t Index, Point Observer, const std::vector<Ob
             || InFront(Driver.Position, Driver.Forward, Other.Position, BrakeRange + 2.2, 1.8);
     };
     const auto PersonNear = [&](const Person& Walker) {
-        return Walker.Active && InFront(Driver.Position, Driver.Forward, Walker.Position,
-                                        BrakeRange + 1.8, Walker.State == Motion::Crossing ? 1.9 : 1.15);
+        if (!Walker.Active)
+            return false;
+        return InFront(Driver.Position, Driver.Forward, Walker.Position,
+                       BrakeRange + 1.8, Walker.State == Motion::Crossing ? 1.9 : 1.15)
+            || (Walker.CrossingRequested && InFront(Driver.Position, Driver.Forward, Walker.CrossingPoint,
+                                                     BrakeRange + 1.8, 1.9));
     };
     const bool Occupied = Blocked(Driver.Position, Driver.Forward, BrakeRange, 1.1, External)
         || std::any_of(Previous.begin(), Previous.end(), VehicleNear)

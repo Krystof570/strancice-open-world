@@ -34,7 +34,8 @@ def lanes(terrain, ways, driving, barrier):
         points = [(p[0] / 100, p[1] / 100) for p in row["points_cm"]]
         line = LineString(points)
         width = row["width_cm"] / 100
-        offset = 0 if row["oneway"] in {"yes", "1", "true"} else min(1.25, width / 4)
+        oneway = row["oneway"] in {"yes", "1", "true"}
+        offset = 0 if oneway else min(1.25, width / 4)
         if identifier == "375928035":
             # Keep the pilot lane clear of the existing station barrier.
             offset = -.65
@@ -52,7 +53,7 @@ def lanes(terrain, ways, driving, barrier):
         if not driving.buffer(.02).covers(envelope) or envelope.intersects(barrier):
             raise ValueError(f"Pilot lane leaves the certified road surface: {identifier}")
         result.append(dict(id=identifier, name=row["name"], width=round(width, 3),
-                           oneway=bool(row["oneway"]), speed_kmh=speed(row["osm"]),
+                           oneway=oneway, speed_kmh=speed(row["osm"]),
                            speed_source="pilot_cap_30" if not row["osm"].get("maxspeed") else "osm_with_pilot_cap",
                            points=[xyz(terrain, p, .13) for p in aligned]))
     return result
@@ -116,8 +117,7 @@ def footways(terrain, walk, driving, barriers, geofeatures):
     return nodes, edges, crossings, excluded
 
 
-def site_nodes(terrain, nodes, lane, anchors, barrier):
-    line = LineString([p[:2] for row in lane for p in row["points"]])
+def site_nodes(terrain, nodes, anchors, barrier):
     sites = []
     for identifier, label, coords in anchors:
         point = Point(coords)
@@ -125,9 +125,8 @@ def site_nodes(terrain, nodes, lane, anchors, barrier):
         node_point = nodes[node]
         if node_point.distance(point) > 18 or LineString([node_point, point]).intersects(barrier):
             raise ValueError(f"{identifier}: no safe waiting place")
-        along = line.project(node_point)
         sites.append(dict(id=identifier, title=label, walk_node=node,
-                          bus_m=round(along, 3), nearest_walk=xyz(terrain, node_point, .21)))
+                          nearest_walk=xyz(terrain, node_point, .21)))
     return sites
 
 
@@ -163,16 +162,16 @@ def generate():
 
     anchors = [("square", "Náměstí", (918, 962)), ("station", "Nádraží", (908, 890)),
                ("hall", "Sokolovna", (846, 913)), ("square_edge", "Okraj náměstí", (934, 975))]
-    sites = site_nodes(terrain, nodes, lane, anchors, barrier)
+    sites = site_nodes(terrain, nodes, anchors, barrier)
     return dict(schema=1, origin_en_bpv=[475997, 5533933, 425], route_m=audit["length_m"],
                 provenance="ČÚZK CC BY 4.0 · © OpenStreetMap contributors ODbL 1.0",
                 lanes=lane, parking=parking(terrain, lane, driving, barrier),
                 walk_nodes=[xyz(terrain, p, .21) for p in nodes], walk_edges=edges,
                 crossings=crossings, excluded_crossings=excluded, sites=sites,
                 residents=[
-                    dict(home="hall", work="station", depart=430, return_at=1020, mode="walk"),
-                    dict(home="square_edge", work="square", depart=500, return_at=1010, mode="walk"),
-                    dict(home="station", work="hall", depart=455, return_at=1050, mode="walk")])
+                    dict(home="hall", work="station", depart=430, return_at=1020),
+                    dict(home="square_edge", work="square", depart=500, return_at=1010),
+                    dict(home="station", work="hall", depart=455, return_at=1050)])
 
 
 def main():

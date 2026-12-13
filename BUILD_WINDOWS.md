@@ -4,7 +4,7 @@ Cílový nástroj je Unreal Engine 5.9.0 a cílový balík Win64 Development. P�
 
 ## Nejkratší postup
 
-V PowerShellu v kořeni klonu větve `codex/v043-complete-world`:
+V PowerShellu v kořeni klonu větve `codex/v05-living-world`:
 
 ```powershell
 .\Tools\Unreal\Test-WindowsReadiness.ps1
@@ -33,7 +33,7 @@ Ze stávajícího klonu spusť příkazy z kořene.
 ```powershell
 git lfs install
 git fetch origin
-git switch codex/v043-complete-world
+git switch codex/v05-living-world
 git lfs pull
 ```
 
@@ -102,3 +102,7 @@ Start-Process dxdiag.exe -ArgumentList ('/t "{0}\Strancice-DxDiag.txt"' -f $env:
 ```
 
 Po kompilaci obou cílů připrav oba detailní levely. V režimu s vizuální mapou skript zkontroluje vazbu V0.4.2 na původní geometrii vozovky a připraví 12 samostatných náhrad budov. Před vytvořením balíku dvakrát ověř opakovatelný import. V editoru a pak v zabalené hře proveď záznam výkonu na profilech Low, Medium, High a Ultra během stejného průjezdu. Použij `stat unit`, `stat RHI` a měření paměti ve Windows. Zachyť náměstí, nádraží, pohled chodce, pohled řidiče a letecký pohled ze skutečné úrovně. Každý snímek spoj s revizí, profilem a logem.
+
+## Pilot V0.5
+
+Při sestavení větve `codex/v05-living-world` zůstávají stejné profily a příkazy. Nejprve ověř obě kompilace pomocí `-CompileOnly`. Lehká mapa spustí pilot až po přidání `-LivingWorld` při přímém spuštění EXE. Ve široké mapě lze oba systémy vypnout argumentem `-NoLivingWorld`. Pro ověření tras přidej `-LivingWorldDebug`. [Popis pilotu a testy](LIVING_WORLD.md)

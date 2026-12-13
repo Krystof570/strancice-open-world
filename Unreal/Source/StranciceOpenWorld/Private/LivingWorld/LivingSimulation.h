@@ -31,6 +31,7 @@ public:
     Point At(double DistanceAlong) const;
     Point Direction(double DistanceAlong) const;
     bool IsCrossing(double DistanceAlong) const;
+    Point CrossingCentre(double DistanceAlong) const;
     double SpeedLimit(double DistanceAlong) const;
     double Project(Point Position) const;
     const std::vector<Waypoint>& Points() const { return Knots; }
@@ -72,12 +73,12 @@ enum class Motion { Parked, Merging, Moving, Yielding, Waiting, Crossing, Parkin
 
 struct Person
 {
-    Point Position, Forward;
+    Point Position, Forward, CrossingPoint;
     Motion State = Motion::Waiting;
     double Speed = 0, Along = 0, Pause = 0;
     unsigned Style = 0;
     std::size_t Trip = 0;
-    bool Backward = false, Active = false;
+    bool Backward = false, Active = false, CrossingRequested = false;
 };
 
 struct Car

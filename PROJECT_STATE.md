@@ -59,3 +59,7 @@ Blender a geografické kontroly proběhly. Převzetí v UE 5.7, výkon, přesné
 Běh cloudu měl 5 vCPU Xeon Platinum 8573C, 33 GiB RAM a 60 GiB volného prostoru ve svazku `/workspace`. Zařízení GPU nebylo zpřístupněno. Použity byly Blender 4.3.2, Python 3.12.14 pro staging, systémový Python 3.13.5 s GDAL 3.10.3 pro GIS, Git 2.56.1 a Git LFS 3.6.1. PowerShell 7.6.8 byl spuštěn přenosně z ověřeného balíku Microsoftu. Windows PC, UE 5.9.0, Visual Studio, Windows SDK a skutečné parametry GPU/VRAM čekají na kontrolu v připojeném prostředí.
 
 Zůstávají dvě samostatné detailní mapy. Příprava vizuální mapy nyní čte katalog V0.4.2, odebírá 12 původních viditelných plášťů ze stagingu a používá původní kolizní vrstvu. Původní mapu a fyziku lze dál ověřit odděleně. Sedm nových variant stromů má autorské LOD. Pouze připravené kandidátní výsadby se osazují do úrovně, ostatní varianty zůstávají v knihovně. Pracovní výšky na železnici jsou označené `RailPreviewHeight` a nové železniční podklady nemají herní kolize.
+
+## V0.5 · pilot živého světa
+
+Integrace na větvi `codex/v05-living-world` staví na commitu `11d8ab3`. Přidává pěší trasy v centru a základ silničního provozu na stávajícím okruhu 493,65 m. Ověřen byl GIS a přenositelná C++ simulace. Spuštění v UE 5.9.0 zůstává otevřené. Lehká mapa aktivuje režim na požádání. Veřejná doprava, počasí a denní osvětlení jsou odložené. [Pilot](LIVING_WORLD.md) · [Testy](TEST_REPORT.md)

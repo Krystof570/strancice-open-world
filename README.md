@@ -4,6 +4,7 @@ Originální PC hra zasazená do Strančic. V0.4.3 v této větvi obsahuje edito
 
 - [Otevření Blender mapy a předání do UE](Geo/CompleteWorld/README.md)
 - [Průběh dodávky Worku](WORK_PROGRESS.md) a [rendery](Geo/CompleteWorld/Previews)
+- [Pilot chodců a dopravy V0.5](LIVING_WORLD.md)
 - [Průběh integrace Codexu](CODEX_PROGRESS.md) a [vzdálené sestavení Win64](BUILD_REMOTE.md)
 - [Předání pro Codex](HANDOFF.md)
 - [Stav vývoje](PROJECT_STATE.md) a [roadmapa](ROADMAP.md)

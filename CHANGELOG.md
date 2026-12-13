@@ -43,3 +43,9 @@
 - Konfigurace cílí na UE 5.9.0 a Windows skript má samostatnou kompilaci obou cílů. Úspěšná migrace čeká na skutečnou kompilaci.
 - Vizuální příprava načítá katalog nových materiálů, prostředí, domů, kolejových studií, Vltavy, vegetace, zvuků a kabiny s kamerou Lípy. Zachovává georeferenci a původní kolizní vrstvu.
 - Geodata a Blender podklady prošly opakovaným ověřením v Linuxu. Stav editoru, hratelnosti a sestavení je v [testovací zprávě](TEST_REPORT.md).
+
+## 2026-12-13 — V0.5 pilot chodců a dopravy
+
+- Přidán přenositelný simulační model pěších tras a automobilového okruhu, zdrojový import do hry a diagnostika.
+- Přidána reprodukovatelná GIS data a kontroly navigace, parkování, překážek a deterministického přehrání.
+- Kompilace v UE a praktická hratelnost čekají na Windows.
