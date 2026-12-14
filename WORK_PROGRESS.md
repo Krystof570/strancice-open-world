@@ -1,5 +1,9 @@
 # WORK_PROGRESS
 
+## V0.7.5 · první průchod geometrií
+
+Na `b6c75c1` navazuje sestavení výřezu 2 016 m. V Blenderu proběhla úprava břehů osmi vodních ploch, vizuálního propojení Pivovarské a šesti hřišť, fasády školy, chodníků a vegetace. [Evidence prvků](Geo/DigitalTwin/features.json) · [sestavení](Geo/DigitalTwin/build.json). Po sestavení V0.7 spusť `python Tools/Blender/DigitalTwin/prepare.py` a `blender -b Saved/V07/Strancice_V07.blend --python-exit-code 1 -P Tools/Blender/DigitalTwin/build.py`. Exporty a kontrola výsledků navazují samostatně.
+
 ## V0.7.5 · převzetí dat 14. 12. 2026
 
 Výchozí integrace `ff8eedf3` obsahuje obě větve V0.7. [Porovnání 17 větví](Geo/DigitalTwin/Branches.md). Převzato 87 záznamů a 147 kotev včetně všech 118 původních. Prošlo 15 scénářů, dvě nativní sady pravidel, dvě kontroly obsahu, pět testů tras a reprodukce spojů. Editor UE nebyl spuštěn.

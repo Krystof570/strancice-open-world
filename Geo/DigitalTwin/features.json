@@ -1,0 +1,3898 @@
+[
+  {
+    "id": "50917447",
+    "kind": "water",
+    "point_es_m": [
+      620.862,
+      1258.138
+    ],
+    "bounds_es_m": [
+      610.77,
+      1249.806,
+      630.461,
+      1267.649
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "50950860",
+    "kind": "water",
+    "point_es_m": [
+      1977.685,
+      1212.016
+    ],
+    "bounds_es_m": [
+      1965.722,
+      1201.848,
+      1988.705,
+      1221.526
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "50950897",
+    "kind": "water",
+    "point_es_m": [
+      1361.619,
+      832.13
+    ],
+    "bounds_es_m": [
+      1323.395,
+      808.371,
+      1395.356,
+      854.413
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "50950906",
+    "kind": "water",
+    "point_es_m": [
+      1816.101,
+      1380.707
+    ],
+    "bounds_es_m": [
+      1806.001,
+      1368.019,
+      1828.512,
+      1393.6
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "50950926",
+    "kind": "water",
+    "point_es_m": [
+      637.966,
+      1301.658
+    ],
+    "bounds_es_m": [
+      600.588,
+      1270.345,
+      673.912,
+      1327.818
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "50950939",
+    "kind": "water",
+    "point_es_m": [
+      504.136,
+      1379.131
+    ],
+    "bounds_es_m": [
+      474.976,
+      1351.826,
+      533.059,
+      1407.479
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "50950949",
+    "kind": "water",
+    "point_es_m": [
+      814.97,
+      1135.901
+    ],
+    "bounds_es_m": [
+      785.99,
+      1103.394,
+      847.98,
+      1166.589
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "sedge-50950949",
+    "kind": "bank vegetation",
+    "point_es_m": [
+      814.97,
+      1135.901
+    ],
+    "bounds_es_m": [
+      785.99,
+      1103.394,
+      847.98,
+      1166.589
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Individual plants estimated."
+  },
+  {
+    "id": "50968864",
+    "kind": "water",
+    "point_es_m": [
+      15.973,
+      657.446
+    ],
+    "bounds_es_m": [
+      7.166,
+      648.289,
+      24.882,
+      666.771
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "OSM polygon, inherited median shoreline elevation. Bed and rim C."
+  },
+  {
+    "id": "706995355",
+    "kind": "visual road link",
+    "point_es_m": [
+      794.26,
+      1164.048
+    ],
+    "bounds_es_m": [
+      792.032,
+      1161.659,
+      796.488,
+      1166.437
+    ],
+    "source": [
+      "OSM",
+      "DMR",
+      "ORT"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "3.7 m default width. No bridge survey. Keep UE blockers."
+  },
+  {
+    "id": "walk-P",
+    "kind": "paving",
+    "point_es_m": [
+      814.765,
+      1154.828
+    ],
+    "bounds_es_m": [
+      712.636,
+      1098.689,
+      875.198,
+      1174.13
+    ],
+    "source": [
+      "ORT",
+      "OSM",
+      "SV-P",
+      "SV-S"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate landward walk including parking apron."
+  },
+  {
+    "id": "curb-Pivovarska",
+    "kind": "kerb",
+    "point_es_m": [
+      818.98,
+      1156.12
+    ],
+    "bounds_es_m": [
+      769.984,
+      1135.4,
+      874.439,
+      1172.61
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Section and crossfall approximate."
+  },
+  {
+    "id": "curb-RevolucniN",
+    "kind": "kerb",
+    "point_es_m": [
+      817.476,
+      992.102
+    ],
+    "bounds_es_m": [
+      781.912,
+      978.358,
+      851.776,
+      1009.476
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Section and crossfall approximate."
+  },
+  {
+    "id": "curb-RevolucniS",
+    "kind": "kerb",
+    "point_es_m": [
+      815.887,
+      998.353
+    ],
+    "bounds_es_m": [
+      781.365,
+      984.695,
+      849.258,
+      1015.316
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Section and crossfall approximate."
+  },
+  {
+    "id": "walk-R",
+    "kind": "verge paving",
+    "point_es_m": [
+      818.771,
+      1000.231
+    ],
+    "bounds_es_m": [
+      780.32,
+      983.201,
+      850.202,
+      1016.547
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Connect mapped walks to road edges."
+  },
+  {
+    "id": "parking-S",
+    "kind": "bay markings",
+    "point_es_m": [
+      753.49,
+      1124.037
+    ],
+    "bounds_es_m": [
+      708.755,
+      1092.097,
+      792.032,
+      1161.659
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-S"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Spacing is illustrative."
+  },
+  {
+    "id": "rev--1-17-0",
+    "kind": "Wall",
+    "point_es_m": [
+      785.707,
+      976.211
+    ],
+    "bounds_es_m": [
+      783.123,
+      975.953,
+      788.277,
+      976.577
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "rev--1-17-1",
+    "kind": "Wall",
+    "point_es_m": [
+      792.847,
+      977.636
+    ],
+    "bounds_es_m": [
+      789.51,
+      976.798,
+      796.131,
+      978.681
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "rev--1-33-0",
+    "kind": "Mesh",
+    "point_es_m": [
+      806.475,
+      982.9
+    ],
+    "bounds_es_m": [
+      800.269,
+      980.184,
+      812.541,
+      985.909
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "rev--1-51-0",
+    "kind": "Mesh",
+    "point_es_m": [
+      826.198,
+      993.239
+    ],
+    "bounds_es_m": [
+      816.947,
+      988.274,
+      835.45,
+      998.205
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "rev--1-77-0",
+    "kind": "Timber",
+    "point_es_m": [
+      846.317,
+      1003.999
+    ],
+    "bounds_es_m": [
+      839.856,
+      1000.569,
+      852.875,
+      1007.227
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "rev-1-15-0",
+    "kind": "Timber",
+    "point_es_m": [
+      787.993,
+      988.994
+    ],
+    "bounds_es_m": [
+      780.103,
+      987.697,
+      795.672,
+      991.225
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "rev-1-38-0",
+    "kind": "Timber",
+    "point_es_m": [
+      805.827,
+      995.9
+    ],
+    "bounds_es_m": [
+      800.288,
+      993.147,
+      811.291,
+      998.812
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "school-0",
+    "kind": "Mesh",
+    "point_es_m": [
+      738.178,
+      1120.125
+    ],
+    "bounds_es_m": [
+      715.512,
+      1105.453,
+      760.844,
+      1134.796
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-S"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "pond-east-0",
+    "kind": "Timber",
+    "point_es_m": [
+      840.08,
+      1123.096
+    ],
+    "bounds_es_m": [
+      822.0,
+      1106.0,
+      850.6,
+      1144.7
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "P-86-0",
+    "kind": "Mesh",
+    "point_es_m": [
+      777.785,
+      1145.824
+    ],
+    "bounds_es_m": [
+      775.91,
+      1142.739,
+      779.601,
+      1148.943
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "P-86-1",
+    "kind": "Mesh",
+    "point_es_m": [
+      782.562,
+      1154.122
+    ],
+    "bounds_es_m": [
+      781.251,
+      1151.829,
+      783.873,
+      1156.415
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "P-115-0",
+    "kind": "Timber",
+    "point_es_m": [
+      802.408,
+      1173.076
+    ],
+    "bounds_es_m": [
+      791.755,
+      1167.932,
+      814.181,
+      1175.13
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "P-141-0",
+    "kind": "Timber",
+    "point_es_m": [
+      827.582,
+      1168.128
+    ],
+    "bounds_es_m": [
+      820.725,
+      1164.344,
+      834.332,
+      1171.698
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "P-161-0",
+    "kind": "Timber",
+    "point_es_m": [
+      846.488,
+      1157.108
+    ],
+    "bounds_es_m": [
+      838.685,
+      1152.111,
+      854.156,
+      1161.885
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "P-187-0",
+    "kind": "Timber",
+    "point_es_m": [
+      865.464,
+      1144.998
+    ],
+    "bounds_es_m": [
+      860.834,
+      1142.32,
+      870.112,
+      1147.706
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "detail-Seat141",
+    "kind": "Seat",
+    "point_es_m": [
+      820.674,
+      1171.579
+    ],
+    "bounds_es_m": [
+      820.674,
+      1171.579,
+      820.674,
+      1171.579
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate accessory, no collision."
+  },
+  {
+    "id": "detail-Bin143.0",
+    "kind": "Bin",
+    "point_es_m": [
+      822.51,
+      1170.786
+    ],
+    "bounds_es_m": [
+      822.51,
+      1170.786,
+      822.51,
+      1170.786
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate accessory, no collision."
+  },
+  {
+    "id": "detail-Pole130",
+    "kind": "Pole",
+    "point_es_m": [
+      808.729,
+      1168.235
+    ],
+    "bounds_es_m": [
+      808.729,
+      1168.235,
+      808.729,
+      1168.235
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate accessory, no collision."
+  },
+  {
+    "id": "detail-Pole168",
+    "kind": "Pole",
+    "point_es_m": [
+      841.103,
+      1152.3
+    ],
+    "bounds_es_m": [
+      841.103,
+      1152.3,
+      841.103,
+      1152.3
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate accessory, no collision."
+  },
+  {
+    "id": "detail-Bin67",
+    "kind": "Bin",
+    "point_es_m": [
+      760.882,
+      1134.738
+    ],
+    "bounds_es_m": [
+      760.882,
+      1134.738,
+      760.882,
+      1134.738
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate accessory, no collision."
+  },
+  {
+    "id": "detail-Pole57",
+    "kind": "Pole",
+    "point_es_m": [
+      752.542,
+      1129.22
+    ],
+    "bounds_es_m": [
+      752.542,
+      1129.22,
+      752.542,
+      1129.22
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-P"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate accessory, no collision."
+  },
+  {
+    "id": "detail-Pole71",
+    "kind": "Pole",
+    "point_es_m": [
+      834.295,
+      998.243
+    ],
+    "bounds_es_m": [
+      834.295,
+      998.243,
+      834.295,
+      998.243
+    ],
+    "source": [
+      "OSM",
+      "ORT",
+      "SV-R"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Approximate accessory, no collision."
+  },
+  {
+    "id": "14545942-NE",
+    "kind": "school colour accents",
+    "point_es_m": [
+      741.0,
+      1135.0
+    ],
+    "bounds_es_m": [
+      741.0,
+      1135.0,
+      741.0,
+      1135.0
+    ],
+    "source": [
+      "RU",
+      "SV-S"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "RÚIAN wall, inferred height and colour."
+  },
+  {
+    "id": "156615894",
+    "kind": "Play",
+    "point_es_m": [
+      972.872,
+      769.012
+    ],
+    "bounds_es_m": [
+      965.25,
+      761.75,
+      980.493,
+      776.279
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Mapped boundary. Surface, equipment, lines and fences C."
+  },
+  {
+    "id": "mini-park-0",
+    "kind": "LowRail",
+    "point_es_m": [
+      972.477,
+      768.997
+    ],
+    "bounds_es_m": [
+      965.25,
+      761.75,
+      979.826,
+      776.279
+    ],
+    "source": [
+      "OSM"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "156615895",
+    "kind": "RedCourt",
+    "point_es_m": [
+      1007.233,
+      689.425
+    ],
+    "bounds_es_m": [
+      989.108,
+      680.859,
+      1025.358,
+      697.991
+    ],
+    "source": [
+      "OSM",
+      "DMR",
+      "HR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Mapped boundary. Surface, equipment, lines and fences C."
+  },
+  {
+    "id": "court-156615895--1-0",
+    "kind": "HighMesh",
+    "point_es_m": [
+      990.109,
+      687.641
+    ],
+    "bounds_es_m": [
+      989.479,
+      681.586,
+      990.74,
+      693.697
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "court-156615895-1-0",
+    "kind": "HighMesh",
+    "point_es_m": [
+      1024.356,
+      691.208
+    ],
+    "bounds_es_m": [
+      1023.725,
+      685.153,
+      1024.987,
+      697.264
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "180241608",
+    "kind": "GrassCourt",
+    "point_es_m": [
+      324.889,
+      1142.086
+    ],
+    "bounds_es_m": [
+      278.122,
+      1110.944,
+      371.657,
+      1173.228
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Mapped boundary. Surface, equipment, lines and fences C."
+  },
+  {
+    "id": "180241610",
+    "kind": "Clay",
+    "point_es_m": [
+      545.647,
+      1322.352
+    ],
+    "bounds_es_m": [
+      521.062,
+      1298.371,
+      570.23,
+      1346.334
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Mapped boundary. Surface, equipment, lines and fences C."
+  },
+  {
+    "id": "court-180241610--1-0",
+    "kind": "HighMesh",
+    "point_es_m": [
+      561.648,
+      1313.48
+    ],
+    "bounds_es_m": [
+      553.668,
+      1299.086,
+      569.629,
+      1327.874
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "court-180241610-1-0",
+    "kind": "HighMesh",
+    "point_es_m": [
+      529.646,
+      1331.224
+    ],
+    "bounds_es_m": [
+      521.665,
+      1316.83,
+      537.626,
+      1345.618
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "180241611",
+    "kind": "SchoolCourt",
+    "point_es_m": [
+      710.285,
+      1184.973
+    ],
+    "bounds_es_m": [
+      692.84,
+      1168.06,
+      727.731,
+      1201.882
+    ],
+    "source": [
+      "OSM",
+      "DMR",
+      "ORT"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Mapped boundary. Surface, equipment, lines and fences C."
+  },
+  {
+    "id": "court-180241611--1-0",
+    "kind": "HighMesh",
+    "point_es_m": [
+      698.547,
+      1195.729
+    ],
+    "bounds_es_m": [
+      693.534,
+      1190.258,
+      703.561,
+      1201.2
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "court-180241611-1-0",
+    "kind": "HighMesh",
+    "point_es_m": [
+      722.023,
+      1174.216
+    ],
+    "bounds_es_m": [
+      717.01,
+      1168.745,
+      727.037,
+      1179.687
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Panel shape, height and setbacks estimated. Not a parcel boundary."
+  },
+  {
+    "id": "1547829265",
+    "kind": "GreenPlay",
+    "point_es_m": [
+      871.092,
+      1392.461
+    ],
+    "bounds_es_m": [
+      833.877,
+      1344.773,
+      906.353,
+      1439.014
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Mapped boundary. Surface, equipment, lines and fences C."
+  },
+  {
+    "id": "82150774-0",
+    "kind": "stream",
+    "point_es_m": [
+      144.364,
+      1788.487
+    ],
+    "bounds_es_m": [
+      140.807,
+      1780.063,
+      147.922,
+      1796.911
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "82150774-1",
+    "kind": "stream",
+    "point_es_m": [
+      70.487,
+      1845.416
+    ],
+    "bounds_es_m": [
+      0.0,
+      1801.056,
+      139.056,
+      1888.116
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "82150825-0",
+    "kind": "stream",
+    "point_es_m": [
+      1919.187,
+      1273.173
+    ],
+    "bounds_es_m": [
+      1900.778,
+      1251.238,
+      1935.987,
+      1293.466
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "82150826-0",
+    "kind": "stream",
+    "point_es_m": [
+      569.104,
+      1343.587
+    ],
+    "bounds_es_m": [
+      527.964,
+      1326.016,
+      611.577,
+      1363.882
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "86125891-0",
+    "kind": "stream",
+    "point_es_m": [
+      1963.488,
+      1225.91
+    ],
+    "bounds_es_m": [
+      1957.825,
+      1221.151,
+      1969.151,
+      1230.67
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "86125891-1",
+    "kind": "stream",
+    "point_es_m": [
+      2002.014,
+      1193.528
+    ],
+    "bounds_es_m": [
+      1988.028,
+      1181.772,
+      2016.0,
+      1205.284
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "86125966-0",
+    "kind": "stream",
+    "point_es_m": [
+      1465.722,
+      835.401
+    ],
+    "bounds_es_m": [
+      1395.489,
+      815.343,
+      1542.805,
+      853.581
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "86125966-1",
+    "kind": "stream",
+    "point_es_m": [
+      1614.262,
+      880.431
+    ],
+    "bounds_es_m": [
+      1551.729,
+      856.291,
+      1674.471,
+      910.207
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "86125966-2",
+    "kind": "stream",
+    "point_es_m": [
+      1850.166,
+      1010.686
+    ],
+    "bounds_es_m": [
+      1680.891,
+      913.32,
+      2016.0,
+      1110.255
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "95063768-0",
+    "kind": "stream",
+    "point_es_m": [
+      1663.65,
+      61.026
+    ],
+    "bounds_es_m": [
+      1638.526,
+      0.0,
+      1691.667,
+      120.756
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "95063768-1",
+    "kind": "stream",
+    "point_es_m": [
+      1854.409,
+      253.422
+    ],
+    "bounds_es_m": [
+      1694.892,
+      127.098,
+      2016.0,
+      387.186
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "95912151-1",
+    "kind": "stream",
+    "point_es_m": [
+      732.483,
+      1224.605
+    ],
+    "bounds_es_m": [
+      663.358,
+      1164.891,
+      792.017,
+      1274.326
+    ],
+    "source": [
+      "OSM",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Open reach only. Drape and width estimated, no flow simulation."
+  },
+  {
+    "id": "14544326_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1018.618,
+      922.569
+    ],
+    "bounds_es_m": [
+      1006.104,
+      916.247,
+      1030.863,
+      928.768
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544342_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1021.895,
+      838.108
+    ],
+    "bounds_es_m": [
+      1013.953,
+      829.642,
+      1029.553,
+      846.388
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544385_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      862.578,
+      981.238
+    ],
+    "bounds_es_m": [
+      850.355,
+      974.323,
+      874.145,
+      988.853
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544393_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      836.834,
+      1074.727
+    ],
+    "bounds_es_m": [
+      830.815,
+      1068.578,
+      842.79,
+      1080.875
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544407_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      887.749,
+      1069.462
+    ],
+    "bounds_es_m": [
+      868.55,
+      1047.278,
+      905.747,
+      1091.787
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544415_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      990.182,
+      982.985
+    ],
+    "bounds_es_m": [
+      982.87,
+      975.641,
+      997.496,
+      990.321
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544440_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      879.871,
+      968.234
+    ],
+    "bounds_es_m": [
+      872.605,
+      962.218,
+      887.215,
+      974.148
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544458_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      736.78,
+      920.027
+    ],
+    "bounds_es_m": [
+      729.956,
+      912.937,
+      742.782,
+      927.433
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544474_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      761.928,
+      1174.419
+    ],
+    "bounds_es_m": [
+      756.215,
+      1168.532,
+      767.652,
+      1180.286
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544482_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      935.29,
+      1044.697
+    ],
+    "bounds_es_m": [
+      929.427,
+      1038.81,
+      941.58,
+      1049.766
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544491_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      921.404,
+      1048.705
+    ],
+    "bounds_es_m": [
+      913.742,
+      1040.663,
+      929.082,
+      1056.788
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544512_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      917.475,
+      1074.535
+    ],
+    "bounds_es_m": [
+      910.431,
+      1067.296,
+      924.443,
+      1081.72
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544521_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      930.223,
+      1091.173
+    ],
+    "bounds_es_m": [
+      923.014,
+      1082.641,
+      937.606,
+      1100.186
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544539_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      942.06,
+      1103.696
+    ],
+    "bounds_es_m": [
+      933.239,
+      1094.987,
+      950.865,
+      1112.376
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544547_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      965.131,
+      1132.394
+    ],
+    "bounds_es_m": [
+      951.239,
+      1119.466,
+      978.519,
+      1145.34
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544555_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      951.206,
+      1077.997
+    ],
+    "bounds_es_m": [
+      943.991,
+      1070.835,
+      958.36,
+      1085.145
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544563_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      940.193,
+      1065.782
+    ],
+    "bounds_es_m": [
+      932.065,
+      1056.731,
+      947.057,
+      1074.515
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544580_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      906.909,
+      1113.754
+    ],
+    "bounds_es_m": [
+      897.197,
+      1106.469,
+      917.506,
+      1120.045
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544598_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      908.193,
+      1095.585
+    ],
+    "bounds_es_m": [
+      899.376,
+      1089.142,
+      916.999,
+      1102.041
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544601_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      865.951,
+      1036.487
+    ],
+    "bounds_es_m": [
+      860.448,
+      1029.506,
+      871.154,
+      1043.162
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544644_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      868.223,
+      816.45
+    ],
+    "bounds_es_m": [
+      844.15,
+      807.842,
+      892.341,
+      824.084
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544652_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      809.419,
+      1014.742
+    ],
+    "bounds_es_m": [
+      802.562,
+      1006.993,
+      816.291,
+      1022.492
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544709_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      980.868,
+      1156.153
+    ],
+    "bounds_es_m": [
+      972.116,
+      1146.73,
+      989.653,
+      1165.565
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544717_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      987.939,
+      957.891
+    ],
+    "bounds_es_m": [
+      981.496,
+      950.026,
+      994.733,
+      965.685
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544750_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      990.218,
+      833.102
+    ],
+    "bounds_es_m": [
+      981.076,
+      821.766,
+      999.875,
+      844.563
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544806_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      988.587,
+      1098.502
+    ],
+    "bounds_es_m": [
+      977.695,
+      1087.341,
+      998.496,
+      1107.432
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544814_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1018.947,
+      1083.604
+    ],
+    "bounds_es_m": [
+      1010.101,
+      1076.74,
+      1027.539,
+      1089.451
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544822_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1050.403,
+      1075.603
+    ],
+    "bounds_es_m": [
+      1044.25,
+      1070.993,
+      1057.404,
+      1081.568
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544857_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1070.755,
+      929.083
+    ],
+    "bounds_es_m": [
+      1063.07,
+      922.698,
+      1078.561,
+      935.884
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544865_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      742.996,
+      1028.987
+    ],
+    "bounds_es_m": [
+      737.297,
+      1021.422,
+      748.965,
+      1036.997
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544873_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1040.365,
+      916.66
+    ],
+    "bounds_es_m": [
+      1033.653,
+      910.319,
+      1047.087,
+      922.982
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544881_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      790.788,
+      1007.523
+    ],
+    "bounds_es_m": [
+      785.149,
+      1000.717,
+      796.474,
+      1014.768
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544946_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      703.22,
+      911.966
+    ],
+    "bounds_es_m": [
+      696.39,
+      904.348,
+      710.066,
+      919.612
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544954_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      700.947,
+      999.631
+    ],
+    "bounds_es_m": [
+      694.238,
+      993.785,
+      708.235,
+      1005.6
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14544997_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      677.381,
+      1000.726
+    ],
+    "bounds_es_m": [
+      673.357,
+      993.106,
+      681.845,
+      1008.303
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545004_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      694.199,
+      1083.547
+    ],
+    "bounds_es_m": [
+      685.862,
+      1073.404,
+      703.104,
+      1094.108
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545012_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      673.695,
+      898.438
+    ],
+    "bounds_es_m": [
+      667.883,
+      892.413,
+      680.384,
+      905.575
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545039_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      718.318,
+      935.56
+    ],
+    "bounds_es_m": [
+      711.498,
+      928.209,
+      725.537,
+      942.357
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545063_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      667.192,
+      1099.388
+    ],
+    "bounds_es_m": [
+      660.9,
+      1090.673,
+      673.913,
+      1108.385
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545071_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      715.616,
+      1038.335
+    ],
+    "bounds_es_m": [
+      709.106,
+      1032.408,
+      721.408,
+      1044.421
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545152_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      665.888,
+      1040.647
+    ],
+    "bounds_es_m": [
+      658.841,
+      1033.022,
+      672.419,
+      1048.178
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545241_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1031.354,
+      819.089
+    ],
+    "bounds_es_m": [
+      1024.166,
+      813.757,
+      1038.53,
+      824.133
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545527_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1090.351,
+      1080.189
+    ],
+    "bounds_es_m": [
+      1084.613,
+      1074.026,
+      1096.094,
+      1086.154
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545535_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1003.86,
+      1191.703
+    ],
+    "bounds_es_m": [
+      994.61,
+      1184.019,
+      1012.738,
+      1200.154
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545543_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      862.919,
+      1165.151
+    ],
+    "bounds_es_m": [
+      856.213,
+      1158.036,
+      869.42,
+      1171.998
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545748_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      896.643,
+      1156.08
+    ],
+    "bounds_es_m": [
+      890.767,
+      1150.255,
+      902.539,
+      1161.894
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545853_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1060.479,
+      1191.505
+    ],
+    "bounds_es_m": [
+      1054.372,
+      1186.206,
+      1066.62,
+      1196.82
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14545888_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1078.55,
+      1202.285
+    ],
+    "bounds_es_m": [
+      1072.283,
+      1195.947,
+      1085.137,
+      1208.25
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546043_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1144.205,
+      1077.021
+    ],
+    "bounds_es_m": [
+      1139.138,
+      1071.122,
+      1149.233,
+      1082.936
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546108_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1126.066,
+      1131.461
+    ],
+    "bounds_es_m": [
+      1121.881,
+      1126.631,
+      1130.286,
+      1136.272
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546116_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      667.804,
+      966.608
+    ],
+    "bounds_es_m": [
+      662.228,
+      956.279,
+      673.6,
+      975.094
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546124_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1104.51,
+      1128.586
+    ],
+    "bounds_es_m": [
+      1099.885,
+      1124.624,
+      1109.154,
+      1132.576
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546141_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      737.127,
+      1054.133
+    ],
+    "bounds_es_m": [
+      733.046,
+      1048.08,
+      741.53,
+      1059.973
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546159_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1141.4,
+      1131.97
+    ],
+    "bounds_es_m": [
+      1135.672,
+      1125.385,
+      1146.655,
+      1141.13
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546183_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1117.268,
+      1131.913
+    ],
+    "bounds_es_m": [
+      1111.32,
+      1126.449,
+      1122.198,
+      1135.997
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546337_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      836.76,
+      1193.86
+    ],
+    "bounds_es_m": [
+      828.933,
+      1184.778,
+      843.603,
+      1201.866
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546582_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1078.528,
+      1273.532
+    ],
+    "bounds_es_m": [
+      1071.586,
+      1267.134,
+      1085.473,
+      1279.952
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546906_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      945.157,
+      1255.949
+    ],
+    "bounds_es_m": [
+      938.391,
+      1250.104,
+      952.861,
+      1262.132
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546914_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      961.474,
+      1069.406
+    ],
+    "bounds_es_m": [
+      954.13,
+      1062.895,
+      968.826,
+      1074.924
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546949_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      985.645,
+      1051.432
+    ],
+    "bounds_es_m": [
+      979.079,
+      1044.803,
+      992.208,
+      1058.072
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546965_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      791.319,
+      1184.714
+    ],
+    "bounds_es_m": [
+      786.931,
+      1178.21,
+      796.712,
+      1190.801
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14546981_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      689.848,
+      1005.272
+    ],
+    "bounds_es_m": [
+      685.454,
+      1000.528,
+      694.789,
+      1009.531
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547155_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1063.584,
+      1033.441
+    ],
+    "bounds_es_m": [
+      1055.397,
+      1028.312,
+      1069.895,
+      1039.188
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547163_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1088.675,
+      1031.179
+    ],
+    "bounds_es_m": [
+      1082.273,
+      1025.33,
+      1095.728,
+      1036.742
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547171_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1141.73,
+      1036.159
+    ],
+    "bounds_es_m": [
+      1137.695,
+      1031.201,
+      1145.785,
+      1041.106
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547201_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      905.645,
+      1212.131
+    ],
+    "bounds_es_m": [
+      898.727,
+      1204.152,
+      913.096,
+      1220.057
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547252_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1041.778,
+      1165.835
+    ],
+    "bounds_es_m": [
+      1034.395,
+      1158.356,
+      1049.154,
+      1173.316
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547261_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      998.756,
+      1282.079
+    ],
+    "bounds_es_m": [
+      991.764,
+      1274.046,
+      1005.748,
+      1290.115
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547279_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1003.554,
+      1284.986
+    ],
+    "bounds_es_m": [
+      996.882,
+      1277.388,
+      1010.225,
+      1292.584
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547295_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1080.557,
+      1138.739
+    ],
+    "bounds_es_m": [
+      1073.482,
+      1131.658,
+      1087.581,
+      1145.085
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547384_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      916.305,
+      1254.452
+    ],
+    "bounds_es_m": [
+      909.514,
+      1247.498,
+      922.71,
+      1261.285
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547422_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1111.001,
+      1031.504
+    ],
+    "bounds_es_m": [
+      1106.784,
+      1028.048,
+      1115.202,
+      1034.996
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547465_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1036.394,
+      1265.207
+    ],
+    "bounds_es_m": [
+      1028.641,
+      1254.452,
+      1043.865,
+      1276.515
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547481_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      759.2,
+      1109.83
+    ],
+    "bounds_es_m": [
+      751.763,
+      1100.575,
+      766.401,
+      1119.501
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547503_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1008.749,
+      1038.477
+    ],
+    "bounds_es_m": [
+      1002.175,
+      1032.466,
+      1016.002,
+      1044.882
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547554_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1047.803,
+      964.264
+    ],
+    "bounds_es_m": [
+      1038.787,
+      958.125,
+      1055.367,
+      971.861
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547589_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      885.623,
+      1279.516
+    ],
+    "bounds_es_m": [
+      874.796,
+      1268.888,
+      896.846,
+      1290.11
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547601_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      750.258,
+      1171.307
+    ],
+    "bounds_es_m": [
+      737.955,
+      1160.909,
+      760.946,
+      1180.888
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547694_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      858.843,
+      1243.483
+    ],
+    "bounds_es_m": [
+      850.609,
+      1236.481,
+      867.534,
+      1251.581
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547716_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1049.528,
+      800.213
+    ],
+    "bounds_es_m": [
+      1038.613,
+      794.412,
+      1060.488,
+      806.405
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547741_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      673.551,
+      1187.424
+    ],
+    "bounds_es_m": [
+      664.045,
+      1178.911,
+      683.508,
+      1194.563
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547775_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1041.176,
+      1037.288
+    ],
+    "bounds_es_m": [
+      1034.819,
+      1031.683,
+      1047.513,
+      1042.891
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547902_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      823.619,
+      1219.474
+    ],
+    "bounds_es_m": [
+      814.412,
+      1212.408,
+      833.456,
+      1226.253
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14547945_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      972.711,
+      1033.472
+    ],
+    "bounds_es_m": [
+      953.88,
+      1017.269,
+      992.505,
+      1050.792
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14548054_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1084.688,
+      991.265
+    ],
+    "bounds_es_m": [
+      1071.512,
+      982.079,
+      1092.017,
+      999.979
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14548348_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1067.893,
+      1165.908
+    ],
+    "bounds_es_m": [
+      1062.848,
+      1161.483,
+      1072.582,
+      1170.373
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "14548623_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      989.119,
+      901.056
+    ],
+    "bounds_es_m": [
+      981.156,
+      890.596,
+      997.186,
+      911.312
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "24519634_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1030.107,
+      996.327
+    ],
+    "bounds_es_m": [
+      1021.315,
+      987.599,
+      1039.475,
+      1004.961
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "25532405_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1029.914,
+      1234.191
+    ],
+    "bounds_es_m": [
+      1018.911,
+      1222.709,
+      1040.285,
+      1245.359
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "25532464_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      838.004,
+      970.728
+    ],
+    "bounds_es_m": [
+      831.21,
+      964.21,
+      844.974,
+      977.43
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "25532481_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1018.259,
+      1115.065
+    ],
+    "bounds_es_m": [
+      1010.101,
+      1106.772,
+      1025.968,
+      1122.289
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "26535637_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      773.211,
+      1152.466
+    ],
+    "bounds_es_m": [
+      765.635,
+      1143.417,
+      780.938,
+      1160.771
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "26740028_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      927.237,
+      1131.278
+    ],
+    "bounds_es_m": [
+      920.215,
+      1123.307,
+      933.644,
+      1139.914
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "27356566_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      728.692,
+      1092.366
+    ],
+    "bounds_es_m": [
+      721.904,
+      1085.222,
+      735.483,
+      1099.515
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "41487761_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1117.496,
+      840.026
+    ],
+    "bounds_es_m": [
+      1112.685,
+      835.424,
+      1122.647,
+      844.366
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "54095760_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1114.006,
+      1255.413
+    ],
+    "bounds_es_m": [
+      1106.484,
+      1246.489,
+      1121.539,
+      1264.004
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "77966660_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      952.851,
+      1119.521
+    ],
+    "bounds_es_m": [
+      942.686,
+      1109.171,
+      964.233,
+      1129.851
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "79506712_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      923.04,
+      1015.153
+    ],
+    "bounds_es_m": [
+      906.057,
+      1000.297,
+      940.631,
+      1029.436
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "81315848_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      786.082,
+      919.314
+    ],
+    "bounds_es_m": [
+      775.324,
+      908.631,
+      796.858,
+      929.946
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "83074210_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      799.404,
+      1273.937
+    ],
+    "bounds_es_m": [
+      789.644,
+      1264.045,
+      808.528,
+      1283.744
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "93857683_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1025.558,
+      1148.656
+    ],
+    "bounds_es_m": [
+      1018.273,
+      1142.168,
+      1032.844,
+      1155.144
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "97655503_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      730.276,
+      911.257
+    ],
+    "bounds_es_m": [
+      724.799,
+      905.883,
+      735.203,
+      916.864
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "103344004_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      903.143,
+      1242.731
+    ],
+    "bounds_es_m": [
+      896.355,
+      1235.813,
+      909.915,
+      1249.644
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "105469807_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1069.038,
+      1101.758
+    ],
+    "bounds_es_m": [
+      1062.542,
+      1092.826,
+      1075.53,
+      1110.691
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "149730390_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      807.992,
+      1238.987
+    ],
+    "bounds_es_m": [
+      794.981,
+      1227.895,
+      820.2,
+      1250.63
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "41464630_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      870.435,
+      1120.345
+    ],
+    "bounds_es_m": [
+      861.503,
+      1109.647,
+      879.469,
+      1131.053
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "49194119_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      979.533,
+      917.958
+    ],
+    "bounds_es_m": [
+      974.669,
+      914.754,
+      984.476,
+      921.21
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "50064231_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      706.775,
+      1019.352
+    ],
+    "bounds_es_m": [
+      701.826,
+      1014.831,
+      711.725,
+      1023.876
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "77999991_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      843.975,
+      1274.435
+    ],
+    "bounds_es_m": [
+      837.193,
+      1267.828,
+      850.613,
+      1281.135
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "79507271_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1061.923,
+      944.234
+    ],
+    "bounds_es_m": [
+      1058.57,
+      935.691,
+      1065.247,
+      951.205
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "107444259_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      1040.023,
+      1141.993
+    ],
+    "bounds_es_m": [
+      1035.09,
+      1136.945,
+      1044.958,
+      1147.015
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "118895168_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      821.483,
+      815.403
+    ],
+    "bounds_es_m": [
+      807.481,
+      807.243,
+      835.727,
+      824.903
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "118897322_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      808.709,
+      826.171
+    ],
+    "bounds_es_m": [
+      788.544,
+      804.692,
+      835.308,
+      840.583
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "118897675_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      863.862,
+      836.464
+    ],
+    "bounds_es_m": [
+      851.078,
+      823.188,
+      891.774,
+      847.761
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "118897993_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      882.18,
+      834.189
+    ],
+    "bounds_es_m": [
+      872.22,
+      823.729,
+      892.004,
+      844.539
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "119248433_0",
+    "kind": "roof tint",
+    "point_es_m": [
+      856.474,
+      1156.422
+    ],
+    "bounds_es_m": [
+      851.209,
+      1150.122,
+      861.782,
+      1162.779
+    ],
+    "source": [
+      "ORT",
+      "RU"
+    ],
+    "precision": "B",
+    "status": "visual",
+    "notes": "Median-based colour family. Roof material not established."
+  },
+  {
+    "id": "canopy-centre",
+    "kind": "vegetation zone",
+    "point_es_m": [
+      903.0,
+      1043.0
+    ],
+    "bounds_es_m": [
+      653.0,
+      793.0,
+      1153.0,
+      1293.0
+    ],
+    "source": [
+      "ORT",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "Local contrast and green cover. See placement manifest for retained candidates."
+  },
+  {
+    "id": "canopy-pond",
+    "kind": "vegetation zone",
+    "point_es_m": [
+      824.0,
+      1132.5
+    ],
+    "bounds_es_m": [
+      779.0,
+      1087.0,
+      869.0,
+      1178.0
+    ],
+    "source": [
+      "ORT",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "96 candidates before existing-tree filter. Species unknown."
+  },
+  {
+    "id": "canopy-rev",
+    "kind": "vegetation zone",
+    "point_es_m": [
+      820.0,
+      1000.5
+    ],
+    "bounds_es_m": [
+      780.0,
+      964.0,
+      860.0,
+      1037.0
+    ],
+    "source": [
+      "ORT",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "81 candidates before existing-tree filter. Species unknown."
+  },
+  {
+    "id": "canopy-school",
+    "kind": "vegetation zone",
+    "point_es_m": [
+      735.5,
+      1132.5
+    ],
+    "bounds_es_m": [
+      702.0,
+      1096.0,
+      769.0,
+      1169.0
+    ],
+    "source": [
+      "ORT",
+      "DMR"
+    ],
+    "precision": "C",
+    "status": "visual",
+    "notes": "45 candidates before existing-tree filter. Species unknown."
+  }
+]
