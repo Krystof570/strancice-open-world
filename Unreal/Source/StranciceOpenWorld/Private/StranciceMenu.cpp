@@ -219,6 +219,8 @@ TSharedRef<SWidget> SStranciceMenu::MakePhonePanel()
 	if (Controller.IsValid())
 	{
 		ActionButton(LOCTEXT("LifeConsume", "Najíst se z inventáře"), TEXT("eat"));
+		if (const int32 Fare = Controller->LifeBusFare(); Fare > 0)
+			ActionButton(FText::FromString(FString::Printf(TEXT("Koupit autobusovou jízdenku · %d Kč"), Fare)), TEXT("bus_ticket"));
 		const auto Jobs = Controller->LifeJobChoices();
 		for (const auto& Job : Jobs)
 			ActionButton(FText::FromString(TEXT("Změnit práci · ") + Job.Value), TEXT("job:") + Job.Key);

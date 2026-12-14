@@ -3,6 +3,7 @@
 #include <cassert>
 #include <cmath>
 #include <iostream>
+#include <limits>
 
 using namespace Strancice::Life;
 
@@ -14,10 +15,17 @@ int main()
     assert(LateReturn(1230, 1240, -1) == 0);
     assert(LateReturn(-1, 2000, 1290) == 0);
     assert(Day(1440) == 1 && MinuteOfDay(1440) == 0);
+    assert(IsCalendarMinute(1450.5) && !IsCalendarMinute(-1));
+    assert(!IsCalendarMinute(std::numeric_limits<double>::quiet_NaN()));
+    assert(!IsCalendarMinute(std::numeric_limits<double>::infinity()));
     assert(WithinOpeningHours(9 * 60, 8 * 60, 18 * 60));
     assert(!WithinOpeningHours(18 * 60, 8 * 60, 18 * 60));
     assert(WithinOpeningHours(0, 22 * 60, 2 * 60));
     assert(!WithinOpeningHours(2 * 60, 22 * 60, 2 * 60));
+    assert(!WithinOpeningHours(12 * 60, -1, 18 * 60));
+    assert(!WithinOpeningHours(12 * 60, 8 * 60, -1));
+    assert(WithinOpeningHours(1439, 8 * 60, 1440));
+    assert(LateReturn(std::numeric_limits<int>::max(), std::numeric_limits<int>::max(), 1439) == 0);
     assert(DamageLoss(8) == 0 && DamageLoss(200) == 100);
     assert(DamageLoss(18, .35) == 8);
     assert(RepairPrice(80, 45000) == 9000);

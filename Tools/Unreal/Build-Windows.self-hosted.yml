@@ -9,6 +9,7 @@ on:
         description: Build profile
         type: choice
         options:
+          - compile
           - lightweight
           - full
         default: lightweight
@@ -29,6 +30,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Inventory Windows tools
+        if: inputs.profile != 'compile'
         shell: powershell
         run: ./Tools/Unreal/Test-WindowsReadiness.ps1 -RequireBuildTools -SkipDxDiag
       - name: Build and verify editor automation
@@ -36,6 +38,10 @@ jobs:
         env:
           STRANCICE_BUILD_PROFILE: ${{ inputs.profile }}
         run: |
+          if ($env:STRANCICE_BUILD_PROFILE -eq 'compile') {
+            & ./Tools/Unreal/Build-Windows.ps1 -CompileOnly
+            exit $LASTEXITCODE
+          }
           $parts = @{ RunAutomation = $true }
           if ($env:STRANCICE_BUILD_PROFILE -eq 'lightweight') { $parts.Lightweight = $true }
           & ./Tools/Unreal/Build-Windows.ps1 @parts

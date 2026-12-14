@@ -310,6 +310,7 @@ void AStrancicePlayerController::TakeLifeAction(const FString& Action)
 	if (Action == TEXT("eat")) bChanged = LifeDirector->Eat(MenuNotice);
 	else if (Action == TEXT("move")) bChanged = LifeDirector->MoveOut(MenuNotice);
 	else if (Action == TEXT("break_up")) bChanged = LifeDirector->EndPartnership(MenuNotice);
+	else if (Action == TEXT("bus_ticket")) bChanged = LifeDirector->BuyBusTicket(MenuNotice);
 	else if (Action.StartsWith(TEXT("job:"))) bChanged = LifeDirector->ChangeJob(Action.Mid(4), MenuNotice);
 	else if (Action.StartsWith(TEXT("car:"))) bChanged = LifeDirector->ChangeVehicle(FName(*Action.Mid(4)), MenuNotice);
 	if (bChanged)
@@ -318,6 +319,16 @@ void AStrancicePlayerController::TakeLifeAction(const FString& Action)
 		LifeDirector->Save(Character ? Character : FootPawn.Get());
 	}
 	SetScreen(EStranciceScreen::Phone);
+}
+
+int32 AStrancicePlayerController::LifeBusFare() const
+{
+	return LifeDirector ? LifeDirector->BusFare() : 0;
+}
+
+bool AStrancicePlayerController::UseLifeBusTicket(bool bConsume)
+{
+	return LifeDirector && LifeDirector->UseBusTicket(bConsume);
 }
 
 void AStrancicePlayerController::LifeNotice(const FText& Message) { SetNotice(Message); }
@@ -363,8 +374,20 @@ void AStrancicePlayerController::RefreshNearby()
 	const AStranciceCharacter* Character = Cast<AStranciceCharacter>(GetPawn());
 	NearbyVehicle = Character ? FindVisibleActor<AStranciceVehiclePawn>(*Character, StranciceVehicleReach) : nullptr;
 	NearbyBike = Character && !Character->IsRidingBicycle() ? FindVisibleActor<AStranciceBicycle>(*Character, 230.) : nullptr;
-	NearbyTransit = Character && !Character->IsRidingBicycle()
-		? FindVisibleActor<AStranciceTransitPreview>(*Character, 220.) : nullptr;
+	NearbyTransit.Reset();
+	if (Character && !Character->IsRidingBicycle() && !ActiveTransit.IsValid())
+	{
+		double Closest = TNumericLimits<double>::Max();
+		for (TActorIterator<AStranciceTransitPreview> It(GetWorld()); It; ++It)
+		{
+			const double Distance = It->InteractionDistance(Character->GetActorLocation());
+			if (Distance < Closest)
+			{
+				Closest = Distance;
+				NearbyTransit = *It;
+			}
+		}
+	}
 	NearbyInformation = Character ? FindVisibleActor<AStranciceInformationPoint>(*Character, StranciceInformationReach) : nullptr;
 	if (OpenInformation != NearbyInformation)
 	{
@@ -383,7 +406,11 @@ void AStrancicePlayerController::Interact()
 		bool bInside = ActiveTransit.IsValid();
 		SetNotice(Preview->Interact(*Character, bInside));
 		ActiveTransit = bInside ? Preview : nullptr;
-		if (!bInside) LastSafeOnFoot = Character->GetActorTransform();
+		if (!bInside)
+		{
+			LastSafeOnFoot = Character->GetActorTransform();
+			if (LifeDirector) LifeDirector->Save(Character);
+		}
 		return;
 	}
 	if (Character && LifeDirector)
@@ -615,7 +642,7 @@ FText AStrancicePlayerController::GetInteractionPrompt() const
 	}
 	if (const auto* Preview = ActiveTransit.IsValid() ? ActiveTransit.Get() : NearbyTransit.Get())
 		return FText::Format(FText::FromString(TEXT("[{0}] {1}")), KeyFor(TEXT("Interact")).GetDisplayName(),
-			Preview->Prompt(ActiveTransit.IsValid()));
+			Preview->Prompt(ActiveTransit.IsValid(), GetPawn()->GetActorLocation()));
 	if (const auto* Character = Cast<AStranciceCharacter>(GetPawn()); Character && LifeDirector)
 	{
 		if (Character->IsRidingBicycle())

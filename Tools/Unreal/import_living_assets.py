@@ -220,6 +220,7 @@ class LivingAssets:
 
     def transit(self, actors):
         routes = read(ROOT / "Unreal/Content/LivingWorld/Routes.json")
+        scheduled = {row["id"]: row for row in read(ROOT / "Unreal/Content/LivingWorld/TransitServices.json")["services"]}
         station = next(row["nearest_walk"] for row in routes["sites"] if row["id"] == "station")
         # Use a second inspected walkway node so both boarding prompts have independent reach.
         bus_stop = min((node for node in routes["walk_nodes"]
@@ -241,6 +242,7 @@ class LivingAssets:
 
         for key, title, source, coaches in rows:
             meshes, closed, opened, collisions, spots = [], [], [], [], []
+            exterior = []
             for model, (x, y, z), yaw in coaches:
                 # Assembly yaw is deliberately restricted to the authored parallel and reverse orientations.
                 if yaw not in {0., 180.}:
@@ -248,6 +250,8 @@ class LivingAssets:
                 sign = 1 if yaw == 0 else -1
                 data = read(SOURCE / "Transit" / model / "asset.json")
                 for part, (mesh, (px, py, pz)) in bank[model].items():
+                    if part not in {"CabinFloor", "CabPartition", "Cockpit", "Handrails", "InteriorTrim", "PassengerSeats"}:
+                        exterior.append(len(meshes))
                     if part in {"CabinFloor", "Body"}:
                         collisions.append(len(meshes))
                     meshes.append(mesh)
@@ -265,6 +269,13 @@ class LivingAssets:
             preview = actors.upsert(f"V061_{key}", unreal.StranciceTransitPreview, [100 * value for value in source])
             if not preview.configure(title, meshes, closed, opened, collisions, spots):
                 raise RuntimeError(f"{title}: invalid cabin or door placement")
+            service = scheduled["bus" if key == "Bus_Pomezi" else "train"]
+            points = [unreal.Vector(*(100 * coordinate for coordinate in point)) for point in service["points"]]
+            stops = [unreal.Vector(*(100 * coordinate for coordinate in row["ue_m"])) for row in service["stops"]]
+            timing = [service[name] for name in ("first_minute", "last_minute", "headway", "travel", "dwell", "intermediate")]
+            if not preview.configure_service(service["title"], points, stops, [row["name"] for row in service["stops"]],
+                                             timing, exterior, service["ride_enabled"]):
+                raise RuntimeError(f"{title}: invalid service path or timetable")
 
     def facades(self, actors, visual, buildings):
         path = SOURCE / self.catalog["architecture"]["manifest"]

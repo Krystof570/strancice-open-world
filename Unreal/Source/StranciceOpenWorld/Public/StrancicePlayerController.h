@@ -64,6 +64,8 @@ public:
 	TArray<TPair<FString, FString>> LifeJobChoices() const;
 	TArray<TPair<FString, FString>> LifeVehicleChoices() const;
 	void TakeLifeAction(const FString& Action);
+	int32 LifeBusFare() const;
+	bool UseLifeBusTicket(bool bConsume);
 	void LifeNotice(const FText& Message);
 	double LifeWorldMinute() const;
 	void LifeRoomReady(bool bEntered, const FText& Message);

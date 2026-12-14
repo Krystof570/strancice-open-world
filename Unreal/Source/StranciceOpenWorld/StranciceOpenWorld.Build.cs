@@ -12,6 +12,7 @@ public class StranciceOpenWorld : ModuleRules
         });
         PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "PhysicsCore", "Json" });
         RuntimeDependencies.Add("$(ProjectDir)/Content/LivingWorld/Routes.json", StagedFileType.NonUFS);
+        RuntimeDependencies.Add("$(ProjectDir)/Content/LivingWorld/RoadNetwork.json", StagedFileType.NonUFS);
         foreach (string folder in new[] { "Data/LifeSim", "Geo/RealLocations", "Assets/StranciceLife/Interiors" })
         {
             string source = Path.Combine(ModuleDirectory, "..", "..", "..", folder);
