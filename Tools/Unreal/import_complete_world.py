@@ -1,5 +1,6 @@
 """Populate the separate V0.4.3 World Partition map from verified local tiles."""
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -208,6 +209,10 @@ def main():
     living.audio(actors.current["Visual_WorldAudio"])
     living.bicycles(actors)
     living.transit(actors)
+    preview = os.environ.get("STRANCICE_V075_VISUAL", "").strip().upper()
+    if preview:
+        from digital_twin_preview import place
+        place(actors, static_mesh, Palette, TAG, preview)
     actors.remove_stale()
     if not level.save_current_level() or not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("Unable to save the complete map and its external actors")
