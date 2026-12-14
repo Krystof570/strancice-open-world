@@ -288,6 +288,54 @@
      1
     ]
    }
+  },
+  {
+   "id": "vehicle_damage_stops_at_zero",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "crash",
+     "part": "front_bumper",
+     "delta_v_kmh": 85
+    },
+    {
+     "event": "crash",
+     "part": "front_bumper",
+     "delta_v_kmh": 85
+    }
+   ],
+   "expect": {
+    "car.front_bumper": [
+     "==",
+     0
+    ],
+    "repair_due": [
+     "==",
+     9000
+    ]
+   }
+  },
+  {
+   "id": "student_no_fine_without_detection",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "crash",
+     "part": "hood",
+     "delta_v_kmh": 30,
+     "detected": false
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     300
+    ],
+    "flags": [
+     "==",
+     []
+    ]
+   }
   }
  ]
 }
