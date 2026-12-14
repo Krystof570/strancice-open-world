@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strančice 1:1 • Srovnání verzí</title>
+<style>
+*{box-sizing:border-box}body{background:#121613;color:#f4f3e8;margin:0;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1152px,95vw);margin:18px auto 42px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:10px 0 16px;border-bottom:1px solid #495046;letter-spacing:.13em;font-weight:650;font-size:12px;color:#c7e38e}
+header span{font-weight:450;color:#bbc1b7;letter-spacing:.04em}
+h1{font-size:clamp(23px,3vw,40px);margin:16px 0;letter-spacing:-.04em;font-weight:590}
+figure{margin:0;position:relative;overflow:hidden;aspect-ratio:16/9;background:#2c302b;--at:50%;border-radius:4px}
+img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;user-select:none}
+#past{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.line{width:2px;box-shadow:0 1px 5px #0006;position:absolute;top:0;bottom:0;background:#fff;left:var(--at);transform:translateX(-1px)}
+.line span{position:absolute;background:#fff;color:#181d18;font-size:21px;border-radius:30px;top:50%;transform:translate(-50%,-50%);width:38px;line-height:38px;text-align:center;box-shadow:0 3px 14px #0003}
+figcaption{position:absolute;left:12px;top:12px;background:#131916cf;padding:5px 11px;font-size:12px;font-weight:600;border-radius:3px}
+figcaption+figcaption{left:auto;right:12px;color:#d9ff94}
+input{position:absolute;width:100%;height:100%;inset:0;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #c7e38e}
+button,select{cursor:pointer;border:1px solid #4b5148;color:#f4f3e8;background:#212720;border-radius:4px;padding:8px 13px;font:inherit}
+button:hover,select:hover{border-color:#c7e38e}button:focus-visible,select:focus-visible{outline:2px solid #c7e38e}
+nav{display:flex;align-items:center;gap:8px}#count{min-width:66px;color:#c7e38e;font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+p{color:#d8dcd4;margin:13px 0 20px;max-width:90ch}.bar.actions{flex-wrap:wrap}
+footer{color:#9ba699;font-size:13px;margin-top:22px;border-top:1px solid #495046;padding-top:13px}
+@media(max-width:620px){main{margin-top:8px}header{font-size:10px}h1{margin:12px 0;font-size:21px}.bar{gap:6px;flex-wrap:wrap}nav{gap:4px}button,select{font-size:14px;padding:8px 10px}figure{margin-top:9px}figcaption{top:6px;left:6px;font-size:10px;padding:3px 6px}figcaption+figcaption{right:6px}p{font-size:14px}#count{min-width:52px;font-size:12px}select{width:100%}}
+</style>
+<main>
+<header>STRANČICE 1:1 <span>BLENDER &nbsp; / &nbsp; 14. 12. 2026</span></header>
+<div class="bar"><h1 id="title"></h1><nav><button id="prev" aria-label="Předchozí pohled">←</button><span id="count"></span><button id="next" aria-label="Další pohled">→</button></nav></div>
+<figure id="compare"><img id="current" alt="Po úpravách"><img id="past" alt="Před úpravami">
+<figcaption>V0.7 &nbsp; Před</figcaption><figcaption>V0.7.5 &nbsp; Po</figcaption><div class="line"><span>↔</span></div>
+<input type="range" min="0" max="100" value="50" id="divider" aria-label="Podíl původního pohledu"></figure>
+<p id="note" aria-live="polite"></p>
+<div class="bar actions"><select id="shot" aria-label="Výběr pohledu"></select>
+<nav><button data-pos="100">Před</button><button data-pos="50">Porovnat</button><button data-pos="0">Po</button></nav></div>
+<footer>Táhni dělicí čáru nebo zvol celý snímek. Všechny dvojice používají stejné kamery a stejné nastavení renderu v Cycles. Jde o pracovní model s odhadnutými detaily. Průchod a jízda v Unreal Enginu čekají na ověření.<br>Podklady © ČÚZK a Zeměměřický úřad (CC BY 4.0) · © OpenStreetMap contributors (ODbL 1.0)</footer>
+</main>
+<script>
+const frames=/*RENDERS*/[], $=id=>document.getElementById(id);
+let index=0;
+function move(value){
+ $('divider').value=value; $('compare').style.setProperty('--at',value+'%');
+ document.querySelectorAll('figcaption')[0].hidden=+value<20;
+ document.querySelectorAll('figcaption')[1].hidden=+value>80;
+}
+function show(i){
+ index=(i+frames.length)%frames.length;
+ const [name,note,past,now]=frames[index];
+ $('past').src=past; $('current').src=now; $('title').textContent=name;
+ $('note').textContent=note; $('shot').value=index;
+ $('count').textContent=String(index+1).padStart(2,'0')+' / '+frames.length;
+}
+frames.forEach(([name],i)=>$('shot').add(new Option(name,i)));
+$('shot').onchange=e=>show(Number(e.target.value));
+$('prev').onclick=()=>show(index-1); $('next').onclick=()=>show(index+1);
+$('divider').oninput=e=>move(e.target.value);
+document.querySelectorAll('[data-pos]').forEach(btn=>btn.onclick=()=>move(btn.dataset.pos));
+document.onkeydown=e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;
+ if(e.key==='ArrowRight')show(index+1); if(e.key==='ArrowLeft')show(index-1)};
+if(frames.length)show(0);else $('note').textContent='Tuto šablonu sestaví gallery.py z renderů obou verzí.';
+</script></html>

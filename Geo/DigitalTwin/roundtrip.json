@@ -1,0 +1,336 @@
+{
+  "blender": "4.3.2",
+  "editable_objects": 1090,
+  "files": [
+    {
+      "file": "Banks_50917447_LOD0.fbx",
+      "triangles": 106,
+      "max_bounds_error_m": 1.4e-06
+    },
+    {
+      "file": "Banks_50950860_LOD0.fbx",
+      "triangles": 124,
+      "max_bounds_error_m": 7e-07
+    },
+    {
+      "file": "Banks_50950897_LOD0.fbx",
+      "triangles": 276,
+      "max_bounds_error_m": 1.9e-06
+    },
+    {
+      "file": "Banks_50950906_LOD0.fbx",
+      "triangles": 56,
+      "max_bounds_error_m": 1.1e-06
+    },
+    {
+      "file": "Banks_50950926_LOD0.fbx",
+      "triangles": 260,
+      "max_bounds_error_m": 2.2e-06
+    },
+    {
+      "file": "Banks_50950939_LOD0.fbx",
+      "triangles": 106,
+      "max_bounds_error_m": 2.3e-06
+    },
+    {
+      "file": "Banks_50950949_LOD0.fbx",
+      "triangles": 2546,
+      "max_bounds_error_m": 2e-07
+    },
+    {
+      "file": "Banks_50968864_LOD0.fbx",
+      "triangles": 44,
+      "max_bounds_error_m": 4e-07
+    },
+    {
+      "file": "Fence_Park_LOD0.fbx",
+      "triangles": 1456,
+      "max_bounds_error_m": 5e-07
+    },
+    {
+      "file": "Fence_Pond_LOD0.fbx",
+      "triangles": 27098,
+      "max_bounds_error_m": 7.7e-06
+    },
+    {
+      "file": "Fence_Sport_156615895_LOD0.fbx",
+      "triangles": 4048,
+      "max_bounds_error_m": 1.6e-06
+    },
+    {
+      "file": "Fence_Sport_180241610_LOD0.fbx",
+      "triangles": 11170,
+      "max_bounds_error_m": 5e-07
+    },
+    {
+      "file": "Fence_Sport_180241611_LOD0.fbx",
+      "triangles": 4984,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Fence_West_LOD0.fbx",
+      "triangles": 11690,
+      "max_bounds_error_m": 3.1e-06
+    },
+    {
+      "file": "Furniture_LOD0.fbx",
+      "triangles": 1028,
+      "max_bounds_error_m": 7.8e-06
+    },
+    {
+      "file": "Hedge0_LOD0.fbx",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Hedge0.glb",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Hedge0_LOD1.fbx",
+      "triangles": 881,
+      "max_bounds_error_m": 4e-07
+    },
+    {
+      "file": "Hedge1_LOD0.fbx",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Hedge1.glb",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Hedge1_LOD1.fbx",
+      "triangles": 881,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Hedge2_LOD0.fbx",
+      "triangles": 4340,
+      "max_bounds_error_m": 1e-07
+    },
+    {
+      "file": "Hedge2.glb",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Hedge2_LOD1.fbx",
+      "triangles": 881,
+      "max_bounds_error_m": 4e-07
+    },
+    {
+      "file": "School_LOD0.fbx",
+      "triangles": 240,
+      "max_bounds_error_m": 6e-07
+    },
+    {
+      "file": "Sedge0_LOD0.fbx",
+      "triangles": 300,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Sedge0.glb",
+      "triangles": 300,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Sedge0_LOD1.fbx",
+      "triangles": 66,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Sedge1_LOD0.fbx",
+      "triangles": 300,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Sedge1.glb",
+      "triangles": 300,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Sedge1_LOD1.fbx",
+      "triangles": 66,
+      "max_bounds_error_m": 4e-07
+    },
+    {
+      "file": "Sedge2_LOD0.fbx",
+      "triangles": 300,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Sedge2.glb",
+      "triangles": 300,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Sedge2_LOD1.fbx",
+      "triangles": 66,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Shrub0_LOD0.fbx",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Shrub0.glb",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Shrub0_LOD1.fbx",
+      "triangles": 881,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Shrub1_LOD0.fbx",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Shrub1.glb",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Shrub1_LOD1.fbx",
+      "triangles": 881,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Shrub2_LOD0.fbx",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Shrub2.glb",
+      "triangles": 4340,
+      "max_bounds_error_m": 0.0
+    },
+    {
+      "file": "Shrub2_LOD1.fbx",
+      "triangles": 881,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Sport_1547829265_LOD0.fbx",
+      "triangles": 1741,
+      "max_bounds_error_m": 4.2e-06
+    },
+    {
+      "file": "Sport_156615894_LOD0.fbx",
+      "triangles": 514,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Sport_156615895_LOD0.fbx",
+      "triangles": 1342,
+      "max_bounds_error_m": 1.8e-06
+    },
+    {
+      "file": "Sport_180241608_LOD0.fbx",
+      "triangles": 3874,
+      "max_bounds_error_m": 4.3e-06
+    },
+    {
+      "file": "Sport_180241610_LOD0.fbx",
+      "triangles": 250,
+      "max_bounds_error_m": 5e-07
+    },
+    {
+      "file": "Sport_180241611_LOD0.fbx",
+      "triangles": 1740,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Street_LOD0.fbx",
+      "triangles": 9643,
+      "max_bounds_error_m": 7.7e-06
+    },
+    {
+      "file": "Tree0_LOD0.fbx",
+      "triangles": 25956,
+      "max_bounds_error_m": 2e-07
+    },
+    {
+      "file": "Tree0.glb",
+      "triangles": 25956,
+      "max_bounds_error_m": 2e-07
+    },
+    {
+      "file": "Tree0_LOD1.fbx",
+      "triangles": 5259,
+      "max_bounds_error_m": 3e-07
+    },
+    {
+      "file": "Tree1_LOD0.fbx",
+      "triangles": 30276,
+      "max_bounds_error_m": 2e-07
+    },
+    {
+      "file": "Tree1.glb",
+      "triangles": 30276,
+      "max_bounds_error_m": 2e-07
+    },
+    {
+      "file": "Tree1_LOD1.fbx",
+      "triangles": 6134,
+      "max_bounds_error_m": 5e-07
+    },
+    {
+      "file": "Tree2_LOD0.fbx",
+      "triangles": 34596,
+      "max_bounds_error_m": 2e-07
+    },
+    {
+      "file": "Tree2.glb",
+      "triangles": 34596,
+      "max_bounds_error_m": 2e-07
+    },
+    {
+      "file": "Tree2_LOD1.fbx",
+      "triangles": 7010,
+      "max_bounds_error_m": 4e-07
+    },
+    {
+      "file": "Watercourse_82150774_LOD0.fbx",
+      "triangles": 141,
+      "max_bounds_error_m": 8e-06
+    },
+    {
+      "file": "Watercourse_82150825_LOD0.fbx",
+      "triangles": 121,
+      "max_bounds_error_m": 2.3e-06
+    },
+    {
+      "file": "Watercourse_82150826_LOD0.fbx",
+      "triangles": 66,
+      "max_bounds_error_m": 4.1e-06
+    },
+    {
+      "file": "Watercourse_86125891_LOD0.fbx",
+      "triangles": 98,
+      "max_bounds_error_m": 2.1e-06
+    },
+    {
+      "file": "Watercourse_86125966_LOD0.fbx",
+      "triangles": 792,
+      "max_bounds_error_m": 3.05e-05
+    },
+    {
+      "file": "Watercourse_95063768_LOD0.fbx",
+      "triangles": 286,
+      "max_bounds_error_m": 1.55e-05
+    },
+    {
+      "file": "Watercourse_95912151_LOD0.fbx",
+      "triangles": 578,
+      "max_bounds_error_m": 7.9e-06
+    }
+  ]
+}

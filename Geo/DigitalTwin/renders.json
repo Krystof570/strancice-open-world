@@ -1,0 +1,172 @@
+[
+  {
+    "id": "Pivovarska",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 46.342,
+    "sha256": [
+      "03011ccf12eb0fd01cb0c88f53694993db52a10ecc9d16b903ba54ad3e20179a",
+      "009401cb87ad67d946174c8072018822054d19e773f5c9ed668cd72bdd5f3cf6"
+    ]
+  },
+  {
+    "id": "Mostek",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 43.292,
+    "sha256": [
+      "02798f2895174c4b41e84033eb57beca60e4a7ce85b987b59e74f13819e56f94",
+      "f25f99d2f51c19deb47d8c127370c74dd77740ba3d1f53f8f870e79da5cdc62f"
+    ]
+  },
+  {
+    "id": "Revolucni",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 16.965,
+    "sha256": [
+      "bb962525a0c5f6707603c145022569e9db5f228eb4c3d182c3beac603ec16275",
+      "23fd0f4622d40bf9cc55624721b7b054a119f67c39c7e8431fb05254c64bd583"
+    ]
+  },
+  {
+    "id": "Skola",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 41.915,
+    "sha256": [
+      "7b053b41d38523de30d04e130164f0b28539ec2964f95d3960e1f58ca0804ffa",
+      "66b35dd2eb175726c7bcb9e5855c41f685b393a304073e6886c4882f66987389"
+    ]
+  },
+  {
+    "id": "Breh",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 50.576,
+    "sha256": [
+      "be35633ba0ac6bf7015fe5f0a5c028636780fbf76ae7befda0fb900db56619ad",
+      "40e247db196061fd3e5079102ccd364daf26d94f4a4ba277e26e6a8d753995e2"
+    ]
+  },
+  {
+    "id": "Hriste",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 56.848,
+    "sha256": [
+      "b7b9869e951c9fcebd09055cacae4697490dee5d1e185547cba7767d020e8fe3",
+      "12351f3045f698fa08a6be509794b713a21b845c00d4faebe0e9ae49f0847fee"
+    ]
+  },
+  {
+    "id": "Hrdinu",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 47.146,
+    "sha256": [
+      "9a5b3e968942dd28ca3c686cf321798af00a9a0dcea6d308f14b7e3e92c94320",
+      "1672bc75a662a76484c4695e3d4d1431efee9c98a4be8265f8ea8ead2e6df2d6"
+    ]
+  },
+  {
+    "id": "Park",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 48.588,
+    "sha256": [
+      "3bf0abe6a3370d1db90d2399776aba44529049676541bfa8bcacbd03d72a565f",
+      "267bd5ad84b5f29c63bcac139f8632a07ac8c27e55e9ad971130663a239bc419"
+    ]
+  },
+  {
+    "id": "Centrum",
+    "settings_match": true,
+    "samples": 36,
+    "mean_absolute_rgb_change": 43.022,
+    "sha256": [
+      "e6d649e571b1f3a8f793746fc22b86a00a500322e7f16f77bf9d274a191a152f",
+      "8f343628d75cb366002c9a46af962169410cd5eaa9cc8b26da5f73d8fff03d05"
+    ]
+  },
+  {
+    "id": "Station",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 7.217,
+    "sha256": [
+      "8e420309fa438361af3f8bede87203b539be9ed55b4617142876a89b5907f9b7",
+      "0123e44d0bf0e348b1c4ffc2db510406ac3dc450ea82b6f2e20d226e33055ac7"
+    ]
+  },
+  {
+    "id": "Square",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 5.349,
+    "sha256": [
+      "36a850e344cd2a9bdada332a4598b57e806f721db69acfb57fd5948400704ba1",
+      "d2cb3fe68ca49855bcb51d58f4fa8119e6a420828df6b12253172c4a2fd8efa8"
+    ]
+  },
+  {
+    "id": "School",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 9.129,
+    "sha256": [
+      "d03ec18b9a793ff7af5c26bd8862a7edde7cb6114cc451438c15a0ac835beb9e",
+      "abd9d34b01e791fdf319281605d70a73822fecfb17a00555f426688d3306c714"
+    ]
+  },
+  {
+    "id": "Driver",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 6.286,
+    "sha256": [
+      "5c06584db94303cd6937c83f6fe3db472d09f649f097e80b1f1f123eeca6f24f",
+      "d2288d24f9e66ed9c16b88430ec0de0a4d5226d6937ca53fbdd407f6f07d8d04"
+    ]
+  },
+  {
+    "id": "Residential",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 17.365,
+    "sha256": [
+      "b108d65a59fe239704c3ef5cc31ce3b50474f8ebb8ac76365dc1054a4616744b",
+      "cdbd1d04b343929f8138302802eb320bebebcf69a35613246c2754bad3b8b922"
+    ]
+  },
+  {
+    "id": "Student",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 17.899,
+    "sha256": [
+      "4d2c7cd8a6d15347d0342875e5bf7354dae07e1bc03e4418637f8dbfdcf160b6",
+      "60faa1eec39f9191ce400d725d6bd95e142aa5ec44ea021619f768aa3c421a92"
+    ]
+  },
+  {
+    "id": "Adult",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 17.89,
+    "sha256": [
+      "117a641215693411fdc8b886ca4f9fdca673bb429a8776d4f47ba76c418d34f5",
+      "6b682016624dbfbc4d0a02acf5def19f3fe68bdca45b3bb655bb8c6d094bdd50"
+    ]
+  },
+  {
+    "id": "Aerial",
+    "settings_match": true,
+    "samples": 24,
+    "mean_absolute_rgb_change": 45.1,
+    "sha256": [
+      "bd524e56b912887fcd487c5a173274aaf51301d27bdeba8976513224f310c4c9",
+      "b48bb29046c4a68b06a28a81d7cb8e5c5757efca2c34b7b94f3692cbf7fb9d08"
+    ]
+  }
+]
