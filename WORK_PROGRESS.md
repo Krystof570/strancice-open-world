@@ -1,5 +1,10 @@
 # WORK_PROGRESS
 
+## V0.7.5 · převzetí dat 14. 12. 2026
+
+Výchozí integrace `ff8eedf3` obsahuje obě větve V0.7. [Porovnání 17 větví](Geo/DigitalTwin/Branches.md). Převzato 87 záznamů a 147 kotev včetně všech 118 původních. Prošlo 15 scénářů, dvě nativní sady pravidel, dvě kontroly obsahu, pět testů tras a reprodukce spojů. Editor UE nebyl spuštěn.
+
+
 ## V0.7 · work/v07-realistic-strancice
 
 Výchozí integrace `codex/v061-complete-integration` je na commitu `e80af9b`. Obsahuje předchozí assety, dvě jezditelná kola a náhledy veřejné dopravy. Nová práce přidává vizuální vrstvy k původním datům.

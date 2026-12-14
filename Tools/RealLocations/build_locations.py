@@ -7,7 +7,7 @@ from collections import Counter
 from shapely.geometry import Point
 
 import geo
-from seed import ACCESSED, WEB
+from seed import ACCESSED, WEB, Z
 
 OUT = geo.ROOT / "Geo/RealLocations"
 
@@ -25,20 +25,20 @@ class Sources:
     def __init__(self):
         self.items = {}
 
-    def add(self, url, publisher, kind, license_note):
+    def add(self, url, publisher, kind, license_note, accessed=ACCESSED):
         for key, item in self.items.items():
             if item["url"] == url:
                 return key
         key = f"src-{len(self.items) + 1:03d}"
         self.items[key] = {"id": key, "url": url, "publisher": publisher, "type": kind,
-                           "accessed": ACCESSED, "license_note": license_note}
+                           "accessed": accessed, "license_note": license_note}
         return key
 
-    def web(self, url):
+    def web(self, url, accessed=ACCESSED):
         publisher = "firmy.cz (Seznam.cz)" if "firmy.cz/" in url and "zivefirmy" not in url else "zivefirmy.cz"
         return self.add(url, publisher, "business_directory",
                         "Bez otevřené licence. Převzata jen základní fakta pro interní vývoj; před distribucí hry "
-                        "ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek.")
+                        "ověřit na místě nebo nahradit otevřeným zdrojem a posoudit užití obchodních značek.", accessed)
 
     def osm(self):
         return self.add("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors",
@@ -54,7 +54,8 @@ def main():
 
     def record(key, name, category, e, n, *, coord_conf, coord_source, sources_ids, address=None,
                address_conf="unverified", hours=None, hours_conf="unverified", services=(), interactions=(),
-               jobs=(), osm=None, ruian=None, match_buildings=True, flags=(), note=None, website=None):
+               jobs=(), osm=None, ruian=None, match_buildings=True, flags=(), note=None, website=None,
+               verified_on=ACCESSED):
         lat, lon = geo.to_wgs(e, n)
         h = terrain.height(e, n)
         inside = geo.in_game_map(e, n)
@@ -87,7 +88,7 @@ def main():
             "game_interactions": {"status": "herni_navrh", "values": list(interactions)},
             "game_employment": {"status": "herni_navrh", "values": list(jobs)},
             "website": website, "note": note,
-            "sources": sources_ids, "verified_on": ACCESSED,
+            "sources": sources_ids, "verified_on": verified_on,
             "field_check": False,
             "in_game_map": inside, "in_detail_area": geo.in_detail(e, n),
             "flags": sorted(flags),
@@ -98,8 +99,9 @@ def main():
     # 1) rešeršní záznamy
     for key, name, category, street, lat, lon, url, extra in WEB:
         e, n = geo.to_metric(lat, lon)
-        src = [sources.web(extra.get("src", url))] + [sources.web(u) for u in extra.get("extra_src", [])]
-        coord_conf, coord_source, osm = "medium", "mapový odkaz v katalogu", extra.get("osm")
+        accessed = extra.get("accessed", "2026-12-13" if url.startswith(Z) else ACCESSED)
+        src = [sources.web(extra.get("src", url), accessed)] + [sources.web(u) for u in extra.get("extra_src", [])]
+        coord_conf, coord_source, osm = extra.get("cconf", "medium"), "mapový odkaz v katalogu", extra.get("osm")
         note = extra.get("note")
         if osm:
             src.append(sources.osm())
@@ -117,7 +119,7 @@ def main():
                address=street, address_conf=extra.get("addr_conf", "medium"), hours=extra.get("hours"),
                hours_conf=extra.get("hconf", "medium"), services=extra.get("services", ()),
                interactions=extra.get("inter", ()), jobs=extra.get("jobs", ()), osm=osm, ruian=extra.get("ruian"),
-               flags=extra.get("flags", ()), note=note, website=extra.get("web"))
+               flags=extra.get("flags", ()), note=note, website=extra.get("web"), verified_on=accessed)
 
     # 2) nádraží (OSM uzel + budova z Geo/References/Facade/footprints.json)
     station = points[points.osm_id == "24589182"].geometry.iloc[0]
@@ -169,10 +171,18 @@ def main():
            sources_ids=[sources.osm()], osm=("way", chapel.osm_way_id), match_buildings=False,
            note="Bez napojení na půdorys RÚIAN (kategorie se nepřipojuje k budově).")
 
+    # 5) čerpací stanice zakreslená v OSM uvnitř herní mapy (bez názvu)
+    for row in osm_buildings[osm_buildings.amenity == "fuel"].itertuples():
+        c = row.geometry.representative_point()
+        record(f"cerpaci-stanice-{row.osm_way_id}", "Čerpací stanice (bez názvu v OSM)", "fuel", c.x, c.y,
+               coord_conf="high", coord_source="OSM budova amenity=fuel", sources_ids=[sources.osm()],
+               osm=("way", row.osm_way_id), interactions=["natankovat"], jobs=["obsluha čerpací stanice"],
+               flags=["business"], note="Provozovatel a otevírací doba neověřeny.")
+
     locations.sort(key=lambda x: x["id"])
     meta = {"schema_version": 1, "generated_from": "Tools/RealLocations/build_locations.py",
             "crs": "EPSG:25833 (E, N), výšky Bpv EPSG:8357", "origin_e_n_h": list(geo.ORIGIN),
-            "accessed": ACCESSED,
+            "accessed": ACCESSED, "accessed_latest": "2026-12-13",
             "attribution": ["© OpenStreetMap contributors (ODbL 1.0)", "© ČÚZK (CC BY 4.0)",
                             "údaje o podnicích: firmy.cz, zivefirmy.cz (viz location_sources.json)"],
             "confidence_scale": {"high": "otevřená autoritativní data nebo dva shodné zdroje",
@@ -187,6 +197,8 @@ def main():
              "Oficiální web strancice.cz a data ze školy (z prostředí nedostupné / nenačtené).",
              "Jízdní řády a služby stanice (ČD/PID).",
              "Další stránky výpisu firmy.cz (robots), seznam podniků proto není úplný.",
+             "Vynechány: e-shopy, sídla firem bez provozovny pro veřejnost a živnostníci podnikající zjevně z bydliště "
+             "(ochrana soukromí), pojízdné provozy a záznamy bez GPS mimo herní čtverec.",
              "Terénní ověření a fotografie vstupů."]})
     dump("locations.geojson", {"type": "FeatureCollection", "name": "strancice_locations", "features": [
         {"type": "Feature", "id": x["id"],
@@ -225,7 +237,8 @@ def main():
         yaw_in = ent["facing_ue_yaw_deg"]
         anchor(loc, "entrance", ent["e"], ent["n"], ent["h_bpv_m"], yaw_in, "navrh", ent["method"])
         inner = {"grocery": ["checkout", "work", "shopfront"], "bakery": ["checkout", "work", "shopfront"],
-                 "tobacco": ["checkout", "shopfront"], "restaurant": ["checkout", "work", "public_activity"],
+                 "tobacco": ["checkout", "shopfront"], "drugstore": ["checkout", "work", "shopfront"],
+                 "fuel": ["checkout", "work", "parking"], "restaurant": ["checkout", "work", "public_activity"],
                  "cafe": ["checkout", "work", "public_activity"], "fast_food": ["checkout", "work"],
                  "pharmacy": ["checkout", "work"], "post": ["checkout", "work"], "townhall": ["checkout", "work"],
                  "school": ["school_attendance", "work"], "kindergarten": ["work"],

@@ -29,8 +29,10 @@ class IntegrationInputs(unittest.TestCase):
         locations = {row["id"]: row for row in read(GEO / "locations.json")["locations"]}
         anchors = read(GEO / "anchors.json")["anchors"]
         spawns = {row["id"]: row for row in read(GEO / "spawn_points.json")["spawns"]}
-        self.assertEqual(len(locations), 67)
-        self.assertEqual(len({anchor["id"] for anchor in anchors}), 118)
+        self.assertEqual(len(locations), 87)
+        self.assertEqual(len({anchor["id"] for anchor in anchors}), 147)
+        self.assertEqual(len(anchors), 147)
+        self.assertEqual(len(read(GEO / "locations.json")["locations"]), 87)
         self.assertEqual(len(spawns), 5)
         for anchor in anchors:
             x, y, z = anchor["ue_cm"]

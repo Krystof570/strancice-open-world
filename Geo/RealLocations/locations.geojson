@@ -4,6 +4,28 @@
  "features": [
   {
    "type": "Feature",
+   "id": "str-alier",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678742,
+     49.94853
+    ]
+   },
+   "properties": {
+    "id": "str-alier",
+    "name": "Alier (drogerie a doplňky stravy)",
+    "category": "retail_other",
+    "ruian_id": "26715023",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-033"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "str-arplus",
    "geometry": {
     "type": "Point",
@@ -20,7 +42,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-025"
+     "src-026"
     ]
    }
   },
@@ -42,7 +64,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-024"
+     "src-025"
     ]
    }
   },
@@ -64,7 +86,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-021"
+     "src-022"
     ]
    }
   },
@@ -109,7 +131,7 @@
     "coord_confidence": "medium",
     "in_game_map": false,
     "sources": [
-     "src-023"
+     "src-024"
     ]
    }
   },
@@ -506,7 +528,73 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-020"
+     "src-021"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-camaret",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.653678,
+     49.949907
+    ]
+   },
+   "properties": {
+    "id": "str-camaret",
+    "name": "CAMARET (účetnictví a daně)",
+    "category": "services",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-045"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-cerpaci-stanice-276841694",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.692184,
+     49.955197
+    ]
+   },
+   "properties": {
+    "id": "str-cerpaci-stanice-276841694",
+    "name": "Čerpací stanice (bez názvu v OSM)",
+    "category": "fuel",
+    "ruian_id": null,
+    "coord_confidence": "high",
+    "in_game_map": true,
+    "sources": [
+     "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-cng-bonett",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6509,
+     49.9425
+    ]
+   },
+   "properties": {
+    "id": "str-cng-bonett",
+    "name": "CNG stanice Bonett",
+    "category": "fuel",
+    "ruian_id": null,
+    "coord_confidence": "low",
+    "in_game_map": false,
+    "sources": [
+     "src-041"
     ]
    }
   },
@@ -534,6 +622,50 @@
   },
   {
    "type": "Feature",
+   "id": "str-cut-tech",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67796,
+     49.950284
+    ]
+   },
+   "properties": {
+    "id": "str-cut-tech",
+    "name": "Cut-Tech (kovovýroba)",
+    "category": "industry",
+    "ruian_id": "14544890",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-035"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-detske-centrum",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.683377,
+     49.951918
+    ]
+   },
+   "properties": {
+    "id": "str-detske-centrum",
+    "name": "Dětské centrum Strančice",
+    "category": "social",
+    "ruian_id": "14545993",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-039"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "str-energy-service",
    "geometry": {
     "type": "Point",
@@ -550,7 +682,73 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-024"
+     "src-025"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-fortuna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.677931,
+     49.947772
+    ]
+   },
+   "properties": {
+    "id": "str-fortuna",
+    "name": "FORTUNA — sázková kancelář",
+    "category": "services",
+    "ruian_id": "14544407",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-029"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-jablka-otice",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.64425,
+     49.963992
+    ]
+   },
+   "properties": {
+    "id": "str-jablka-otice",
+    "name": "Jablka Otice (prodej ze dvora)",
+    "category": "grocery",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-043"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-kadernictvi-kolbena",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.678742,
+     49.94853
+    ]
+   },
+   "properties": {
+    "id": "str-kadernictvi-kolbena",
+    "name": "Kadeřnictví (náměstí Emila Kolbena)",
+    "category": "services",
+    "ruian_id": "26715023",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-032"
     ]
    }
   },
@@ -622,6 +820,28 @@
   },
   {
    "type": "Feature",
+   "id": "str-km-prona",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6533,
+     49.947093
+    ]
+   },
+   "properties": {
+    "id": "str-km-prona",
+    "name": "KM-PRONA — čerpací stanice",
+    "category": "fuel",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-040"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "str-knihovna",
    "geometry": {
     "type": "Point",
@@ -638,7 +858,7 @@
     "coord_confidence": "high",
     "in_game_map": true,
     "sources": [
-     "src-017",
+     "src-018",
      "src-002"
     ]
    }
@@ -683,7 +903,29 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-023"
+     "src-024"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-lodicka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.651063,
+     49.949098
+    ]
+   },
+   "properties": {
+    "id": "str-lodicka",
+    "name": "Rodinné centrum Lodička",
+    "category": "social",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-044"
     ]
    }
   },
@@ -705,7 +947,29 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-019"
+     "src-020"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-minigolf",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6796,
+     49.950768
+    ]
+   },
+   "properties": {
+    "id": "str-minigolf",
+    "name": "Minigolf Strančice",
+    "category": "sport",
+    "ruian_id": "115348719",
+    "coord_confidence": "low",
+    "in_game_map": true,
+    "sources": [
+     "src-030"
     ]
    }
   },
@@ -749,8 +1013,30 @@
     "coord_confidence": "high",
     "in_game_map": true,
     "sources": [
-     "src-015",
+     "src-016",
      "src-002"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-p-service",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67796,
+     49.950284
+    ]
+   },
+   "properties": {
+    "id": "str-p-service",
+    "name": "P-Service — prádelna",
+    "category": "services",
+    "ruian_id": "14544890",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-034"
     ]
    }
   },
@@ -976,6 +1262,28 @@
   },
   {
    "type": "Feature",
+   "id": "str-peha-studio",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.67257,
+     49.949153
+    ]
+   },
+   "properties": {
+    "id": "str-peha-studio",
+    "name": "PEHA-STUDIO",
+    "category": "services",
+    "ruian_id": "14547376",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-031"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "str-pitch-156615895",
    "geometry": {
     "type": "Point",
@@ -1080,7 +1388,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-025"
+     "src-026"
     ]
    }
   },
@@ -1146,7 +1454,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-022"
+     "src-023"
     ]
    }
   },
@@ -1168,7 +1476,7 @@
     "coord_confidence": "high",
     "in_game_map": true,
     "sources": [
-     "src-016",
+     "src-017",
      "src-002"
     ]
    }
@@ -1241,23 +1549,46 @@
   },
   {
    "type": "Feature",
+   "id": "str-sk-strancice",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.670737,
+     49.947185
+    ]
+   },
+   "properties": {
+    "id": "str-sk-strancice",
+    "name": "SK Strančice (fotbalový klub)",
+    "category": "sport",
+    "ruian_id": "14547708",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-037"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "str-stomatologie",
    "geometry": {
     "type": "Point",
     "coordinates": [
-     14.678181,
-     49.949152
+     14.678176,
+     49.949154
     ]
    },
    "properties": {
     "id": "str-stomatologie",
-    "name": "Stomatologická ordinace",
+    "name": "Stomatologická ordinace Dentaprim",
     "category": "health",
     "ruian_id": "14548020",
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-014"
+     "src-014",
+     "src-015"
     ]
    }
   },
@@ -1285,6 +1616,28 @@
   },
   {
    "type": "Feature",
+   "id": "str-studanka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.681701,
+     49.952067
+    ]
+   },
+   "properties": {
+    "id": "str-studanka",
+    "name": "Studánka mezi mechy (komunitní lesní škola)",
+    "category": "school",
+    "ruian_id": "24519642",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-038"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "str-studio-endzi",
    "geometry": {
     "type": "Point",
@@ -1301,7 +1654,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-024"
+     "src-025"
     ]
    }
   },
@@ -1345,7 +1698,29 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-024"
+     "src-025"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-teta-drogerie",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.669911,
+     49.946379
+    ]
+   },
+   "properties": {
+    "id": "str-teta-drogerie",
+    "name": "Teta drogerie",
+    "category": "drugstore",
+    "ruian_id": "93906404",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-027"
     ]
    }
   },
@@ -1367,7 +1742,29 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-020"
+     "src-021"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-trysyst",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.676125,
+     49.950551
+    ]
+   },
+   "properties": {
+    "id": "str-trysyst",
+    "name": "TRYsyst (topení a elektro)",
+    "category": "industry",
+    "ruian_id": "14544784",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-036"
     ]
    }
   },
@@ -1417,6 +1814,50 @@
   },
   {
    "type": "Feature",
+   "id": "str-villa-mayer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.654767,
+     49.948252
+    ]
+   },
+   "properties": {
+    "id": "str-villa-mayer",
+    "name": "Hotel Villa Mayer (restaurace La Strada)",
+    "category": "restaurant",
+    "ruian_id": null,
+    "coord_confidence": "medium",
+    "in_game_map": false,
+    "sources": [
+     "src-042"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "str-zasilkovna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.677931,
+     49.947772
+    ]
+   },
+   "properties": {
+    "id": "str-zasilkovna",
+    "name": "Zásilkovna — výdejní místo",
+    "category": "services",
+    "ruian_id": "14544407",
+    "coord_confidence": "medium",
+    "in_game_map": true,
+    "sources": [
+     "src-028"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "str-zemedelsky-podnik",
    "geometry": {
     "type": "Point",
@@ -1433,7 +1874,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-023"
+     "src-024"
     ]
    }
   },
@@ -1455,7 +1896,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-018"
+     "src-019"
     ]
    }
   },
@@ -1477,7 +1918,7 @@
     "coord_confidence": "medium",
     "in_game_map": true,
     "sources": [
-     "src-020"
+     "src-021"
     ]
    }
   }

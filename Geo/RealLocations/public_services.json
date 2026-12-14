@@ -8,6 +8,7 @@
   425
  ],
  "accessed": "2026-12-12",
+ "accessed_latest": "2026-12-13",
  "attribution": [
   "© OpenStreetMap contributors (ODbL 1.0)",
   "© ČÚZK (CC BY 4.0)",
@@ -1143,6 +1144,92 @@
    ]
   },
   {
+   "id": "str-detske-centrum",
+   "name": "Dětské centrum Strančice",
+   "category": "social",
+   "address": {
+    "value": "Hrdinů 175, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.951918,
+    "lon": 14.683377,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 477285.95,
+    "n": 5533332.79
+   },
+   "elevation": {
+    "bpv_m": 426.657,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1288.953,
+    -600.208,
+    1.657
+   ],
+   "ue_cm": [
+    128895.3,
+    60020.8,
+    165.7
+   ],
+   "building": {
+    "ruian_id": "14545993",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 477313.19,
+    "n": 5533370.82,
+    "h_bpv_m": 424.76,
+    "outward_normal_en": [
+     -0.707,
+     0.707
+    ],
+    "ue_cm": [
+     131619.0,
+     56218.3,
+     -24.0
+    ],
+    "facing_ue_yaw_deg": 45.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "sociální a zdravotní péče o děti"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": "Citlivé zařízení: ve hře jen exteriér, bez interakcí a bez postav klientů.",
+   "sources": [
+    "src-039"
+   ],
+   "verified_on": "2026-12-13",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
    "id": "str-knihovna",
    "name": "Místní knihovna Strančice",
    "category": "library",
@@ -1224,7 +1311,7 @@
    "website": null,
    "note": null,
    "sources": [
-    "src-017",
+    "src-018",
     "src-002"
    ],
    "verified_on": "2026-12-12",
@@ -1361,6 +1448,71 @@
    ]
   },
   {
+   "id": "str-lodicka",
+   "name": "Rodinné centrum Lodička",
+   "category": "social",
+   "address": {
+    "value": "Všechromy 40, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.949098,
+    "lon": 14.651063,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 474966.34,
+    "n": 5533029.56
+   },
+   "elevation": {
+    "bpv_m": null,
+    "method": null,
+    "confidence": "unverified"
+   },
+   "blender_m": null,
+   "ue_cm": null,
+   "building": {
+    "ruian_id": null,
+    "method": null,
+    "distance_m": null,
+    "confidence": "unverified"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "neznamy"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "kroužky",
+    "hlídání dětí",
+    "akce pro rodiny"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-044"
+   ],
+   "verified_on": "2026-12-13",
+   "field_check": false,
+   "in_game_map": false,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
    "id": "str-materska-skola",
    "name": "Mateřská škola Strančice",
    "category": "kindergarten",
@@ -1473,7 +1625,7 @@
    "website": "www.msstrancice.cz",
    "note": null,
    "sources": [
-    "src-019"
+    "src-020"
    ],
    "verified_on": "2026-12-12",
    "field_check": false,
@@ -1690,7 +1842,7 @@
    "website": "www.strancice.cz",
    "note": null,
    "sources": [
-    "src-015",
+    "src-016",
     "src-002"
    ],
    "verified_on": "2026-12-12",
@@ -1838,10 +1990,10 @@
    "website": null,
    "note": null,
    "sources": [
-    "src-016",
+    "src-017",
     "src-002"
    ],
-   "verified_on": "2026-12-12",
+   "verified_on": "2026-12-13",
    "field_check": false,
    "in_game_map": true,
    "in_detail_area": true,
@@ -1975,37 +2127,127 @@
    ]
   },
   {
+   "id": "str-sk-strancice",
+   "name": "SK Strančice (fotbalový klub)",
+   "category": "sport",
+   "address": {
+    "value": "Revoluční 351, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.947185,
+    "lon": 14.670737,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 476376.87,
+    "n": 5532810.47
+   },
+   "elevation": {
+    "bpv_m": 442.783,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    379.865,
+    -1122.526,
+    17.783
+   ],
+   "ue_cm": [
+    37986.5,
+    112252.6,
+    1778.3
+   ],
+   "building": {
+    "ruian_id": "14547708",
+    "method": "nearest_footprint",
+    "distance_m": 0.53,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 476377.36,
+    "n": 5532796.02,
+    "h_bpv_m": 443.135,
+    "outward_normal_en": [
+     -0.12,
+     -0.993
+    ],
+    "ue_cm": [
+     38035.6,
+     113698.5,
+     1813.5
+    ],
+    "facing_ue_yaw_deg": -83.1,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "fotbalový klub"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": [
+     "jít na fotbalový trénink"
+    ]
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": [
+     "trenér/ka mládeže (brigáda)"
+    ]
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-037"
+   ],
+   "verified_on": "2026-12-13",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
    "id": "str-stomatologie",
-   "name": "Stomatologická ordinace",
+   "name": "Stomatologická ordinace Dentaprim",
    "category": "health",
    "address": {
     "value": "Revoluční 383, 251 63 Strančice",
     "confidence": "medium"
    },
    "wgs84": {
-    "lat": 49.949152,
-    "lon": 14.678181,
+    "lat": 49.949154,
+    "lon": 14.678176,
     "confidence": "medium",
     "source": "mapový odkaz v katalogu"
    },
    "epsg25833": {
-    "e": 476911.88,
-    "n": 5533026.85
+    "e": 476911.52,
+    "n": 5533027.07
    },
    "elevation": {
-    "bpv_m": 411.413,
+    "bpv_m": 411.377,
     "method": "DMR 5G, bilineárně",
     "confidence": "medium"
    },
    "blender_m": [
-    914.878,
-    -906.151,
-    -13.587
+    914.52,
+    -905.927,
+    -13.623
    ],
    "ue_cm": [
-    91487.8,
-    90615.1,
-    -1358.7
+    91452.0,
+    90592.7,
+    -1362.3
    ],
    "building": {
     "ruian_id": "14548020",
@@ -2033,8 +2275,41 @@
     "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
    },
    "opening_hours": {
-    "weekly": null,
-    "confidence": "unverified"
+    "weekly": {
+     "mon": [
+      [
+       "06:00",
+       "16:30"
+      ]
+     ],
+     "tue": [
+      [
+       "06:00",
+       "09:00"
+      ]
+     ],
+     "wed": [
+      [
+       "06:00",
+       "16:30"
+      ]
+     ],
+     "thu": [
+      [
+       "06:00",
+       "09:00"
+      ]
+     ],
+     "fri": [
+      [
+       "06:00",
+       "15:30"
+      ]
+     ],
+     "sat": [],
+     "sun": []
+    },
+    "confidence": "medium"
    },
    "services": [
     "zubní ošetření",
@@ -2051,11 +2326,12 @@
     "values": []
    },
    "website": null,
-   "note": "Jméno poskytovatele z názvu ordinace se do herních dat nepřebírá. Kopie stránky ze dne 2026-10-27.",
+   "note": "Druhý záznam ordinace na téže adrese (firmy.cz) je sloučen; shodnost provozu nebyla ověřena.",
    "sources": [
-    "src-014"
+    "src-014",
+    "src-015"
    ],
-   "verified_on": "2026-12-12",
+   "verified_on": "2026-12-13",
    "field_check": false,
    "in_game_map": true,
    "in_detail_area": true,
@@ -2128,6 +2404,92 @@
     "src-002"
    ],
    "verified_on": "2026-12-12",
+   "field_check": false,
+   "in_game_map": true,
+   "in_detail_area": false,
+   "flags": [
+    "public_service"
+   ]
+  },
+  {
+   "id": "str-studanka",
+   "name": "Studánka mezi mechy (komunitní lesní škola)",
+   "category": "school",
+   "address": {
+    "value": "Spojovací 392, 251 63 Strančice",
+    "confidence": "medium"
+   },
+   "wgs84": {
+    "lat": 49.952067,
+    "lon": 14.681701,
+    "confidence": "medium",
+    "source": "mapový odkaz v katalogu"
+   },
+   "epsg25833": {
+    "e": 477165.79,
+    "n": 5533349.87
+   },
+   "elevation": {
+    "bpv_m": 431.242,
+    "method": "DMR 5G, bilineárně",
+    "confidence": "medium"
+   },
+   "blender_m": [
+    1168.79,
+    -583.132,
+    6.242
+   ],
+   "ue_cm": [
+    116879.0,
+    58313.2,
+    624.2
+   ],
+   "building": {
+    "ruian_id": "24519642",
+    "method": "point_in_footprint",
+    "distance_m": 0.0,
+    "confidence": "medium"
+   },
+   "osm": null,
+   "entrance": {
+    "status": "navrh",
+    "confidence": "low",
+    "e": 477168.07,
+    "n": 5533340.65,
+    "h_bpv_m": 430.877,
+    "outward_normal_en": [
+     0.866,
+     -0.499
+    ],
+    "ue_cm": [
+     117107.3,
+     59235.3,
+     587.7
+    ],
+    "facing_ue_yaw_deg": -150.0,
+    "method": "nejbližší bod půdorysu RÚIAN k cestě OSM, odsazení 0,6 m"
+   },
+   "opening_hours": {
+    "weekly": null,
+    "confidence": "unverified"
+   },
+   "services": [
+    "komunitní škola"
+   ],
+   "game_interactions": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "game_employment": {
+    "status": "herni_navrh",
+    "values": []
+   },
+   "website": null,
+   "note": null,
+   "sources": [
+    "src-038"
+   ],
+   "verified_on": "2026-12-13",
    "field_check": false,
    "in_game_map": true,
    "in_detail_area": false,
@@ -2217,7 +2579,7 @@
    "website": null,
    "note": "Sokolovna (budova) dle landmarks.json / OSM 86126644.",
    "sources": [
-    "src-020"
+    "src-021"
    ],
    "verified_on": "2026-12-12",
    "field_check": false,
@@ -2313,7 +2675,7 @@
    "website": "www.skolastrancice.cz",
    "note": "Rozvrh ve hře je fiktivní. Budova dle Geo/config/landmarks.json.",
    "sources": [
-    "src-018"
+    "src-019"
    ],
    "verified_on": "2026-12-12",
    "field_check": false,
@@ -2399,7 +2761,7 @@
    "website": null,
    "note": null,
    "sources": [
-    "src-020"
+    "src-021"
    ],
    "verified_on": "2026-12-12",
    "field_check": false,
