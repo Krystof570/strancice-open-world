@@ -1,0 +1,24 @@
+{
+  "position": [
+    810.0,
+    -1185.0,
+    10.0
+  ],
+  "rotation": [
+    1.1224260330200195,
+    5.770639788238441e-08,
+    0.6510767340660095
+  ],
+  "lens": 34.0,
+  "width": 1152,
+  "samples": 36,
+  "neutral_normal_if_missing": [
+    "DepotAsphalt_NormalGL.png",
+    "Paving_NormalGL.png",
+    "Plaster_NormalGL.png",
+    "RoofTile_NormalGL.png",
+    "TrackGravel_NormalGL.png",
+    "TreeBark_NormalGL.png",
+    "WornConcrete_NormalGL.png"
+  ]
+}

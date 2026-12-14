@@ -1,0 +1,1761 @@
+[
+  {
+    "id": "422088",
+    "name": "8. května",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1097.12,
+      785.3,
+      1750.45,
+      996.5
+    ],
+    "length_m": 561.5,
+    "elevation_range_bpv_m": [
+      396.89,
+      409.95
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 71.6,
+    "osm_name_matches": [
+      "38280919",
+      "38280920",
+      "38280922",
+      "38280926",
+      "313726443"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422096",
+    "name": "Aloise Nováka",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      854.0,
+      1058.17,
+      965.07,
+      1355.12
+    ],
+    "length_m": 347.8,
+    "elevation_range_bpv_m": [
+      417.55,
+      446.89
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 269.9,
+    "osm_name_matches": [
+      "38281209",
+      "171880190",
+      "180241401"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "784273",
+    "name": "Březová",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1085.46,
+      1184.9,
+      1256.39,
+      1250.22
+    ],
+    "length_m": 186.1,
+    "elevation_range_bpv_m": [
+      440.25,
+      445.63
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 76.4,
+    "osm_name_matches": [
+      "38280855"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422100",
+    "name": "Družstevní",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1214.19,
+      972.2,
+      1270.82,
+      1203.1
+    ],
+    "length_m": 241.9,
+    "elevation_range_bpv_m": [
+      414.96,
+      444.92
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38281411",
+      "237313005",
+      "711511815"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422118",
+    "name": "Hrdinů",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      998.17,
+      557.34,
+      1273.25,
+      966.36
+    ],
+    "length_m": 773.0,
+    "elevation_range_bpv_m": [
+      408.3,
+      430.6
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 217.3,
+    "osm_name_matches": [
+      "27659870",
+      "219507262",
+      "219507263",
+      "583124152",
+      "1516078124",
+      "1518760605",
+      "1518760606",
+      "1518760607"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": "sportovní plocha v okolí, bez kontroly ulice"
+  },
+  {
+    "id": "422126",
+    "name": "Jižní",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1237.87,
+      717.75,
+      1246.11,
+      811.43
+    ],
+    "length_m": 94.0,
+    "elevation_range_bpv_m": [
+      408.16,
+      417.53
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "156615890"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422134",
+    "name": "K Habrovci",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      124.32,
+      709.3,
+      668.58,
+      1017.09
+    ],
+    "length_m": 658.0,
+    "elevation_range_bpv_m": [
+      416.78,
+      428.07
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 54.2,
+    "osm_name_matches": [
+      "38280834"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422142",
+    "name": "K Měnírně",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      17.0,
+      633.55,
+      175.13,
+      1232.91
+    ],
+    "length_m": 643.6,
+    "elevation_range_bpv_m": [
+      413.35,
+      443.11
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "23038559",
+      "1538985396",
+      "1538985399"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "818178",
+    "name": "K Pískovně",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      804.31,
+      1305.36,
+      1302.06,
+      1644.54
+    ],
+    "length_m": 666.7,
+    "elevation_range_bpv_m": [
+      434.29,
+      458.87
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "86126109"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422151",
+    "name": "K Remízku",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      517.08,
+      643.7,
+      711.94,
+      738.8
+    ],
+    "length_m": 217.4,
+    "elevation_range_bpv_m": [
+      422.38,
+      429.16
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38281001"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "738450",
+    "name": "K cihelně",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      249.85,
+      1280.26,
+      517.36,
+      1290.79
+    ],
+    "length_m": 268.1,
+    "elevation_range_bpv_m": [
+      438.57,
+      448.12
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422576",
+    "name": "Ke Hrušce",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      340.9,
+      1211.03,
+      854.0,
+      1495.46
+    ],
+    "length_m": 674.9,
+    "elevation_range_bpv_m": [
+      428.85,
+      448.75
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 92.3,
+    "osm_name_matches": [
+      "86125932"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422169",
+    "name": "Ke Hřišti",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      442.21,
+      1017.09,
+      666.73,
+      1077.46
+    ],
+    "length_m": 254.0,
+    "elevation_range_bpv_m": [
+      427.39,
+      438.0
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 27.0,
+    "osm_name_matches": [
+      "38280832"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": "travnatá plocha v okolí, bez kontroly ulice"
+  },
+  {
+    "id": "422177",
+    "name": "Ke Kapličce",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1450.66,
+      1084.99,
+      1599.91,
+      1427.56
+    ],
+    "length_m": 438.5,
+    "elevation_range_bpv_m": [
+      424.78,
+      449.18
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "174683133",
+      "759229330"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422185",
+    "name": "Ke Koupališti",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      470.65,
+      1188.19,
+      596.56,
+      1327.49
+    ],
+    "length_m": 237.0,
+    "elevation_range_bpv_m": [
+      433.67,
+      440.74
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280814"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422193",
+    "name": "Ke Skále",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1003.84,
+      1117.81,
+      1239.09,
+      1145.92
+    ],
+    "length_m": 240.2,
+    "elevation_range_bpv_m": [
+      429.92,
+      431.39
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 154.1,
+    "osm_name_matches": [
+      "38281381"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422207",
+    "name": "Ke Školce",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1255.0,
+      920.15,
+      1410.47,
+      1062.6
+    ],
+    "length_m": 262.4,
+    "elevation_range_bpv_m": [
+      410.37,
+      424.21
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38281421"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422215",
+    "name": "Krátká",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1069.34,
+      1062.11,
+      1082.32,
+      1117.81
+    ],
+    "length_m": 57.3,
+    "elevation_range_bpv_m": [
+      424.37,
+      430.28
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 57.3,
+    "osm_name_matches": [
+      "38281377"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "4253752",
+    "name": "Kunická",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      303.11,
+      1187.75,
+      404.35,
+      1637.86
+    ],
+    "length_m": 461.4,
+    "elevation_range_bpv_m": [
+      443.09,
+      452.03
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422223",
+    "name": "Lesní",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      428.58,
+      918.76,
+      469.84,
+      1189.94
+    ],
+    "length_m": 279.6,
+    "elevation_range_bpv_m": [
+      428.06,
+      442.42
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280818",
+      "38281062"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422231",
+    "name": "Lomená",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      496.84,
+      850.04,
+      546.92,
+      1181.58
+    ],
+    "length_m": 343.0,
+    "elevation_range_bpv_m": [
+      424.0,
+      440.13
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280833",
+      "38281054"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "762890",
+    "name": "Luční",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      256.44,
+      756.39,
+      340.8,
+      924.12
+    ],
+    "length_m": 189.4,
+    "elevation_range_bpv_m": [
+      419.87,
+      429.09
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "180241402",
+      "180241585",
+      "1185798485"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422240",
+    "name": "Na Sídlišti",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1024.31,
+      783.81,
+      1169.99,
+      829.73
+    ],
+    "length_m": 186.3,
+    "elevation_range_bpv_m": [
+      409.89,
+      413.51
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 124.2,
+    "osm_name_matches": [
+      "313726460",
+      "706995363"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422258",
+    "name": "Na Vráž",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      912.6,
+      1058.17,
+      1355.8,
+      1718.26
+    ],
+    "length_m": 803.2,
+    "elevation_range_bpv_m": [
+      417.55,
+      460.26
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 309.3,
+    "osm_name_matches": [
+      "27659821",
+      "293666368",
+      "375923769",
+      "1051374551"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "878812",
+    "name": "Na Výsluní",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      733.76,
+      1445.81,
+      1212.91,
+      1712.74
+    ],
+    "length_m": 650.3,
+    "elevation_range_bpv_m": [
+      445.76,
+      458.75
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "122285831",
+      "122285833"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422266",
+    "name": "Nad Dolejšákem",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1374.5,
+      726.42,
+      1451.51,
+      789.38
+    ],
+    "length_m": 130.2,
+    "elevation_range_bpv_m": [
+      406.07,
+      413.2
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "313726462"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "762911",
+    "name": "Nad Popovkou",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      151.96,
+      698.79,
+      237.56,
+      894.61
+    ],
+    "length_m": 215.7,
+    "elevation_range_bpv_m": [
+      415.46,
+      427.55
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280839"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "783455",
+    "name": "Náměstí Emila Kolbena",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      899.08,
+      934.45,
+      964.97,
+      1017.76
+    ],
+    "length_m": 217.2,
+    "elevation_range_bpv_m": [
+      412.22,
+      415.29
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 217.2,
+    "osm_name_matches": [
+      "375916686",
+      "375916689",
+      "445913438"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": "kamera Square, uliční panorama nepotvrzeno"
+  },
+  {
+    "id": "422274",
+    "name": "Okrasná",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1115.31,
+      972.2,
+      1214.19,
+      996.27
+    ],
+    "length_m": 115.6,
+    "elevation_range_bpv_m": [
+      414.96,
+      417.24
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 41.9,
+    "osm_name_matches": [
+      "368417656"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422282",
+    "name": "Partyzánská",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      958.88,
+      1056.57,
+      1321.25,
+      1118.12
+    ],
+    "length_m": 387.4,
+    "elevation_range_bpv_m": [
+      423.2,
+      431.66
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 202.7,
+    "osm_name_matches": [
+      "38280861"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422291",
+    "name": "Pivovarská",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      707.78,
+      1091.89,
+      878.91,
+      1171.06
+    ],
+    "length_m": 211.6,
+    "elevation_range_bpv_m": [
+      422.21,
+      429.24
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 211.6,
+    "osm_name_matches": [
+      "38280844",
+      "706995354",
+      "706995355"
+    ],
+    "panorama": "SV-P, SV-S",
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "sampled",
+    "comment": "břeh, mostek, chodník, ploty, zeleň, parkování u školy"
+  },
+  {
+    "id": "737585",
+    "name": "Pod Habrovcem",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      53.3,
+      891.7,
+      285.77,
+      930.35
+    ],
+    "length_m": 237.3,
+    "elevation_range_bpv_m": [
+      426.28,
+      429.55
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280837"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422304",
+    "name": "Pod Horkou",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      827.94,
+      1250.22,
+      1085.46,
+      1587.04
+    ],
+    "length_m": 436.8,
+    "elevation_range_bpv_m": [
+      445.38,
+      457.0
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 67.5,
+    "osm_name_matches": [
+      "38280848",
+      "38281206",
+      "122285837"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422312",
+    "name": "Pod Lipami",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      933.38,
+      922.55,
+      965.66,
+      960.3
+    ],
+    "length_m": 49.7,
+    "elevation_range_bpv_m": [
+      412.03,
+      413.29
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 49.7,
+    "osm_name_matches": [
+      "375916691",
+      "375916692",
+      "375916694",
+      "375923771"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422321",
+    "name": "Pražská",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      916.98,
+      463.05,
+      919.09,
+      748.21
+    ],
+    "length_m": 285.2,
+    "elevation_range_bpv_m": [
+      415.89,
+      433.82
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280995",
+      "918498000"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422339",
+    "name": "Průmyslová",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      133.87,
+      387.32,
+      1000.0,
+      848.49
+    ],
+    "length_m": 1010.9,
+    "elevation_range_bpv_m": [
+      409.39,
+      433.48
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 103.0,
+    "osm_name_matches": [
+      "26745871",
+      "1518976250",
+      "1518976251",
+      "1518976252",
+      "1518976253",
+      "1518976254"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422347",
+    "name": "Příkrá",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1337.03,
+      705.52,
+      1342.33,
+      801.52
+    ],
+    "length_m": 96.2,
+    "elevation_range_bpv_m": [
+      405.36,
+      417.22
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "313726469"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422355",
+    "name": "Revoluční",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      18.97,
+      887.62,
+      1473.0,
+      1232.91
+    ],
+    "length_m": 1643.6,
+    "elevation_range_bpv_m": [
+      410.3,
+      448.08
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 636.0,
+    "osm_name_matches": [
+      "39380409",
+      "39380413",
+      "122861819",
+      "171880191",
+      "171880192",
+      "171880193",
+      "171880194",
+      "375928033",
+      "706995357",
+      "1525239669"
+    ],
+    "panorama": "SV-R",
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "sampled",
+    "comment": "krajnice, okrajové čáry, ploty, zeleň"
+  },
+  {
+    "id": "422363",
+    "name": "Rudé armády",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      72.98,
+      294.1,
+      766.03,
+      980.71
+    ],
+    "length_m": 1073.4,
+    "elevation_range_bpv_m": [
+      406.04,
+      424.54
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 158.7,
+    "osm_name_matches": [
+      "23038563",
+      "27659819"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422371",
+    "name": "Slepá",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      625.66,
+      1135.94,
+      650.2,
+      1198.15
+    ],
+    "length_m": 67.2,
+    "elevation_range_bpv_m": [
+      430.31,
+      434.52
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38281037"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422380",
+    "name": "Slunečná",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      771.84,
+      445.16,
+      773.77,
+      579.33
+    ],
+    "length_m": 134.2,
+    "elevation_range_bpv_m": [
+      425.45,
+      434.0
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280984"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422398",
+    "name": "Sokolská",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      766.03,
+      885.38,
+      963.79,
+      980.71
+    ],
+    "length_m": 235.2,
+    "elevation_range_bpv_m": [
+      410.84,
+      421.49
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 235.2,
+    "osm_name_matches": [
+      "129004600",
+      "375928035"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422401",
+    "name": "Spojovací",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      617.13,
+      579.33,
+      1180.45,
+      688.17
+    ],
+    "length_m": 614.3,
+    "elevation_range_bpv_m": [
+      423.38,
+      431.73
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280983"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422410",
+    "name": "Stinná",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1067.19,
+      680.37,
+      1115.13,
+      687.07
+    ],
+    "length_m": 48.7,
+    "elevation_range_bpv_m": [
+      422.12,
+      423.39
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "156615892"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422436",
+    "name": "Topolová",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      467.41,
+      446.02,
+      722.39,
+      500.44
+    ],
+    "length_m": 260.8,
+    "elevation_range_bpv_m": [
+      430.3,
+      435.69
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38281006"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422444",
+    "name": "U Parku",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      900.44,
+      494.76,
+      993.5,
+      769.72
+    ],
+    "length_m": 297.7,
+    "elevation_range_bpv_m": [
+      414.19,
+      435.19
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "334454303"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422452",
+    "name": "Ulička",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      893.54,
+      902.9,
+      917.13,
+      943.15
+    ],
+    "length_m": 47.3,
+    "elevation_range_bpv_m": [
+      411.14,
+      412.59
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 47.3,
+    "osm_name_matches": [
+      "38281423"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422568",
+    "name": "V Březince",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1298.17,
+      1058.83,
+      1371.32,
+      1155.11
+    ],
+    "length_m": 121.2,
+    "elevation_range_bpv_m": [
+      423.98,
+      437.19
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280860"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "770621",
+    "name": "V Zahradách",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1517.45,
+      762.67,
+      1523.29,
+      785.3
+    ],
+    "length_m": 23.4,
+    "elevation_range_bpv_m": [
+      399.81,
+      400.68
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "818186",
+    "name": "V Zátiší",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1000.69,
+      1523.05,
+      1269.11,
+      1669.7
+    ],
+    "length_m": 336.1,
+    "elevation_range_bpv_m": [
+      454.77,
+      459.6
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "86126387",
+      "122285836"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422479",
+    "name": "Vrbová",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1021.47,
+      977.75,
+      1064.8,
+      1064.1
+    ],
+    "length_m": 104.5,
+    "elevation_range_bpv_m": [
+      416.34,
+      424.11
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 104.5,
+    "osm_name_matches": [
+      "38280864"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422487",
+    "name": "Za Rybníčkem",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      842.77,
+      443.96,
+      845.55,
+      741.68
+    ],
+    "length_m": 297.8,
+    "elevation_range_bpv_m": [
+      416.3,
+      432.66
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280986"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422495",
+    "name": "Zahradní",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      542.06,
+      998.73,
+      738.88,
+      1017.27
+    ],
+    "length_m": 201.3,
+    "elevation_range_bpv_m": [
+      423.64,
+      431.46
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 88.4,
+    "osm_name_matches": [
+      "38280820"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422509",
+    "name": "Zelená",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      210.55,
+      964.24,
+      251.68,
+      1195.61
+    ],
+    "length_m": 249.4,
+    "elevation_range_bpv_m": [
+      432.14,
+      447.92
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38281016"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "817058",
+    "name": "náves Četníka J. Bojase",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      868.16,
+      999.39,
+      912.6,
+      1058.17
+    ],
+    "length_m": 141.8,
+    "elevation_range_bpv_m": [
+      414.35,
+      417.55
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 141.8,
+    "osm_name_matches": [
+      "38280854",
+      "375923768",
+      "375925637",
+      "445913439"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "422461",
+    "name": "Úzká",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      663.43,
+      385.48,
+      712.05,
+      587.18
+    ],
+    "length_m": 208.0,
+    "elevation_range_bpv_m": [
+      427.58,
+      438.53
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "38280999",
+      "156615893"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "4253655",
+    "name": "U Habrovce",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      241.66,
+      1185.3,
+      252.4,
+      1331.14
+    ],
+    "length_m": 146.7,
+    "elevation_range_bpv_m": [
+      447.02,
+      448.38
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "4161564",
+    "name": "Na Vyhlídce",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      1212.91,
+      1665.5,
+      1335.73,
+      1700.16
+    ],
+    "length_m": 129.0,
+    "elevation_range_bpv_m": [
+      457.63,
+      458.26
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  },
+  {
+    "id": "2976650",
+    "name": "Polní",
+    "kind": "street definition",
+    "source": "RU",
+    "date": "2026-11-30",
+    "license": "CC BY 4.0",
+    "bounds_es_m": [
+      892.92,
+      1522.35,
+      938.64,
+      1620.5
+    ],
+    "length_m": 108.3,
+    "elevation_range_bpv_m": [
+      450.67,
+      457.74
+    ],
+    "height_source": "DMR",
+    "ortho_overlap_m": 0.0,
+    "osm_name_matches": [
+      "86126604"
+    ],
+    "panorama": null,
+    "xy_accuracy": "A",
+    "visual_accuracy": "C",
+    "status": "GIS",
+    "comment": ""
+  }
+]
