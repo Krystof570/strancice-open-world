@@ -1,0 +1,21 @@
+{
+  "file": "Strancice_Details.blend",
+  "sha256": "9eea97ff9d70451c08b4c36cb17d8a3d06a8ff0a91e67907c361c629538770c9",
+  "parts": [
+    {
+      "file": "Strancice_Details.blend.part00",
+      "bytes": 2000000,
+      "sha256": "5b81b1027d4f26c015b5d592ef8da9f94feb98cdf9d39d5ae95a0063131aa815"
+    },
+    {
+      "file": "Strancice_Details.blend.part01",
+      "bytes": 2000000,
+      "sha256": "be00556abe55d1524fe91de97ee20d9a108cc255a6d21adad76afe55d40729e2"
+    },
+    {
+      "file": "Strancice_Details.blend.part02",
+      "bytes": 1883954,
+      "sha256": "ef07ba031749aaaf9e9d9c522e94f0f774ec1ddbf9bc0d1aaa0f592f75de0f95"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "blender": "4.3.2",
+  "protected_meshes": 2931,
+  "protected_changes": 0,
+  "before": {
+    "water": {
+      "50917447": {
+        "samples": 856,
+        "terrain_above_or_within_5mm": 35
+      },
+      "50950860": {
+        "samples": 1103,
+        "terrain_above_or_within_5mm": 518
+      },
+      "50950897": {
+        "samples": 8996,
+        "terrain_above_or_within_5mm": 618
+      },
+      "50950906": {
+        "samples": 1087,
+        "terrain_above_or_within_5mm": 267
+      },
+      "50950926": {
+        "samples": 9155,
+        "terrain_above_or_within_5mm": 335
+      },
+      "50950939": {
+        "samples": 5305,
+        "terrain_above_or_within_5mm": 352
+      },
+      "50950949": {
+        "samples": 8935,
+        "terrain_above_or_within_5mm": 498
+      },
+      "50968864": {
+        "samples": 626,
+        "terrain_above_or_within_5mm": 48
+      }
+    },
+    "bridge": [
+      {
+        "offset_m": -1.35,
+        "misses": 81,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00505
+      },
+      {
+        "offset_m": -0.65,
+        "misses": 63,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00345
+      },
+      {
+        "offset_m": 0,
+        "misses": 57,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00162
+      },
+      {
+        "offset_m": 0.65,
+        "misses": 63,
+        "samples": 173,
+        "max_neighbour_step_m": 0.0027
+      },
+      {
+        "offset_m": 1.35,
+        "misses": 82,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00713
+      }
+    ],
+    "axis_misses": 7,
+    "axis_samples": 432
+  },
+  "after": {
+    "water": {
+      "50917447": {
+        "samples": 856,
+        "terrain_above_or_within_5mm": 0
+      },
+      "50950860": {
+        "samples": 1103,
+        "terrain_above_or_within_5mm": 0
+      },
+      "50950897": {
+        "samples": 8996,
+        "terrain_above_or_within_5mm": 0
+      },
+      "50950906": {
+        "samples": 1087,
+        "terrain_above_or_within_5mm": 0
+      },
+      "50950926": {
+        "samples": 9155,
+        "terrain_above_or_within_5mm": 0
+      },
+      "50950939": {
+        "samples": 5305,
+        "terrain_above_or_within_5mm": 0
+      },
+      "50950949": {
+        "samples": 8935,
+        "terrain_above_or_within_5mm": 0
+      },
+      "50968864": {
+        "samples": 626,
+        "terrain_above_or_within_5mm": 0
+      }
+    },
+    "bridge": [
+      {
+        "offset_m": -1.35,
+        "misses": 0,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00644
+      },
+      {
+        "offset_m": -0.65,
+        "misses": 0,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00597
+      },
+      {
+        "offset_m": 0,
+        "misses": 0,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00162
+      },
+      {
+        "offset_m": 0.65,
+        "misses": 0,
+        "samples": 173,
+        "max_neighbour_step_m": 0.0027
+      },
+      {
+        "offset_m": 1.35,
+        "misses": 0,
+        "samples": 173,
+        "max_neighbour_step_m": 0.00713
+      }
+    ],
+    "axis_misses": 0,
+    "axis_samples": 432
+  }
+}

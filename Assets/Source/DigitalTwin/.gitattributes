@@ -1,0 +1,5 @@
+*.fbx -filter -diff -merge -text
+*.glb -filter -diff -merge -text
+*.blend.part[0-9][0-9] -filter -diff -merge -text
+*.json -filter !diff !merge text eol=lf
+.gitattributes -filter !diff !merge text eol=lf
