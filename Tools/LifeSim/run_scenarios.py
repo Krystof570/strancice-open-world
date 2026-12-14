@@ -61,7 +61,12 @@ class Game:
         kind = st["event"]
         self.last = "ok"
         if kind == "arrive_home":
-            late = minutes(st["time"]) - minutes(self.s["curfew"])
+            curfew = self.s["curfew"]
+            if curfew is None:
+                return
+            away_day = st.get("away_day", 0)
+            arrival_day = st.get("arrival_day", away_day)
+            late = (arrival_day - away_day) * 1440 + minutes(st["time"]) - minutes(curfew)
             if late > 0:
                 self.apply("came_home_late", min(math.ceil(late / 30), CFG["consequences"]["events"]["came_home_late"]["max_scale"]))
             else:
@@ -79,7 +84,9 @@ class Game:
         elif kind == "crash":
             part = DAMAGE["parts"][st["part"]]
             loss = min(100, max(0, (st["delta_v_kmh"] - 8) * 2.2))
-            self.car[st["part"]] = round(self.car[st["part"]] - loss, 1)
+            previous = self.car[st["part"]]
+            self.car[st["part"]] = round(max(0, previous - loss), 1)
+            loss = previous - self.car[st["part"]]
             self.repair_due += round(part["repair_full_czk_game"] * loss / 100)
             self.apply("damaged_family_car" if self.s["age"] < 18 else "damaged_car")
             if not self.s["driving_licence"] and st.get("detected"):

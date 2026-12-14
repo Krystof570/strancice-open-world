@@ -146,7 +146,20 @@ def main():
         {"id": "public_transport", "scenario": "student_15", "steps": [step("ride", mode="train", stop="str-nadrazi")],
          "expect": {"money": ["==", 254], "last_result": ["==", "ok"]}},
         {"id": "student_no_romance", "scenario": "student_15", "steps": [step("break_up")],
-         "expect": {"last_result": ["==", "not_available"]}}]})
+         "expect": {"last_result": ["==", "not_available"]}},
+        {"id": "student_returns_after_midnight", "scenario": "student_15",
+         "steps": [step("arrive_home", time="00:30", away_day=0, arrival_day=1)],
+         "expect": {"trust.npc-mother": ["<", 75]}},
+        {"id": "student_school_shop_home", "scenario": "student_15",
+         "steps": [step("school_day", arrival="08:10"), step("buy", shop="str-potraviny-bala", item="rohlík", day="mon", time="14:00"),
+                   step("arrive_home", time="16:00")],
+         "expect": {"money": ["==", 296], "last_result": ["==", "ok"], "memories.npc-mother": ["==", 1]}},
+        {"id": "vehicle_damage_stops_at_zero", "scenario": "adult_30",
+         "steps": [step("crash", part="front_bumper", delta_v_kmh=85), step("crash", part="front_bumper", delta_v_kmh=85)],
+         "expect": {"car.front_bumper": ["==", 0], "repair_due": ["==", 9000]}},
+        {"id": "student_no_fine_without_detection", "scenario": "student_15",
+         "steps": [step("crash", part="hood", delta_v_kmh=30, detected=False)],
+         "expect": {"money": ["==", 300], "flags": ["==", []]}}]})
     print("konfigurace zapsány do", OUT)
 
 

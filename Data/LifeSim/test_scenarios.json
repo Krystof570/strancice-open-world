@@ -235,6 +235,59 @@
      "not_available"
     ]
    }
+  },
+  {
+   "id": "student_returns_after_midnight",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "arrive_home",
+     "time": "00:30",
+     "away_day": 0,
+     "arrival_day": 1
+    }
+   ],
+   "expect": {
+    "trust.npc-mother": [
+     "<",
+     75
+    ]
+   }
+  },
+  {
+   "id": "student_school_shop_home",
+   "scenario": "student_15",
+   "steps": [
+    {
+     "event": "school_day",
+     "arrival": "08:10"
+    },
+    {
+     "event": "buy",
+     "shop": "str-potraviny-bala",
+     "item": "rohlík",
+     "day": "mon",
+     "time": "14:00"
+    },
+    {
+     "event": "arrive_home",
+     "time": "16:00"
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     296
+    ],
+    "last_result": [
+     "==",
+     "ok"
+    ],
+    "memories.npc-mother": [
+     "==",
+     1
+    ]
+   }
   }
  ]
 }
