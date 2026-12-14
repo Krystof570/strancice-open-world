@@ -1,5 +1,9 @@
 # Předání V0.3
 
+## Aktuální předání V0.7.5
+
+[Sestavení světa, exporty a volitelný import](DIGITAL_TWIN_HANDOFF.md) · [Zdroje a přesnost](REFERENCE_AUDIT.md) · [Kontrola ulic](STREET_COVERAGE.md). Níže jsou zachované dřívější postupy pro předchozí mapy.
+
 ## V0.4 na integrační větvi
 
 Integrace používá dvě samostatné mapy centra se stejnou geografií. `L_Strancice_GeoTest` má původní pláště a prototyp. Výchozí `L_Strancice_VisualTest` používá exteriéry Worku se sedmi `anchor_ue_cm`, vykresluje 164 filtrovaných plášťů z odděleného exportu a ponechává kolize původních 19 skupin. Kolizní obálky Worku nejsou součástí herní fyziky. Při kontrole nalož stejnou trasu v obou mapách a srovnej místa, kde se viditelné průčelí, schod nebo přístřešek liší od kolizního povrchu.

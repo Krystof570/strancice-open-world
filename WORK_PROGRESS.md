@@ -1,5 +1,13 @@
 # WORK_PROGRESS
 
+## V0.7.5 · sestavení, porovnání a předání 14. 12. 2026
+
+- `83c26f8` doplnil úpravy mapy a 184 položek evidence. `2e544a4` uložil editovatelnou vrstvu a první záběry. `b7074da` doplnil porovnání a kontrolu všech 59 definičních čar.
+- `5997562` obsahuje 54 FBX, 12 GLB, kontrolu zpětného načtení a offline galerii. `bdd78b9` přidal volitelný náhled rozmístění do editorového importu a tři přenosné testy.
+- [Jedním příkazem sestavíš scénu i galerii](DIGITAL_TWIN_HANDOFF.md). [Report](TEST_REPORT.md) odlišuje kontroly geometrie a testy herních dat od zbývajícího měření ve hře.
+
+Další práce začíná ověřením pokračování Pivovarské a Revoluční, vchodů školy a venkovního pohledu na náměstí. U mostku neotvírat provoz jen na základě doplněného povrchu. Před nasazením přenést i změny původních vrstev a změřit kolize i výkon.
+
 ## V0.7.5 · první průchod geometrií
 
 Na `b6c75c1` navazuje sestavení výřezu 2 016 m. V Blenderu proběhla úprava břehů osmi vodních ploch, vizuálního propojení Pivovarské a šesti hřišť, fasády školy, chodníků a vegetace. [Evidence prvků](Geo/DigitalTwin/features.json) · [sestavení](Geo/DigitalTwin/build.json). Po sestavení V0.7 spusť `python Tools/Blender/DigitalTwin/prepare.py` a `blender -b Saved/V07/Strancice_V07.blend --python-exit-code 1 -P Tools/Blender/DigitalTwin/build.py`. Exporty a kontrola výsledků navazují samostatně.

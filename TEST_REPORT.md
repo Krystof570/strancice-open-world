@@ -1,5 +1,31 @@
 # Zpráva o testování
 
+## V0.7.5 · výsledky k 14. 12. 2026
+
+Základem kontroly je V0.7 se stejnou sadou podkladů. Číselné výsledky platí pro geometrii z Blenderu 4.3.2 na Linuxu. [Reprodukce a rozsah](DIGITAL_TWIN_HANDOFF.md)
+
+| Měření na otevřených scénách | V0.7 | V0.7.5 |
+|---|---:|---:|
+| Terén zasahující nad hladinu nebo blíže než 5 mm pod ni, osm ploch, 36 063 vzorků | 2 671 | 0 |
+| Z toho Pivovarský rybník, 8 935 vzorků | 498 | 0 |
+| Chybějící viditelný asfalt v okolí mostku, pět podélných profilů po 173 vzorcích | 346 | 0 |
+| Chybějící povrch na 432 kontrolních bodech osy úseku Pivovarské | 7 | 0 |
+
+[Kontrola povrchů](Geo/DigitalTwin/scene_check.json) používá svislé paprsky proti trojúhelníkům v obou souborech. Maximální rozdíl sousedních výšek v měřených profilech mostku je po úpravě 7,13 mm. Výsledek platí pro uvedené vzorky. Neprokazuje bezpečnou průjezdnost ani souvislou kolizi. Otisk polohy, souřadnic vrcholů a indexů 2 931 chráněných sítí budov a komunikací se nezměnil. V [sestavení](Geo/DigitalTwin/build.json) jsou zvlášť zaznamenané změny osmi dlaždic terénu, 88 odstraněných ploch značení a změny materiálů.
+
+| Další kontrola | Výsledek |
+|---|---|
+| [Editovatelná vrstva a exporty](Geo/DigitalTwin/roundtrip.json) | Po složení a kontrole SHA-256 se otevřelo 1 090 objektů. Po prvním pokusu s neshodami počtu trojúhelníků se upravila triangulace a odstraňování duplicit. Všech 54 FBX a 12 GLB pak prošlo načtením, kontrolou UV, přítomnosti materiálů, počtu sítí a trojúhelníků. Největší odchylka mezí 0,0305 mm. |
+| [Kontrolní kamery](Geo/DigitalTwin/renders.json) | 17 párů 1 152 × 648 px s totožnými záznamy nastavení v páru. Devět párů po 36 vzorcích a osm po 24. Cycles bez odšumění. Sedm starších normálových map má v obou verzích neutrální náhradu. Rozdíl pixelů sám o sobě nedokazuje zlepšení. |
+| Opakované sestavení | V oddělené pracovní kopii se po přidání povinného souboru DATA_SOURCES.md složily tři rozdělené zdroje, obě verze mapy a přenosná scéna. Všech šest JSON reportů ve složce Geo/DigitalTwin, přehled ulic a HTML galerie se shodují po bajtech. |
+| Přenosná scéna a prohlížeč | Po uložení se scéna znovu otevřela s 10 946 objekty, 40 zabalenými texturami a aktivní kamerou u rybníka. Skript galerie prošel kontrolou přepínání 17 pohledů a 34 vložených JPEG v simulovaném rozhraní Node.js. Vizuální chování na různých zařízeních zůstává neověřené. |
+| [Plán editorového importu](Tools/Tests/test_digital_twin_preview.py) | Tři testy prošly mimo editor. Dvě úrovně porostu, stejné souřadnice, úhly a měřítka 1 014 instancí, 85 dávek a 30 statických skupin. Ověřeno odmítnutí poškozených vstupů a volání pro vypnutí kolizí na náhradním rozhraní. |
+| Odhad složitosti zeleně | LOD0 má před vyřazením vzdálených a neviditelných instancí celkem 13 896 752 trojúhelníků. LOD1 má 2 817 290. Údaj nezahrnuje okolní mapu a neměří FPS. |
+| Simulace a obsah | Dvě nativní sady pravidel C++ s UBSan, 15 scénářů bez chyb. Prošly dvě cílené kontroly míst, startů a školních cílů. Kompletní sadu obsahu blokovala dostupnost velkého staršího modelu poškození. |
+| Trasy | Prošlo sestavení kontrolního okruhu 493,65 m, tři testy tras živého světa, dva testy silniční sítě a kontrola uložené návaznosti autobusu a železniční trasy. |
+
+**Otevřené kontroly v Unreal Engine 5.9.0** zahrnují import FBX do skutečného editoru, shodu materiálových slotů, výšky a kolize u školy a mostku, viditelnost vodních ploch, průjezd vozidel, opakovaný import, HLOD, oba grafické profily a sestavení Win64. Herní smyčka, interiéry a uložené pozice nebyly ověřeny v běžící hře.
+
 ## V0.6.1 · Integrační audit
 
 Větev začala na vzdáleném `138586c` z původního `e64706d` se zdroji Worku `60db676`. Porovnání potvrdilo shodu převzatých podkladů se zdrojovou větví Worku. Integrace používá stávající dopravní simulátor Codexu. Cloud je Linux x86_64 s 5 vCPU, 33 GiB RAM a 59 GiB volného disku. K dispozici byl Blender 4.3.2, Python, GNU C++ a přenosný PowerShell. Unreal Engine 5.9.0, dostupné GPU a Windows toolchain chybějí.

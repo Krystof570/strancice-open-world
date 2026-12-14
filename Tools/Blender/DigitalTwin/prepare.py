@@ -112,7 +112,7 @@ surfaces=roads.surfaces(grid, lines, closed, buildings)
 network=unary_union([surfaces[k] for k in ('Asphalt','Walk','Setts','Track','Ballast','Curb')])
 roads_by_id={m['osm_id']:f.geoms[0] for f,m in features(OSM,'roads')}
 entrances=unary_union([Point(a['ue_cm'][0]/100,a['ue_cm'][1]/100).buffer(1.6)
-                       for a in json.loads((ROOT/'Geo/RealLocations/anchors.json').read_text())['anchors']
+                       for a in json.loads((ROOT/'Geo/RealLocations/anchors.json').read_text(encoding="utf-8"))['anchors']
                        if a['kind']=='entrance'])
 exclude=unary_union([buildings.buffer(.20),network.buffer(.15),waters.buffer(.35),entrances])
 def frontage(key,line,style,source,clear=.32,hedge_side=0):
@@ -258,7 +258,7 @@ def ortho():
     # Use robust interior medians with dark shadows, greens and bright outliers excluded.
     rgb=np.array(Image.open(GEO/'Centrum_ortofoto_CUZK.tif').convert('RGB')).astype(float)
     detail=box(*DETAIL)
-    indexed=json.loads((ROOT/'Assets/Source/RealisticWorld/Facades/facades.json').read_text())['buildings']
+    indexed=json.loads((ROOT/'Assets/Source/RealisticWorld/Facades/facades.json').read_text(encoding="utf-8"))['buildings']
     for p,rid in structures:
         key=rid+'_0'
         if key not in indexed or not detail.covers(p):continue

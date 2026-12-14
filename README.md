@@ -1,8 +1,11 @@
 # Strančice Open World
 
-Originální PC hra zasazená do Strančic. V0.4.3 v této větvi obsahuje editovatelnou mapu Strančic v měřítku 1:1 s výřezem 2 016 × 2 016 m. Aktuální cíl hry je Unreal Engine 5.9.0 na Windows.
-- [V0.6.1 · sjednocená větev a první spuštění](INTEGRATION_V061.md)
+Pracovní verze V0.7.5 obsahuje editovatelnou mapu Strančic v měřítku 1:1 na výřezu 2 016 × 2 016 m. Hra cílí na Unreal Engine 5.9.0 na Windows. Nové detaily u rybníka, školy a v Revoluční byly ověřené v Blenderu.
 
+- [V0.7.5 · sestavení scény, galerie a exportů](DIGITAL_TWIN_HANDOFF.md)
+- [17 záběrů před úpravou a po ní](Geo/DigitalTwin/Previews/README.md)
+- [59 ulic](STREET_COVERAGE.md) · [zdroje a přesnost](REFERENCE_AUDIT.md) · [testy a omezení](TEST_REPORT.md)
+- [V0.6.1 · sjednocená větev a první spuštění](INTEGRATION_V061.md)
 - [Otevření Blender mapy a předání do UE](Geo/CompleteWorld/README.md)
 - [Průběh dodávky Worku](WORK_PROGRESS.md) a [rendery](Geo/CompleteWorld/Previews)
 - [Pilot chodců a dopravy V0.5](LIVING_WORLD.md)

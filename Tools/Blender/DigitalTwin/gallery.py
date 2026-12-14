@@ -32,7 +32,7 @@ def build(out):
     report=[]
     for key,title,note in shots:
         a,b=[GEO/'Previews'/f'{key}_{state}.jpg' for state in ('Before','After')]
-        settings=[json.loads(path.with_suffix('.json').read_text()) for path in (a,b)]
+        settings=[json.loads(path.with_suffix('.json').read_text(encoding="utf-8")) for path in (a,b)]
         assert settings[0]==settings[1],key
         rgb=[np.asarray(Image.open(p).convert('RGB')).astype(np.float32) for p in (a,b)]
         assert all(im.shape==(648,1152,3) and im.std()>4 for im in rgb)

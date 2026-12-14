@@ -68,5 +68,5 @@ bpy.ops.wm.open_mainfile(filepath=str(out))
 sc=bpy.context.scene
 assert all(im.packed_file for im in bpy.data.images if im.source=='FILE')
 assert sc.camera.name=='Twin_Pivovarska'
-assert len(sc.objects)==json.loads((root/'Geo/DigitalTwin/build.json').read_text())['scene_objects']
+assert len(sc.objects)==json.loads((root/'Geo/DigitalTwin/build.json').read_text(encoding="utf-8"))['scene_objects']
 print('PORTABLE',out.stat().st_size,len(sc.objects),len(images),sorted(missing))

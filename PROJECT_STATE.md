@@ -1,5 +1,13 @@
 # Stav projektu
 
+## V0.7.5 · 14. 12. 2026
+
+Na větvi `work/v075-realistic-digital-twin` je editovatelný svět 2 016 × 2 016 m. Největší změny jsou u Pivovarského rybníka, školy a v části Revoluční. Upravené břehy a mostek prošly geometrickou kontrolou v Blenderu. Katalog má 87 míst a 147 kotev. [Sestavení a exporty](DIGITAL_TWIN_HANDOFF.md) · [17 dvojic renderů](Geo/DigitalTwin/Previews/README.md)
+
+Z 59 ulic ve výřezu mají dvě dílčí kontrolu přímo z panoramat. Úplná vizuální shoda obce zůstává otevřená. Hlavní mezery jsou v jednotlivých průčelích, zahradách, vjezdech a dopravním značení. [Ulice po jedné](STREET_COVERAGE.md) · [Přesnost](REFERENCE_AUDIT.md)
+
+Volitelný náhled umí připravit rozmístění detailů pro import celé mapy. Výchozí režim je vypnutý. Herní kolize, přenos úprav terénu do UE 5.9.0, HLOD a běh na Windows čekají na ověření. [Výsledky](TEST_REPORT.md)
+
 ## V0.6.1 · Integrace modelů Worku
 
 Vývoj pokračuje na `codex/v061-complete-integration` s cílovým UE 5.9.0 na Windows. V plné mapě se stávající simulátor provozu připojuje k šesti novým modelům aut a kosterním postavám. U zaparkované Lípy může hráč v telefonu vybrat jeden ze šesti vozů. Převzaté interiéry, stav dílů, řízení, škola, nákupy a životní scénáře používají stávající herní systémy. Nové zdrojové příkazy obsahují dvě jízdní kola a prohlídky stojícího Pomezí a třívozové Vltavy s dveřmi a nástupem. Trasy pravidelných spojů a skutečné výšky nástupišť čekají na ověření. [Ovládání a rozsah](LIFE_SIMULATION.md)

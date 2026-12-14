@@ -1,5 +1,12 @@
 # Změny
 
+## 2026-12-14 · V0.7.5 · První úsek podrobné mapy
+
+- Převzato 20 dalších míst a 29 kotev. Původních 118 kotev má zachované souřadnice.
+- V Blenderu upraven terén u osmi vodních ploch, mostek Pivovarské, okraje Revoluční, okolí školy, střechy, zeleň, ploty, potoky a šest hřišť.
+- Přidána [evidence ulic](STREET_COVERAGE.md), [zdrojů](REFERENCE_AUDIT.md), [17 porovnání](Geo/DigitalTwin/Previews/README.md) a [sestavení scény](DIGITAL_TWIN_HANDOFF.md).
+- Doplněny samostatné modely, dvě úrovně detailu porostu a volitelný náhled pro import celé mapy. Editor ani Win64 nebyly v této etapě spuštěny.
+
 ## 2026-12-13 · V0.6.1 · Zdrojová integrace Worku
 
 - Připravena šestice řiditelných modelů se samostatnou konfigurací kol a kolize, výběrem u zaparkovaného auta a uložením poškození pro každý model. Dopravní simulace používá jejich statické varianty.
