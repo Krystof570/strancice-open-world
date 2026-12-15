@@ -268,6 +268,208 @@
    "yaw_deg": 0
   }
  ],
+ "decor_placements": [
+  {
+   "id": "rug_d00",
+   "prop": "rug",
+   "pos": [
+    3.3,
+    1.2,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "coat_rack_d01",
+   "prop": "coat_rack",
+   "pos": [
+    0,
+    1.0,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "tableware_d02",
+   "prop": "tableware",
+   "pos": [
+    1.3,
+    3.2,
+    0.755
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "bookshelf_d03",
+   "prop": "bookshelf",
+   "pos": [
+    5.79,
+    3.9,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "floor_lamp_d04",
+   "prop": "floor_lamp",
+   "pos": [
+    5.65,
+    2.9,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "picture_d05",
+   "prop": "picture",
+   "pos": [
+    0,
+    2.9,
+    1.3
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "backsplash_d06",
+   "prop": "backsplash",
+   "pos": [
+    2.0,
+    4.95,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "bath_mat_d07",
+   "prop": "bath_mat",
+   "pos": [
+    2.9,
+    6.75,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "rug_d08",
+   "prop": "rug",
+   "pos": [
+    7.6,
+    6.2,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "nightstand_d09",
+   "prop": "nightstand",
+   "pos": [
+    8.5,
+    7.7,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "poster_d10",
+   "prop": "poster",
+   "pos": [
+    6.8,
+    4.45,
+    1.1
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "desk_supplies_d11",
+   "prop": "desk_supplies",
+   "pos": [
+    7.5,
+    4.85,
+    0.75
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "nightstand_d12",
+   "prop": "nightstand",
+   "pos": [
+    9.7,
+    1.45,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "nightstand_d13",
+   "prop": "nightstand",
+   "pos": [
+    9.7,
+    3.75,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "rug_d14",
+   "prop": "rug",
+   "pos": [
+    7.6,
+    2.6,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "picture_d15",
+   "prop": "picture",
+   "pos": [
+    8.5,
+    4.35,
+    1.3
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "radiator_d16",
+   "prop": "radiator",
+   "pos": [
+    8.0,
+    8.0,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "curtains_d17",
+   "prop": "curtains",
+   "pos": [
+    8.0,
+    8.0,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "radiator_d18",
+   "prop": "radiator",
+   "pos": [
+    10.0,
+    2.0,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "curtains_d19",
+   "prop": "curtains",
+   "pos": [
+    10.0,
+    2.0,
+    0
+   ],
+   "yaw_deg": -90
+  }
+ ],
  "interaction_points": [
   {
    "id": "door_S0",
@@ -784,6 +986,84 @@
     0.4,
     0.4,
     1.0
+   ]
+  },
+  {
+   "name": "coat_rack_d01",
+   "center": [
+    0.12,
+    1.0,
+    0.9
+   ],
+   "size": [
+    0.25,
+    0.9,
+    1.8
+   ]
+  },
+  {
+   "name": "bookshelf_d03",
+   "center": [
+    5.79,
+    3.9,
+    0.95
+   ],
+   "size": [
+    0.32,
+    0.9,
+    1.9
+   ]
+  },
+  {
+   "name": "floor_lamp_d04",
+   "center": [
+    5.65,
+    2.9,
+    0.85
+   ],
+   "size": [
+    0.35,
+    0.35,
+    1.7
+   ]
+  },
+  {
+   "name": "nightstand_d09",
+   "center": [
+    8.5,
+    7.7,
+    0.25
+   ],
+   "size": [
+    0.45,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "name": "nightstand_d12",
+   "center": [
+    9.7,
+    1.45,
+    0.25
+   ],
+   "size": [
+    0.4,
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "name": "nightstand_d13",
+   "center": [
+    9.7,
+    3.75,
+    0.25
+   ],
+   "size": [
+    0.4,
+    0.45,
+    0.5
    ]
   }
  ],

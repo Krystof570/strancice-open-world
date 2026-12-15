@@ -182,6 +182,98 @@
    "yaw_deg": 0
   }
  ],
+ "decor_placements": [
+  {
+   "id": "produce_stand_d00",
+   "prop": "produce_stand",
+   "pos": [
+    1.1,
+    4.5,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "produce_stand_d01",
+   "prop": "produce_stand",
+   "pos": [
+    1.1,
+    6.2,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "bread_rack_d02",
+   "prop": "bread_rack",
+   "pos": [
+    11.75,
+    6.3,
+    0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "basket_stack_d03",
+   "prop": "basket_stack",
+   "pos": [
+    7.2,
+    0.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "hanging_sign_d04",
+   "prop": "hanging_sign",
+   "pos": [
+    4.6,
+    6.4,
+    2.55
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "hanging_sign_d05",
+   "prop": "hanging_sign",
+   "pos": [
+    8.5,
+    6.4,
+    2.55
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "poster_d06",
+   "prop": "poster",
+   "pos": [
+    0,
+    2.6,
+    1.1
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "clock_d07",
+   "prop": "clock",
+   "pos": [
+    6.8,
+    9.0,
+    2.3
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "trash_bin_d08",
+   "prop": "trash_bin",
+   "pos": [
+    2.9,
+    0.45,
+    0
+   ],
+   "yaw_deg": 0
+  }
+ ],
  "interaction_points": [
   {
    "id": "door_S0",
@@ -602,6 +694,71 @@
     0.4,
     0.4,
     1.0
+   ]
+  },
+  {
+   "name": "produce_stand_d00",
+   "center": [
+    1.1,
+    4.5,
+    0.5
+   ],
+   "size": [
+    0.8,
+    1.3,
+    1.0
+   ]
+  },
+  {
+   "name": "produce_stand_d01",
+   "center": [
+    1.1,
+    6.2,
+    0.5
+   ],
+   "size": [
+    0.8,
+    1.3,
+    1.0
+   ]
+  },
+  {
+   "name": "bread_rack_d02",
+   "center": [
+    11.75,
+    6.3,
+    0.8
+   ],
+   "size": [
+    0.45,
+    1.0,
+    1.6
+   ]
+  },
+  {
+   "name": "basket_stack_d03",
+   "center": [
+    7.2,
+    0.6,
+    0.35
+   ],
+   "size": [
+    0.5,
+    0.4,
+    0.7
+   ]
+  },
+  {
+   "name": "trash_bin_d08",
+   "center": [
+    2.9,
+    0.45,
+    0.225
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.45
    ]
   }
  ],

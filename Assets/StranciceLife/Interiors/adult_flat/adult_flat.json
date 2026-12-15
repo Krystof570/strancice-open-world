@@ -187,6 +187,128 @@
    "yaw_deg": 0
   }
  ],
+ "decor_placements": [
+  {
+   "id": "backsplash_d00",
+   "prop": "backsplash",
+   "pos": [
+    1.6,
+    6.5,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "rug_d01",
+   "prop": "rug",
+   "pos": [
+    3.2,
+    1.3,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "coat_rack_d02",
+   "prop": "coat_rack",
+   "pos": [
+    0,
+    1.9,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "tableware_d03",
+   "prop": "tableware",
+   "pos": [
+    1.3,
+    4.3,
+    0.755
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "bookshelf_d04",
+   "prop": "bookshelf",
+   "pos": [
+    0.17,
+    3.0,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "floor_lamp_d05",
+   "prop": "floor_lamp",
+   "pos": [
+    4.7,
+    3.3,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "picture_d06",
+   "prop": "picture",
+   "pos": [
+    0,
+    4.3,
+    1.35
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "clock_d07",
+   "prop": "clock",
+   "pos": [
+    4.95,
+    3.3,
+    2.0
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "nightstand_d08",
+   "prop": "nightstand",
+   "pos": [
+    5.85,
+    6.2,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "rug_d09",
+   "prop": "rug",
+   "pos": [
+    6.6,
+    4.5,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "picture_d10",
+   "prop": "picture",
+   "pos": [
+    7.6,
+    3.25,
+    1.3
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "bath_mat_d11",
+   "prop": "bath_mat",
+   "pos": [
+    6.9,
+    1.2,
+    0
+   ],
+   "yaw_deg": 0
+  }
+ ],
  "interaction_points": [
   {
    "id": "door_S0",
@@ -549,6 +671,58 @@
     0.4,
     0.4,
     1.0
+   ]
+  },
+  {
+   "name": "coat_rack_d02",
+   "center": [
+    0.12,
+    1.9,
+    0.9
+   ],
+   "size": [
+    0.25,
+    0.9,
+    1.8
+   ]
+  },
+  {
+   "name": "bookshelf_d04",
+   "center": [
+    0.17,
+    3.0,
+    0.95
+   ],
+   "size": [
+    0.32,
+    0.9,
+    1.9
+   ]
+  },
+  {
+   "name": "floor_lamp_d05",
+   "center": [
+    4.7,
+    3.3,
+    0.85
+   ],
+   "size": [
+    0.35,
+    0.35,
+    1.7
+   ]
+  },
+  {
+   "name": "nightstand_d08",
+   "center": [
+    5.85,
+    6.2,
+    0.25
+   ],
+   "size": [
+    0.45,
+    0.4,
+    0.5
    ]
   }
  ],

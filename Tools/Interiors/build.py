@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 import bl  # noqa: E402
 import modules as M  # noqa: E402
-from rooms import ROOMS  # noqa: E402
+from decor import DECOR  # noqa: E402
+from rooms import DECOR_ITEMS, HOMES, NO_RADIATOR, ROOMS  # noqa: E402
 
 T = .15  # tloušťka obvodové stěny
 DOOR_H, GATE_H = 2.05, 3.0
@@ -24,8 +25,10 @@ def opening_span(kind, height):
     return {"door": (0.0, DOOR_H), "gate": (0.0, GATE_H), "window": (.9, 2.2), "shopwindow": (.45, 2.4)}[kind]
 
 
-def wall_segments(part, mat, along_x, fixed, length, height, openings, thick, start=0.0):
-    """Stěna se skutečnými otvory: pilíře, parapet a nadpraží jako samostatné kvádry."""
+def wall_segments(part, mat, along_x, fixed, length, height, openings, thick, start=0.0, skirting=()):
+    """Stěna se skutečnými otvory: pilíře, parapet a nadpraží jako samostatné kvádry.
+
+    `skirting` jsou směry (±1) stran stěny, na kterých běží soklová lišta mimo dveře."""
     def box(a, b, z0, z1):
         if b - a <= 1e-4 or z1 - z0 <= 1e-4:
             return
@@ -34,6 +37,13 @@ def wall_segments(part, mat, along_x, fixed, length, height, openings, thick, st
             part.box(mat, mid, fixed, z0, b - a, thick, z1 - z0)
         else:
             part.box(mat, fixed, mid, z0, thick, b - a, z1 - z0)
+        if z0 == 0:
+            for side in skirting:
+                face = fixed + side * (thick / 2 + .006)
+                if along_x:
+                    part.box("trim", mid, face, 0, b - a, .012, .07)
+                else:
+                    part.box("trim", face, mid, 0, .012, b - a, .07)
 
     cursor = 0.0
     for offset, width, kind in sorted(openings):
@@ -121,7 +131,9 @@ def build_room(key, spec, catalog):
     for side, (along_x, fixed, length) in walls.items():
         part = bl.Part()
         openings = spec["openings"].get(side, [])
-        wall_segments(part, spec["wall"], along_x, fixed, length, h, openings, T)
+        inward = 1 if side in "SW" else -1
+        wall_segments(part, spec["wall"], along_x, fixed, length, h, openings, T,
+                      skirting=() if spec["wall"] == "brick" else (inward,))
         # rohy
         for c in (-T / 2, length + T / 2):
             if along_x:
@@ -163,7 +175,7 @@ def build_room(key, spec, catalog):
         part = bl.Part()
         openings = [(o, 1.0, "door") for o in doors]
         wall_segments(part, spec["wall"], along_x, y0 if along_x else x0, length, h, openings, .1,
-                      x0 if along_x else y0)
+                      x0 if along_x else y0, skirting=(-1, 1))
         add(part, f"partition_{index}")
 
     # sdílené meshe: každý typ modulu vznikne jednou a dál se instancuje
@@ -193,6 +205,42 @@ def build_room(key, spec, catalog):
             colliders.append({"name": obj.name, "center": [round(rx, 3), round(ry, 3), round(pz + ch / 2, 3)],
                               "size": [round(sw, 3), round(sd, 3), ch]})
 
+    decor_items = list(DECOR_ITEMS.get(key, ()))
+    # topení a závěsy k oknům, pokud před nimi nestojí nábytek
+    for side, openings in spec["openings"].items():
+        for offset, width, kind in openings:
+            if kind != "window" or key in NO_RADIATOR:
+                continue
+            x, y, yaw = {"S": (offset, 0, 180), "N": (offset, d, 0), "W": (0, offset, 90), "E": (w, offset, -90)}[side]
+            px, py = min(max(x, .25), w - .25), min(max(y, .25), d - .25)
+            blocked = any(abs(c["center"][0] - px) < c["size"][0] / 2 + (.5 if side in "SN" else .02)
+                          and abs(c["center"][1] - py) < c["size"][1] / 2 + (.02 if side in "SN" else .5)
+                          for c in colliders if "window" not in c["name"])
+            if not blocked:
+                decor_items.append(("radiator", x, y, 0, yaw))
+                if key in HOMES:
+                    decor_items.append(("curtains", x, y, 0, yaw))
+
+    decor_placements = []
+    for number, (name, x, y, z, yaw) in enumerate(decor_items):
+        if name not in prototypes:
+            part = bl.Part()
+            DECOR[name][0](part)
+            prototypes[name] = obj = part.object(name)
+        else:
+            obj = prototypes[name].copy()
+            bpy.context.scene.collection.objects.link(obj)
+        obj.name = f"{name}_d{number:02d}"
+        a = math.radians(yaw)
+        obj.location, obj.rotation_euler.z = (x, y, z), a
+        objects.append(obj)
+        decor_placements.append({"id": obj.name, "prop": name, "pos": [x, y, z], "yaw_deg": yaw})
+        for px, py, pz, cw, cd, ch in DECOR[name][1]:
+            rx, ry = x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a)
+            sw, sd = abs(cw * math.cos(a)) + abs(cd * math.sin(a)), abs(cw * math.sin(a)) + abs(cd * math.cos(a))
+            colliders.append({"name": obj.name, "center": [round(rx, 3), round(ry, 3), round(z + pz + ch / 2, 3)],
+                              "size": [round(sw, 3), round(sd, 3), ch]})
+
     nx, ny = max(1, round(w / 3.5)), max(1, round(d / 3.0))
     lights = []
     for i in range(nx):
@@ -209,6 +257,7 @@ def build_room(key, spec, catalog):
             "size_m": [w, d, h], "local_axes": "X délka, Y hloubka, Z nahoru; počátek v JZ rohu vnitřku",
             "glb_note": "GLB je v konvenci glTF (Y nahoru); souřadnice níže jsou Z-up jako v Blenderu",
             "openings": spec["openings"], "partitions": spec["partitions"], "placements": placements,
+            "decor_placements": decor_placements,
             "interaction_points": points, "colliders": colliders, "lights": lights,
             "collision_note": "návrh: UCX kvádry z 'colliders' + stěny/podlaha jako complex-as-simple",
             "lod": "celá místnost LOD0; z exteriéru ji nenačítat (level streaming / sublevel)"}

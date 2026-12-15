@@ -300,60 +300,60 @@
  },
  "interiors": {
   "grocery": {
-   "objects": 34,
-   "unique_meshes": 24,
-   "triangles_instanced": 10352,
+   "objects": 43,
+   "unique_meshes": 31,
+   "triangles_instanced": 17636,
    "interaction_points": 22,
-   "reachable_area_m2": 79.5,
-   "bytes": 519344
+   "reachable_area_m2": 73.4,
+   "bytes": 786828
   },
   "classroom": {
-   "objects": 46,
-   "unique_meshes": 23,
-   "triangles_instanced": 2960,
+   "objects": 63,
+   "unique_meshes": 32,
+   "triangles_instanced": 5848,
    "interaction_points": 30,
-   "reachable_area_m2": 32.2,
-   "bytes": 394980
+   "reachable_area_m2": 30.9,
+   "bytes": 554948
   },
   "waiting_room": {
-   "objects": 23,
-   "unique_meshes": 20,
-   "triangles_instanced": 1412,
+   "objects": 31,
+   "unique_meshes": 25,
+   "triangles_instanced": 2776,
    "interaction_points": 13,
-   "reachable_area_m2": 34.1,
-   "bytes": 399612
+   "reachable_area_m2": 33.7,
+   "bytes": 468576
   },
   "student_home": {
-   "objects": 44,
-   "unique_meshes": 41,
-   "triangles_instanced": 3248,
+   "objects": 64,
+   "unique_meshes": 54,
+   "triangles_instanced": 8412,
    "interaction_points": 24,
-   "reachable_area_m2": 38.9,
-   "bytes": 611228
+   "reachable_area_m2": 36.9,
+   "bytes": 925284
   },
   "adult_flat": {
-   "objects": 30,
-   "unique_meshes": 29,
-   "triangles_instanced": 2072,
+   "objects": 42,
+   "unique_meshes": 39,
+   "triangles_instanced": 6064,
    "interaction_points": 17,
-   "reachable_area_m2": 24.2,
-   "bytes": 522852
+   "reachable_area_m2": 22.8,
+   "bytes": 800940
   },
   "workplace": {
-   "objects": 28,
-   "unique_meshes": 22,
-   "triangles_instanced": 2280,
+   "objects": 42,
+   "unique_meshes": 31,
+   "triangles_instanced": 5576,
    "interaction_points": 14,
-   "reachable_area_m2": 28.0,
-   "bytes": 408948
+   "reachable_area_m2": 25.8,
+   "bytes": 586272
   },
   "garage": {
-   "objects": 28,
-   "unique_meshes": 26,
-   "triangles_instanced": 2996,
+   "objects": 38,
+   "unique_meshes": 34,
+   "triangles_instanced": 5740,
    "interaction_points": 10,
-   "reachable_area_m2": 62.0,
-   "bytes": 412340
+   "reachable_area_m2": 57.5,
+   "bytes": 547140
   }
  },
  "errors": []

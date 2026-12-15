@@ -329,6 +329,178 @@
    "yaw_deg": 0
   }
  ],
+ "decor_placements": [
+  {
+   "id": "wall_map_d00",
+   "prop": "wall_map",
+   "pos": [
+    3.0,
+    7.0,
+    1.1
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "poster_d01",
+   "prop": "poster",
+   "pos": [
+    5.0,
+    7.0,
+    1.1
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "poster_d02",
+   "prop": "poster",
+   "pos": [
+    5.9,
+    7.0,
+    1.2
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "clock_d03",
+   "prop": "clock",
+   "pos": [
+    9.0,
+    6.1,
+    2.2
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "bookshelf_d04",
+   "prop": "bookshelf",
+   "pos": [
+    0.17,
+    3.6,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "coat_rack_d05",
+   "prop": "coat_rack",
+   "pos": [
+    0,
+    4.9,
+    0
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "trash_bin_d06",
+   "prop": "trash_bin",
+   "pos": [
+    8.6,
+    6.6,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "papers_d07",
+   "prop": "papers",
+   "pos": [
+    7.45,
+    5.1,
+    0.75
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "desk_supplies_d08",
+   "prop": "desk_supplies",
+   "pos": [
+    2.4,
+    1.5,
+    0.75
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "desk_supplies_d09",
+   "prop": "desk_supplies",
+   "pos": [
+    2.4,
+    4.3,
+    0.75
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "desk_supplies_d10",
+   "prop": "desk_supplies",
+   "pos": [
+    3.9,
+    2.8,
+    0.75
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "desk_supplies_d11",
+   "prop": "desk_supplies",
+   "pos": [
+    3.9,
+    5.6,
+    0.75
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "desk_supplies_d12",
+   "prop": "desk_supplies",
+   "pos": [
+    5.4,
+    1.5,
+    0.75
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "desk_supplies_d13",
+   "prop": "desk_supplies",
+   "pos": [
+    5.4,
+    4.3,
+    0.75
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "radiator_d14",
+   "prop": "radiator",
+   "pos": [
+    2.0,
+    0,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "radiator_d15",
+   "prop": "radiator",
+   "pos": [
+    4.5,
+    0,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "radiator_d16",
+   "prop": "radiator",
+   "pos": [
+    7.0,
+    0,
+    0
+   ],
+   "yaw_deg": 180
+  }
+ ],
  "interaction_points": [
   {
    "id": "door_W0",
@@ -1003,6 +1175,45 @@
     0.4,
     0.4,
     1.0
+   ]
+  },
+  {
+   "name": "bookshelf_d04",
+   "center": [
+    0.17,
+    3.6,
+    0.95
+   ],
+   "size": [
+    0.32,
+    0.9,
+    1.9
+   ]
+  },
+  {
+   "name": "coat_rack_d05",
+   "center": [
+    0.12,
+    4.9,
+    0.9
+   ],
+   "size": [
+    0.25,
+    0.9,
+    1.8
+   ]
+  },
+  {
+   "name": "trash_bin_d06",
+   "center": [
+    8.6,
+    6.6,
+    0.225
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.45
    ]
   }
  ],

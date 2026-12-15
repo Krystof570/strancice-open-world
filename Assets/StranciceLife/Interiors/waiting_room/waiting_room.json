@@ -109,6 +109,88 @@
    "yaw_deg": 0
   }
  ],
+ "decor_placements": [
+  {
+   "id": "clock_d00",
+   "prop": "clock",
+   "pos": [
+    4.0,
+    6.0,
+    2.3
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "wall_map_d01",
+   "prop": "wall_map",
+   "pos": [
+    2.55,
+    6.0,
+    1.1
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "poster_d02",
+   "prop": "poster",
+   "pos": [
+    0,
+    5.3,
+    1.1
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "poster_d03",
+   "prop": "poster",
+   "pos": [
+    8.0,
+    0.8,
+    1.1
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "poster_d04",
+   "prop": "poster",
+   "pos": [
+    8.0,
+    3.0,
+    1.15
+   ],
+   "yaw_deg": -90
+  },
+  {
+   "id": "trash_bin_d05",
+   "prop": "trash_bin",
+   "pos": [
+    0.5,
+    0.45,
+    0
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "radiator_d06",
+   "prop": "radiator",
+   "pos": [
+    1.5,
+    0,
+    0
+   ],
+   "yaw_deg": 180
+  },
+  {
+   "id": "radiator_d07",
+   "prop": "radiator",
+   "pos": [
+    6.5,
+    0,
+    0
+   ],
+   "yaw_deg": 180
+  }
+ ],
  "interaction_points": [
   {
    "id": "door_S0",
@@ -331,6 +413,19 @@
     0.4,
     0.4,
     1.0
+   ]
+  },
+  {
+   "name": "trash_bin_d05",
+   "center": [
+    0.5,
+    0.45,
+    0.225
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.45
    ]
   }
  ],

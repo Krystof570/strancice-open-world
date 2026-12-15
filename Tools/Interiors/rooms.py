@@ -74,3 +74,37 @@ ROOMS = {
                ("tyre_stack", 7.0, 7.5, 0), ("tyre_stack", 7.8, 7.5, 0), ("shelf_wall", 9.65, 3.0, -90),
                ("office_desk", 8.8, 6.0, -90), ("chair", 8.1, 6.0, 90)]),
 }
+
+# Vybavení z decor.py: (prvek, x, y, z, otočení). Nástěnné prvky: S stěna yaw 180, N 0, W 90, E -90.
+DECOR_ITEMS = {
+    "grocery": [("produce_stand", 1.1, 4.5, 0, 90), ("produce_stand", 1.1, 6.2, 0, 90), ("bread_rack", 11.75, 6.3, 0, -90),
+                ("basket_stack", 7.2, .6, 0, 0), ("hanging_sign", 4.6, 6.4, 2.55, 0), ("hanging_sign", 8.5, 6.4, 2.55, 0),
+                ("poster", 0, 2.6, 1.1, 90), ("clock", 6.8, 9.0, 2.3, 0), ("trash_bin", 2.9, .45, 0, 0)],
+    "classroom": [("wall_map", 3.0, 7.0, 1.1, 0), ("poster", 5.0, 7.0, 1.1, 0), ("poster", 5.9, 7.0, 1.2, 0),
+                  ("clock", 9.0, 6.1, 2.2, -90), ("bookshelf", .17, 3.6, 0, 90), ("coat_rack", 0, 4.9, 0, 90),
+                  ("trash_bin", 8.6, 6.6, 0, 0), ("papers", 7.45, 5.1, .75, 90),
+                  *[("desk_supplies", x, y, .75, -90) for x, y in ((2.4, 1.5), (2.4, 4.3), (3.9, 2.8), (3.9, 5.6),
+                                                                  (5.4, 1.5), (5.4, 4.3))]],
+    "waiting_room": [("clock", 4.0, 6.0, 2.3, 0), ("wall_map", 2.55, 6.0, 1.1, 0), ("poster", 0, 5.3, 1.1, 90),
+                     ("poster", 8.0, .8, 1.1, -90), ("poster", 8.0, 3.0, 1.15, -90), ("trash_bin", .5, .45, 0, 0)],
+    "student_home": [("rug", 3.3, 1.2, 0, 0), ("coat_rack", 0, 1.0, 0, 90), ("tableware", 1.3, 3.2, .755, 90),
+                     ("bookshelf", 5.79, 3.9, 0, -90), ("floor_lamp", 5.65, 2.9, 0, 0), ("picture", 0, 2.9, 1.3, 90),
+                     ("backsplash", 2.0, 4.95, 0, 0), ("bath_mat", 2.9, 6.75, 0, 0), ("rug", 7.6, 6.2, 0, 0),
+                     ("nightstand", 8.5, 7.7, 0, 0), ("poster", 6.8, 4.45, 1.1, 180), ("desk_supplies", 7.5, 4.85, .75, 180),
+                     ("nightstand", 9.7, 1.45, 0, -90), ("nightstand", 9.7, 3.75, 0, -90), ("rug", 7.6, 2.6, 0, 90),
+                     ("picture", 8.5, 4.35, 1.3, 0)],
+    "adult_flat": [("backsplash", 1.6, 6.5, 0, 0), ("rug", 3.2, 1.3, 0, 0), ("coat_rack", 0, 1.9, 0, 90),
+                   ("tableware", 1.3, 4.3, .755, 0), ("bookshelf", .17, 3.0, 0, 90), ("floor_lamp", 4.7, 3.3, 0, 0),
+                   ("picture", 0, 4.3, 1.35, 90), ("clock", 4.95, 3.3, 2.0, -90), ("nightstand", 5.85, 6.2, 0, 0),
+                   ("rug", 6.6, 4.5, 0, 0), ("picture", 7.6, 3.25, 1.3, 180), ("bath_mat", 6.9, 1.2, 0, 0)],
+    "workplace": [("whiteboard", 8.0, 2.4, 1.0, -90), ("bookshelf", 7.83, 5.3, 0, -90), ("printer_stand", 7.6, 1.3, 0, -90),
+                  ("clock", 4.0, 6.0, 2.2, 0), ("coat_rack", 0, 1.4, 0, 90), ("trash_bin", 3.55, 2.4, 0, 0),
+                  ("trash_bin", 6.35, 4.6, 0, 0), ("papers", 3.1, 2.4, .75, 0), ("papers", 4.9, 4.6, .75, 0),
+                  ("tableware", .35, 3.6, .9, 90)],
+    "garage": [("tool_panel", 0, 3.0, 1.1, 90), ("tool_cabinet", .3, 3.0, 0, 90), ("compressor", .3, 1.2, 0, 90),
+               ("oil_drum", .4, 6.85, 0, 0), ("oil_drum", .4, 7.5, 0, 0), ("hose_reel", 10.0, 1.4, 1.2, -90),
+               ("poster", 10.0, 4.5, 1.3, -90), ("clock", 6.2, 8.0, 2.7, 0), ("tool_cabinet", 6.5, 2.0, 0, -90),
+               ("trash_bin", 7.4, .45, 0, 0)],
+}
+HOMES = ("student_home", "adult_flat")
+NO_RADIATOR = ("grocery", "garage")
