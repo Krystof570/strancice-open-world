@@ -10,6 +10,8 @@
 - Kompatibilita s Codexem v07: jeho portable testy prošly s novou databází po úpravě pevných počtů (patch `Integration/codex_v07_location_counts.patch`). Jeho opravy interpretu scénářů jsou převzaté beze změny. Původní obsah `TEST_REPORT.md` je obnoven (dříve ho moje zpráva přepsala).
 - Review Workovy větve v07 (vlastní rendery před/po ze stejných kamer): tráva a pole splývají do bledé plochy, dlažba na náměstí zmizela, keře vypadají jako sudy, průmyslové haly u nádraží dostaly okenní řady jako panelák. Jeho soubory jsem neměnil; nálezy jsou v handoffu.
 
+- Kontrola 13 pohledů z výšky očí našla vady: u 4 pohledů (student_home pokoj/ložnice, adult_flat obývák/ložnice) kamera stojí u příčky nebo dveří a výhled zakrývá hnědá plocha, v čekárně vypadá modrý automat nakloněný. Je to chyba pozic kamer/umístění, ne vybavení; neopraveno (render trvá ~4 min na pohled).
+
 ## Neověřeno / neuděláno
 
 - Žádný import do Unreal Engine, kompilace, hratelnost ani výkon.
