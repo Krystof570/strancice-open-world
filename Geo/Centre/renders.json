@@ -1,0 +1,122 @@
+[
+  {
+    "view": "Hodiny",
+    "title": "Průhled k hodinám",
+    "files": [
+      {
+        "name": "Hodiny_Before.jpg",
+        "sha256": "a42f5196534c4f88cb285f9aadd6c99e0350123c19d0bfcd909c1d2205203289"
+      },
+      {
+        "name": "Hodiny_After.jpg",
+        "sha256": "bbf79f3187c71f5517484d0ae89dbe4048ce657bebfe7c777299bfc4a8a107c3"
+      }
+    ],
+    "changed_px_above_12": 595718
+  },
+  {
+    "view": "Podloubi",
+    "title": "Podloubí a zahrádka",
+    "files": [
+      {
+        "name": "Podloubi_Before.jpg",
+        "sha256": "361c7a090594c539da0a47021bf9e89719d158f258a026d3cc38b83e402b2e42"
+      },
+      {
+        "name": "Podloubi_After.jpg",
+        "sha256": "c3c690b65a3e4ada225ef301214adade771802fca433974987aa9f4e8757a323"
+      }
+    ],
+    "changed_px_above_12": 482683
+  },
+  {
+    "view": "Nadrazi",
+    "title": "Nádraží ze Sokolské",
+    "files": [
+      {
+        "name": "Nadrazi_Before.jpg",
+        "sha256": "d8405716bcc024b784929061a87b0f2895fdcadf357b8a65838ba2e5cd5bafe9"
+      },
+      {
+        "name": "Nadrazi_After.jpg",
+        "sha256": "af4e761dd2222d75c9e19c2df725544b3ca1f72a1dd86e57a80f46c0d9655948"
+      }
+    ],
+    "changed_px_above_12": 126013
+  },
+  {
+    "view": "Vstup",
+    "title": "Hlavní vstup do stanice",
+    "files": [
+      {
+        "name": "Vstup_Before.jpg",
+        "sha256": "0ec770f485c1f54b438399a25a93f1e34e109757a14c24d434b6ddb7290b3d14"
+      },
+      {
+        "name": "Vstup_After.jpg",
+        "sha256": "39d5f194a26644a837088841df03f650e584255735f354074924386b62b804b9"
+      }
+    ],
+    "changed_px_above_12": 382572
+  },
+  {
+    "view": "Obchody",
+    "title": "Jižní strana náměstí",
+    "files": [
+      {
+        "name": "Obchody_Before.jpg",
+        "sha256": "71367fccf7b94116b0127bb48effae777fc092bfb0c35569023c0ad2b5c65d1e"
+      },
+      {
+        "name": "Obchody_After.jpg",
+        "sha256": "44e992bc4185158d7e8249e801b44ce1b975d0f1959f117f47abcb59951bb4ef"
+      }
+    ],
+    "changed_px_above_12": 700713
+  },
+  {
+    "view": "Revolucni",
+    "title": "Od Revoluční",
+    "files": [
+      {
+        "name": "Revolucni_Before.jpg",
+        "sha256": "49ea79721c5770639f74cbaa7777aeaed109e4765952cd8bb7fdc9ff39b50565"
+      },
+      {
+        "name": "Revolucni_After.jpg",
+        "sha256": "f71b2ab6ef027d7b886287310f685129182ec5b685c9aad04f85355e80fe9e18"
+      }
+    ],
+    "changed_px_above_12": 742161
+  },
+  {
+    "view": "Celek",
+    "title": "Náměstí shora",
+    "files": [
+      {
+        "name": "Celek_Before.jpg",
+        "sha256": "d8ce891a22ecd6475aed67ffd789f9a543b41f6d53393559e25a5f23bcbf3d2f"
+      },
+      {
+        "name": "Celek_After.jpg",
+        "sha256": "fe2c30e381955293dd347f8b3fbf3ae2b24bebccdb6b32d4c75c2353155b8709"
+      }
+    ],
+    "changed_px_above_12": 400731
+  },
+  {
+    "view": "Sokolska",
+    "title": "Sokolská od západu",
+    "files": [
+      {
+        "name": "Sokolska_Before.jpg",
+        "sha256": "1fba2fd0d1a75031970a49677477538d1b9c95b5ff4b19c5779635259e4f54bd"
+      },
+      {
+        "name": "Sokolska_After.jpg",
+        "sha256": "280c408064cf1ad9f05370fbea8fc55987643c51ea1383408d2f3fe1796ee461"
+      }
+    ],
+    "changed_px_above_12": 117972
+  }
+]

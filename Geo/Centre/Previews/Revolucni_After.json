@@ -1,0 +1,25 @@
+{
+  "location": [
+    896.9000244140625,
+    -968.5999755859375,
+    -9.539999961853027
+  ],
+  "rotation": [
+    1.6267057657241821,
+    7.314694983051595e-08,
+    -1.763229489326477
+  ],
+  "f_mm": 24.0,
+  "neutral_normals": [
+    "DepotAsphalt_NormalGL.png",
+    "Paving_NormalGL.png",
+    "Plaster_NormalGL.png",
+    "RoofTile_NormalGL.png",
+    "TrackGravel_NormalGL.png",
+    "TreeBark_NormalGL.png",
+    "WornConcrete_NormalGL.png"
+  ],
+  "samples": 32,
+  "width": 1280,
+  "seed": 751
+}

@@ -7,6 +7,7 @@ import json
 root=Path(__file__).resolve().parents[3]
 sc=bpy.context.scene
 assert sc.get('v075')
+centre=bool(sc.get('centre_review'))
 args=sys.argv[sys.argv.index('--')+1:]
 out=Path(args[0]).resolve()
 assert out!=Path(bpy.data.filepath).resolve() and out.suffix=='.blend'
@@ -38,9 +39,15 @@ for (path,_),im in images.items():
     im.pack()
     im.filepath='//textures/'+path.name
 sc['review_flat_normals']=','.join(sorted(missing))
-sc['attribution']='© ČÚZK / Zeměměřický úřad CC BY 4.0 · © OpenStreetMap contributors ODbL 1.0 · viz REFERENCE_AUDIT.md'
 note=bpy.data.texts.new('ČTI MĚ · V0.7.5')
-note.write('Strančice 1:1 · pracovní scéna, 14. 12. 2026\nNumerická 0 přepíná pohled kamery. F12 vyrenderuje Pivovarský rybník.\n')
+if centre:
+    note.write('Strančice · centrum 15. 12. 2026 · Numerická 0 přepíná kameru. F12 zobrazí průhled k hodinám.\n')
+    note.write('V kolekci Centrum · 15. 12. 2026 najdeš nové fasády. Původní verze zůstávají skryté. Výlohy a nápisy obchodů jsou návrh.\n')
+    note.write('Obrazová reference · Palickap, Wikimedia Commons, Strančice, náměstí Emila Kolbena a nádraží (1 a 2), 13. 8. 2026, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\n')
+    note.write('Úplný přehled zdrojů a odhadů · https://github.com/Krystof570/strancice-open-world/blob/work/v075-realistic-digital-twin/REFERENCE_AUDIT.md\n')
+else:
+    sc['attribution']='© ČÚZK / Zeměměřický úřad CC BY 4.0 · © OpenStreetMap contributors ODbL 1.0 · viz REFERENCE_AUDIT.md'
+    note.write('Strančice 1:1 · pracovní scéna, 14. 12. 2026\nNumerická 0 přepíná pohled kamery. F12 vyrenderuje Pivovarský rybník.\n')
 note.write('Kolekce V075 obsahuje doplňky. Výšky břehů, fasády a vegetace jsou odhady. Herní kolize se v tomto souboru netestují.\n')
 note.write('https://github.com/Krystof570/strancice-open-world/tree/work/v075-realistic-digital-twin\n')
 note.write('Neutrální náhrada chybějících normál v této přenosné kopii: '+sc['review_flat_normals']+'\n')
@@ -61,12 +68,21 @@ sc.cycles.max_bounces=4
 sc.cycles.use_denoising=False
 sc.render.resolution_x,sc.render.resolution_y,sc.render.resolution_percentage=1152,648,100
 sc.render.filepath='//Pivovarska.png'
+if centre:
+    sc.render.resolution_x,sc.render.resolution_y=1280,720
+    sc.cycles.samples,sc.cycles.seed=32,751
+    sc.render.filepath='//Namesti.png'
 sc.render.image_settings.file_format='PNG'
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(out),relative_remap=False,compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(out))
 sc=bpy.context.scene
 assert all(im.packed_file for im in bpy.data.images if im.source=='FILE')
-assert sc.camera.name=='Twin_Pivovarska'
-assert len(sc.objects)==json.loads((root/'Geo/DigitalTwin/build.json').read_text(encoding="utf-8"))['scene_objects']
+if centre:
+    sys.path.insert(0,str(root/'Tools/Blender/Centre'))
+    from check_centre import check
+    check(sc,json.loads((root/'Geo/Centre/build.json').read_text(encoding="utf-8")))
+else:
+    assert sc.camera.name=='Twin_Pivovarska'
+    assert len(sc.objects)==json.loads((root/'Geo/DigitalTwin/build.json').read_text(encoding="utf-8"))['scene_objects']
 print('PORTABLE',out.stat().st_size,len(sc.objects),len(images),sorted(missing))
