@@ -47,3 +47,8 @@ Ověřeno s `bpy` 5.3.1. Projektové `.blend` soubory vznikly ve starším Blend
 - Doplnit místa z dalších stránek katalogů a z webu obce; ověřit vstupy a otevírací doby na místě.
 - Vyzkoušet import jednoho interiéru, náměstí a poškozené Lípy v UE 5.9.
 - Fasády vzdálených domů (dnes hladké pláště) a oddělitelné díly karoserie.
+
+## Doplněk 2026-12-15 (pro Codex a Work)
+
+- Interiéry z větve `claude/v07-interiors` mají stejné názvy objektů a `enter_exit` jako dřív; přibyly objekty `*_dNN` (vybavení) a kolize v JSON (`decor_placements`). Import by neměl nic rozbít, v UE neověřeno.
+- Nálezy k Workově `work/v07-realistic-strancice` (rendery z kamer Square, Station, School, Student, Adult, Driver, Residential, Aerial): 1) tráva/pole příliš světlé a bez kontrastu proti původnímu stavu, 2) dlažba na Náměstí v „po“ vypadá jako hladký beton, 3) živé ploty (`Garden`) čtou jako zelené válce, 4) fasády průmyslových hal (RÚIAN 14544644, 118897322, 118897675) mají okna jako bytový dům, 5) střechy ztratily sytost; letecký pohled je bledý.
