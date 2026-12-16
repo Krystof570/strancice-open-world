@@ -345,6 +345,26 @@ void AStranciceLivingWorld::EndPlay(const EEndPlayReason::Type Reason)
     Super::EndPlay(Reason);
 }
 
+void AStranciceLivingWorld::GatherNearbyWitnessLocations(const FVector& AroundCm, float RadiusMetres,
+    TArray<FVector>& OutPositionsCm, bool& bOutPedestrianClose) const
+{
+    OutPositionsCm.Reset();
+    bOutPedestrianClose = false;
+    if (!Simulation) return;
+    const Point Origin = FromUE(AroundCm);
+    const double RadiusSq = static_cast<double>(RadiusMetres) * RadiusMetres;
+    for (const auto& Walker : Simulation->People())
+    {
+        if (!Walker.Active) continue;
+        const double Dx = Walker.Position.X - Origin.X;
+        const double Dy = Walker.Position.Y - Origin.Y;
+        const double DistSq = Dx * Dx + Dy * Dy;
+        if (DistSq <= 64.0) bOutPedestrianClose = true;
+        if (DistSq <= RadiusSq && OutPositionsCm.Num() < 8)
+            OutPositionsCm.Add(ToUE(Walker.Position));
+    }
+}
+
 void AStranciceLivingWorld::UpdateSimulation()
 {
     const auto* Controller = GetWorld()->GetFirstPlayerController();

@@ -80,6 +80,17 @@ void AStranciceHUD::DrawMinimap(const AStrancicePlayerController& Player)
 				DrawLine(Cathetus.X, Cathetus.Y, Tip.X, Tip.Y, HudAccent, 2.0f);
 			}
 		}
+		if (Player.IsPoliceAlertActive())
+		{
+			const FLinearColor PoliceBlue(0.24f, 0.56f, 0.98f);
+			for (const FVector& PatrolCm : Player.LifePolicePatrolLocations())
+			{
+				const FVector2D PatrolUV = MapUV(PatrolCm);
+				const FVector2D PatrolPos(Left + PatrolUV.X * Size, Top + PatrolUV.Y * Size);
+				DrawRect(HudPanel, PatrolPos.X - 5.f, PatrolPos.Y - 5.f, 10.f, 10.f);
+				DrawRect(PoliceBlue, PatrolPos.X - 3.f, PatrolPos.Y - 3.f, 6.f, 6.f);
+			}
+		}
 	}
 	else
 	{

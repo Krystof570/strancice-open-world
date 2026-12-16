@@ -93,6 +93,9 @@ public:
 	int32 GetLifeRepairCost() const;
 	void RepairLifeCondition();
 	void SetLifeHeadlights(bool bEnabled);
+	bool AreLifeHeadlightsEnabled() const { return bLifeHeadlightsEnabled; }
+	bool AreHeadlightsFunctional() const { return LifeCondition.FindRef(TEXT("lights")) >= 40; }
+	int32 GetAverageLifeCondition() const;
 	void SetLifeParkedPose(const FTransform& Pose);
 	UFUNCTION(BlueprintCallable, Category = "Strancice|Import")
 	void SetLifeSmokeMaterial(UMaterialInterface* Material) { LifeSmokeMaterial = Material; }

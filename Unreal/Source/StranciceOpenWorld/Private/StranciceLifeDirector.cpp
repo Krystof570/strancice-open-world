@@ -23,6 +23,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Life/LifeRules.h"
+#include "Life/PoliceSystem.h"
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
@@ -31,6 +32,7 @@
 #include "StranciceCharacter.h"
 #include "StranciceLifeSave.h"
 #include "StranciceInformationPoint.h"
+#include "StranciceLivingWorld.h"
 #include "StrancicePlayerController.h"
 #include "StranciceVehiclePawn.h"
 #include "StranciceWorldAudio.h"
@@ -138,6 +140,14 @@ FSoftObjectPath RoomAsset(const FString& Room, const FString& Suffix)
     const FString Name = Room + TEXT("_") + Suffix;
     return FSoftObjectPath(FString::Printf(TEXT("/Game/Strancice/Life/Rooms/%s/%s.%s"), *Room, *Name, *Name));
 }
+
+double LocalSpeedLimitKmh(const FVector& LocationCm)
+{
+    // Centre around Náměstí Emila Kolbena & ZŠ Emila Kolbena has a 30 km/h calm zone.
+    const FVector2D CentreCm(90500.0, 94500.0);
+    return FVector2D::DistSquared(FVector2D(LocationCm.X, LocationCm.Y), CentreCm) <= FMath::Square(12500.0)
+        ? 30.0 : 50.0;
+}
 }
 
 AStranciceLifeDirector::AStranciceLifeDirector()
@@ -146,6 +156,8 @@ AStranciceLifeDirector::AStranciceLifeDirector()
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));
     SetActorEnableCollision(true);
 }
+
+AStranciceLifeDirector::~AStranciceLifeDirector() = default;
 
 bool AStranciceLifeDirector::LoadInput()
 {
@@ -407,6 +419,7 @@ bool AStranciceLifeDirector::Start(AStranciceCharacter& Character, const FString
         if (It->ActorHasTag(TEXT("LifeStreetLight")))
             StreetLights.Add(*It);
     WitnessSeconds = 0;
+    LoadPoliceFromSave();
     UpdateDaylight();
     Save(&Character);
     Message = FText::FromString(TEXT("Životní scénář připraven."));
@@ -424,6 +437,7 @@ void AStranciceLifeDirector::EndPlay(const EEndPlayReason::Type Reason)
 bool AStranciceLifeDirector::Save(const AStranciceCharacter* Character)
 {
     if (!State) return false;
+    SyncPoliceToSave();
     if (Character) State->FootPosition = Character->GetLifeSaveTransform();
     State->Interior = ActiveRoom;
     if (const auto* Vehicle = PlayerCar.Get())
@@ -541,66 +555,237 @@ void AStranciceLifeDirector::ApplyEvent(const FString& Event, float Scale)
 
 void AStranciceLifeDirector::RecordDrive(AStranciceVehiclePawn& Vehicle)
 {
-    if (State)
-        PlayerCar = &Vehicle;
+    if (!State) return;
+    PlayerCar = &Vehicle;
+    if (State->Scenario == TEXT("student_15") && State->Flags.Contains(TEXT("grounded")))
+    {
+        if (auto* Controller = Cast<AStrancicePlayerController>(Vehicle.GetController()))
+            Controller->LifeNotice(FText::FromString(TEXT("Máš domácí vězení · další kontrola zhorší následky.")));
+    }
+}
+
+void AStranciceLifeDirector::LoadPoliceFromSave()
+{
+    using namespace Strancice::Life;
+    Police = MakeUnique<PoliceSystem>();
+    PatrolUnit CentrePatrol;
+    CentrePatrol.Id = 1;
+    CentrePatrol.Position = {922.0, 966.0};
+    CentrePatrol.HomePosition = {922.0, 966.0};
+    CentrePatrol.Route = {{922.0, 966.0}, {860.0, 913.0}, {908.0, 889.0}, {975.0, 920.0}};
+    PatrolUnit EastPatrol;
+    EastPatrol.Id = 2;
+    EastPatrol.Position = {1015.0, 855.0};
+    EastPatrol.HomePosition = {1015.0, 855.0};
+    EastPatrol.Route = {{1015.0, 855.0}, {955.0, 835.0}, {885.0, 945.0}, {945.0, 995.0}};
+    Police->ConfigurePatrols({CentrePatrol, EastPatrol});
+
+    PoliceRecord Saved;
+    Saved.Warnings = State->PoliceWarnings;
+    Saved.Tickets = State->PoliceTickets;
+    Saved.PenaltyPoints = State->PolicePoints;
+    Saved.TotalFinesCzk = State->PoliceFinesCzk;
+    Saved.LastStopMinute = State->PoliceLastStopMinute;
+    Saved.WantedUntilMinute = State->WantedUntil >= 0 ? static_cast<double>(State->WantedUntil) : -1.0;
+    Police->RestoreRecord(Saved);
+}
+
+void AStranciceLifeDirector::SyncPoliceToSave()
+{
+    if (!State || !Police) return;
+    const auto& Record = Police->Record();
+    State->PoliceWarnings = Record.Warnings;
+    State->PoliceTickets = Record.Tickets;
+    State->PolicePoints = Record.PenaltyPoints;
+    State->PoliceFinesCzk = Record.TotalFinesCzk;
+    State->PoliceLastStopMinute = FMath::RoundToInt(Record.LastStopMinute);
+    State->WantedUntil = Record.WantedUntilMinute >= 0.0 ? FMath::CeilToInt(Record.WantedUntilMinute) : -1;
+}
+
+Strancice::Life::VisibilityContext AStranciceLifeDirector::BuildPoliceVisibility(const AStranciceVehiclePawn* Vehicle) const
+{
+    const double Fraction = FMath::Fmod(State->Minute, 1440.) / 1440.;
+    const double Elevation = 58. * FMath::Sin((Fraction - .25) * 2. * UE_PI);
+    const double Daylight = FMath::Clamp((Elevation + 5.) / 24., 0., 1.);
+    const auto Weather = LifeWeather(State->Minute);
+    Strancice::Life::VisibilityContext Context;
+    Context.FogDensity = Weather.Fog;
+    Context.Sunlight = Daylight;
+    Context.Rain = Weather.Rain;
+    Context.bHeadlightsOn = Vehicle && Vehicle->AreLifeHeadlightsEnabled() && Vehicle->AreHeadlightsFunctional();
+    Context.BaseSightMetres = 42.0;
+    return Context;
+}
+
+void AStranciceLifeDirector::GatherPoliceWitnesses(const FVector& TargetCm, const AActor* IgnoreActor, double SightRangeMetres,
+    std::vector<Strancice::Life::WitnessSource>& OutWitnesses, bool& bOutPedestrianClose) const
+{
+    OutWitnesses.clear();
+    bOutPedestrianClose = false;
+    const UWorld* World = GetWorld();
+    if (!World) return;
+    const FVector TargetEyes = TargetCm + FVector(0, 0, 90);
+    const double SightCmSq = FMath::Square(SightRangeMetres * 100.0);
+
+    const auto HasLOS = [&](const FVector& FromCm, const AActor* IgnoreSelf) -> bool
+    {
+        if (FVector::DistSquared(FromCm, TargetEyes) > SightCmSq) return false;
+        FHitResult Hit;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(StranciceLifeWitness), true, IgnoreSelf);
+        if (IgnoreActor) Query.AddIgnoredActor(IgnoreActor);
+        return !World->LineTraceSingleByChannel(Hit, FromCm, TargetEyes, ECC_Visibility, Query)
+            || Hit.GetActor() == IgnoreActor;
+    };
+
+    if (Police)
+    {
+        for (const auto& Unit : Police->Patrols())
+        {
+            const FVector PatrolCm(Unit.Position.X * 100.0, Unit.Position.Y * 100.0, TargetCm.Z + 145.0);
+            OutWitnesses.push_back({Unit.Id, Unit.Position, true, HasLOS(PatrolCm, nullptr)});
+        }
+    }
+
+    for (TActorIterator<AStranciceInformationPoint> It(World); It; ++It)
+    {
+        if (!It->ActorHasTag(TEXT("LifePoliceWitness"))) continue;
+        const FVector Eyes = It->GetActorLocation() + FVector(0, 0, 165);
+        OutWitnesses.push_back({-1, {Eyes.X / 100.0, Eyes.Y / 100.0}, true, HasLOS(Eyes, *It)});
+    }
+
+    for (TActorIterator<AStranciceLivingWorld> It(World); It; ++It)
+    {
+        TArray<FVector> PedPositions;
+        bool bClose = false;
+        It->GatherNearbyWitnessLocations(TargetCm, static_cast<float>(SightRangeMetres), PedPositions, bClose);
+        bOutPedestrianClose |= bClose;
+        int32 CivId = 100;
+        for (const FVector& PedCm : PedPositions)
+        {
+            const FVector Eyes = PedCm + FVector(0, 0, 155);
+            OutWitnesses.push_back({CivId++, {PedCm.X / 100.0, PedCm.Y / 100.0}, false, HasLOS(Eyes, nullptr)});
+        }
+        break;
+    }
+}
+
+void AStranciceLifeDirector::ApplyPoliceOutcome(const Strancice::Life::PoliceEventResult& Result, AStranciceVehiclePawn* Vehicle)
+{
+    if (!State) return;
+    if (Result.bTriggerSiren)
+    {
+        if (auto* Audio = WorldAudio.Get())
+        {
+            const FVector SirenCm(Result.SirenPosition.X * 100.0, Result.SirenPosition.Y * 100.0,
+                Vehicle ? Vehicle->GetActorLocation().Z : 0.0);
+            Audio->PlayWitnessSiren(SirenCm);
+        }
+    }
+    auto* Controller = Vehicle ? Cast<AStrancicePlayerController>(Vehicle->GetController()) : nullptr;
+    if (!Controller)
+        Controller = Cast<AStrancicePlayerController>(UGameplayStatics::GetPlayerController(this, 0));
+    if (Controller && !Result.NoticeCs.empty())
+        Controller->LifeNotice(FText::FromString(UTF8_TO_TCHAR(Result.NoticeCs.c_str())));
+
+    if (Result.bStopResolved)
+    {
+        const FString EventName = UTF8_TO_TCHAR(Result.EventId.c_str());
+        if (!EventName.IsEmpty())
+        {
+            ApplyEvent(EventName);
+            double JsonFine = 0;
+            if (const auto Rule = Child(Child(Input.FindRef(TEXT("consequences")), TEXT("events")), EventName))
+                Rule->TryGetNumberField(TEXT("fine_czk_game"), JsonFine);
+            const int32 ExtraFine = FMath::Max(0, Result.FineCzk - FMath::RoundToInt(JsonFine));
+            State->Money -= ExtraFine;
+        }
+        if (Police && Police->Record().PenaltyPoints >= 12)
+            State->Flags.AddUnique(TEXT("licence_suspended"));
+        State->LastControlMinute = FMath::FloorToInt(State->Minute);
+        if (Vehicle) Vehicle->ClearDriveInput();
+        SyncPoliceToSave();
+        Save(nullptr);
+    }
+    else if (Result.bDetectionChanged || Result.bStopInitiated || Result.bEscalatedToPursuit || Result.bEscaped)
+    {
+        SyncPoliceToSave();
+        if (Result.bStopInitiated || Result.bEscalatedToPursuit)
+            Save(nullptr);
+    }
+}
+
+void AStranciceLifeDirector::RecordCollision(AStranciceVehiclePawn& Vehicle, double ImpactKmh,
+    const FVector& ImpactPoint, const AActor* OtherActor)
+{
+    if (!State || !Police) return;
+    if (!Cast<APlayerController>(Vehicle.GetController())) return;
+    const auto Visibility = BuildPoliceVisibility(&Vehicle);
+    std::vector<Strancice::Life::WitnessSource> Witnesses;
+    bool bPedClose = false;
+    GatherPoliceWitnesses(ImpactPoint, &Vehicle, Strancice::Life::EffectiveSightRangeMetres(Visibility),
+        Witnesses, bPedClose);
+    Strancice::Life::AccidentReport Report;
+    Report.NowMinute = State->Minute;
+    Report.Location = {ImpactPoint.X / 100.0, ImpactPoint.Y / 100.0};
+    Report.ImpactKmh = ImpactKmh;
+    Report.bHitPedestrianOrTraffic = bPedClose || (OtherActor && OtherActor->IsA<AStranciceCharacter>());
+    Report.bPlayerDriving = true;
+    ApplyPoliceOutcome(Police->ReportAccident(Report, Visibility, Witnesses), &Vehicle);
+}
+
+TArray<FVector> AStranciceLifeDirector::ActivePolicePatrolLocationsCm() const
+{
+    TArray<FVector> Result;
+    if (!Police || !Police->IsStopOrPursuitActive()) return Result;
+    const int32 Idx = Police->ActivePatrolIndex();
+    const auto& Patrols = Police->Patrols();
+    if (Idx >= 0 && Idx < static_cast<int32>(Patrols.size()))
+    {
+        const auto& Unit = Patrols[Idx];
+        Result.Emplace(Unit.Position.X * 100.0, Unit.Position.Y * 100.0, 0.0);
+    }
+    return Result;
+}
+
+bool AStranciceLifeDirector::IsPolicePursuitOrStopActive() const
+{
+    return Police && Police->IsStopOrPursuitActive();
 }
 
 void AStranciceLifeDirector::AssessDriver()
 {
     const auto Config = Scenario();
+    if (!State || !Config || !Police)
+    {
+        WitnessSeconds = 0;
+        return;
+    }
     auto* Vehicle = PlayerCar.Get();
-    const int32 Now = FMath::FloorToInt(State->Minute);
-    if (State->WantedUntil >= 0 && State->WantedUntil <= Now)
-        State->WantedUntil = -1;
-    if (!Config || Config->GetBoolField(TEXT("driving_licence")) || !Vehicle
-        || !Cast<APlayerController>(Vehicle->GetController())
-        || (State->LastControlMinute >= 0 && Now - State->LastControlMinute < 15))
-    {
-        WitnessSeconds = 0;
-        return;
-    }
-    bool bObserved = false;
-    FVector WitnessPosition = FVector::ZeroVector;
-    const FVector Target = Vehicle->GetActorLocation() + FVector(0, 0, 90);
-    for (TActorIterator<AStranciceInformationPoint> It(GetWorld()); It; ++It)
-    {
-        if (!It->ActorHasTag(TEXT("LifePoliceWitness"))) continue;
-        const FVector Eyes = It->GetActorLocation() + FVector(0, 0, 165);
-        if (FVector::DistSquared(Eyes, Target) > FMath::Square(3300.)) continue;
-        FHitResult Hit;
-        const FCollisionQueryParams Query(SCENE_QUERY_STAT(StranciceLifeWitness), true, *It);
-        bObserved = !GetWorld()->LineTraceSingleByChannel(Hit, Eyes, Target, ECC_Visibility, Query)
-            || Hit.GetActor() == Vehicle;
-        if (bObserved)
-        {
-            WitnessPosition = Eyes;
-            break;
-        }
-    }
-    const bool bMoving = FMath::Abs(Vehicle->GetSpeedKmh()) >= 3.f;
-    auto* Controller = Cast<AStrancicePlayerController>(Vehicle->GetController());
-    if (State->WantedUntil >= 0)
-    {
-        if (!bObserved || bMoving) return;
-        State->WantedUntil = -1;
-        State->LastControlMinute = Now;
-        ApplyEvent(TEXT("driving_without_licence_detected"));
-        Vehicle->ClearDriveInput();
-        if (Controller)
-            Controller->LifeNotice(FText::FromString(TEXT("Herní kontrola skončila. Rodiče dostali zprávu.")));
-        Save(nullptr);
-        return;
-    }
-    WitnessSeconds = bObserved && bMoving ? WitnessSeconds + 1 : 0;
-    if (WitnessSeconds >= 3)
-    {
-        WitnessSeconds = 0;
-        State->WantedUntil = Now + FMath::CeilToInt(60.f * WorldMinutesPerSecond);
-        if (auto* Audio = WorldAudio.Get()) Audio->PlayWitnessSiren(WitnessPosition);
-        if (Controller)
-            Controller->LifeNotice(FText::FromString(TEXT("Herní kontrola · zastav v dohledu kontrolního bodu.")));
-        Save(nullptr);
-    }
+    const bool bPlayerDriving = Vehicle && Cast<APlayerController>(Vehicle->GetController());
+    const APawn* PlayerPawn = UGameplayStatics::GetPlayerPawn(this, 0);
+    const FVector LocationCm = bPlayerDriving ? Vehicle->GetActorLocation()
+        : (PlayerPawn ? PlayerPawn->GetActorLocation() : FVector::ZeroVector);
+
+    const auto Visibility = BuildPoliceVisibility(bPlayerDriving ? Vehicle : nullptr);
+    std::vector<Strancice::Life::WitnessSource> Witnesses;
+    bool bPedClose = false;
+    GatherPoliceWitnesses(LocationCm, bPlayerDriving ? Vehicle : nullptr,
+        Strancice::Life::EffectiveSightRangeMetres(Visibility), Witnesses, bPedClose);
+
+    Strancice::Life::DriverTelemetry Telemetry;
+    Telemetry.NowMinute = State->Minute;
+    Telemetry.DtSeconds = 1.0;
+    Telemetry.PlayerPosition = {LocationCm.X / 100.0, LocationCm.Y / 100.0};
+    Telemetry.bInVehicle = bPlayerDriving;
+    Telemetry.bHasLicence = Config->GetBoolField(TEXT("driving_licence")) && Police->Record().PenaltyPoints < 12;
+    Telemetry.SpeedKmh = bPlayerDriving ? FMath::Abs(Vehicle->GetSpeedKmh()) : 0.0;
+    Telemetry.SpeedLimitKmh = LocalSpeedLimitKmh(LocationCm);
+    Telemetry.bNearPedestriansOrCrossing = bPedClose;
+    Telemetry.bLightsDamagedOrOffAtNight = bPlayerDriving && Visibility.Sunlight < 0.25
+        && (!Vehicle->AreLifeHeadlightsEnabled() || !Vehicle->AreHeadlightsFunctional());
+    Telemetry.VehicleAvgCondition = bPlayerDriving ? Vehicle->GetAverageLifeCondition() : 100;
+
+    ApplyPoliceOutcome(Police->Step(Telemetry, Visibility, Witnesses), bPlayerDriving ? Vehicle : nullptr);
 }
 
 void AStranciceLifeDirector::UpdateDaylight()
@@ -979,6 +1164,7 @@ bool AStranciceLifeDirector::DoAction(const FPoint& Point, FText& Message)
     {
         AdvanceTo((Today + 1) * MinutesPerDay + 7 * 60);
         State->Energy = 100.f;
+        State->Flags.Remove(TEXT("grounded"));
         Message = FText::FromString(TEXT("Odpočinek do 07:00 následujícího dne."));
         return true;
     }
@@ -1124,6 +1310,11 @@ FText AStranciceLifeDirector::Status() const
         Destination = FString::Printf(TEXT(" · Cíl: %s (%d m, %s)"), *Room->Title,
                                       FMath::RoundToInt(Delta.Size2D() / 100), Direction);
     }
+    if (Police && Police->IsStopOrPursuitActive())
+    {
+        const bool bPursuit = Police->Record().Escalation == Strancice::Life::EscalationLevel::Pursuit;
+        Destination += bPursuit ? TEXT(" · PČR: Pronásledování") : TEXT(" · PČR: Zastav ke kontrole");
+    }
     return FText::FromString(FString::Printf(TEXT("Den %d · %02d:%02d · %d Kč%s"), Today + 1, Now / 60, Now % 60,
                                             State->Money, *Destination));
 }
@@ -1145,8 +1336,23 @@ FText AStranciceLifeDirector::PhoneSummary() const
         default: break;
     }
     Display += FString::Printf(TEXT("\nPočasí · %s"), Conditions);
-    if (State->WantedUntil > State->Minute)
+    if (Police)
+    {
+        const auto& Record = Police->Record();
+        if (Police->IsStopOrPursuitActive())
+            Display += Record.Escalation == Strancice::Life::EscalationLevel::Pursuit
+                ? TEXT("\nPČR · probíhá pronásledování hlídkou")
+                : TEXT("\nPČR · aktivní výzva k zastavení a kontrole");
+        else if (State->WantedUntil > State->Minute)
+            Display += TEXT("\nPČR · hlídka prověřuje oznámení");
+        if (Record.PenaltyPoints > 0 || Record.TotalFinesCzk > 0 || Record.Warnings > 0)
+            Display += FString::Printf(TEXT("\nKarta řidiče · %d/12 bodů · pokuty %d Kč · domluv %d"),
+                Record.PenaltyPoints, Record.TotalFinesCzk, Record.Warnings);
+    }
+    else if (State->WantedUntil > State->Minute)
         Display += TEXT("\nHerní kontrola · aktivní výzva k zastavení");
+    if (State->Flags.Contains(TEXT("grounded")))
+        Display += TEXT("\nDomácí vězení · aktivní");
     bool bAnyService = false;
     for (TActorIterator<AStranciceTransitPreview> It(GetWorld()); It; ++It)
     {

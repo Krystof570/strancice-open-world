@@ -1,5 +1,12 @@
 # Změny
 
+## 2026-12-16 · V0.8 Etapa 1 · Policejní systém a opravy (`antigravity/v08-gameplay`)
+
+- Přidán přenositelný C++17 policejní systém (`Private/Life/PoliceSystem.h/.cpp`): viditelnost podle mlhy, deště, denní doby a světel, hlídky, civilní svědci, detekce rychlosti/jízdy bez oprávnění/nebezpečné jízdy/nehod, zastavení a kontrola, eskalace k pronásledování a únik mimo dohled.
+- Napojení na `AStranciceLifeDirector`, `AStranciceVehiclePawn` (hlášení kolizí a stav světel/vozu), `AStranciceLivingWorld` (blízcí chodci jako svědci), `UStranciceLifeSave` (body a pokuty při zachování `Version = 1`) a `AStranciceHUD` (indikace hlídky na minimapě při aktivním zásahu).
+- Opraveno zohlednění příznaku `grounded` při řízení a obnova po přespání, přidány policejní události do `Data/LifeSim/consequences.json` a `npc_reactions.json`, a opraven null check v `Tools/Unreal/Test-WindowsReadiness.ps1`.
+- Přidány testy `police_system_test.cpp`, `StrancicePoliceTests.cpp`, `test_police_data.py` a policejní scénáře v `test_scenarios.json`. Podrobnosti v [ANTIGRAVITY_PROGRESS.md](ANTIGRAVITY_PROGRESS.md) a [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md).
+
 ## 2026-12-14 · V0.7.5 · První úsek podrobné mapy
 
 - Převzato 20 dalších míst a 29 kotev. Původních 118 kotev má zachované souřadnice.

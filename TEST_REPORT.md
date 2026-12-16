@@ -1,5 +1,20 @@
 # Zpráva o testování
 
+## V0.8 · Etapa 1 · 16. 12. 2026 (`antigravity/v08-gameplay`)
+
+| Kontrola | Stav | Rozsah a výsledek |
+|---|---|---|
+| `python Tools/LifeSim/run_scenarios.py` | **Provedeno — prošlo** | 17 scénářů, 0 chyb (včetně nových policejních scénářů `adult_speeding_undetected_vs_ticket` a `adult_hit_and_run_escalation`). |
+| `python Tools/Tests/test_life_content.py` | **Provedeno — prošlo** | 3 testy OK (lokace, spawny, místnosti, poškození). |
+| `python Tools/Tests/test_police_data.py` | **Provedeno — prošlo** | 3 testy OK (konzistence `consequences.json`, `npc_reactions.json`, `npcs.json` a událostí v `PoliceSystem.cpp`). |
+| `python Tools/Unreal/living_asset_source.py` | **Provedeno — prošlo** | `PASS Work 0.5.2`: 284 odkazů, 6 vozidel, 11 postav, 9 klipů, 27 zvuků. |
+| Statická kontrola C++ | **Provedeno** | Ověřeno pořadí hlaviček pro UHT/UBT, odstranění nepoužitých proměnných, zpětná kompatibilita `UStranciceLifeSave` (`Version = 1`) a zabránění dvojímu stržení pokut. |
+| `Tools/Tests/police_system_test.cpp` a C++ testy | **Čeká na kompilaci** | Na stroji chybí MSVC, Windows SDK a `g++`/`clang++`. |
+| Kompilace UE 5.9.0 a `Strancice.Life.PoliceSystem` | **Čeká na kompilaci** | `UE_5.9` je přítomný, ale chybí MSVC C++ toolchain pro kompilaci C++ cílů a běh v PIE. |
+| `test_road_network.py`, `test_living_world_routes.py` | **Neprovedeno** | Lokální Python 3.14 nemá nainstalovaný balíček `shapely`. |
+
+[Průběh V0.8](ANTIGRAVITY_PROGRESS.md) · [Předání V0.8](ANTIGRAVITY_HANDOFF.md)
+
 ## V0.7.5 · výsledky k 14. 12. 2026
 
 Základem kontroly je V0.7 se stejnou sadou podkladů. Číselné výsledky platí pro geometrii z Blenderu 4.3.2 na Linuxu. [Reprodukce a rozsah](DIGITAL_TWIN_HANDOFF.md)

@@ -57,6 +57,48 @@
    "trust_at_least": 0,
    "line": "Chápu. Potřebuju čas.",
    "action": "move_apart"
+  },
+  {
+   "event": "police_warning",
+   "role": "police",
+   "trust_at_least": 0,
+   "line": "Tentokrát jen domluva. Zpomalte v obci.",
+   "action": "warn"
+  },
+  {
+   "event": "police_speeding_ticket",
+   "role": "police",
+   "trust_at_least": 0,
+   "line": "Překročení rychlosti v obci je za pokutu a body.",
+   "action": "fine"
+  },
+  {
+   "event": "police_reckless_fine",
+   "role": "police",
+   "trust_at_least": 0,
+   "line": "Ohrožení provozu nebereme na lehkou váhu.",
+   "action": "fine"
+  },
+  {
+   "event": "police_accident_fine",
+   "role": "police",
+   "trust_at_least": 0,
+   "line": "Nehodu jsme zadokumentovali. Pokračujte opatrně.",
+   "action": "fine"
+  },
+  {
+   "event": "police_fleeing_penalty",
+   "role": "police",
+   "trust_at_least": 0,
+   "line": "Neuposlechnutí výzvy k zastavení vás přijde draho.",
+   "action": "fine"
+  },
+  {
+   "event": "police_hit_and_run",
+   "role": "police",
+   "trust_at_least": 0,
+   "line": "Od nehody se neujíždí. Záznam postupujeme dál.",
+   "action": "fine"
   }
  ]
 }

@@ -43,6 +43,11 @@ public:
     UPROPERTY(SaveGame) int32 LastSettledDay = -1;
     UPROPERTY(SaveGame) int32 WantedUntil = -1;
     UPROPERTY(SaveGame) int32 LastControlMinute = -1;
+    UPROPERTY(SaveGame) int32 PoliceWarnings = 0;
+    UPROPERTY(SaveGame) int32 PoliceTickets = 0;
+    UPROPERTY(SaveGame) int32 PolicePoints = 0;
+    UPROPERTY(SaveGame) int32 PoliceFinesCzk = 0;
+    UPROPERTY(SaveGame) int32 PoliceLastStopMinute = -1000;
     UPROPERTY(SaveGame) int32 HomeworkDay = -1;
     UPROPERTY(SaveGame) int32 ShoppingDay = -1;
     UPROPERTY(SaveGame) int32 ShoppingDutyDay = -1;

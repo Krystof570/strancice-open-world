@@ -338,6 +338,16 @@ double AStrancicePlayerController::LifeWorldMinute() const
 	return LifeDirector ? LifeDirector->WorldMinute() : -1.;
 }
 
+TArray<FVector> AStrancicePlayerController::LifePolicePatrolLocations() const
+{
+	return LifeDirector ? LifeDirector->ActivePolicePatrolLocationsCm() : TArray<FVector>{};
+}
+
+bool AStrancicePlayerController::IsPoliceAlertActive() const
+{
+	return LifeDirector && LifeDirector->IsPolicePursuitOrStopActive();
+}
+
 void AStrancicePlayerController::OpenLifePhone()
 {
 	if (Screen == EStranciceScreen::None && LifeDirector && LifeDirector->IsPlaying())

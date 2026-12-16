@@ -23,6 +23,7 @@
 #include "Sound/SoundWave.h"
 #include "StranciceVehicleAnimInstance.h"
 #include "StranciceCharacter.h"
+#include "StranciceLifeDirector.h"
 #include "StranciceVehicleWheel.h"
 #include "StranciceWorldAudio.h"
 #include "TimerManager.h"
@@ -741,6 +742,22 @@ int32 AStranciceVehiclePawn::GetLifeRepairCost() const
     return Cost;
 }
 
+int32 AStranciceVehiclePawn::GetAverageLifeCondition() const
+{
+    const TCHAR* CoreParts[] = {TEXT("engine"), TEXT("brakes"), TEXT("wheels"), TEXT("suspension"), TEXT("lights"), TEXT("glass")};
+    int32 Sum = 0;
+    int32 Count = 0;
+    for (const TCHAR* Part : CoreParts)
+    {
+        if (const int32* Value = LifeCondition.Find(Part))
+        {
+            Sum += *Value;
+            ++Count;
+        }
+    }
+    return Count > 0 ? Sum / Count : 100;
+}
+
 void AStranciceVehiclePawn::RepairLifeCondition()
 {
     for (auto& Pair : LifeCondition) Pair.Value = 100;
@@ -814,6 +831,14 @@ void AStranciceVehiclePawn::OnLifeImpact(UPrimitiveComponent*, AActor* Other, UP
         Morph(TEXT("dmg_rear_bumper"));
     }
     ApplyLifeVisuals();
+    if (GetWorld())
+    {
+        for (TActorIterator<AStranciceLifeDirector> It(GetWorld()); It; ++It)
+        {
+            It->RecordCollision(*this, DeltaKmh, Hit.ImpactPoint, Other);
+            break;
+        }
+    }
 }
 
 void AStranciceVehiclePawn::ApplyLifeVisuals()

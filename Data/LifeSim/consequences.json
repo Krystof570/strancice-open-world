@@ -109,6 +109,74 @@
      5
     ]
    }
+  },
+  "police_warning": {
+   "npcs": {
+    "npc-police": [
+     -2,
+     -5
+    ]
+   }
+  },
+  "police_speeding_ticket": {
+   "npcs": {
+    "npc-police": [
+     -6,
+     -10
+    ]
+   },
+   "flags": [
+    "police_stop"
+   ],
+   "fine_czk_game": 800
+  },
+  "police_reckless_fine": {
+   "npcs": {
+    "npc-police": [
+     -10,
+     -15
+    ]
+   },
+   "flags": [
+    "police_stop"
+   ],
+   "fine_czk_game": 2500
+  },
+  "police_accident_fine": {
+   "npcs": {
+    "npc-police": [
+     -8,
+     -12
+    ]
+   },
+   "flags": [
+    "police_stop"
+   ],
+   "fine_czk_game": 2000
+  },
+  "police_fleeing_penalty": {
+   "npcs": {
+    "npc-police": [
+     -18,
+     -25
+    ]
+   },
+   "flags": [
+    "police_stop"
+   ],
+   "fine_czk_game": 3500
+  },
+  "police_hit_and_run": {
+   "npcs": {
+    "npc-police": [
+     -22,
+     -30
+    ]
+   },
+   "flags": [
+    "police_stop"
+   ],
+   "fine_czk_game": 4500
   }
  },
  "detection": {

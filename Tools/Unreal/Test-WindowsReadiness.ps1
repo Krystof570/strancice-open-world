@@ -43,7 +43,7 @@ if (Test-Path -LiteralPath $vswhere) {
     $vs = @(& $vswhere -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json |
         ConvertFrom-Json | Select-Object displayName, installationVersion, installationPath)
 }
-$compilers = @($vs | ForEach-Object {
+$compilers = @($vs | Where-Object { $_ -and $_.installationPath } | ForEach-Object {
     Get-ChildItem (Join-Path $_.installationPath 'VC\Tools\MSVC\*\bin\Hostx64\x64\cl.exe') -ErrorAction SilentlyContinue |
         Select-Object -ExpandProperty FullName
 })

@@ -21,6 +21,9 @@ public:
     AStranciceLivingWorld();
     virtual ~AStranciceLivingWorld() override;
 
+    void GatherNearbyWitnessLocations(const FVector& AroundCm, float RadiusMetres,
+        TArray<FVector>& OutPositionsCm, bool& bOutPedestrianClose) const;
+
 protected:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;

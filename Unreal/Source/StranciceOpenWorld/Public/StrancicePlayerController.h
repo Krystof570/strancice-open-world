@@ -68,6 +68,8 @@ public:
 	bool UseLifeBusTicket(bool bConsume);
 	void LifeNotice(const FText& Message);
 	double LifeWorldMinute() const;
+	TArray<FVector> LifePolicePatrolLocations() const;
+	bool IsPoliceAlertActive() const;
 	void LifeRoomReady(bool bEntered, const FText& Message);
 	FText GetMenuNotice() const { return MenuNotice; }
 

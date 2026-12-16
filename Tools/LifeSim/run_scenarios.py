@@ -113,6 +113,14 @@ class Game:
             price = CFG["economy"]["expenses_czk"]["train_ticket_prague" if st["mode"] == "train" else "bus_ticket"]
             self.money -= price
             self.apply("used_transport")
+        elif kind == "police_check":
+            if not st.get("detected", True):
+                self.last = "undetected"
+            else:
+                self.apply(st["consequence"])
+                extra = st.get("extra_fine", 0)
+                if extra:
+                    self.money -= extra
 
     def value(self, path):
         head, _, key = path.partition(".")

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include <vector>
 #include "Engine/TimerHandle.h"
 #include "GameFramework/Actor.h"
 #include "StranciceLifeDirector.generated.h"
@@ -16,6 +17,13 @@ class UStaticMeshComponent;
 class UStranciceLifeSave;
 class FJsonObject;
 struct FStreamableHandle;
+namespace Strancice::Life
+{
+class PoliceSystem;
+struct PoliceEventResult;
+struct VisibilityContext;
+struct WitnessSource;
+}
 
 UCLASS()
 class AStranciceLifeDirector : public AActor
@@ -24,6 +32,7 @@ class AStranciceLifeDirector : public AActor
 
 public:
     AStranciceLifeDirector();
+    virtual ~AStranciceLifeDirector() override;
 
     bool Start(AStranciceCharacter& Character, const FString& Scenario, bool bContinue, FText& Message);
     bool Save(const AStranciceCharacter* Character);
@@ -45,6 +54,9 @@ public:
     FText Interaction(const AStranciceCharacter& Character) const;
     bool Interact(AStranciceCharacter& Character, FText& Message);
     void RecordDrive(AStranciceVehiclePawn& Vehicle);
+    void RecordCollision(AStranciceVehiclePawn& Vehicle, double ImpactKmh, const FVector& ImpactPoint, const AActor* OtherActor);
+    TArray<FVector> ActivePolicePatrolLocationsCm() const;
+    bool IsPolicePursuitOrStopActive() const;
 
 protected:
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -95,11 +107,18 @@ private:
     void ClearRoom();
     void OpenDoor(const FString& Id);
     bool DoAction(const FPoint& Point, FText& Message);
+    void LoadPoliceFromSave();
+    void SyncPoliceToSave();
+    Strancice::Life::VisibilityContext BuildPoliceVisibility(const AStranciceVehiclePawn* Vehicle) const;
+    void GatherPoliceWitnesses(const FVector& TargetCm, const AActor* IgnoreActor, double SightRangeMetres,
+        std::vector<Strancice::Life::WitnessSource>& OutWitnesses, bool& bOutPedestrianClose) const;
+    void ApplyPoliceOutcome(const Strancice::Life::PoliceEventResult& Result, AStranciceVehiclePawn* Vehicle);
     TWeakObjectPtr<ADirectionalLight> Sun;
     TWeakObjectPtr<AStranciceWorldAudio> WorldAudio;
     TWeakObjectPtr<AExponentialHeightFog> Fog;
     TArray<TWeakObjectPtr<APointLight>> StreetLights;
     TSharedPtr<FStreamableHandle> RoomStream;
+    TUniquePtr<Strancice::Life::PoliceSystem> Police;
     int32 WitnessSeconds = 0;
     float WorldMinutesPerSecond = 1.f;
 };

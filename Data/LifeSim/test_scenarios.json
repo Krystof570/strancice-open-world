@@ -336,6 +336,65 @@
      []
     ]
    }
+  },
+  {
+   "id": "adult_speeding_undetected_vs_ticket",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "police_check",
+     "detected": false
+    },
+    {
+     "event": "police_check",
+     "detected": true,
+     "consequence": "police_warning"
+    },
+    {
+     "event": "police_check",
+     "detected": true,
+     "consequence": "police_speeding_ticket"
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     24200
+    ],
+    "flags": [
+     "contains",
+     "police_stop"
+    ],
+    "trust.npc-police": [
+     "<",
+     50
+    ]
+   }
+  },
+  {
+   "id": "adult_hit_and_run_escalation",
+   "scenario": "adult_30",
+   "steps": [
+    {
+     "event": "police_check",
+     "detected": true,
+     "consequence": "police_hit_and_run"
+    }
+   ],
+   "expect": {
+    "money": [
+     "==",
+     20500
+    ],
+    "flags": [
+     "contains",
+     "police_stop"
+    ],
+    "memories.npc-police": [
+     "==",
+     1
+    ]
+   }
   }
  ]
 }

@@ -24,6 +24,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="strancice-checks-") as directory:
         for folder, source, check in (
             ("Life", "LifeRules.cpp", "life_rules_test.cpp"),
+            ("Life", "PoliceSystem.cpp", "police_system_test.cpp"),
             ("LivingWorld", "LivingSimulation.cpp", "living_simulation_test.cpp"),
         ):
             location = PRIVATE / folder
@@ -34,6 +35,7 @@ def main():
             run(binary)
     run(sys.executable, "Tools/Unreal/living_asset_source.py")
     run(sys.executable, "Tools/LifeSim/run_scenarios.py")
+    run(sys.executable, "Tools/Tests/test_police_data.py")
     stage = ["--staged", str(args.staged.resolve())] if args.staged else []
     run(sys.executable, "Tools/Tests/test_life_content.py", *stage)
     if args.gis:
