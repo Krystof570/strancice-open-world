@@ -108,3 +108,18 @@ DECOR_ITEMS = {
 }
 HOMES = ("student_home", "adult_flat")
 NO_RADIATOR = ("grocery", "garage")
+
+# Pohledy z výšky očí: místnost: {název: (pozice kamery, cíl)}. Kamery stojí na volné podlaze ≥ .3 m od stěn a nábytku (check_cameras.py).
+EYE = {
+    "grocery": {"vstup": ((1.0, .7, 1.65), (7.0, 6.5, 1.0)), "pokladna": ((11.2, 1.0, 1.65), (3.0, 6.0, 1.0))},
+    "classroom": {"od_dveri": ((.5, .6, 1.65), (7.5, 5.2, 1.0)), "od_tabule": ((8.5, .8, 1.65), (2.0, 4.5, .9))},
+    "waiting_room": {"od_vchodu": ((.9, .5, 1.65), (5.5, 5.5, 1.1)), "od_nastupiste": ((7.1, 5.5, 1.65), (2.0, 1.0, 1.0))},
+    "student_home": {"obyvak": ((5.3, 1.0, 1.65), (1.2, 4.2, .9)), "pokoj": ((6.7, 5.5, 1.65), (9.4, 7.0, .8)),
+                     "loznice": ((6.5, 3.9, 1.65), (9.4, 1.2, .8))},
+    "adult_flat": {"obyvak": ((4.3, 5.3, 1.65), (1.0, 1.2, .9)), "loznice": ((5.45, 4.05, 1.65), (7.2, 6.2, .8))},
+    "workplace": {"od_dveri": ((.6, .5, 1.65), (6.0, 4.6, .9))},
+    "garage": {"od_vrat": ((8.6, .7, 1.7), (2.5, 6.0, 1.0)), "od_pracovniho_stolu": ((8.8, 7.0, 1.7), (1.5, 1.5, 1.0))},
+}
+# Opravené pohledy se vykreslují vodorovně (nulový náklon), aby se svislé hrany nábytku neklopily.
+LEVEL_VIEWS = {("waiting_room", "od_vchodu"), ("waiting_room", "od_nastupiste"), ("student_home", "pokoj"),
+               ("student_home", "loznice"), ("adult_flat", "obyvak"), ("adult_flat", "loznice")}

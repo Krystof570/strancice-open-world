@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import bl  # noqa: E402
-from rooms import ROOMS  # noqa: E402
+from rooms import EYE, LEVEL_VIEWS, ROOMS  # noqa: E402
 
 
 def setup(samples=24, res=(960, 720)):
@@ -29,9 +29,10 @@ def setup(samples=24, res=(960, 720)):
     scene.world = world
 
 
-def camera(pos, target, lens=24):
+def camera(pos, target, lens=24, shift_y=0.0):
     cam = bpy.data.cameras.new("c")
     cam.lens = lens
+    cam.shift_y = shift_y
     obj = bpy.data.objects.new("c", cam)
     bpy.context.scene.collection.objects.link(obj)
     obj.location = pos
@@ -43,19 +44,6 @@ def render(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.context.scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
-
-
-# pohledy z výšky očí: místnost: {název: (pozice, cíl)}
-EYE = {
-    "grocery": {"vstup": ((1.0, .7, 1.65), (7.0, 6.5, 1.0)), "pokladna": ((11.2, 1.0, 1.65), (3.0, 6.0, 1.0))},
-    "classroom": {"od_dveri": ((.5, .6, 1.65), (7.5, 5.2, 1.0)), "od_tabule": ((8.5, .8, 1.65), (2.0, 4.5, .9))},
-    "waiting_room": {"od_vchodu": ((.9, .5, 1.65), (5.5, 5.5, 1.1)), "od_nastupiste": ((7.1, 5.5, 1.65), (2.0, 1.0, 1.0))},
-    "student_home": {"obyvak": ((5.6, .5, 1.65), (1.2, 4.2, .9)), "pokoj": ((6.3, 4.8, 1.65), (9.4, 7.4, .7)),
-                     "loznice": ((6.3, .7, 1.65), (9.6, 3.6, .7))},
-    "adult_flat": {"obyvak": ((4.6, .5, 1.65), (1.0, 5.6, .9)), "loznice": ((5.3, 3.45, 1.65), (7.8, 6.2, .7))},
-    "workplace": {"od_dveri": ((.6, .5, 1.65), (6.0, 4.6, .9))},
-    "garage": {"od_vrat": ((8.6, .7, 1.7), (2.5, 6.0, 1.0)), "od_pracovniho_stolu": ((8.8, 7.0, 1.7), (1.5, 1.5, 1.0))},
-}
 
 
 def lamp(pos, energy, size, color, rotation=None):
@@ -88,7 +76,10 @@ def eye_level(only=None):
                                 "W": ((.04, offset, 1.55), (0, -half, 0)), "E": ((w - .04, offset, 1.55), (0, half, 0))}[side]
                     lamp(pos, 28, width * .8, (.85, .91, 1), rot)
         for name, (position, target) in views.items():
-            camera(position, target, 17)
+            if (key, name) in LEVEL_VIEWS:  # vodorovný pohled: svislice zůstanou svislé, podlaha se doladí posunem objektivu
+                camera(position, (target[0], target[1], position[2]), 17, shift_y=-.1)
+            else:
+                camera(position, target, 17)
             render(bl.ASSETS / f"Previews/eye/{key}_{name}.jpg")
             print("render", key, name)
 
