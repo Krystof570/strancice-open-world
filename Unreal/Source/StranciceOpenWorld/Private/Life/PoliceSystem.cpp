@@ -8,6 +8,26 @@ namespace Strancice::Life
 {
 namespace
 {
+bool FinitePosition(Position2D P)
+{
+    return std::isfinite(P.X) && std::isfinite(P.Y);
+}
+
+bool PatrolHasSight(const PatrolUnit& Unit, Position2D Target, double Range,
+                    const std::vector<WitnessSource>& Witnesses)
+{
+    return std::any_of(Witnesses.begin(), Witnesses.end(), [&](const WitnessSource& W) {
+        return W.bIsPolice && W.Id == Unit.Id && W.bHasLineOfSight
+            && Distance2D(W.Position, Target) <= Range;
+    });
+}
+
+int SaturatingAdd(int Value, int Delta)
+{
+    return static_cast<int>(std::clamp(static_cast<long long>(Value) + Delta, 0LL,
+                                       static_cast<long long>(std::numeric_limits<int>::max())));
+}
+
 int OffenseSeverity(OffenseType Offense, const DriverTelemetry& Telemetry, const PoliceConfig& Config)
 {
     switch (Offense)
@@ -47,6 +67,9 @@ double Distance2D(Position2D A, Position2D B)
 
 double EffectiveSightRangeMetres(const VisibilityContext& Context)
 {
+    if (!std::isfinite(Context.BaseSightMetres) || !std::isfinite(Context.FogDensity)
+        || !std::isfinite(Context.Rain) || !std::isfinite(Context.Sunlight))
+        return 0.0;
     const double Base = std::max(8.0, Context.BaseSightMetres);
     const double FogFactor = std::clamp(1.0 - (Context.FogDensity - 0.006) * 10.5, 0.38, 1.0);
     const double RainFactor = std::clamp(1.0 - Context.Rain * 0.45, 0.55, 1.0);
@@ -74,20 +97,34 @@ PoliceSystem::PoliceSystem(PoliceConfig InConfig)
 
 void PoliceSystem::ConfigurePatrols(std::vector<PatrolUnit> InPatrols)
 {
+    ReleaseEngagingPatrol(0.0, 0.0);
+    Reports.clear();
+    State.ActiveOffense = OffenseType::None;
+    State.Escalation = EscalationLevel::None;
+    State.WantedUntilMinute = -1.0;
     Units = std::move(InPatrols);
-    EngagingPatrol = -1;
 }
 
 void PoliceSystem::RestoreRecord(const PoliceRecord& Saved)
 {
+    ReleaseEngagingPatrol(0.0, 0.0);
+    Reports.clear();
     State = Saved;
+    State.Warnings = std::max(0, State.Warnings);
+    State.Tickets = std::max(0, State.Tickets);
+    State.TotalFinesCzk = std::max(0, State.TotalFinesCzk);
+    State.PenaltyPoints = std::clamp(State.PenaltyPoints, 0, 12);
+    if (!std::isfinite(State.LastStopMinute)) State.LastStopMinute = -1000.0;
+    State.ActiveOffense = OffenseType::None;
+    State.Escalation = EscalationLevel::None;
+    State.WantedUntilMinute = -1.0;
 }
 
 bool PoliceSystem::IsStopOrPursuitActive() const
 {
-    return EngagingPatrol >= 0 && EngagingPatrol < static_cast<int>(Units.size())
+    return bCheckpointStop || (EngagingPatrol >= 0 && EngagingPatrol < static_cast<int>(Units.size())
         && (Units[EngagingPatrol].State == PatrolState::PullingOver
-            || Units[EngagingPatrol].State == PatrolState::Pursuing);
+            || Units[EngagingPatrol].State == PatrolState::Pursuing));
 }
 
 OffenseType PoliceSystem::EvaluateDrivingOffense(const DriverTelemetry& Telemetry, int& OutSeverity) const
@@ -127,21 +164,16 @@ bool PoliceSystem::AnyDirectPoliceSight(Position2D Target, const VisibilityConte
     const double Range = EffectiveSightRangeMetres(Visibility);
     for (std::size_t I = 0; I < Units.size(); ++I)
     {
-        if (Distance2D(Units[I].Position, Target) <= Range)
+        if (PatrolHasSight(Units[I], Target, Range, Witnesses))
         {
-            const auto Match = std::find_if(Witnesses.begin(), Witnesses.end(), [&](const WitnessSource& W) {
-                return W.bIsPolice && W.Id == Units[I].Id;
-            });
-            if (Match == Witnesses.end() || Match->bHasLineOfSight)
-            {
-                OutPatrolIdx = static_cast<int>(I);
-                return true;
-            }
+            OutPatrolIdx = static_cast<int>(I);
+            return true;
         }
     }
     for (const auto& W : Witnesses)
     {
-        if (W.bIsPolice && W.bHasLineOfSight && Distance2D(W.Position, Target) <= Range)
+        const bool bMobile = std::any_of(Units.begin(), Units.end(), [&](const PatrolUnit& U) { return U.Id == W.Id; });
+        if (W.bIsPolice && !bMobile && W.bHasLineOfSight && Distance2D(W.Position, Target) <= Range)
             return true;
     }
     return false;
@@ -218,6 +250,8 @@ void PoliceSystem::ReleaseEngagingPatrol(double NowMinute, double CooldownMinute
         Unit.StateTimerSeconds = 0.;
     }
     EngagingPatrol = -1;
+    bCheckpointStop = false;
+    ObservedOffense = OffenseType::None;
     DirectNoticeSeconds = 0.;
     CivilianNoticeSeconds = 0.;
     StopProgressSeconds = 0.;
@@ -230,24 +264,25 @@ void PoliceSystem::ReleaseEngagingPatrol(double NowMinute, double CooldownMinute
 PoliceEventResult PoliceSystem::ResolveTrafficStop(const DriverTelemetry& Telemetry)
 {
     PoliceEventResult Result;
+    if (State.ActiveOffense == OffenseType::None) return Result;
     Result.bStopResolved = true;
     Result.PrimaryOffense = State.ActiveOffense;
 
     const bool bFirstMinorSpeed = State.ActiveOffense == OffenseType::Speeding
         && RecordedSpeedOverKmh < Config.SeriousSpeedingOverKmh
-        && State.Warnings == 0 && State.Tickets == 0 && Telemetry.bHasLicence;
+        && State.Warnings == 0 && State.Tickets == 0;
 
     if (bFirstMinorSpeed)
     {
-        ++State.Warnings;
+        State.Warnings = SaturatingAdd(State.Warnings, 1);
         State.Escalation = EscalationLevel::Warning;
         Result.Escalation = EscalationLevel::Warning;
         Result.EventId = "police_warning";
         Result.NoticeCs = "Hlídka PČR: Napomenutí za rychlost. Příště bude pokuta.";
     }
-    else if (State.ActiveOffense == OffenseType::UnlicensedDriving || !Telemetry.bHasLicence)
+    else if (State.ActiveOffense == OffenseType::UnlicensedDriving)
     {
-        ++State.Tickets;
+        State.Tickets = SaturatingAdd(State.Tickets, 1);
         State.Escalation = EscalationLevel::TrafficStop;
         Result.PrimaryOffense = OffenseType::UnlicensedDriving;
         Result.Escalation = EscalationLevel::TrafficStop;
@@ -258,7 +293,7 @@ PoliceEventResult PoliceSystem::ResolveTrafficStop(const DriverTelemetry& Teleme
     }
     else if (State.ActiveOffense == OffenseType::FleeingStop)
     {
-        ++State.Tickets;
+        State.Tickets = SaturatingAdd(State.Tickets, 1);
         State.Escalation = EscalationLevel::Pursuit;
         Result.Escalation = EscalationLevel::Pursuit;
         Result.FineCzk = Config.FleeingFineCzk;
@@ -268,7 +303,7 @@ PoliceEventResult PoliceSystem::ResolveTrafficStop(const DriverTelemetry& Teleme
     }
     else if (State.ActiveOffense == OffenseType::HitAndRun)
     {
-        ++State.Tickets;
+        State.Tickets = SaturatingAdd(State.Tickets, 1);
         State.Escalation = EscalationLevel::Pursuit;
         Result.Escalation = EscalationLevel::Pursuit;
         Result.FineCzk = Config.HitAndRunFineCzk;
@@ -278,7 +313,7 @@ PoliceEventResult PoliceSystem::ResolveTrafficStop(const DriverTelemetry& Teleme
     }
     else if (State.ActiveOffense == OffenseType::TrafficAccident)
     {
-        ++State.Tickets;
+        State.Tickets = SaturatingAdd(State.Tickets, 1);
         State.Escalation = EscalationLevel::Ticket;
         Result.Escalation = EscalationLevel::Ticket;
         Result.FineCzk = Config.AccidentFineCzk;
@@ -288,7 +323,7 @@ PoliceEventResult PoliceSystem::ResolveTrafficStop(const DriverTelemetry& Teleme
     }
     else if (State.ActiveOffense == OffenseType::RecklessDriving)
     {
-        ++State.Tickets;
+        State.Tickets = SaturatingAdd(State.Tickets, 1);
         State.Escalation = EscalationLevel::Ticket;
         Result.Escalation = EscalationLevel::Ticket;
         Result.FineCzk = Config.RecklessFineCzk;
@@ -299,7 +334,7 @@ PoliceEventResult PoliceSystem::ResolveTrafficStop(const DriverTelemetry& Teleme
     else
     {
         const bool bSerious = RecordedSpeedOverKmh >= Config.SeriousSpeedingOverKmh;
-        ++State.Tickets;
+        State.Tickets = SaturatingAdd(State.Tickets, 1);
         State.Escalation = EscalationLevel::Ticket;
         Result.Escalation = EscalationLevel::Ticket;
         Result.FineCzk = bSerious ? Config.SeriousSpeedFineCzk : Config.MinorSpeedFineCzk;
@@ -316,8 +351,9 @@ PoliceEventResult PoliceSystem::ResolveTrafficStop(const DriverTelemetry& Teleme
         Result.NoticeCs += " (+ 500 Kč za nevyhovující stav vozu)";
     }
 
-    State.TotalFinesCzk += Result.FineCzk;
-    State.PenaltyPoints = std::min(12, State.PenaltyPoints + Result.PointsDelta);
+    State.TotalFinesCzk = SaturatingAdd(State.TotalFinesCzk, Result.FineCzk);
+    Result.PointsDelta = std::min(Result.PointsDelta, 12 - State.PenaltyPoints);
+    State.PenaltyPoints += Result.PointsDelta;
     if (State.PenaltyPoints >= 12 && Result.PointsDelta > 0)
         Result.NoticeCs += " Dosaženo 12 bodů · ztráta oprávnění.";
     State.LastStopMinute = Telemetry.NowMinute;
@@ -332,7 +368,9 @@ PoliceEventResult PoliceSystem::ReportAccident(const AccidentReport& Accident, c
                                                const std::vector<WitnessSource>& Witnesses)
 {
     PoliceEventResult Result;
-    if (Accident.ImpactKmh < 12.0 && !Accident.bHitPedestrianOrTraffic)
+    if (!Accident.bPlayerDriving || !std::isfinite(Accident.NowMinute) || Accident.NowMinute < 0.0
+        || !FinitePosition(Accident.Location) || !std::isfinite(Accident.ImpactKmh) || Accident.ImpactKmh < 0.0
+        || (Accident.ImpactKmh < 12.0 && !Accident.bHitPedestrianOrTraffic))
         return Result;
 
     int PatrolIdx = -1;
@@ -346,13 +384,37 @@ PoliceEventResult PoliceSystem::ReportAccident(const AccidentReport& Accident, c
         return Result;
     }
 
-    bPendingAccidentAtScene = true;
-    AccidentScene = Accident.Location;
-    if (PriorityRank(OffenseType::TrafficAccident) > PriorityRank(State.ActiveOffense))
-        State.ActiveOffense = OffenseType::TrafficAccident;
-
-    if (bDirectPolice && PatrolIdx >= 0)
+    if (EngagingPatrol >= 0 || bCheckpointStop)
     {
+        // A witnessed crash may upgrade the current offence, but must not replace its patrol.
+        if (PriorityRank(OffenseType::TrafficAccident) > PriorityRank(State.ActiveOffense))
+        {
+            State.ActiveOffense = OffenseType::TrafficAccident;
+            if (EngagingPatrol >= 0 && Units[EngagingPatrol].State == PatrolState::Investigating)
+            {
+                bPendingAccidentAtScene = true;
+                AccidentScene = Accident.Location;
+                Units[EngagingPatrol].TargetPosition = Accident.Location;
+            }
+            StopProgressSeconds = 0.0;
+            Result.bDetectionChanged = true;
+            Result.PrimaryOffense = State.ActiveOffense;
+            Result.Escalation = State.Escalation;
+        }
+        return Result;
+    }
+
+    // Repeated collision callbacks describe one pending incident, not multiple fines.
+    Reports.erase(std::remove_if(Reports.begin(), Reports.end(), [&](const PendingReport& R) {
+        return Accident.NowMinute >= R.ExpiresAtMinute;
+    }), Reports.end());
+    if (!Reports.empty()) return Result;
+
+    if (bDirectPolice && PatrolIdx >= 0 && Units[PatrolIdx].IsAvailable(Accident.NowMinute))
+    {
+        bPendingAccidentAtScene = true;
+        AccidentScene = Accident.Location;
+        State.ActiveOffense = OffenseType::TrafficAccident;
         EngagingPatrol = PatrolIdx;
         Units[PatrolIdx].State = PatrolState::PullingOver;
         Units[PatrolIdx].TargetPosition = Accident.Location;
@@ -373,6 +435,9 @@ PoliceEventResult PoliceSystem::ReportAccident(const AccidentReport& Accident, c
     const int Dispatched = NearestAvailablePatrol(Accident.Location, Accident.NowMinute);
     if (Dispatched >= 0)
     {
+        bPendingAccidentAtScene = true;
+        AccidentScene = Accident.Location;
+        State.ActiveOffense = OffenseType::TrafficAccident;
         EngagingPatrol = Dispatched;
         Units[Dispatched].State = PatrolState::Investigating;
         Units[Dispatched].TargetPosition = Accident.Location;
@@ -386,6 +451,17 @@ PoliceEventResult PoliceSystem::ReportAccident(const AccidentReport& Accident, c
         Result.Escalation = EscalationLevel::TrafficStop;
         Result.NoticeCs = "Svědek nahlásil nehodu · hlídka PČR vyjela na místo.";
     }
+    else if (bDirectPolice && PatrolIdx < 0)
+    {
+        bCheckpointStop = true;
+        State.ActiveOffense = OffenseType::TrafficAccident;
+        State.Escalation = EscalationLevel::TrafficStop;
+        State.WantedUntilMinute = Accident.NowMinute + 10.0;
+        Result.bDetectionChanged = true;
+        Result.bStopInitiated = true;
+        Result.PrimaryOffense = State.ActiveOffense;
+        Result.Escalation = State.Escalation;
+    }
     else
     {
         Reports.push_back({Accident.Location, OffenseType::TrafficAccident, Accident.NowMinute,
@@ -398,7 +474,12 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
                                      const std::vector<WitnessSource>& Witnesses)
 {
     PoliceEventResult Result;
-    const double Dt = std::clamp(Telemetry.DtSeconds, 0.05, 5.0);
+    if (!std::isfinite(Telemetry.DtSeconds) || Telemetry.DtSeconds <= 0.0
+        || !std::isfinite(Telemetry.NowMinute) || Telemetry.NowMinute < 0.0
+        || !FinitePosition(Telemetry.PlayerPosition) || !std::isfinite(Telemetry.SpeedKmh)
+        || Telemetry.SpeedKmh < 0.0 || !std::isfinite(Telemetry.SpeedLimitKmh) || Telemetry.SpeedLimitKmh <= 0.0)
+        return Result;
+    const double Dt = std::min(Telemetry.DtSeconds, 5.0);
 
     // Expire stale dispatch reports
     Reports.erase(std::remove_if(Reports.begin(), Reports.end(), [&](const PendingReport& R) {
@@ -418,16 +499,40 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
         State.WantedUntilMinute = -1.0;
         State.ActiveOffense = OffenseType::None;
         State.Escalation = EscalationLevel::None;
+        ReleaseEngagingPatrol(Telemetry.NowMinute, 0.0);
+    }
+
+    // Dispatch a queued, unexpired crash as soon as a patrol is available.
+    if (EngagingPatrol < 0 && !bCheckpointStop && !Reports.empty())
+    {
+        const PendingReport Report = Reports.front();
+        const int Dispatched = NearestAvailablePatrol(Report.Location, Telemetry.NowMinute);
+        if (Dispatched >= 0)
+        {
+            Reports.erase(Reports.begin());
+            EngagingPatrol = Dispatched;
+            auto& Patrol = Units[Dispatched];
+            Patrol.State = PatrolState::Investigating;
+            Patrol.TargetPosition = Report.Location;
+            bPendingAccidentAtScene = Report.bHasAccident;
+            AccidentScene = Report.Location;
+            State.ActiveOffense = Report.Offense;
+            State.Escalation = EscalationLevel::TrafficStop;
+            State.WantedUntilMinute = Telemetry.NowMinute + 15.0;
+            Result.bDetectionChanged = true;
+            Result.PrimaryOffense = State.ActiveOffense;
+            Result.Escalation = State.Escalation;
+            return Result;
+        }
     }
 
     int SightPatrolIdx = -1;
     const bool bDirectPolice = AnyDirectPoliceSight(Telemetry.PlayerPosition, Visibility, Witnesses, SightPatrolIdx);
 
     // Static checkpoint witness resolution when no mobile patrol actor is engaged
-    if (EngagingPatrol < 0 && State.WantedUntilMinute > Telemetry.NowMinute
-        && State.Escalation >= EscalationLevel::TrafficStop && bDirectPolice)
+    if (bCheckpointStop)
     {
-        if (!Telemetry.bInVehicle || Telemetry.SpeedKmh < 3.0)
+        if (bDirectPolice && (!Telemetry.bInVehicle || Telemetry.SpeedKmh < 3.0))
         {
             StopProgressSeconds += Dt;
             if (StopProgressSeconds >= Config.PullOverHoldSeconds)
@@ -444,17 +549,21 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
     if (EngagingPatrol >= 0 && EngagingPatrol < static_cast<int>(Units.size()))
     {
         auto& Patrol = Units[EngagingPatrol];
+        const bool bEngagedSight = PatrolHasSight(Patrol, Telemetry.PlayerPosition,
+                                                 EffectiveSightRangeMetres(Visibility), Witnesses);
 
         if (Patrol.State == PatrolState::Investigating)
         {
             MovePatrolTowards(Patrol, Patrol.TargetPosition, Config.PatrolRespondSpeedMps, Dt);
             if (bPendingAccidentAtScene && Distance2D(Telemetry.PlayerPosition, AccidentScene) > 45.0
-                && !bDirectPolice)
+                && !bEngagedSight)
             {
                 // Player left accident scene before patrol arrived -> upgrades to HitAndRun if patrol arrives
                 if (Distance2D(Patrol.Position, AccidentScene) <= 12.0)
                 {
                     State.ActiveOffense = OffenseType::HitAndRun;
+                    State.Escalation = EscalationLevel::Pursuit;
+                    State.WantedUntilMinute = Telemetry.NowMinute + 25.0;
                     Patrol.State = PatrolState::Pursuing;
                     Patrol.bSirenActive = true;
                     Result.bEscalatedToPursuit = true;
@@ -466,10 +575,12 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
                     return Result;
                 }
             }
-            if (bDirectPolice || Distance2D(Patrol.Position, Telemetry.PlayerPosition) <= EffectiveSightRangeMetres(Visibility))
+            if (bEngagedSight)
             {
                 Patrol.State = PatrolState::PullingOver;
+                Patrol.TargetPosition = Telemetry.PlayerPosition;
                 Patrol.bSirenActive = true;
+                State.Escalation = EscalationLevel::TrafficStop;
                 Result.bStopInitiated = true;
                 Result.bTriggerSiren = true;
                 Result.SirenPosition = Patrol.Position;
@@ -492,18 +603,20 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
         if (Patrol.State == PatrolState::PullingOver)
         {
             const double Dist = Distance2D(Patrol.Position, Telemetry.PlayerPosition);
-            if (Dist > 10.0)
-                MovePatrolTowards(Patrol, Telemetry.PlayerPosition, Config.PatrolRespondSpeedMps, Dt);
+            if (bEngagedSight) Patrol.TargetPosition = Telemetry.PlayerPosition;
+            if (Distance2D(Patrol.Position, Patrol.TargetPosition) > 10.0)
+                MovePatrolTowards(Patrol, Patrol.TargetPosition, Config.PatrolRespondSpeedMps, Dt);
 
             const bool bStopped = !Telemetry.bInVehicle || Telemetry.SpeedKmh < 3.0;
-            if (bStopped && Dist <= Config.PullOverMaxDistanceMetres && bDirectPolice)
+            if (bStopped && Dist <= Config.PullOverMaxDistanceMetres && bEngagedSight)
             {
                 StopProgressSeconds += Dt;
                 FleeSeconds = 0.;
                 if (StopProgressSeconds >= Config.PullOverHoldSeconds)
                     return ResolveTrafficStop(Telemetry);
             }
-            else if (Telemetry.bInVehicle && (Telemetry.SpeedKmh >= Config.FleeTriggerSpeedKmh || Dist > Config.FleeTriggerDistanceMetres))
+            else if (Telemetry.bInVehicle && (!bEngagedSight || Telemetry.SpeedKmh >= Config.FleeTriggerSpeedKmh
+                                               || Dist > Config.FleeTriggerDistanceMetres))
             {
                 StopProgressSeconds = 0.;
                 FleeSeconds += Dt;
@@ -522,14 +635,20 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
                     Result.NoticeCs = "Hlídka PČR: Zastavte vozidlo! Zahájeno pronásledování.";
                 }
             }
+            else
+            {
+                StopProgressSeconds = 0.0;
+                FleeSeconds = 0.0;
+            }
             return Result;
         }
 
         if (Patrol.State == PatrolState::Pursuing)
         {
             const double Dist = Distance2D(Patrol.Position, Telemetry.PlayerPosition);
-            if (bDirectPolice || Dist <= Config.EscapeDistanceMetres * 0.65)
+            if (bEngagedSight)
             {
+                Patrol.TargetPosition = Telemetry.PlayerPosition;
                 OutOfSightSeconds = 0.;
                 if (Dist > 9.0)
                     MovePatrolTowards(Patrol, Telemetry.PlayerPosition, Config.PatrolPursuitSpeedMps, Dt);
@@ -549,17 +668,20 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
             {
                 // Player broke line of sight / distance: patrol searches last known area
                 MovePatrolTowards(Patrol, Patrol.TargetPosition, Config.PatrolRespondSpeedMps, Dt);
+                StopProgressSeconds = 0.0;
                 OutOfSightSeconds += Dt;
-                if (Dist >= Config.EscapeDistanceMetres && OutOfSightSeconds >= Config.EscapeOutOfSightSeconds)
+                if (OutOfSightSeconds >= Config.EscapeOutOfSightSeconds
+                    && (Dist >= Config.EscapeDistanceMetres || OutOfSightSeconds >= 2.0 * Config.EscapeOutOfSightSeconds))
                 {
                     Result.bEscaped = true;
                     Result.PrimaryOffense = State.ActiveOffense;
                     Result.NoticeCs = "Hlídka ztratila kontakt a vrací se na stanoviště.";
                     ReleaseEngagingPatrol(Telemetry.NowMinute, Config.StopCooldownMinutes * 0.5);
+                    State.ActiveOffense = OffenseType::None;
+                    State.Escalation = EscalationLevel::None;
+                    State.WantedUntilMinute = -1.0;
                 }
             }
-            if (bDirectPolice)
-                Patrol.TargetPosition = Telemetry.PlayerPosition;
             return Result;
         }
     }
@@ -569,33 +691,37 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
     {
         DirectNoticeSeconds = 0.;
         CivilianNoticeSeconds = 0.;
+        RecordedSpeedOverKmh = 0.;
+        ObservedOffense = OffenseType::None;
         return Result;
     }
 
     int Severity = 0;
     const OffenseType Offense = EvaluateDrivingOffense(Telemetry, Severity);
-    if (Offense == OffenseType::None)
+    if (Offense != ObservedOffense || Offense == OffenseType::None)
     {
-        DirectNoticeSeconds = std::max(0., DirectNoticeSeconds - Dt);
-        CivilianNoticeSeconds = std::max(0., CivilianNoticeSeconds - Dt);
+        DirectNoticeSeconds = 0.;
+        CivilianNoticeSeconds = 0.;
         RecordedSpeedOverKmh = 0.;
-        return Result;
+        ObservedOffense = Offense;
     }
-    RecordedSpeedOverKmh = std::max(RecordedSpeedOverKmh, Telemetry.SpeedKmh - Telemetry.SpeedLimitKmh);
+    if (Offense == OffenseType::None) return Result;
 
     if (bDirectPolice)
     {
+        if (CivilianNoticeSeconds > 0.) RecordedSpeedOverKmh = 0.;
+        CivilianNoticeSeconds = 0.;
+        RecordedSpeedOverKmh = std::max(RecordedSpeedOverKmh, Telemetry.SpeedKmh - Telemetry.SpeedLimitKmh);
         DirectNoticeSeconds += Dt;
         if (DirectNoticeSeconds >= Config.DirectDetectionSeconds)
         {
             DirectNoticeSeconds = 0.;
             const int PatrolIdx = SightPatrolIdx >= 0 ? SightPatrolIdx
                 : NearestAvailablePatrol(Telemetry.PlayerPosition, Telemetry.NowMinute);
-            State.ActiveOffense = Offense;
             if (PatrolIdx >= 0 && Units[PatrolIdx].IsAvailable(Telemetry.NowMinute))
             {
-                const bool bPatrolAlreadyNear = SightPatrolIdx >= 0
-                    || Distance2D(Units[PatrolIdx].Position, Telemetry.PlayerPosition) <= EffectiveSightRangeMetres(Visibility);
+                State.ActiveOffense = Offense;
+                const bool bPatrolAlreadyNear = SightPatrolIdx >= 0;
                 EngagingPatrol = PatrolIdx;
                 Units[PatrolIdx].State = bPatrolAlreadyNear ? PatrolState::PullingOver : PatrolState::Investigating;
                 Units[PatrolIdx].TargetPosition = Telemetry.PlayerPosition;
@@ -619,6 +745,8 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
             else if (SightPatrolIdx < 0)
             {
                 // Static checkpoint witness without mobile patrol nearby: create short stop request if near checkpoint
+                bCheckpointStop = true;
+                State.ActiveOffense = Offense;
                 State.Escalation = EscalationLevel::TrafficStop;
                 State.WantedUntilMinute = Telemetry.NowMinute + 10.0;
                 Result.bDetectionChanged = true;
@@ -629,14 +757,19 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
                 Result.Escalation = EscalationLevel::TrafficStop;
                 Result.NoticeCs = "Kontrolní bod · zastav v dohledu hlídky.";
             }
+            else RecordedSpeedOverKmh = 0.;
         }
         return Result;
     }
+
+    if (DirectNoticeSeconds > 0.) RecordedSpeedOverKmh = 0.;
+    DirectNoticeSeconds = 0.;
 
     // Civilian witnesses only report serious offenses (reckless / high speeding / unlicensed youth) when a patrol is available
     Position2D WitnessPos{};
     if (Severity >= 3 && AnyCivilianWitness(Telemetry.PlayerPosition, Visibility, Witnesses, WitnessPos))
     {
+        RecordedSpeedOverKmh = std::max(RecordedSpeedOverKmh, Telemetry.SpeedKmh - Telemetry.SpeedLimitKmh);
         CivilianNoticeSeconds += Dt;
         if (CivilianNoticeSeconds >= Config.CivilianReportDelaySeconds)
         {
@@ -656,11 +789,13 @@ PoliceEventResult PoliceSystem::Step(const DriverTelemetry& Telemetry, const Vis
                 Result.Escalation = EscalationLevel::TrafficStop;
                 Result.NoticeCs = "Občan nahlásil nebezpečnou jízdu · hlídka vyjela do oblasti.";
             }
+            else RecordedSpeedOverKmh = 0.;
         }
     }
     else
     {
-        CivilianNoticeSeconds = std::max(0., CivilianNoticeSeconds - Dt);
+        CivilianNoticeSeconds = 0.;
+        RecordedSpeedOverKmh = 0.;
     }
     return Result;
 }

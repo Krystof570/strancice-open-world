@@ -194,6 +194,8 @@ private:
     std::vector<PatrolUnit> Units;
     std::vector<PendingReport> Reports;
     int EngagingPatrol = -1;
+    bool bCheckpointStop = false;
+    OffenseType ObservedOffense = OffenseType::None;
     double DirectNoticeSeconds = 0.;
     double CivilianNoticeSeconds = 0.;
     double StopProgressSeconds = 0.;
@@ -202,7 +204,6 @@ private:
     bool bPendingAccidentAtScene = false;
     Position2D AccidentScene;
     double RecordedSpeedOverKmh = 0.;
-    double LastOffenseCheckMinute = -1000.0;
 
     OffenseType EvaluateDrivingOffense(const DriverTelemetry& Telemetry, int& OutSeverity) const;
     bool AnyDirectPoliceSight(Position2D Target, const VisibilityContext& Visibility,

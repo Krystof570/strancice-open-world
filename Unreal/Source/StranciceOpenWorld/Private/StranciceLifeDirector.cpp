@@ -588,6 +588,8 @@ void AStranciceLifeDirector::LoadPoliceFromSave()
     Saved.LastStopMinute = State->PoliceLastStopMinute;
     Saved.WantedUntilMinute = State->WantedUntil >= 0 ? static_cast<double>(State->WantedUntil) : -1.0;
     Police->RestoreRecord(Saved);
+    // V1 stores historical counters, not a complete in-progress incident.
+    SyncPoliceToSave();
 }
 
 void AStranciceLifeDirector::SyncPoliceToSave()
@@ -786,6 +788,8 @@ void AStranciceLifeDirector::AssessDriver()
     Telemetry.VehicleAvgCondition = bPlayerDriving ? Vehicle->GetAverageLifeCondition() : 100;
 
     ApplyPoliceOutcome(Police->Step(Telemetry, Visibility, Witnesses), bPlayerDriving ? Vehicle : nullptr);
+    // Expiration or a cleared investigation may have no notification; keep the HUD/save snapshot current.
+    SyncPoliceToSave();
 }
 
 void AStranciceLifeDirector::UpdateDaylight()
