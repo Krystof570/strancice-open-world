@@ -1,5 +1,22 @@
 # Zdroje a přesnost Strančic V0.7.5
 
+## Centrum · kontrola 15. 12. 2026
+
+[Osm dvojic renderů a plán](Geo/Centre/README.md) · [Nové prvky, zdroje a přesnost](Geo/Centre/build.json) · [Všechny ulice](STREET_COVERAGE.md)
+
+| Klíč | Vnější pohled | Co dokládá |
+|---|---|---|
+| WK1, WK2 | Palickap, Wikimedia Commons, 13. 8. 2026, [náměstí 1](https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice,_n%C3%A1m%C4%9Bst%C3%AD_Emila_Kolbena_%281%29.jpg) a [náměstí 2](https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice,_n%C3%A1m%C4%9Bst%C3%AD_Emila_Kolbena_%282%29.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Členění náměstí, oblouky, světlé a meruňkové fasády, zábradlí, výsadba, povrch a mobiliář. |
+| WN1, WN2 | Palickap, Wikimedia Commons, 13. 8. 2026, [nádraží 1](https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice,_n%C3%A1dra%C5%BE%C3%AD_%281%29.jpg) a [nádraží 2](https://commons.wikimedia.org/wiki/File:Stran%C4%8Dice,_n%C3%A1dra%C5%BE%C3%AD_%282%29.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Kontext nástupiště, lávky a kolejí. Pro uliční vstup slouží S25. |
+| P17 | Rudolf Flachs, veřejné panorama na Google Maps ze srpna 2017, [k hodinám](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9485671,14.678406&heading=130) a [k balkonům](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9485671,14.678406&heading=51.5) | Venkovní stanoviště, dva směry. Hodiny, barvy rámů, členění parteru, balkony, schody a záhony. Starší podoba neověřuje aktuální provozovny. |
+| R25 | Google Street View, srpen 2025, [směr náměstí](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9485952,14.677997&heading=83), protisměr 248° a [druhý bod](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.948421,14.6778808&heading=72) | Uliční stromy, parkovací pruh, přechod a sloupky. |
+| S25 | Google Street View, srpen 2025, [vstup do stanice](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9491937,14.6777526&heading=0), [západní pohled](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9492028,14.6774679&heading=62) | Modrá tabule, tmavé rámy, omítka a ostění, štít, chodník a šikmé stání. |
+| S23 | Veřejné panorama u restaurace U Milotů, červen 2023, [pohled přes ulici](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9491076,14.6779132&heading=292) | Opačná strana ulice se zídkou a zelení je zachycena jen zčásti. |
+
+Ve scéně jsou vlastní materiály a geometrie. Fotografie a panoramata sloužily k vizuálnímu porovnání, obrazy nejsou přibalené. Odkazy vyhledávají nejbližší panorama, takže se po aktualizaci map může snímek změnit. Nadále chybí nezávislé 3D měření fasád, kontrola zadních stran a ověření povrchů u všech prahů. Zpřesnění v jednotlivých místech nemění celkovou třídu C.
+
+## Původní průzkum ze 14. 12. 2026
+
 Kontrola provedena 14. 12. 2026. [Přehled ulic](STREET_COVERAGE.md) · [Vizuální prvky](Geo/DigitalTwin/features.json) · [Snímky modelu](Geo/DigitalTwin/Previews/README.md)
 
 ## Co je doložené
@@ -34,7 +51,7 @@ Evidence zahrnuje 184 prvků a skupin této úpravy, z nich 131 B a 53 C. Žádn
 | [SV-S · Pivovarská u školy](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9471967,14.6759779&heading=221) | Světlá fasáda s okrovou výplní a tmavými rámy, pletivo, upravený svah, značené stání. | Počet a velikost oken, členění vstupu, rozteče parkovacích míst. |
 | [SV-R · Revoluční](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9483444,14.6768843&heading=306) | Úsek OSM 122861819. Zídka a dřevo vlevo, pletivo a živý plot vpravo, chodníky, vodicí čáry při okrajích. V tomto záběru není přerušovaná středová čára. | Dopravní značky, jednotlivé vjezdy, konce čar a pokračování za zatáčkou. |
 
-U náměstí se otevřel starší interiér obchodu z roku 2017, takže se do ověření exteriéru nepočítá. Předchozí kontrola u nádraží se v tomto průchodu nezapočítává znovu. Nezávislou 3D fotogrammetrickou mapu se nepodařilo ověřit. Letecká kamera v galerii ukazuje model v Blenderu.
+Ve starším průchodu se u náměstí otevřel starší interiér obchodu z roku 2017, takže se do ověření exteriéru nepočítá. Předchozí kontrola u nádraží se v tomto průchodu nezapočítává znovu. Nezávislou 3D fotogrammetrickou mapu se nepodařilo ověřit. Letecká kamera v galerii ukazuje model v Blenderu.
 
 ## Další ověření
 

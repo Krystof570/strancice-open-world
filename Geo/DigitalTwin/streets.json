@@ -830,11 +830,11 @@
       "375916689",
       "445913438"
     ],
-    "panorama": null,
+    "panorama": "P17, WK1, WK2, R25",
     "xy_accuracy": "A",
     "visual_accuracy": "C",
-    "status": "GIS",
-    "comment": "kamera Square, uliční panorama nepotvrzeno"
+    "status": "sampled",
+    "comment": "statické panorama a fotografie, tři fasády, hodiny, schody, záhony"
   },
   {
     "id": "422274",
@@ -1142,7 +1142,7 @@
       "706995357",
       "1525239669"
     ],
-    "panorama": "SV-R",
+    "panorama": "SV-R, R25",
     "xy_accuracy": "A",
     "visual_accuracy": "C",
     "status": "sampled",
@@ -1260,11 +1260,11 @@
       "129004600",
       "375928035"
     ],
-    "panorama": null,
+    "panorama": "S25, S23",
     "xy_accuracy": "A",
     "visual_accuracy": "C",
-    "status": "GIS",
-    "comment": ""
+    "status": "sampled",
+    "comment": "vstup do stanice a chodník, protější strana pouze dílčí reference"
   },
   {
     "id": "422401",

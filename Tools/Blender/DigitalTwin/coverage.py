@@ -10,12 +10,14 @@ sys.path.insert(0,str(ROOT/'Tools/Blender/CompleteWorld'))
 from prepare_scene import features,GEO,Ground,DETAIL
 g=Ground()
 detail=box(*DETAIL)
-seen={'Pivovarská':'SV-P, SV-S','Revoluční':'SV-R'}
+seen={'Pivovarská':'SV-P, SV-S','Revoluční':'SV-R, R25',
+      'Náměstí Emila Kolbena':'P17, WK1, WK2, R25','Sokolská':'S25, S23'}
 places={'Pivovarská':'břeh, mostek, chodník, ploty, zeleň, parkování u školy',
         'Revoluční':'krajnice, okrajové čáry, ploty, zeleň',
         'Hrdinů':'sportovní plocha v okolí, bez kontroly ulice',
         'Ke Hřišti':'travnatá plocha v okolí, bez kontroly ulice',
-        'Náměstí Emila Kolbena':'kamera Square, uliční panorama nepotvrzeno'}
+        'Náměstí Emila Kolbena':'statické panorama a fotografie, tři fasády, hodiny, schody, záhony',
+        'Sokolská':'vstup do stanice a chodník, protější strana pouze dílčí reference'}
 roads=list(features(GEO/'strancice_osm.gpkg','roads'))
 streets=[]
 for line,m in features(GEO/'strancice_ruian.gpkg','street_names_ruian'):
@@ -30,12 +32,13 @@ for line,m in features(GEO/'strancice_ruian.gpkg','street_names_ruian'):
         comment=places.get(name,''))
     streets.append(street)
 assert len({s['id'] for s in streets})==len(streets)==59
+assert {r['name'] for r in streets if r['panorama']}==set(seen)
 out=ROOT/'Geo/DigitalTwin'
 (out/'streets.json').write_text(json.dumps(streets,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
 rows=['# Strančice · kontrola ulic V0.7.5','',
-      'Všech 59 definičních čar v dodaném výřezu prošlo kontrolou polohy a výškového profilu. Dvě ulice mají nové dílčí pohledy z veřejné komunikace. Žádná nemá dokončenou vizuální kontrolu v celé délce. Dřívější prohlídka nádraží se do počtu nepřičítá.','',
+      'Všech 59 definičních čar v dodaném výřezu prošlo kontrolou polohy a výškového profilu. Čtyři místa mají dílčí obrazovou kontrolu. U tří jsou k dispozici pohledy z uličního Street View, u náměstí statické panorama, fotografie a pohled z Revoluční. Žádná ulice nemá dokončenou obousměrnou kontrolu v celé délce.','',
       'Délka je délka geometrie RÚIAN ve výřezu. Sloupec ortofoto měří průnik s výřezem 500 × 500 m. Nevyjadřuje délku opraveného úseku. Výšky jsou vzorky terénu po nejvýše třech metrech. Definiční čára nedokládá šířku ani vedení jednotlivých pruhů.','',
-      '[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [Vizuální prvky](Geo/DigitalTwin/features.json)','',
+      '[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [První úsek](Geo/DigitalTwin/features.json) · [Centrum](Geo/Centre/README.md)','',
       '| RÚIAN | Ulice | Délka m | Ortofoto m | Pohledy | Zásah nebo stav |','|---|---|---:|---:|---|---|']
 for r in streets:
     rows.append(f"| {r['id']} | {r['name']} | {r['length_m']} | {r['ortho_overlap_m']} | {r['panorama'] or '—'} | {r['comment'] or 'GIS'} |")

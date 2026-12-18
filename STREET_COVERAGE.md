@@ -1,10 +1,10 @@
 # Strančice · kontrola ulic V0.7.5
 
-Všech 59 definičních čar v dodaném výřezu prošlo kontrolou polohy a výškového profilu. Dvě ulice mají nové dílčí pohledy z veřejné komunikace. Žádná nemá dokončenou vizuální kontrolu v celé délce. Dřívější prohlídka nádraží se do počtu nepřičítá.
+Všech 59 definičních čar v dodaném výřezu prošlo kontrolou polohy a výškového profilu. Čtyři místa mají dílčí obrazovou kontrolu. U tří jsou k dispozici pohledy z uličního Street View, u náměstí statické panorama, fotografie a pohled z Revoluční. Žádná ulice nemá dokončenou obousměrnou kontrolu v celé délce.
 
 Délka je délka geometrie RÚIAN ve výřezu. Sloupec ortofoto měří průnik s výřezem 500 × 500 m. Nevyjadřuje délku opraveného úseku. Výšky jsou vzorky terénu po nejvýše třech metrech. Definiční čára nedokládá šířku ani vedení jednotlivých pruhů.
 
-[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [Vizuální prvky](Geo/DigitalTwin/features.json)
+[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [První úsek](Geo/DigitalTwin/features.json) · [Centrum](Geo/Centre/README.md)
 
 | RÚIAN | Ulice | Délka m | Ortofoto m | Pohledy | Zásah nebo stav |
 |---|---|---:|---:|---|---|
@@ -35,7 +35,7 @@ Délka je délka geometrie RÚIAN ve výřezu. Sloupec ortofoto měří průnik 
 | 878812 | Na Výsluní | 650.3 | 0.0 | — | GIS |
 | 422266 | Nad Dolejšákem | 130.2 | 0.0 | — | GIS |
 | 762911 | Nad Popovkou | 215.7 | 0.0 | — | GIS |
-| 783455 | Náměstí Emila Kolbena | 217.2 | 217.2 | — | kamera Square, uliční panorama nepotvrzeno |
+| 783455 | Náměstí Emila Kolbena | 217.2 | 217.2 | P17, WK1, WK2, R25 | statické panorama a fotografie, tři fasády, hodiny, schody, záhony |
 | 422274 | Okrasná | 115.6 | 41.9 | — | GIS |
 | 422282 | Partyzánská | 387.4 | 202.7 | — | GIS |
 | 422291 | Pivovarská | 211.6 | 211.6 | SV-P, SV-S | břeh, mostek, chodník, ploty, zeleň, parkování u školy |
@@ -45,11 +45,11 @@ Délka je délka geometrie RÚIAN ve výřezu. Sloupec ortofoto měří průnik 
 | 422321 | Pražská | 285.2 | 0.0 | — | GIS |
 | 422339 | Průmyslová | 1010.9 | 103.0 | — | GIS |
 | 422347 | Příkrá | 96.2 | 0.0 | — | GIS |
-| 422355 | Revoluční | 1643.6 | 636.0 | SV-R | krajnice, okrajové čáry, ploty, zeleň |
+| 422355 | Revoluční | 1643.6 | 636.0 | SV-R, R25 | krajnice, okrajové čáry, ploty, zeleň |
 | 422363 | Rudé armády | 1073.4 | 158.7 | — | GIS |
 | 422371 | Slepá | 67.2 | 0.0 | — | GIS |
 | 422380 | Slunečná | 134.2 | 0.0 | — | GIS |
-| 422398 | Sokolská | 235.2 | 235.2 | — | GIS |
+| 422398 | Sokolská | 235.2 | 235.2 | S25, S23 | vstup do stanice a chodník, protější strana pouze dílčí reference |
 | 422401 | Spojovací | 614.3 | 0.0 | — | GIS |
 | 422410 | Stinná | 48.7 | 0.0 | — | GIS |
 | 422436 | Topolová | 260.8 | 0.0 | — | GIS |
