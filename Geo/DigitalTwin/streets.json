@@ -919,11 +919,11 @@
       "706995354",
       "706995355"
     ],
-    "panorama": "SV-P, SV-S",
+    "panorama": "SV-P, SV-S, Z25B, Z25C, Z25D",
     "xy_accuracy": "A",
     "visual_accuracy": "C",
     "status": "sampled",
-    "comment": "břeh, mostek, chodník, ploty, zeleň, parkování u školy"
+    "comment": "břeh, mostek, chodník, žlutá stěna haly, parkování a ploty u školy"
   },
   {
     "id": "737585",
@@ -1142,11 +1142,11 @@
       "706995357",
       "1525239669"
     ],
-    "panorama": "SV-R, R25",
+    "panorama": "SV-R, R25, Z25A, Z25B",
     "xy_accuracy": "A",
     "visual_accuracy": "C",
     "status": "sampled",
-    "comment": "krajnice, okrajové čáry, ploty, zeleň"
+    "comment": "krajnice a čáry, školní branka, světlá stěna haly a živý plot"
   },
   {
     "id": "422363",

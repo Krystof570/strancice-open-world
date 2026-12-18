@@ -1,5 +1,11 @@
 # WORK_PROGRESS
 
+## V0.7.5 · 15.–18. 12. 2026
+
+- Výchozí `edb94d0` už obsahoval první úsek Pivovarské a rybníky. `77bedf3` zachytil osm výchozích pohledů, `a5a0852` doplnil náměstí a nádraží a `cfbb2de` uložil exporty. `3242d4a` doplnil evidenci průzkumu.
+- `8940520` upravil školu, branku a parkování. `e26e52a` doplnil šest srovnání. `e1cfb9a` přidal samostatnou 3D procházku. `8abff8c` přidal kontrolu materiálů a oddělený náhled pro UE.
+- [Aktuální předání](DIGITAL_TWIN_HANDOFF.md) vychází ze scény se školou. Další průzkum má pokračovat od Z25D ke spodnímu konci parkování a mostku, z opačné strany zpět a podél Sokolské. Při kontrole průjezdnosti nezaměňovat webovou kameru s herní fyzikou.
+
 ## V0.7.5 · sestavení, porovnání a předání 14. 12. 2026
 
 - `83c26f8` doplnil úpravy mapy a 184 položek evidence. `2e544a4` uložil editovatelnou vrstvu a první záběry. `b7074da` doplnil porovnání a kontrolu všech 59 definičních čar.

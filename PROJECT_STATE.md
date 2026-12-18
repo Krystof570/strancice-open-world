@@ -1,5 +1,11 @@
 # Stav projektu
 
+## V0.7.5 · 18. 12. 2026
+
+Pracovní scéna má 11 530 objektů včetně skrytých verzí. [Nové centrum](Geo/Centre/README.md) a [škola](Geo/School/README.md) navazují na úpravy u rybníka. Výřez pro WebGL obsahuje deset pohledů s volným pohybem a nadhledem. Verze pro Blender zachovává plný rozsah 2 016 × 2 016 m.
+
+Vizuální podklady pokrývají části 4 z 59 evidovaných ulic a náměstí. Ani jedna ulice nemá uzavřenou obousměrnou kontrolu. U ostatních existuje GIS základ. Rozměry fasád, dvory, terénní vazby, přesné výlohy a většina oplocení vyžadují další kontrolu. [Kontrolní import UE](Tools/Unreal/landmark_review.py) je oddělený od hry. Nebyla provedena změna pravidel dopravy ani života.
+
 ## V0.7.5 · 14. 12. 2026
 
 Na větvi `work/v075-realistic-digital-twin` je editovatelný svět 2 016 × 2 016 m. Největší změny jsou u Pivovarského rybníka, školy a v části Revoluční. Upravené břehy a mostek prošly geometrickou kontrolou v Blenderu. Katalog má 87 míst a 147 kotev. [Sestavení a exporty](DIGITAL_TWIN_HANDOFF.md) · [17 dvojic renderů](Geo/DigitalTwin/Previews/README.md)

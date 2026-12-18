@@ -1,5 +1,21 @@
 # Zdroje a přesnost Strančic V0.7.5
 
+## Škola a začátek Pivovarské · kontrola 18. 12. 2026
+
+[Šest porovnání](Geo/School/README.md) · [Půdorys a triangulace](Geo/School/plan.json) · [Evidence objektů](Geo/School/build.json) · [Pokrytí ulic](STREET_COVERAGE.md)
+
+| Klíč | Stanoviště | Pozorování a meze |
+|---|---|---|
+| Z25A | [Revoluční, branka](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9473201,14.6750331&heading=135), otočení na 71° | Plná světlá čelní stěna tělocvičny, modrý bok s prosklením nahoře, pěší cesta, vyšší a nižší řada zeleně, číslo budovy C. V modelu je branka otevřená pro průchod. |
+| Z25B | [Křižovatka](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9474954,14.6753624&heading=145), také 71° | Červenavá dlažba u odbočení, značení jednosměrky a rychlosti, sloup, koše. Přesná poloha jednotlivých prvků je odhad. |
+| Z25C | [Pivovarská od křižovatky](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9474006,14.6754807&heading=145) | Svažující se zámková dlažba, šikmá stání u školy, násep, pletivo a protější oplocení. Počet míst a průběh plotu jsou přibližné. |
+| Z25D | [Stěna tělocvičny](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.9473483,14.6756098&heading=224) | Velké žluté panely, vysoko umístěná okna, zapuštěná hnědá ostění a dvoupodlažní prosklení vedlejšího křídla. Žlutou vložku z prvního průchodu na sousedním křídle nahrazuje správně orientovaná stěna. |
+| TR19 | Trigema, [výroční zpráva 2019, strana 56](https://c.trigema.cz/files/vyrocni_zprava-2019.pdf#page=56) | Dobová fotografie dostavby a tmavohnědý obklad prosklených pásů. U současných barev má přednost novější uliční pohled. |
+
+Z25A až Z25D jsou z Google Street View, srpen 2025. Odkazy vyhledávají nejbližší snímek. Posloupnost pohledů zahrnuje posun po Revoluční, odbočení do Pivovarské a otočení ke škole. Proti původnímu plánu zůstává otevřené obousměrné projití po celé délce obou ulic. Nepřidáváme tím novou ulici k dosavadním čtyřem.
+
+Rozdělení objektu 14545942 vychází z RÚIAN. Součet výměr má přesnost původních dat, konstrukční hranice uvnitř obrysu jsou odvozené. Uvedené počty panelů, tabulí a výšky střech popisují pouze model. Polohy polí fotovoltaiky odhadujeme z ortofota a kontrolujeme jas vzorků proti podkladu ORT. Model používá vlastní geometrii bez vložených fotografií.
+
 ## Centrum · kontrola 15. 12. 2026
 
 [Osm dvojic renderů a plán](Geo/Centre/README.md) · [Nové prvky, zdroje a přesnost](Geo/Centre/build.json) · [Všechny ulice](STREET_COVERAGE.md)

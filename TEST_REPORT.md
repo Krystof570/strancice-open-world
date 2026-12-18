@@ -1,5 +1,21 @@
 # Zpráva o testování
 
+## V0.7.5 · 18. 12. 2026
+
+| Kontrola | Výsledek |
+|---|---|
+| Opětovné sestavení centra | Po rozdělení společného kódu vznikla shodná evidence geometrie, rostlin a původních objektů. |
+| Přenosná scéna | Uložena a znovu otevřena v Blenderu 4.3.2. Celkem 11 530 objektů, 40 vložených obrazových zdrojů, sedm chybějících normálových map má neutrální náhradu. |
+| [Kontrola původních objektů](Geo/School/check.json) | Po dočasném zpřístupnění 84 skrytých originálů shodný otisk 2 984 sledovaných objektů včetně transformací, souřadnic vrcholů a indexů. |
+| [Škola](Geo/School/plan.json) | Tři díly půdorysu 2 172,8 m², bez změny sjednoceného obrysu v toleranci 0,00001 m². Všech 133 nových rostlin sedí na modelu terénu s odchylkou nejvýše 0,015 mm. |
+| Pěší cesta | 146 vzorků středem přístupové cesty. Povrch dlažby 24,75 až 34,13 mm nad spodním modelem. Po posunu kamery mimo živý plot je pohled volný. |
+| [Materiály a geometrie](Geo/School/interchange.json) | 16 FBX a 16 GLB prošlo nezávislým importem. Ověřen SHA-256, počty trojúhelníků, názvy materiálů, UV vrstva a meze. Největší rozdíl mezí 0,0038 mm. Jedna kopie geometrie obou oblastí má 251 102 trojúhelníků. |
+| [Kontrola před importem](Tools/Unreal/test_landmark_review.py) | 9 testů prošlo. Obě úrovně vegetace mají 12 modelů, 18 skupin a 404 instancí. Záporné případy zahrnují poškozený obsah, chybnou kotvu, kolize, chybějící formát i nesprávnou cílovou úroveň. |
+| [Srovnávací galerie](Geo/School/renders.json) | Osm dvojic centra a šest školy, 1280 × 720, 32 vzorků Cycles. Shodná metadata uvnitř dvojic, rozdílné obrazy. Všech 28 snímků se načetlo bez sítě. |
+| [WebGL a dotyk](Tools/Blender/Walk/test_walk.cjs) | V headless Chromium prošly prohlídka i galerie na šířkách 1120 a 375 bodů. Ověřeno deset stanovišť, ovládání klávesnicí, tažení, nadhled, dotyková páčka, změna výšky dvěma prsty a návrat. |
+
+Hodnoty v milimetrech měří vnitřní shodu souborů a modelu. Nevypovídají o přesnosti skutečných staveb. Testy proběhly v Blenderu, Pythonu a Chromium se softwarovým vykreslováním. Chybí fyzický telefon, test na slabém počítači, výkon ve hře, průchodnost plotů a schodišť, jízda u nádraží a školy, kompilace UE 5.9.0 a Win64 sestavení. Nebyl spuštěn celý řetězec z nového prázdného klonu. Sestavení navázalo na existující scénu V0.7.5.
+
 ## V0.7.5 · výsledky k 14. 12. 2026
 
 Základem kontroly je V0.7 se stejnou sadou podkladů. Číselné výsledky platí pro geometrii z Blenderu 4.3.2 na Linuxu. [Reprodukce a rozsah](DIGITAL_TWIN_HANDOFF.md)

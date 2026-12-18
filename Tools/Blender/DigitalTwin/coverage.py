@@ -10,10 +10,10 @@ sys.path.insert(0,str(ROOT/'Tools/Blender/CompleteWorld'))
 from prepare_scene import features,GEO,Ground,DETAIL
 g=Ground()
 detail=box(*DETAIL)
-seen={'Pivovarská':'SV-P, SV-S','Revoluční':'SV-R, R25',
+seen={'Pivovarská':'SV-P, SV-S, Z25B, Z25C, Z25D','Revoluční':'SV-R, R25, Z25A, Z25B',
       'Náměstí Emila Kolbena':'P17, WK1, WK2, R25','Sokolská':'S25, S23'}
-places={'Pivovarská':'břeh, mostek, chodník, ploty, zeleň, parkování u školy',
-        'Revoluční':'krajnice, okrajové čáry, ploty, zeleň',
+places={'Pivovarská':'břeh, mostek, chodník, žlutá stěna haly, parkování a ploty u školy',
+        'Revoluční':'krajnice a čáry, školní branka, světlá stěna haly a živý plot',
         'Hrdinů':'sportovní plocha v okolí, bez kontroly ulice',
         'Ke Hřišti':'travnatá plocha v okolí, bez kontroly ulice',
         'Náměstí Emila Kolbena':'statické panorama a fotografie, tři fasády, hodiny, schody, záhony',
@@ -38,7 +38,7 @@ out=ROOT/'Geo/DigitalTwin'
 rows=['# Strančice · kontrola ulic V0.7.5','',
       'Všech 59 definičních čar v dodaném výřezu prošlo kontrolou polohy a výškového profilu. Čtyři místa mají dílčí obrazovou kontrolu. U tří jsou k dispozici pohledy z uličního Street View, u náměstí statické panorama, fotografie a pohled z Revoluční. Žádná ulice nemá dokončenou obousměrnou kontrolu v celé délce.','',
       'Délka je délka geometrie RÚIAN ve výřezu. Sloupec ortofoto měří průnik s výřezem 500 × 500 m. Nevyjadřuje délku opraveného úseku. Výšky jsou vzorky terénu po nejvýše třech metrech. Definiční čára nedokládá šířku ani vedení jednotlivých pruhů.','',
-      '[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [První úsek](Geo/DigitalTwin/features.json) · [Centrum](Geo/Centre/README.md)','',
+      '[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [První úsek](Geo/DigitalTwin/features.json) · [Centrum](Geo/Centre/README.md) · [Škola](Geo/School/README.md)','',
       '| RÚIAN | Ulice | Délka m | Ortofoto m | Pohledy | Zásah nebo stav |','|---|---|---:|---:|---|---|']
 for r in streets:
     rows.append(f"| {r['id']} | {r['name']} | {r['length_m']} | {r['ortho_overlap_m']} | {r['panorama'] or '—'} | {r['comment'] or 'GIS'} |")

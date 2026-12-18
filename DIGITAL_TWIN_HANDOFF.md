@@ -1,5 +1,36 @@
 # Strančice 1:1 · pracovní verze V0.7.5
 
+## Aktuální předání · 18. 12. 2026
+
+[Centrum a nádraží](Geo/Centre/README.md) · [Škola a Pivovarská](Geo/School/README.md) · [Zdroje a meze](REFERENCE_AUDIT.md) · [Testy](TEST_REPORT.md)
+
+V adresáři `Saved/Review` vznikají tři přenosné soubory. `Strancice_3D_prochazka.html` je offline prohlídka deseti míst. `Strancice_14_pohledu.html` porovnává osm pohledů na centrum a šest u školy. `Strancice_V075_Centrum_a_skola.blend` obsahuje celou pracovní mapu s přibalenými texturami a aktivní kamerou u tělocvičny. Všechny tři lze otevřít jednotlivě. Na GitHubu jsou jejich zdroje, rendery a postup sestavení. Složka `Saved` není součástí repozitáře.
+
+Použij původní závislosti popsané níže a Blender 4.3.2. Z kořene čisté pracovní kopie se všemi podklady a obsahem Git LFS spusť následující příkaz. Pracuje s odvozenými soubory, takže ruční úpravy v `Saved` předem ulož zvlášť.
+
+```sh
+python Tools/Blender/School/assemble_review.py
+```
+
+| Volba | Kdy ji použít |
+|---|---|
+| `--start centre` | Základní scéna v `Saved/V075` už existuje. |
+| `--start school` | Hotové náměstí a nádraží jsou v `Saved/Centre/Strancice_Centrum.blend`. |
+| `--start reviews` | V `Saved/School/Strancice_Skola.blend` už je celá pracovní scéna. |
+| `--export` | Znovu vytvořit FBX a GLB pro obě úpravy. Vyžaduje obě scény. |
+| `--render` | Znovu vyrenderovat všech 28 snímků. Vyžaduje všechny tři fáze scény. |
+| `--validate-only` | Ověřit publikované snímky, materiály, geometrie i plán importu bez přestavby mapy. |
+
+Samotnou galerii sestaví `python Tools/Blender/School/gallery_school.py`. Pro test ovládání spusť s instalací Node, Playwright a Chromium příkaz `node Tools/Blender/Walk/test_walk.cjs`. Proměnná `CHROMIUM_PATH` umožňuje použít vlastní spustitelný soubor. Při změnách geometrie nebo kamer obnov také rendery, exporty a odvozenou evidenci.
+
+### Samostatný náhled v Unreal Editoru
+
+[Kontrolní import](Tools/Unreal/landmark_review.py) obsahuje jen upravené budovy, doplňky a 404 nových instancí zeleně. Postrádá základní terén a vyžaduje samostatnou mapu. Před importem spusť `python Tools/Unreal/landmark_review.py` a oprav případné chyby manifestů. Ve zkompilovaném projektu s Pythonem otevři samostatnou uloženou kontrolní mapu `/Game/Strancice/Maps/L_Strancice_Landmarks_Review`. Spusť soubor v editoru nebo zavolej `landmark_review.place_review(1)` s cestou `Tools/Unreal` v Pythonu. Výchozí LOD1 sníží nároky zeleně.
+
+Skript odmítne jinou mapu a neukládá rozpracovanou úroveň. Používá stejné kotvy v centimetrech jako ostatní části projektu, aktualizuje označené objekty a nemění kolize původní hry. V oddělené mapě zkontroluj materiály a návaznosti. Před začleněním do hlavní mapy bude potřeba nahradit staré viditelné díly podle RÚIAN, podržet samostatné kolizní objekty a provést herní test. UE 5.9.0, Win64, chůze a řízení v enginu zůstávají bez ověření.
+
+## Archiv předání ze 14. 12. 2026
+
 Větev `work/v075-realistic-digital-twin` vychází z `ff8eedf3`. Obsahuje editovatelnou mapu pro Blender, export nových detailů a volitelný náhled pro UE 5.9.0. Výsledek ve hře zatím neprošel ověřením.
 
 [17 porovnání](Geo/DigitalTwin/Previews/README.md) · [Přehled 59 ulic](STREET_COVERAGE.md) · [Přesnost a zdroje](REFERENCE_AUDIT.md) · [Výsledky testů](TEST_REPORT.md) · [Porovnání větví](Geo/DigitalTwin/Branches.md)

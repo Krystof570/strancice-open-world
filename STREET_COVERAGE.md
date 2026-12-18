@@ -4,7 +4,7 @@ Všech 59 definičních čar v dodaném výřezu prošlo kontrolou polohy a vý�
 
 Délka je délka geometrie RÚIAN ve výřezu. Sloupec ortofoto měří průnik s výřezem 500 × 500 m. Nevyjadřuje délku opraveného úseku. Výšky jsou vzorky terénu po nejvýše třech metrech. Definiční čára nedokládá šířku ani vedení jednotlivých pruhů.
 
-[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [První úsek](Geo/DigitalTwin/features.json) · [Centrum](Geo/Centre/README.md)
+[Souřadnice, výšky a vazby na OSM](Geo/DigitalTwin/streets.json) · [Přesnost a odkazy](REFERENCE_AUDIT.md) · [První úsek](Geo/DigitalTwin/features.json) · [Centrum](Geo/Centre/README.md) · [Škola](Geo/School/README.md)
 
 | RÚIAN | Ulice | Délka m | Ortofoto m | Pohledy | Zásah nebo stav |
 |---|---|---:|---:|---|---|
@@ -38,14 +38,14 @@ Délka je délka geometrie RÚIAN ve výřezu. Sloupec ortofoto měří průnik 
 | 783455 | Náměstí Emila Kolbena | 217.2 | 217.2 | P17, WK1, WK2, R25 | statické panorama a fotografie, tři fasády, hodiny, schody, záhony |
 | 422274 | Okrasná | 115.6 | 41.9 | — | GIS |
 | 422282 | Partyzánská | 387.4 | 202.7 | — | GIS |
-| 422291 | Pivovarská | 211.6 | 211.6 | SV-P, SV-S | břeh, mostek, chodník, ploty, zeleň, parkování u školy |
+| 422291 | Pivovarská | 211.6 | 211.6 | SV-P, SV-S, Z25B, Z25C, Z25D | břeh, mostek, chodník, žlutá stěna haly, parkování a ploty u školy |
 | 737585 | Pod Habrovcem | 237.3 | 0.0 | — | GIS |
 | 422304 | Pod Horkou | 436.8 | 67.5 | — | GIS |
 | 422312 | Pod Lipami | 49.7 | 49.7 | — | GIS |
 | 422321 | Pražská | 285.2 | 0.0 | — | GIS |
 | 422339 | Průmyslová | 1010.9 | 103.0 | — | GIS |
 | 422347 | Příkrá | 96.2 | 0.0 | — | GIS |
-| 422355 | Revoluční | 1643.6 | 636.0 | SV-R, R25 | krajnice, okrajové čáry, ploty, zeleň |
+| 422355 | Revoluční | 1643.6 | 636.0 | SV-R, R25, Z25A, Z25B | krajnice a čáry, školní branka, světlá stěna haly a živý plot |
 | 422363 | Rudé armády | 1073.4 | 158.7 | — | GIS |
 | 422371 | Slepá | 67.2 | 0.0 | — | GIS |
 | 422380 | Slunečná | 134.2 | 0.0 | — | GIS |

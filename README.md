@@ -1,5 +1,13 @@
 # Strančice Open World
 
+**V0.7.5 · Náměstí, nádraží a škola · 18. 12. 2026**
+
+![Náměstí Emila Kolbena, pohled k hodinám z pracovní scény](Geo/Centre/Previews/Hodiny_After.jpg)
+
+[Osm pohledů na centrum](Geo/Centre/README.md) · [Šest pohledů na školu](Geo/School/README.md) · [Sestavení 3D procházky, galerie a scény](DIGITAL_TWIN_HANDOFF.md)
+
+Prohlídka funguje offline na výřezu přibližně 426 × 411 m. Přepíná deset výchozích stanovišť a podporuje pohyb klávesnicí i dotykem. Půdorysy budov pocházejí z RÚIAN. Část fasád a výšek je odhadnutá. Pro srovnání verzí jsou k dispozici dvojice renderů ze stejné kamery. Herní integrace a výkon na Windows zatím čekají na ověření.
+
 Pracovní verze V0.7.5 obsahuje editovatelnou mapu Strančic v měřítku 1:1 na výřezu 2 016 × 2 016 m. Hra cílí na Unreal Engine 5.9.0 na Windows. Nové detaily u rybníka, školy a v Revoluční byly ověřené v Blenderu.
 
 - [V0.7.5 · sestavení scény, galerie a exportů](DIGITAL_TWIN_HANDOFF.md)

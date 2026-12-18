@@ -1,0 +1,34 @@
+# Škola Emila Kolbena a Pivovarská
+
+![Pohled přes plot ke žluté stěně tělocvičny](Previews/Telocvicna_After.jpg)
+
+Při kontrole z Revoluční a Pivovarské se ukázalo, že původní model přiřadil žlutou stěnu sousednímu křídlu. Nová hala má z Revoluční světlé čelo bez oken, k cestě modré panely a k parkovišti žlutou stěnu s horním prosklením. Všechny snímky v tabulce pocházejí z Blenderu.
+
+| Pohled | Před úpravou | Po úpravě |
+|---|---|---|
+| Škola od Revoluční | [Branka](Previews/Branka_Before.jpg) | [Branka, pletivo a živý plot](Previews/Branka_After.jpg) |
+| Boční stěna | [Původní okna](Previews/Telocvicna_Before.jpg) | [Žluté panely](Previews/Telocvicna_After.jpg) |
+| Odbočení | [Křižovatka](Previews/Krizovatka_Before.jpg) | [Dlažba a značení](Previews/Krizovatka_After.jpg) |
+| Směr ke vstupu | [Před budovou](Previews/Chodnik_Before.jpg) | [Pěší cesta](Previews/Chodnik_After.jpg) |
+| Přístavba | [Staré umístění žluté stěny](Previews/Kridlo_Before.jpg) | [Prosklená křídla](Previews/Kridlo_After.jpg) |
+| Střechy | [Původní hmota](Previews/Strechy_Before.jpg) | [Tři části a fotovoltaika](Previews/Strechy_After.jpg) |
+
+## Co zůstalo zachováno
+
+Z půdorysu RÚIAN 14545942 vznikly tři části, celkem 2 172,8 m². Šikmá střecha a geometrie staršího západního křídla vycházejí z výřezu stávajícího modelu. Hala a přístavba mají samostatně modelované ploché střechy. Sjednocení všech tří částí se ve výpočtu liší od zdrojového obrysu o méně než 0,00001 m². Toto číslo vyjadřuje numerickou shodu v projektu. Geodetickou přesnost skutečných zdí, výšek ani umístění vstupu z něj nelze určit.
+
+V této vrstvě je 71 viditelných modelových objektů, 133 instancí zeleně a šest kamer. Původních 34 objektů zůstalo ve scéně skrytých včetně provizorních truhlíků. U branky je mezera pro pohyb kamery. Ukázka používá 228 modelovaných solárních modulů. Skutečné počty, přesné výšky a zadní strany budov zůstávají k ověření. Předchozí školní fotografie v galerii prvního průchodu mají historický význam.
+
+[Reference a omezení](../../REFERENCE_AUDIT.md) · [Plán](plan.json) · [Výpis scény](build.json) · [Kontrola povrchu](check.json) · [Ověření snímků](renders.json) · [Zpětné načtení školních souborů](roundtrip.json)
+
+## Procházka ve webovém prohlížeči
+
+[Generátor](../../Tools/Blender/Walk) vybere přibližně 426 × 411 m kolem školy, nádraží, náměstí a rybníka. Hranice pro pohyb jsou odsazeny dovnitř. Soubor funguje offline v prohlížeči s WebGL 2 a podporou dekomprese gzip přes DecompressionStream. Umožňuje přepnout deset stanovišť, ovládat směr tažením a chodit klávesami W A S D, šipkami nebo dotykovým ovladačem. Nadhled nabízí změnu výšky kolečkem, dvěma prsty nebo Q a E. R obnoví pohled.
+
+Webový model má [207 prostorových dílů](walk.json). Snímek kreslí jen blízké díly v zorném směru. Model zjednodušuje vegetaci a materiály. Výška kamery vychází z rastru s krokem 0,5 m, měřeného proti trojúhelníkům podkladu a vybraných pochůzných ploch. Blokování budov používá 141 půdorysů a voda obrysy OSM. Drobné překážky včetně plotů a vozidel zůstávají průchozí. V prohlídce neběží simulace života, řízení auta ani fyzika Unreal Enginu.
+
+## Ověření a import
+
+[Postup sestavení](../../DIGITAL_TWIN_HANDOFF.md) · [Manifest školy](../../Assets/Source/DigitalTwin/School/exports.json) · [Výsledky všech 32 přenosových souborů](interchange.json)
+
+Škola nahrazuje celou viditelnou sestavu 14545942, tedy i znovu použité západní křídlo. Vstup a ulice tvoří samostatné skupiny. Při integraci do plného světa musí zmizet stará žlutá výplň, původní nápis a staré čáry parkování dříve, než se nové povrchy aktivují. Přesný seznam skrytých původních částí uvádí `hidden` v evidenci. V enginu je třeba zkontrolovat mapování těchto částí na spojené sítě.
