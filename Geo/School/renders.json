@@ -1,0 +1,92 @@
+[
+  {
+    "view": "Branka",
+    "title": "Škola od Revoluční",
+    "files": [
+      {
+        "name": "Branka_Before.jpg",
+        "sha256": "c4261c77891cd45cc7796c3a78b4dfa170cc9e4044534a73a1c0cedc9df98c4f"
+      },
+      {
+        "name": "Branka_After.jpg",
+        "sha256": "14b13800021fac28946504857cd232351c172993a217537bba7ebb4a9b2217af"
+      }
+    ],
+    "changed_px_above_12": 633640
+  },
+  {
+    "view": "Telocvicna",
+    "title": "Žlutá stěna tělocvičny",
+    "files": [
+      {
+        "name": "Telocvicna_Before.jpg",
+        "sha256": "a3ff9a04c699f323f230a4523c4a45bac8f456f47b1104fe8a232003c83d53ae"
+      },
+      {
+        "name": "Telocvicna_After.jpg",
+        "sha256": "bd2b7d3201b9d2c09048cae6de6335b854e2ea7804f3d04b95bb805cc9f97425"
+      }
+    ],
+    "changed_px_above_12": 523391
+  },
+  {
+    "view": "Krizovatka",
+    "title": "Začátek Pivovarské",
+    "files": [
+      {
+        "name": "Krizovatka_Before.jpg",
+        "sha256": "9b32ab48f1050d861520461d91eb738f2cb2253e44e531b287e288063a702fcf"
+      },
+      {
+        "name": "Krizovatka_After.jpg",
+        "sha256": "8f6e33d639a75ffcde0fa9f904c5e4eb36029aebab632c2edcc6f3401dad0e69"
+      }
+    ],
+    "changed_px_above_12": 244205
+  },
+  {
+    "view": "Chodnik",
+    "title": "Od branky k budově C",
+    "files": [
+      {
+        "name": "Chodnik_Before.jpg",
+        "sha256": "b057ec648f4e22f6c280a64b3ed578938d198a54dd539a70a1518de35815fae6"
+      },
+      {
+        "name": "Chodnik_After.jpg",
+        "sha256": "bfec911230913a3fb84868b13a36a7eba0d96c45f63a9fb6c9f4de51ae25cdbe"
+      }
+    ],
+    "changed_px_above_12": 588758
+  },
+  {
+    "view": "Kridlo",
+    "title": "Křídlo u parkoviště",
+    "files": [
+      {
+        "name": "Kridlo_Before.jpg",
+        "sha256": "9f7e69b4fa57f42cd90382f1c59c472519cd8456f803bb88e0e270a14526fdbc"
+      },
+      {
+        "name": "Kridlo_After.jpg",
+        "sha256": "5ffaf606ecdd27066da19f5d08b02a5ccf59fede91af7eda14268b45214fe70c"
+      }
+    ],
+    "changed_px_above_12": 495254
+  },
+  {
+    "view": "Strechy",
+    "title": "Rozdělení střech",
+    "files": [
+      {
+        "name": "Strechy_Before.jpg",
+        "sha256": "304400813bdd4e1af0585b9d2969f569a248c6ca513fdd5c30558fb9c6d7495e"
+      },
+      {
+        "name": "Strechy_After.jpg",
+        "sha256": "78dc22712ea827d02d6bfce818e2af1fdc1a589c71987f82547769fb49b9958e"
+      }
+    ],
+    "changed_px_above_12": 341001
+  }
+]
