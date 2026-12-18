@@ -1,0 +1,7298 @@
+{
+  "origin_en_bpv_m": [
+    475997,
+    5533933,
+    425
+  ],
+  "ue_axis": "X east, Y south, Z up, cm",
+  "variant": "visual only",
+  "files": [
+    {
+      "file": "CTR_Jih_00.fbx",
+      "group": "Jih",
+      "part": 0,
+      "sha256": "dd5892ce51b7261197b48859fbd1caa75887f65126f52b2e1cb56962f1892dd7",
+      "bytes": 491884,
+      "anchor_cm": [
+        95150.0,
+        99697.998,
+        -358.0
+      ],
+      "ruian": "26715031",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -30.2774658203125,
+          -6.79168701171875,
+          -7.214996337890625
+        ],
+        [
+          23.18890380859375,
+          21.00726318359375,
+          6.34996223449707
+        ]
+      ],
+      "triangles": 19852,
+      "materials": [
+        "C15_CTR_Charcoal",
+        "C15_CTR_Clay",
+        "C15_CTR_Iron",
+        "C15_CTR_Lime",
+        "C15_CTR_Metal",
+        "C15_CTR_Porch",
+        "C15_CTR_Soffit",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Jih_00.glb",
+      "group": "Jih",
+      "part": 0,
+      "sha256": "764cfab96841831a45b21aaf3628ad12cafac986192282a0dcb4170ffc82a619",
+      "bytes": 1268012,
+      "anchor_cm": [
+        95150.0,
+        99697.998,
+        -358.0
+      ],
+      "ruian": "26715031",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -30.2774658203125,
+          -6.79168701171875,
+          -7.214996337890625
+        ],
+        [
+          23.18890380859375,
+          21.00726318359375,
+          6.34996223449707
+        ]
+      ],
+      "triangles": 19852,
+      "materials": [
+        "C15_CTR_Charcoal",
+        "C15_CTR_Clay",
+        "C15_CTR_Iron",
+        "C15_CTR_Lime",
+        "C15_CTR_Metal",
+        "C15_CTR_Porch",
+        "C15_CTR_Soffit",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Jih_01.fbx",
+      "group": "Jih",
+      "part": 1,
+      "sha256": "0ffb2e4d677ce5df1325ee31c6044a6f7c1fa7433e5e1113e33bc08caaba4aa8",
+      "bytes": 722172,
+      "anchor_cm": [
+        95150.0,
+        99697.998,
+        -358.0
+      ],
+      "ruian": "26715031",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -30.548095703125,
+          -21.1044921875,
+          -7.704880714416504
+        ],
+        [
+          31.1053466796875,
+          20.97406005859375,
+          6.986968994140625
+        ]
+      ],
+      "triangles": 26749,
+      "materials": [
+        "C15_CTR_Apricot",
+        "C15_CTR_Ash",
+        "C15_CTR_Bedding",
+        "C15_CTR_Clay",
+        "C15_CTR_Flower",
+        "C15_CTR_Glass",
+        "C15_CTR_Granite",
+        "C15_CTR_Interior",
+        "C15_CTR_Ivory",
+        "C15_CTR_Leaf1",
+        "C15_CTR_Letters",
+        "C15_CTR_Lime",
+        "C15_CTR_OchreGlass",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Plinth",
+        "C15_CTR_Porch",
+        "C15_CTR_Salmon",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Sepia",
+        "C15_CTR_Soffit",
+        "C15_CTR_Tangerine",
+        "C15_CTR_Tile",
+        "C15_CTR_Turmeric",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Jih_01.glb",
+      "group": "Jih",
+      "part": 1,
+      "sha256": "f93b32e8fdd3f500d477a11fed678ca32c9bbd1a19a550210c2167b477aed5b3",
+      "bytes": 1960376,
+      "anchor_cm": [
+        95150.0,
+        99697.998,
+        -358.0
+      ],
+      "ruian": "26715031",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -30.548095703125,
+          -21.1044921875,
+          -7.704880714416504
+        ],
+        [
+          31.1053466796875,
+          20.97406005859375,
+          6.986968994140625
+        ]
+      ],
+      "triangles": 26749,
+      "materials": [
+        "C15_CTR_Apricot",
+        "C15_CTR_Ash",
+        "C15_CTR_Bedding",
+        "C15_CTR_Clay",
+        "C15_CTR_Flower",
+        "C15_CTR_Glass",
+        "C15_CTR_Granite",
+        "C15_CTR_Interior",
+        "C15_CTR_Ivory",
+        "C15_CTR_Leaf1",
+        "C15_CTR_Letters",
+        "C15_CTR_Lime",
+        "C15_CTR_OchreGlass",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Plinth",
+        "C15_CTR_Porch",
+        "C15_CTR_Salmon",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Sepia",
+        "C15_CTR_Soffit",
+        "C15_CTR_Tangerine",
+        "C15_CTR_Tile",
+        "C15_CTR_Turmeric",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Jih_02.fbx",
+      "group": "Jih",
+      "part": 2,
+      "sha256": "7d55d7c47d1c30d8b526392ab65c51c6ce3d061226af80b9c25ec69852ece372",
+      "bytes": 461292,
+      "anchor_cm": [
+        95150.0,
+        99697.998,
+        -358.0
+      ],
+      "ruian": "26715031",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -31.21912384033203,
+          -21.08922004699707,
+          -7.971738815307617
+        ],
+        [
+          31.213136672973633,
+          21.10015869140625,
+          7.980999946594238
+        ]
+      ],
+      "triangles": 17872,
+      "materials": [
+        "C15_CTR_Apricot",
+        "C15_CTR_Clay",
+        "C15_CTR_Evergreen",
+        "C15_CTR_Glass",
+        "C15_CTR_Interior",
+        "C15_CTR_Metal",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Porch",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Soffit",
+        "C15_CTR_Zinc",
+        "C15_LimeWhite_004",
+        "C15_MetalGrey_004",
+        "C15_RoofRed_002"
+      ]
+    },
+    {
+      "file": "CTR_Jih_02.glb",
+      "group": "Jih",
+      "part": 2,
+      "sha256": "c13ef8d9f963a30bcfe3c3f68fdf57026d91a4c970bac1d736da7ca2b0f8bcd4",
+      "bytes": 1081856,
+      "anchor_cm": [
+        95150.0,
+        99697.998,
+        -358.0
+      ],
+      "ruian": "26715031",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -31.21912384033203,
+          -21.08922004699707,
+          -7.971738815307617
+        ],
+        [
+          31.213136672973633,
+          21.10015869140625,
+          7.980999946594238
+        ]
+      ],
+      "triangles": 17872,
+      "materials": [
+        "C15_CTR_Apricot",
+        "C15_CTR_Clay",
+        "C15_CTR_Evergreen",
+        "C15_CTR_Glass",
+        "C15_CTR_Interior",
+        "C15_CTR_Metal",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Porch",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Soffit",
+        "C15_CTR_Zinc",
+        "C15_LimeWhite_004",
+        "C15_MetalGrey_004",
+        "C15_RoofRed_002"
+      ]
+    },
+    {
+      "file": "CTR_Lavicky_00.fbx",
+      "group": "Lavicky",
+      "part": 0,
+      "sha256": "0d56880fb492ba8e394ae47f2ad0d0285344107e5bf3c6190a76c78b443a34dc",
+      "bytes": 27436,
+      "anchor_cm": [
+        94448.999,
+        97941.9983,
+        -1056.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -14.4525146484375,
+          -12.53399658203125,
+          -0.7956476211547852
+        ],
+        [
+          14.44952392578125,
+          12.52996826171875,
+          0.8021888732910156
+        ]
+      ],
+      "triangles": 468,
+      "materials": [
+        "C15_CTR_Iron",
+        "C15_CTR_Lime",
+        "C15_CTR_Oak"
+      ]
+    },
+    {
+      "file": "CTR_Lavicky_00.glb",
+      "group": "Lavicky",
+      "part": 0,
+      "sha256": "8001e625441a61ffa8813a65384ef847de9d570ddbf998d67739f5855f5f6da1",
+      "bytes": 35336,
+      "anchor_cm": [
+        94448.999,
+        97941.9983,
+        -1056.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -14.4525146484375,
+          -12.53399658203125,
+          -0.7956476211547852
+        ],
+        [
+          14.44952392578125,
+          12.52996826171875,
+          0.8021888732910156
+        ]
+      ],
+      "triangles": 468,
+      "materials": [
+        "C15_CTR_Iron",
+        "C15_CTR_Lime",
+        "C15_CTR_Oak"
+      ]
+    },
+    {
+      "file": "CTR_Plochy_00.fbx",
+      "group": "Plochy",
+      "part": 0,
+      "sha256": "5ab48e561b7fbd56c3439eea7ec85b5b5bc8631250fbab6fac05aba2411738be",
+      "bytes": 1271148,
+      "anchor_cm": [
+        93452.002,
+        98298.999,
+        -984.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -36.08001708984375,
+          -22.97412109375,
+          -2.380068778991699
+        ],
+        [
+          37.4820556640625,
+          35.2347412109375,
+          0.4154224395751953
+        ]
+      ],
+      "triangles": 28924,
+      "materials": [
+        "C15_CTR_Buff",
+        "C15_CTR_Pavers",
+        "C15_CTR_Sidewalk",
+        "C15_CTR_WhiteLine"
+      ]
+    },
+    {
+      "file": "CTR_Plochy_00.glb",
+      "group": "Plochy",
+      "part": 0,
+      "sha256": "cfb06da8040b7bb6c7fa3377e5b7213de4b418b9aa034e41888549241ef71230",
+      "bytes": 2879736,
+      "anchor_cm": [
+        93452.002,
+        98298.999,
+        -984.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -36.08001708984375,
+          -22.97412109375,
+          -2.380068778991699
+        ],
+        [
+          37.4820556640625,
+          35.2347412109375,
+          0.4154224395751953
+        ]
+      ],
+      "triangles": 28924,
+      "materials": [
+        "C15_CTR_Buff",
+        "C15_CTR_Pavers",
+        "C15_CTR_Sidewalk",
+        "C15_CTR_WhiteLine"
+      ]
+    },
+    {
+      "file": "CTR_Plochy_01.fbx",
+      "group": "Plochy",
+      "part": 1,
+      "sha256": "8de1da54dc71c43a2f32876e1043ef857dffdfc0cee55c2e7ac338959bf86b2d",
+      "bytes": 828588,
+      "anchor_cm": [
+        93452.002,
+        98298.999,
+        -984.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -37.478271484375,
+          -35.36676025390625,
+          -2.4493579864501953
+        ],
+        [
+          32.15277099609375,
+          35.361328125,
+          2.4582080841064453
+        ]
+      ],
+      "triangles": 18774,
+      "materials": [
+        "C15_CTR_Charcoal",
+        "C15_CTR_Pavers",
+        "C15_CTR_Sidewalk",
+        "C15_CTR_WhiteLine",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Plochy_01.glb",
+      "group": "Plochy",
+      "part": 1,
+      "sha256": "c0d4519e52ee17ae02f135425e0c1f77cc2e1bb61ae9563b3cf2d34e6bd523ea",
+      "bytes": 1849572,
+      "anchor_cm": [
+        93452.002,
+        98298.999,
+        -984.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -37.478271484375,
+          -35.36676025390625,
+          -2.4493579864501953
+        ],
+        [
+          32.15277099609375,
+          35.361328125,
+          2.4582080841064453
+        ]
+      ],
+      "triangles": 18774,
+      "materials": [
+        "C15_CTR_Charcoal",
+        "C15_CTR_Pavers",
+        "C15_CTR_Sidewalk",
+        "C15_CTR_WhiteLine",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Sever_00.fbx",
+      "group": "Sever",
+      "part": 0,
+      "sha256": "e3f8504fa5e227c8478aa4707c0aa88d93fa7865947f3221101944e2916ead04",
+      "bytes": 537420,
+      "anchor_cm": [
+        94233.0017,
+        95314.0015,
+        -577.0
+      ],
+      "ruian": "27498506",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -12.62945556640625,
+          -12.859130859375,
+          -7.424553394317627
+        ],
+        [
+          12.628242492675781,
+          12.85899543762207,
+          7.424999713897705
+        ]
+      ],
+      "triangles": 21046,
+      "materials": [
+        "C15_CTR_Bedding",
+        "C15_CTR_Clay",
+        "C15_CTR_Glass",
+        "C15_CTR_Granite",
+        "C15_CTR_Interior",
+        "C15_CTR_Iron",
+        "C15_CTR_Ivory",
+        "C15_CTR_Lime",
+        "C15_CTR_Metal",
+        "C15_CTR_OchreGlass",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Plinth",
+        "C15_CTR_Porch",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Soffit",
+        "C15_CTR_Turmeric",
+        "C15_CTR_Zinc",
+        "C15_LimeWhite_005",
+        "C15_MetalGrey_005",
+        "C15_RoofRed_003"
+      ]
+    },
+    {
+      "file": "CTR_Sever_00.glb",
+      "group": "Sever",
+      "part": 0,
+      "sha256": "8045dada63d8c23dadae1242b8475a11066cb8072beaa43ba7d9835445a4ab8e",
+      "bytes": 1408896,
+      "anchor_cm": [
+        94233.0017,
+        95314.0015,
+        -577.0
+      ],
+      "ruian": "27498506",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -12.62945556640625,
+          -12.859130859375,
+          -7.424553394317627
+        ],
+        [
+          12.628242492675781,
+          12.85899543762207,
+          7.424999713897705
+        ]
+      ],
+      "triangles": 21046,
+      "materials": [
+        "C15_CTR_Bedding",
+        "C15_CTR_Clay",
+        "C15_CTR_Glass",
+        "C15_CTR_Granite",
+        "C15_CTR_Interior",
+        "C15_CTR_Iron",
+        "C15_CTR_Ivory",
+        "C15_CTR_Lime",
+        "C15_CTR_Metal",
+        "C15_CTR_OchreGlass",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Plinth",
+        "C15_CTR_Porch",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Soffit",
+        "C15_CTR_Turmeric",
+        "C15_CTR_Zinc",
+        "C15_LimeWhite_005",
+        "C15_MetalGrey_005",
+        "C15_RoofRed_003"
+      ]
+    },
+    {
+      "file": "CTR_Sokolska_00.fbx",
+      "group": "Sokolska",
+      "part": 0,
+      "sha256": "7d39dd8ccfcb777f31ba128f685fec49f473425feff63c96557d6ffe087dd75d",
+      "bytes": 419036,
+      "anchor_cm": [
+        87958.0017,
+        90365.0024,
+        -1294.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -14.4864501953125,
+          -6.59063720703125,
+          -1.214961051940918
+        ],
+        [
+          14.4771728515625,
+          6.594970703125,
+          1.2073678970336914
+        ]
+      ],
+      "triangles": 10382,
+      "materials": [
+        "C15_CTR_Asphalt",
+        "C15_CTR_Charcoal",
+        "C15_CTR_Granite",
+        "C15_CTR_Iron",
+        "C15_CTR_Sepia",
+        "C15_CTR_Sidewalk",
+        "C15_CTR_Stone",
+        "C15_CTR_StoneB",
+        "C15_CTR_Weather"
+      ]
+    },
+    {
+      "file": "CTR_Sokolska_00.glb",
+      "group": "Sokolska",
+      "part": 0,
+      "sha256": "0dec1fcecf2d298ee45bb43d29f0e0b640c343dad4b823e03f0b8af259367b36",
+      "bytes": 990520,
+      "anchor_cm": [
+        87958.0017,
+        90365.0024,
+        -1294.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -14.4864501953125,
+          -6.59063720703125,
+          -1.214961051940918
+        ],
+        [
+          14.4771728515625,
+          6.594970703125,
+          1.2073678970336914
+        ]
+      ],
+      "triangles": 10382,
+      "materials": [
+        "C15_CTR_Asphalt",
+        "C15_CTR_Charcoal",
+        "C15_CTR_Granite",
+        "C15_CTR_Iron",
+        "C15_CTR_Sepia",
+        "C15_CTR_Sidewalk",
+        "C15_CTR_Stone",
+        "C15_CTR_StoneB",
+        "C15_CTR_Weather"
+      ]
+    },
+    {
+      "file": "CTR_Stanice_00.fbx",
+      "group": "Stanice",
+      "part": 0,
+      "sha256": "9114b72907c1219832a096d8eee5d6da63cb7c2952c51ed95389a6117fa26055",
+      "bytes": 430316,
+      "anchor_cm": [
+        88067.9993,
+        89116.9983,
+        -897.0
+      ],
+      "ruian": "14544679",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -12.13701343536377,
+          -7.988525390625,
+          -5.803000450134277
+        ],
+        [
+          12.140486717224121,
+          7.992015838623047,
+          5.801999092102051
+        ]
+      ],
+      "triangles": 16150,
+      "materials": [
+        "C15_Alloy_003",
+        "C15_Black",
+        "C15_CTR_Bedding",
+        "C15_CTR_Charcoal",
+        "C15_CTR_Granite",
+        "C15_CTR_Iron",
+        "C15_CTR_Letters",
+        "C15_CTR_Metal",
+        "C15_CTR_Quoin",
+        "C15_CTR_Screen",
+        "C15_CTR_Soffit",
+        "C15_CTR_StLogo",
+        "C15_CTR_Zinc",
+        "C15_DarkStone_006",
+        "C15_GlassDark",
+        "C15_MetalGrey_006",
+        "C15_Quoin",
+        "C15_QuoinLight",
+        "C15_RailBlack_002",
+        "C15_RoofGrey_001",
+        "C15_StationWhite_001",
+        "C15_TimberGrey",
+        "C15_WoodBrown_002"
+      ]
+    },
+    {
+      "file": "CTR_Stanice_00.glb",
+      "group": "Stanice",
+      "part": 0,
+      "sha256": "4954348c37a795eab50e7596a5ea46a5d9d4af94256fffb588752f889d01fcb7",
+      "bytes": 1177060,
+      "anchor_cm": [
+        88067.9993,
+        89116.9983,
+        -897.0
+      ],
+      "ruian": "14544679",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -12.13701343536377,
+          -7.988525390625,
+          -5.803000450134277
+        ],
+        [
+          12.140486717224121,
+          7.992015838623047,
+          5.801999092102051
+        ]
+      ],
+      "triangles": 16150,
+      "materials": [
+        "C15_Alloy_003",
+        "C15_Black",
+        "C15_CTR_Bedding",
+        "C15_CTR_Charcoal",
+        "C15_CTR_Granite",
+        "C15_CTR_Iron",
+        "C15_CTR_Letters",
+        "C15_CTR_Metal",
+        "C15_CTR_Quoin",
+        "C15_CTR_Screen",
+        "C15_CTR_Soffit",
+        "C15_CTR_StLogo",
+        "C15_CTR_Zinc",
+        "C15_DarkStone_006",
+        "C15_GlassDark",
+        "C15_MetalGrey_006",
+        "C15_Quoin",
+        "C15_QuoinLight",
+        "C15_RailBlack_002",
+        "C15_RoofGrey_001",
+        "C15_StationWhite_001",
+        "C15_TimberGrey",
+        "C15_WoodBrown_002"
+      ]
+    },
+    {
+      "file": "CTR_Vychod_00.fbx",
+      "group": "Vychod",
+      "part": 0,
+      "sha256": "27bea799b0b2564c759f76664c9015acb43310c83440db9684e1fb42468a08b9",
+      "bytes": 774636,
+      "anchor_cm": [
+        95644.0002,
+        97564.0015,
+        -458.0
+      ],
+      "ruian": "26715023",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -14.30560302734375,
+          -10.9892578125,
+          -7.104546546936035
+        ],
+        [
+          14.2049560546875,
+          10.990478515625,
+          4.639999866485596
+        ]
+      ],
+      "triangles": 29390,
+      "materials": [
+        "C15_CTR_Bedding",
+        "C15_CTR_Flower",
+        "C15_CTR_Glass",
+        "C15_CTR_Granite",
+        "C15_CTR_Interior",
+        "C15_CTR_Iron",
+        "C15_CTR_Leaf1",
+        "C15_CTR_Lime",
+        "C15_CTR_Metal",
+        "C15_CTR_OchreGlass",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Plinth",
+        "C15_CTR_Porch",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Sepia",
+        "C15_CTR_Soffit",
+        "C15_CTR_Tangerine",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Vychod_00.glb",
+      "group": "Vychod",
+      "part": 0,
+      "sha256": "d0c2ec418c58179a89776bedbffef05e11dcc17e324950ad06edcdf16d31e210",
+      "bytes": 1971792,
+      "anchor_cm": [
+        95644.0002,
+        97564.0015,
+        -458.0
+      ],
+      "ruian": "26715023",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -14.30560302734375,
+          -10.9892578125,
+          -7.104546546936035
+        ],
+        [
+          14.2049560546875,
+          10.990478515625,
+          4.639999866485596
+        ]
+      ],
+      "triangles": 29390,
+      "materials": [
+        "C15_CTR_Bedding",
+        "C15_CTR_Flower",
+        "C15_CTR_Glass",
+        "C15_CTR_Granite",
+        "C15_CTR_Interior",
+        "C15_CTR_Iron",
+        "C15_CTR_Leaf1",
+        "C15_CTR_Lime",
+        "C15_CTR_Metal",
+        "C15_CTR_OchreGlass",
+        "C15_CTR_PaleGlass",
+        "C15_CTR_Plinth",
+        "C15_CTR_Porch",
+        "C15_CTR_Sash",
+        "C15_CTR_Screen",
+        "C15_CTR_Sepia",
+        "C15_CTR_Soffit",
+        "C15_CTR_Tangerine",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Vychod_01.fbx",
+      "group": "Vychod",
+      "part": 1,
+      "sha256": "7e09dd0fc7b7dd19202a0f0917214a636b7daf0d22c1d78a281badb88200b1d4",
+      "bytes": 66540,
+      "anchor_cm": [
+        95644.0002,
+        97564.0015,
+        -458.0
+      ],
+      "ruian": "26715023",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -13.749105453491211,
+          -10.93326473236084,
+          -7.341360092163086
+        ],
+        [
+          14.313180923461914,
+          10.587446212768555,
+          7.344999313354492
+        ]
+      ],
+      "triangles": 1846,
+      "materials": [
+        "C15_CTR_Clay",
+        "C15_CTR_Ivory",
+        "C15_LimeWhite_003",
+        "C15_MetalGrey_003",
+        "C15_RoofRed_001"
+      ]
+    },
+    {
+      "file": "CTR_Vychod_01.glb",
+      "group": "Vychod",
+      "part": 1,
+      "sha256": "55a61952284498eb8c1b77030b185f14e6c92fdb6aaddedb5c0301289a18a61f",
+      "bytes": 86376,
+      "anchor_cm": [
+        95644.0002,
+        97564.0015,
+        -458.0
+      ],
+      "ruian": "26715023",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -13.749105453491211,
+          -10.93326473236084,
+          -7.341360092163086
+        ],
+        [
+          14.313180923461914,
+          10.587446212768555,
+          7.344999313354492
+        ]
+      ],
+      "triangles": 1846,
+      "materials": [
+        "C15_CTR_Clay",
+        "C15_CTR_Ivory",
+        "C15_LimeWhite_003",
+        "C15_MetalGrey_003",
+        "C15_RoofRed_001"
+      ]
+    },
+    {
+      "file": "CTR_Zahony_00.fbx",
+      "group": "Zahony",
+      "part": 0,
+      "sha256": "5011b6dffa6b4ba6479549d849830610aeb433e605b9de6ef5597192448e46dd",
+      "bytes": 183164,
+      "anchor_cm": [
+        93275.0,
+        97240.0024,
+        -928.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -32.59002685546875,
+          -25.954345703125,
+          -3.0659961700439453
+        ],
+        [
+          32.5899658203125,
+          25.9498291015625,
+          3.0602097511291504
+        ]
+      ],
+      "triangles": 4848,
+      "materials": [
+        "C15_CTR_Bedding",
+        "C15_CTR_Granite",
+        "C15_CTR_Gravel",
+        "C15_CTR_Sash",
+        "C15_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "CTR_Zahony_00.glb",
+      "group": "Zahony",
+      "part": 0,
+      "sha256": "2698dfefeb6ca43d6dac570f4f4dabdd607d5513bf1ef3443957b9129f52da8e",
+      "bytes": 351052,
+      "anchor_cm": [
+        93275.0,
+        97240.0024,
+        -928.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -32.59002685546875,
+          -25.954345703125,
+          -3.0659961700439453
+        ],
+        [
+          32.5899658203125,
+          25.9498291015625,
+          3.0602097511291504
+        ]
+      ],
+      "triangles": 4848,
+      "materials": [
+        "C15_CTR_Bedding",
+        "C15_CTR_Granite",
+        "C15_CTR_Gravel",
+        "C15_CTR_Sash",
+        "C15_CTR_Zinc"
+      ]
+    }
+  ],
+  "swatches": {
+    "C15_CTR_Lime": [
+      "#ede4cf",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Zinc": [
+      "#858989",
+      0.38,
+      0.62
+    ],
+    "C15_CTR_Iron": [
+      "#667079",
+      0.38,
+      0.62
+    ],
+    "C15_CTR_Charcoal": [
+      "#27272a",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Metal": [
+      "#363d40",
+      0.38,
+      0.62
+    ],
+    "C15_CTR_Soffit": [
+      "#c6b8a6",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Clay": [
+      "#ae8067",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Porch": [
+      "#966754",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Interior": [
+      "#263032",
+      0.17,
+      0.46
+    ],
+    "C15_CTR_Glass": [
+      "#455760",
+      0.17,
+      0.46
+    ],
+    "C15_CTR_Sash": [
+      "#f3f0e2",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_OchreGlass": [
+      "#a3987a",
+      0.17,
+      0.46
+    ],
+    "C15_CTR_PaleGlass": [
+      "#7a878c",
+      0.17,
+      0.46
+    ],
+    "C15_CTR_Apricot": [
+      "#eab489",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Ivory": [
+      "#f1e7cf",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Salmon": [
+      "#d99776",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Turmeric": [
+      "#e7b66b",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Tangerine": [
+      "#d78353",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Bedding": [
+      "#8c8672",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Letters": [
+      "#f7f5e6",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Granite": [
+      "#a79c8f",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Plinth": [
+      "#85766e",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Ash": [
+      "#9699a1",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Screen": [
+      "#285752",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Sepia": [
+      "#785d4a",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Tile": [
+      "#ac5336",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Flower": [
+      "#b25276",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Leaf1": [
+      "#3e5b29",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Evergreen": [
+      "#3e5937",
+      0.81,
+      0.0
+    ],
+    "C15_MetalGrey_004": [
+      "#535457",
+      0.46,
+      0.71
+    ],
+    "C15_LimeWhite_004": [
+      "#ddd5be",
+      0.84,
+      0.0
+    ],
+    "C15_RoofRed_002": [
+      "#bb6347",
+      0.76,
+      0.0
+    ],
+    "C15_CTR_Oak": [
+      "#83512f",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Pavers": [
+      "#ae8b77",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Sidewalk": [
+      "#aaa395",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Buff": [
+      "#d0b782",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_WhiteLine": [
+      "#ece9da",
+      0.81,
+      0.0
+    ],
+    "C15_MetalGrey_005": [
+      "#535457",
+      0.46,
+      0.71
+    ],
+    "C15_LimeWhite_005": [
+      "#ddd5be",
+      0.84,
+      0.0
+    ],
+    "C15_RoofRed_003": [
+      "#bb6347",
+      0.76,
+      0.0
+    ],
+    "C15_CTR_Weather": [
+      "#74665c",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Asphalt": [
+      "#61605f",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_StoneB": [
+      "#6d665d",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Stone": [
+      "#887b69",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_StLogo": [
+      "#124890",
+      0.81,
+      0.0
+    ],
+    "C15_CTR_Quoin": [
+      "#9d8b81",
+      0.81,
+      0.0
+    ],
+    "C15_DarkStone_006": [
+      "#655c54",
+      0.94,
+      0.0
+    ],
+    "C15_Black": [
+      "#242524",
+      0.75,
+      0.02
+    ],
+    "C15_Quoin": [
+      "#8d7c76",
+      0.81,
+      0.0
+    ],
+    "C15_Alloy_003": [
+      "#afb0af",
+      0.34,
+      0.78
+    ],
+    "C15_WoodBrown_002": [
+      "#5c3223",
+      0.68,
+      0.0
+    ],
+    "C15_TimberGrey": [
+      "#8b8679",
+      0.74,
+      0.0
+    ],
+    "C15_StationWhite_001": [
+      "#ddd9d2",
+      0.79,
+      0.0
+    ],
+    "C15_GlassDark": [
+      "#272c33",
+      0.2,
+      0.15
+    ],
+    "C15_QuoinLight": [
+      "#ab9691",
+      0.85,
+      0.0
+    ],
+    "C15_RoofGrey_001": [
+      "#66656a",
+      0.78,
+      0.0
+    ],
+    "C15_MetalGrey_006": [
+      "#535457",
+      0.46,
+      0.71
+    ],
+    "C15_RailBlack_002": [
+      "#343538",
+      0.41,
+      0.67
+    ],
+    "C15_MetalGrey_003": [
+      "#535457",
+      0.46,
+      0.71
+    ],
+    "C15_LimeWhite_003": [
+      "#ddd5be",
+      0.84,
+      0.0
+    ],
+    "C15_RoofRed_001": [
+      "#bb6347",
+      0.76,
+      0.0
+    ],
+    "C15_CTR_Gravel": [
+      "#bcb09a",
+      0.81,
+      0.0
+    ]
+  },
+  "instances": [
+    {
+      "id": "CTR_Zelen_Tree2",
+      "model": "Tree2",
+      "point_cm": [
+        90100.0,
+        98320.0012,
+        -1100.8072
+      ],
+      "scale": [
+        0.4745,
+        0.4745,
+        0.5395
+      ],
+      "yaw": -303.09505,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1",
+      "model": "Shrub1",
+      "point_cm": [
+        90140.5029,
+        98320.0012,
+        -1100.8072
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -133.67646,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2",
+      "model": "Shrub2",
+      "point_cm": [
+        90100.0,
+        98279.4983,
+        -1100.8072
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -111.43894,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.001",
+      "model": "Shrub2",
+      "point_cm": [
+        90059.4971,
+        98320.0012,
+        -1100.8072
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -141.95343,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.002",
+      "model": "Shrub2",
+      "point_cm": [
+        90100.0,
+        98360.5042,
+        -1100.8072
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -342.05145,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree0",
+      "model": "Tree0",
+      "point_cm": [
+        90300.0,
+        97850.0,
+        -1131.4064
+      ],
+      "scale": [
+        0.6205,
+        0.6205,
+        0.7055
+      ],
+      "yaw": -182.83754,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0",
+      "model": "Shrub0",
+      "point_cm": [
+        90340.5029,
+        97850.0,
+        -1131.4064
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -127.7501,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.001",
+      "model": "Shrub1",
+      "point_cm": [
+        90300.0,
+        97809.4971,
+        -1131.4064
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -50.20715,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.001",
+      "model": "Shrub0",
+      "point_cm": [
+        90259.4971,
+        97850.0,
+        -1131.4064
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -210.72687,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.003",
+      "model": "Shrub2",
+      "point_cm": [
+        90300.0,
+        97890.5029,
+        -1131.4064
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -7.76374,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree0.001",
+      "model": "Tree0",
+      "point_cm": [
+        90529.9988,
+        97359.9976,
+        -1126.2917
+      ],
+      "scale": [
+        0.4891,
+        0.4891,
+        0.5561
+      ],
+      "yaw": -182.22046,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.004",
+      "model": "Shrub2",
+      "point_cm": [
+        90570.5017,
+        97359.9976,
+        -1126.2917
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -325.09348,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.005",
+      "model": "Shrub2",
+      "point_cm": [
+        90529.9988,
+        97319.4946,
+        -1126.2917
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -85.30289,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.002",
+      "model": "Shrub0",
+      "point_cm": [
+        90489.4958,
+        97359.9976,
+        -1126.2917
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -298.897,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.002",
+      "model": "Shrub1",
+      "point_cm": [
+        90529.9988,
+        97400.5005,
+        -1126.2917
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -151.08648,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree0.002",
+      "model": "Tree0",
+      "point_cm": [
+        90779.9988,
+        96900.0,
+        -1140.6097
+      ],
+      "scale": [
+        0.6205,
+        0.6205,
+        0.7055
+      ],
+      "yaw": -167.69658,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.003",
+      "model": "Shrub1",
+      "point_cm": [
+        90820.5017,
+        96900.0,
+        -1140.6097
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -300.89224,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.004",
+      "model": "Shrub1",
+      "point_cm": [
+        90779.9988,
+        96859.4971,
+        -1140.6097
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -256.81041,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.005",
+      "model": "Shrub1",
+      "point_cm": [
+        90739.4958,
+        96900.0,
+        -1140.6097
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -1.7612,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.006",
+      "model": "Shrub2",
+      "point_cm": [
+        90779.9988,
+        96940.5029,
+        -1140.6097
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -155.83827,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree1",
+      "model": "Tree1",
+      "point_cm": [
+        91029.9988,
+        96470.0012,
+        -1159.3178
+      ],
+      "scale": [
+        0.5548,
+        0.5548,
+        0.6308
+      ],
+      "yaw": -323.19548,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.007",
+      "model": "Shrub2",
+      "point_cm": [
+        91070.5017,
+        96470.0012,
+        -1159.3178
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -48.52736,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.008",
+      "model": "Shrub2",
+      "point_cm": [
+        91029.9988,
+        96429.4983,
+        -1159.3178
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -349.13851,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.009",
+      "model": "Shrub2",
+      "point_cm": [
+        90989.4958,
+        96470.0012,
+        -1159.3178
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -124.13791,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.003",
+      "model": "Shrub0",
+      "point_cm": [
+        91029.9988,
+        96510.5042,
+        -1159.3178
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -222.22936,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree0.003",
+      "model": "Tree0",
+      "point_cm": [
+        91300.0,
+        96009.9976,
+        -1170.0317
+      ],
+      "scale": [
+        0.4599,
+        0.4599,
+        0.5229
+      ],
+      "yaw": -151.74769,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.010",
+      "model": "Shrub2",
+      "point_cm": [
+        91340.5029,
+        96009.9976,
+        -1170.0317
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -205.66878,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.006",
+      "model": "Shrub1",
+      "point_cm": [
+        91300.0,
+        95969.4946,
+        -1170.0317
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -99.51242,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.004",
+      "model": "Shrub0",
+      "point_cm": [
+        91259.4971,
+        96009.9976,
+        -1170.0317
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -166.30109,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.007",
+      "model": "Shrub1",
+      "point_cm": [
+        91300.0,
+        96050.5005,
+        -1170.0317
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -138.13941,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree2.001",
+      "model": "Tree2",
+      "point_cm": [
+        91834.9976,
+        95129.9988,
+        -1194.7556
+      ],
+      "scale": [
+        0.5621,
+        0.5621,
+        0.6391
+      ],
+      "yaw": -96.08953,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.011",
+      "model": "Shrub2",
+      "point_cm": [
+        91875.5005,
+        95129.9988,
+        -1194.7556
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -21.54933,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.005",
+      "model": "Shrub0",
+      "point_cm": [
+        91834.9976,
+        95089.4958,
+        -1194.7556
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -336.38725,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.006",
+      "model": "Shrub0",
+      "point_cm": [
+        91794.4946,
+        95129.9988,
+        -1194.7556
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -311.45032,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.012",
+      "model": "Shrub2",
+      "point_cm": [
+        91834.9976,
+        95170.5017,
+        -1194.7556
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -213.13392,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree0.004",
+      "model": "Tree0",
+      "point_cm": [
+        92159.9976,
+        94729.9988,
+        -1231.3004
+      ],
+      "scale": [
+        0.4745,
+        0.4745,
+        0.5395
+      ],
+      "yaw": -148.89819,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.008",
+      "model": "Shrub1",
+      "point_cm": [
+        92200.5005,
+        94729.9988,
+        -1231.3004
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -34.9068,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.013",
+      "model": "Shrub2",
+      "point_cm": [
+        92159.9976,
+        94689.4958,
+        -1231.3004
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -121.63663,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.009",
+      "model": "Shrub1",
+      "point_cm": [
+        92119.4946,
+        94729.9988,
+        -1231.3004
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -295.629,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.014",
+      "model": "Shrub2",
+      "point_cm": [
+        92159.9976,
+        94770.5017,
+        -1231.3004
+      ],
+      "scale": [
+        0.281,
+        0.281,
+        0.26
+      ],
+      "yaw": -239.75092,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.015",
+      "model": "Shrub2",
+      "point_cm": [
+        93125.4272,
+        96825.293,
+        -1120.5372
+      ],
+      "scale": [
+        0.47964,
+        0.47964,
+        0.47964
+      ],
+      "yaw": -271.54843,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.016",
+      "model": "Shrub2",
+      "point_cm": [
+        93358.9844,
+        96995.3735,
+        -1108.485
+      ],
+      "scale": [
+        0.4963,
+        0.4963,
+        0.4963
+      ],
+      "yaw": -74.26393,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.010",
+      "model": "Shrub1",
+      "point_cm": [
+        93397.1375,
+        97012.8601,
+        -1106.9736
+      ],
+      "scale": [
+        0.47947,
+        0.47947,
+        0.47947
+      ],
+      "yaw": -204.18239,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.007",
+      "model": "Shrub0",
+      "point_cm": [
+        93422.3999,
+        97001.4282,
+        -1107.1903
+      ],
+      "scale": [
+        0.67322,
+        0.67322,
+        0.67322
+      ],
+      "yaw": -259.11131,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.011",
+      "model": "Shrub1",
+      "point_cm": [
+        93311.5356,
+        96917.3706,
+        -1113.171
+      ],
+      "scale": [
+        0.56394,
+        0.56394,
+        0.56394
+      ],
+      "yaw": -244.17738,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.008",
+      "model": "Shrub0",
+      "point_cm": [
+        93176.709,
+        96936.4868,
+        -1113.9378
+      ],
+      "scale": [
+        0.50433,
+        0.50433,
+        0.50433
+      ],
+      "yaw": -25.24898,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.012",
+      "model": "Shrub1",
+      "point_cm": [
+        93417.0959,
+        96975.4883,
+        -1108.8772
+      ],
+      "scale": [
+        0.49503,
+        0.49503,
+        0.49503
+      ],
+      "yaw": -79.03702,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.013",
+      "model": "Shrub1",
+      "point_cm": [
+        93347.6624,
+        96948.1079,
+        -1111.1813
+      ],
+      "scale": [
+        0.63408,
+        0.63408,
+        0.63408
+      ],
+      "yaw": -269.24141,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.009",
+      "model": "Shrub0",
+      "point_cm": [
+        93178.3325,
+        97001.709,
+        -1111.4094
+      ],
+      "scale": [
+        0.55232,
+        0.55232,
+        0.55232
+      ],
+      "yaw": -313.13683,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.017",
+      "model": "Shrub2",
+      "point_cm": [
+        93122.1436,
+        96952.9724,
+        -1114.2109
+      ],
+      "scale": [
+        0.60974,
+        0.60974,
+        0.60974
+      ],
+      "yaw": -189.48311,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.010",
+      "model": "Shrub0",
+      "point_cm": [
+        93359.1248,
+        97024.3408,
+        -1106.8874
+      ],
+      "scale": [
+        0.5043,
+        0.5043,
+        0.5043
+      ],
+      "yaw": -349.76601,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.011",
+      "model": "Shrub0",
+      "point_cm": [
+        93313.8367,
+        96878.2104,
+        -1115.2309
+      ],
+      "scale": [
+        0.50255,
+        0.50255,
+        0.50255
+      ],
+      "yaw": -185.56789,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.014",
+      "model": "Shrub1",
+      "point_cm": [
+        93213.0005,
+        96851.3672,
+        -1117.7303
+      ],
+      "scale": [
+        0.47725,
+        0.47725,
+        0.47725
+      ],
+      "yaw": -329.71583,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.018",
+      "model": "Shrub2",
+      "point_cm": [
+        93202.7832,
+        96986.2305,
+        -1111.3018
+      ],
+      "scale": [
+        0.36386,
+        0.36386,
+        0.36386
+      ],
+      "yaw": -169.65441,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.019",
+      "model": "Shrub2",
+      "point_cm": [
+        93329.4067,
+        97014.3188,
+        -1107.7595
+      ],
+      "scale": [
+        0.66904,
+        0.66904,
+        0.66904
+      ],
+      "yaw": -323.37287,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2",
+      "model": "Sedge2",
+      "point_cm": [
+        93407.2998,
+        96911.0718,
+        -1113.0622
+      ],
+      "scale": [
+        1.21625,
+        1.21625,
+        1.21625
+      ],
+      "yaw": -150.17409,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1",
+      "model": "Sedge1",
+      "point_cm": [
+        93138.4277,
+        96809.5703,
+        -1121.8246
+      ],
+      "scale": [
+        0.86061,
+        0.86061,
+        0.86061
+      ],
+      "yaw": -295.11119,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.001",
+      "model": "Sedge2",
+      "point_cm": [
+        93343.0664,
+        96976.3062,
+        -1110.1928
+      ],
+      "scale": [
+        1.02786,
+        1.02786,
+        1.02786
+      ],
+      "yaw": -282.99916,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.001",
+      "model": "Sedge1",
+      "point_cm": [
+        93104.0833,
+        96805.5237,
+        -1122.6195
+      ],
+      "scale": [
+        1.1753,
+        1.1753,
+        1.1753
+      ],
+      "yaw": -89.19185,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.002",
+      "model": "Sedge2",
+      "point_cm": [
+        93194.9951,
+        96939.4531,
+        -1114.0082
+      ],
+      "scale": [
+        0.81317,
+        0.81317,
+        0.81317
+      ],
+      "yaw": -138.87963,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.003",
+      "model": "Sedge2",
+      "point_cm": [
+        93130.249,
+        96984.2896,
+        -1113.4467
+      ],
+      "scale": [
+        1.21635,
+        1.21635,
+        1.21635
+      ],
+      "yaw": -248.46114,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0",
+      "model": "Sedge0",
+      "point_cm": [
+        93274.6338,
+        96899.2249,
+        -1114.9985
+      ],
+      "scale": [
+        1.09851,
+        1.09851,
+        1.09851
+      ],
+      "yaw": -74.90665,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.001",
+      "model": "Sedge0",
+      "point_cm": [
+        93380.0781,
+        96873.9685,
+        -1115.3029
+      ],
+      "scale": [
+        1.02855,
+        1.02855,
+        1.02855
+      ],
+      "yaw": -195.06242,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.004",
+      "model": "Sedge2",
+      "point_cm": [
+        93262.8296,
+        97061.1328,
+        -1107.7697
+      ],
+      "scale": [
+        1.18039,
+        1.18039,
+        1.18039
+      ],
+      "yaw": -62.32321,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.002",
+      "model": "Sedge0",
+      "point_cm": [
+        93041.4917,
+        96819.1284,
+        -1123.3199
+      ],
+      "scale": [
+        1.1452,
+        1.1452,
+        1.1452
+      ],
+      "yaw": -124.12806,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.003",
+      "model": "Sedge0",
+      "point_cm": [
+        93347.1741,
+        97132.9651,
+        -1103.0715
+      ],
+      "scale": [
+        1.21369,
+        1.21369,
+        1.21369
+      ],
+      "yaw": -52.12627,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.004",
+      "model": "Sedge0",
+      "point_cm": [
+        93431.6772,
+        97109.082,
+        -1101.86
+      ],
+      "scale": [
+        0.94693,
+        0.94693,
+        0.94693
+      ],
+      "yaw": -188.07852,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.005",
+      "model": "Sedge2",
+      "point_cm": [
+        93303.833,
+        97113.2751,
+        -1105.0193
+      ],
+      "scale": [
+        0.8357,
+        0.8357,
+        0.8357
+      ],
+      "yaw": -163.54527,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.002",
+      "model": "Sedge1",
+      "point_cm": [
+        93414.5691,
+        97020.8496,
+        -1106.7245
+      ],
+      "scale": [
+        0.91242,
+        0.91242,
+        0.91242
+      ],
+      "yaw": -117.46649,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.006",
+      "model": "Sedge2",
+      "point_cm": [
+        93455.9814,
+        96981.7993,
+        -1108.5975
+      ],
+      "scale": [
+        0.83374,
+        0.83374,
+        0.83374
+      ],
+      "yaw": -27.85449,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.007",
+      "model": "Sedge2",
+      "point_cm": [
+        93380.127,
+        97061.3159,
+        -1105.1246
+      ],
+      "scale": [
+        1.12499,
+        1.12499,
+        1.12499
+      ],
+      "yaw": -41.46365,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.003",
+      "model": "Sedge1",
+      "point_cm": [
+        93339.4775,
+        97023.645,
+        -1107.6369
+      ],
+      "scale": [
+        1.09774,
+        1.09774,
+        1.09774
+      ],
+      "yaw": -356.11912,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.015",
+      "model": "Shrub1",
+      "point_cm": [
+        93923.1567,
+        97382.3608,
+        -1080.048
+      ],
+      "scale": [
+        0.61444,
+        0.61444,
+        0.61444
+      ],
+      "yaw": -93.02983,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.016",
+      "model": "Shrub1",
+      "point_cm": [
+        93756.0913,
+        97377.6184,
+        -1083.7505
+      ],
+      "scale": [
+        0.62604,
+        0.62604,
+        0.62604
+      ],
+      "yaw": -202.53295,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.012",
+      "model": "Shrub0",
+      "point_cm": [
+        93757.2632,
+        97342.3462,
+        -1084.5181
+      ],
+      "scale": [
+        0.52691,
+        0.52691,
+        0.52691
+      ],
+      "yaw": -121.64279,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.020",
+      "model": "Shrub2",
+      "point_cm": [
+        93702.2705,
+        97264.7278,
+        -1088.0337
+      ],
+      "scale": [
+        0.5252,
+        0.5252,
+        0.5252
+      ],
+      "yaw": -19.01349,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.017",
+      "model": "Shrub1",
+      "point_cm": [
+        93720.3247,
+        97195.3613,
+        -1090.3919
+      ],
+      "scale": [
+        0.56269,
+        0.56269,
+        0.56269
+      ],
+      "yaw": -264.14713,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.013",
+      "model": "Shrub0",
+      "point_cm": [
+        93788.5254,
+        97173.7549,
+        -1089.4794
+      ],
+      "scale": [
+        0.56185,
+        0.56185,
+        0.56185
+      ],
+      "yaw": -116.22396,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.014",
+      "model": "Shrub0",
+      "point_cm": [
+        93826.2695,
+        97267.2363,
+        -1084.7004
+      ],
+      "scale": [
+        0.64637,
+        0.64637,
+        0.64637
+      ],
+      "yaw": -98.22839,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.021",
+      "model": "Shrub2",
+      "point_cm": [
+        93620.7397,
+        97127.4231,
+        -1096.1071
+      ],
+      "scale": [
+        0.40408,
+        0.40408,
+        0.40408
+      ],
+      "yaw": -57.81892,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.015",
+      "model": "Shrub0",
+      "point_cm": [
+        93661.5601,
+        97249.2432,
+        -1089.6412
+      ],
+      "scale": [
+        0.6939,
+        0.6939,
+        0.6939
+      ],
+      "yaw": -199.0327,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.016",
+      "model": "Shrub0",
+      "point_cm": [
+        93722.583,
+        97169.6289,
+        -1091.4448
+      ],
+      "scale": [
+        0.4627,
+        0.4627,
+        0.4627
+      ],
+      "yaw": -37.71705,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.022",
+      "model": "Shrub2",
+      "point_cm": [
+        93846.6064,
+        97342.4438,
+        -1082.5069
+      ],
+      "scale": [
+        0.61459,
+        0.61459,
+        0.61459
+      ],
+      "yaw": -65.95657,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.023",
+      "model": "Shrub2",
+      "point_cm": [
+        93825.4395,
+        97214.9048,
+        -1086.7527
+      ],
+      "scale": [
+        0.36675,
+        0.36675,
+        0.36675
+      ],
+      "yaw": -73.12995,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.018",
+      "model": "Shrub1",
+      "point_cm": [
+        93634.5581,
+        97301.1597,
+        -1088.5395
+      ],
+      "scale": [
+        0.4162,
+        0.4162,
+        0.4162
+      ],
+      "yaw": -57.80826,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.019",
+      "model": "Shrub1",
+      "point_cm": [
+        93892.4927,
+        97216.5222,
+        -1084.8927
+      ],
+      "scale": [
+        0.5834,
+        0.5834,
+        0.5834
+      ],
+      "yaw": -174.13871,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.017",
+      "model": "Shrub0",
+      "point_cm": [
+        93763.9709,
+        97140.5273,
+        -1091.6615
+      ],
+      "scale": [
+        0.59488,
+        0.59488,
+        0.59488
+      ],
+      "yaw": -131.7753,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.024",
+      "model": "Shrub2",
+      "point_cm": [
+        93817.3218,
+        97183.5693,
+        -1088.2442
+      ],
+      "scale": [
+        0.66373,
+        0.66373,
+        0.66373
+      ],
+      "yaw": -280.93557,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.008",
+      "model": "Sedge2",
+      "point_cm": [
+        93758.02,
+        97319.3481,
+        -1085.5987
+      ],
+      "scale": [
+        0.95299,
+        0.95299,
+        0.95299
+      ],
+      "yaw": -109.68814,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.009",
+      "model": "Sedge2",
+      "point_cm": [
+        93915.8447,
+        97408.3557,
+        -1080.5961
+      ],
+      "scale": [
+        1.15503,
+        1.15503,
+        1.15503
+      ],
+      "yaw": -186.67063,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.004",
+      "model": "Sedge1",
+      "point_cm": [
+        93661.438,
+        97099.4141,
+        -1097.0809
+      ],
+      "scale": [
+        0.80378,
+        0.80378,
+        0.80378
+      ],
+      "yaw": -23.15737,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.005",
+      "model": "Sedge1",
+      "point_cm": [
+        93681.8237,
+        97214.5935,
+        -1091.1201
+      ],
+      "scale": [
+        1.04522,
+        1.04522,
+        1.04522
+      ],
+      "yaw": -5.50616,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.005",
+      "model": "Sedge0",
+      "point_cm": [
+        93683.0383,
+        97362.6099,
+        -1085.9244
+      ],
+      "scale": [
+        0.93077,
+        0.93077,
+        0.93077
+      ],
+      "yaw": -200.33146,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.010",
+      "model": "Sedge2",
+      "point_cm": [
+        93859.8877,
+        97355.0903,
+        -1082.3936
+      ],
+      "scale": [
+        0.90757,
+        0.90757,
+        0.90757
+      ],
+      "yaw": -158.70505,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.006",
+      "model": "Sedge0",
+      "point_cm": [
+        93663.147,
+        97141.8579,
+        -1094.8668
+      ],
+      "scale": [
+        1.06653,
+        1.06653,
+        1.06653
+      ],
+      "yaw": -42.58852,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.007",
+      "model": "Sedge0",
+      "point_cm": [
+        93704.1382,
+        97125.0732,
+        -1094.6349
+      ],
+      "scale": [
+        0.72861,
+        0.72861,
+        0.72861
+      ],
+      "yaw": -118.68169,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.011",
+      "model": "Sedge2",
+      "point_cm": [
+        93841.7236,
+        97282.3242,
+        -1084.4779
+      ],
+      "scale": [
+        0.78003,
+        0.78003,
+        0.78003
+      ],
+      "yaw": -93.7971,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.006",
+      "model": "Sedge1",
+      "point_cm": [
+        93578.9795,
+        97274.8352,
+        -1091.2642
+      ],
+      "scale": [
+        1.12259,
+        1.12259,
+        1.12259
+      ],
+      "yaw": -28.92601,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.007",
+      "model": "Sedge1",
+      "point_cm": [
+        93940.5029,
+        97336.9385,
+        -1080.6312
+      ],
+      "scale": [
+        1.02403,
+        1.02403,
+        1.02403
+      ],
+      "yaw": -181.41627,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.008",
+      "model": "Sedge1",
+      "point_cm": [
+        93577.9785,
+        97154.2725,
+        -1096.244
+      ],
+      "scale": [
+        0.71547,
+        0.71547,
+        0.71547
+      ],
+      "yaw": -330.1479,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.009",
+      "model": "Sedge1",
+      "point_cm": [
+        93957.8491,
+        97344.3298,
+        -1079.9933
+      ],
+      "scale": [
+        0.97203,
+        0.97203,
+        0.97203
+      ],
+      "yaw": -247.08141,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.008",
+      "model": "Sedge0",
+      "point_cm": [
+        93608.5083,
+        97172.0093,
+        -1094.7303
+      ],
+      "scale": [
+        0.90736,
+        0.90736,
+        0.90736
+      ],
+      "yaw": -107.62479,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.009",
+      "model": "Sedge0",
+      "point_cm": [
+        93764.5874,
+        97121.9482,
+        -1093.0213
+      ],
+      "scale": [
+        0.73501,
+        0.73501,
+        0.73501
+      ],
+      "yaw": -136.21456,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.010",
+      "model": "Sedge0",
+      "point_cm": [
+        93636.9812,
+        97167.7368,
+        -1094.2435
+      ],
+      "scale": [
+        1.21812,
+        1.21812,
+        1.21812
+      ],
+      "yaw": -318.36121,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.010",
+      "model": "Sedge1",
+      "point_cm": [
+        93916.9922,
+        97302.8809,
+        -1082.0174
+      ],
+      "scale": [
+        0.99773,
+        0.99773,
+        0.99773
+      ],
+      "yaw": -40.70626,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.020",
+      "model": "Shrub1",
+      "point_cm": [
+        94689.2822,
+        98362.8906,
+        -1066.2617
+      ],
+      "scale": [
+        0.52178,
+        0.52178,
+        0.52178
+      ],
+      "yaw": -38.6722,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.018",
+      "model": "Shrub0",
+      "point_cm": [
+        94674.2798,
+        98244.3115,
+        -1067.487
+      ],
+      "scale": [
+        0.4634,
+        0.4634,
+        0.4634
+      ],
+      "yaw": -202.97332,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.021",
+      "model": "Shrub1",
+      "point_cm": [
+        94663.5376,
+        98297.6196,
+        -1066.6721
+      ],
+      "scale": [
+        0.52072,
+        0.52072,
+        0.52072
+      ],
+      "yaw": -47.40569,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.025",
+      "model": "Shrub2",
+      "point_cm": [
+        94710.3027,
+        98215.2222,
+        -1068.0576
+      ],
+      "scale": [
+        0.51927,
+        0.51927,
+        0.51927
+      ],
+      "yaw": -38.73211,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.026",
+      "model": "Shrub2",
+      "point_cm": [
+        94647.3083,
+        98336.9263,
+        -1065.8047
+      ],
+      "scale": [
+        0.65601,
+        0.65601,
+        0.65601
+      ],
+      "yaw": -266.13455,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.012",
+      "model": "Sedge2",
+      "point_cm": [
+        94789.9658,
+        98293.1763,
+        -1089.4446
+      ],
+      "scale": [
+        0.85964,
+        0.85964,
+        0.85964
+      ],
+      "yaw": -46.70052,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.011",
+      "model": "Sedge1",
+      "point_cm": [
+        94627.4719,
+        98321.6309,
+        -1066.159
+      ],
+      "scale": [
+        0.7445,
+        0.7445,
+        0.7445
+      ],
+      "yaw": -287.88318,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.012",
+      "model": "Sedge1",
+      "point_cm": [
+        94648.8647,
+        98274.5728,
+        -1067.2584
+      ],
+      "scale": [
+        0.85354,
+        0.85354,
+        0.85354
+      ],
+      "yaw": -16.7841,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.013",
+      "model": "Sedge1",
+      "point_cm": [
+        94804.5166,
+        98330.3955,
+        -1068.6286
+      ],
+      "scale": [
+        0.78947,
+        0.78947,
+        0.78947
+      ],
+      "yaw": -118.05602,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.013",
+      "model": "Sedge2",
+      "point_cm": [
+        94719.2871,
+        98346.4844,
+        -1067.591
+      ],
+      "scale": [
+        1.24544,
+        1.24544,
+        1.24544
+      ],
+      "yaw": -165.53491,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.011",
+      "model": "Sedge0",
+      "point_cm": [
+        94577.356,
+        98195.5139,
+        -1067.6391
+      ],
+      "scale": [
+        0.73268,
+        0.73268,
+        0.73268
+      ],
+      "yaw": -232.29982,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.012",
+      "model": "Sedge0",
+      "point_cm": [
+        94650.2991,
+        98189.856,
+        -1068.3928
+      ],
+      "scale": [
+        0.82757,
+        0.82757,
+        0.82757
+      ],
+      "yaw": -292.54774,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.014",
+      "model": "Sedge2",
+      "point_cm": [
+        94760.5408,
+        98258.7524,
+        -1068.6057
+      ],
+      "scale": [
+        0.95525,
+        0.95525,
+        0.95525
+      ],
+      "yaw": -81.02143,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.014",
+      "model": "Sedge1",
+      "point_cm": [
+        94654.8828,
+        98281.9702,
+        -1067.2515
+      ],
+      "scale": [
+        0.70941,
+        0.70941,
+        0.70941
+      ],
+      "yaw": -331.01108,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.015",
+      "model": "Sedge2",
+      "point_cm": [
+        94658.5876,
+        98300.9155,
+        -1067.0485
+      ],
+      "scale": [
+        0.83289,
+        0.83289,
+        0.83289
+      ],
+      "yaw": -194.08216,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.015",
+      "model": "Sedge1",
+      "point_cm": [
+        94804.6997,
+        98347.522,
+        -1068.5973
+      ],
+      "scale": [
+        0.88107,
+        0.88107,
+        0.88107
+      ],
+      "yaw": -175.85984,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.016",
+      "model": "Sedge1",
+      "point_cm": [
+        94759.8511,
+        98332.3853,
+        -1067.9038
+      ],
+      "scale": [
+        0.8366,
+        0.8366,
+        0.8366
+      ],
+      "yaw": -307.57271,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.016",
+      "model": "Sedge2",
+      "point_cm": [
+        94743.4204,
+        98244.4336,
+        -1068.5302
+      ],
+      "scale": [
+        1.04264,
+        1.04264,
+        1.04264
+      ],
+      "yaw": -61.97502,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.017",
+      "model": "Sedge1",
+      "point_cm": [
+        94597.29,
+        98267.7734,
+        -1066.5397
+      ],
+      "scale": [
+        0.73885,
+        0.73885,
+        0.73885
+      ],
+      "yaw": -346.76769,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.017",
+      "model": "Sedge2",
+      "point_cm": [
+        94690.2954,
+        98246.5088,
+        -1068.0923
+      ],
+      "scale": [
+        0.93861,
+        0.93861,
+        0.93861
+      ],
+      "yaw": -312.16601,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.018",
+      "model": "Sedge1",
+      "point_cm": [
+        94636.4563,
+        98196.0449,
+        -1068.2776
+      ],
+      "scale": [
+        1.08606,
+        1.08606,
+        1.08606
+      ],
+      "yaw": -300.99821,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.019",
+      "model": "Sedge1",
+      "point_cm": [
+        94618.5181,
+        98327.5879,
+        -1065.7897
+      ],
+      "scale": [
+        0.91087,
+        0.91087,
+        0.91087
+      ],
+      "yaw": -268.38212,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.019",
+      "model": "Shrub0",
+      "point_cm": [
+        95752.9785,
+        99244.6289,
+        -1062.0396
+      ],
+      "scale": [
+        0.47171,
+        0.47171,
+        0.47171
+      ],
+      "yaw": -38.53576,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.020",
+      "model": "Shrub0",
+      "point_cm": [
+        95679.1016,
+        99146.4233,
+        -1063.715
+      ],
+      "scale": [
+        0.52675,
+        0.52675,
+        0.52675
+      ],
+      "yaw": -285.40896,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.021",
+      "model": "Shrub0",
+      "point_cm": [
+        95608.2275,
+        99231.7383,
+        -1082.2742
+      ],
+      "scale": [
+        0.68582,
+        0.68582,
+        0.68582
+      ],
+      "yaw": -171.80346,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.027",
+      "model": "Shrub2",
+      "point_cm": [
+        95702.6611,
+        99237.1948,
+        -1061.636
+      ],
+      "scale": [
+        0.43422,
+        0.43422,
+        0.43422
+      ],
+      "yaw": -95.44803,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.022",
+      "model": "Shrub0",
+      "point_cm": [
+        95676.9043,
+        99153.7476,
+        -1063.4823
+      ],
+      "scale": [
+        0.61273,
+        0.61273,
+        0.61273
+      ],
+      "yaw": -252.54889,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.022",
+      "model": "Shrub1",
+      "point_cm": [
+        95608.6487,
+        99290.4663,
+        -1080.7102
+      ],
+      "scale": [
+        0.43005,
+        0.43005,
+        0.43005
+      ],
+      "yaw": -343.77886,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.023",
+      "model": "Shrub0",
+      "point_cm": [
+        95768.7439,
+        99281.604,
+        -1061.3689
+      ],
+      "scale": [
+        0.59953,
+        0.59953,
+        0.59953
+      ],
+      "yaw": -280.47502,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.018",
+      "model": "Sedge2",
+      "point_cm": [
+        95527.124,
+        99211.2427,
+        -1082.7544
+      ],
+      "scale": [
+        1.17532,
+        1.17532,
+        1.17532
+      ],
+      "yaw": -282.19607,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.020",
+      "model": "Sedge1",
+      "point_cm": [
+        95549.2798,
+        99182.8979,
+        -1062.8654
+      ],
+      "scale": [
+        1.14095,
+        1.14095,
+        1.14095
+      ],
+      "yaw": -309.49295,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.021",
+      "model": "Sedge1",
+      "point_cm": [
+        95685.2722,
+        99298.0957,
+        -1081.5742
+      ],
+      "scale": [
+        0.71411,
+        0.71411,
+        0.71411
+      ],
+      "yaw": -226.09098,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.013",
+      "model": "Sedge0",
+      "point_cm": [
+        95606.2012,
+        99125.9277,
+        -1064.4164
+      ],
+      "scale": [
+        0.7813,
+        0.7813,
+        0.7813
+      ],
+      "yaw": -151.01245,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.014",
+      "model": "Sedge0",
+      "point_cm": [
+        95571.759,
+        99233.1299,
+        -1082.4676
+      ],
+      "scale": [
+        0.90527,
+        0.90527,
+        0.90527
+      ],
+      "yaw": -27.27982,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.022",
+      "model": "Sedge1",
+      "point_cm": [
+        95615.2344,
+        99145.5933,
+        -1063.9358
+      ],
+      "scale": [
+        0.74513,
+        0.74513,
+        0.74513
+      ],
+      "yaw": -124.47161,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.023",
+      "model": "Sedge1",
+      "point_cm": [
+        95736.1084,
+        99326.2146,
+        -1081.2041
+      ],
+      "scale": [
+        0.71566,
+        0.71566,
+        0.71566
+      ],
+      "yaw": -15.91566,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.024",
+      "model": "Sedge1",
+      "point_cm": [
+        95582.4829,
+        99187.5122,
+        -1062.7891
+      ],
+      "scale": [
+        0.7017,
+        0.7017,
+        0.7017
+      ],
+      "yaw": -49.48304,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.019",
+      "model": "Sedge2",
+      "point_cm": [
+        95526.178,
+        99234.8694,
+        -1082.1029
+      ],
+      "scale": [
+        0.88779,
+        0.88779,
+        0.88779
+      ],
+      "yaw": -231.10049,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.025",
+      "model": "Sedge1",
+      "point_cm": [
+        95727.7832,
+        99298.8647,
+        -1060.8542
+      ],
+      "scale": [
+        0.90215,
+        0.90215,
+        0.90215
+      ],
+      "yaw": -213.72919,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.026",
+      "model": "Sedge1",
+      "point_cm": [
+        95653.0884,
+        99128.3936,
+        -1064.3409
+      ],
+      "scale": [
+        1.23689,
+        1.23689,
+        1.23689
+      ],
+      "yaw": -84.02904,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.027",
+      "model": "Sedge1",
+      "point_cm": [
+        95551.4954,
+        99134.3323,
+        -1064.1944
+      ],
+      "scale": [
+        1.03385,
+        1.03385,
+        1.03385
+      ],
+      "yaw": -120.31186,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.020",
+      "model": "Sedge2",
+      "point_cm": [
+        95698.3398,
+        99217.4988,
+        -1062.5899
+      ],
+      "scale": [
+        0.90452,
+        0.90452,
+        0.90452
+      ],
+      "yaw": -136.77181,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.021",
+      "model": "Sedge2",
+      "point_cm": [
+        95654.7363,
+        99312.1704,
+        -1080.9829
+      ],
+      "scale": [
+        0.75374,
+        0.75374,
+        0.75374
+      ],
+      "yaw": -79.00749,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.028",
+      "model": "Sedge1",
+      "point_cm": [
+        95751.9653,
+        99321.4355,
+        -1060.5628
+      ],
+      "scale": [
+        0.85544,
+        0.85544,
+        0.85544
+      ],
+      "yaw": -66.04766,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.022",
+      "model": "Sedge2",
+      "point_cm": [
+        95653.4668,
+        99170.9229,
+        -1063.288
+      ],
+      "scale": [
+        1.1114,
+        1.1114,
+        1.1114
+      ],
+      "yaw": -197.90727,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.023",
+      "model": "Sedge2",
+      "point_cm": [
+        95712.5305,
+        99151.947,
+        -1064.524
+      ],
+      "scale": [
+        1.24544,
+        1.24544,
+        1.24544
+      ],
+      "yaw": -87.10153,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.028",
+      "model": "Shrub2",
+      "point_cm": [
+        94463.1287,
+        98591.3086,
+        -1054.0462
+      ],
+      "scale": [
+        0.66787,
+        0.66787,
+        0.66787
+      ],
+      "yaw": -252.56327,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.029",
+      "model": "Shrub2",
+      "point_cm": [
+        94373.4985,
+        98518.5608,
+        -1053.9989
+      ],
+      "scale": [
+        0.39918,
+        0.39918,
+        0.39918
+      ],
+      "yaw": -309.48603,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.030",
+      "model": "Shrub2",
+      "point_cm": [
+        94464.9475,
+        98629.364,
+        -1052.6806
+      ],
+      "scale": [
+        0.43511,
+        0.43511,
+        0.43511
+      ],
+      "yaw": -180.61258,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.015",
+      "model": "Sedge0",
+      "point_cm": [
+        94421.4966,
+        98534.8755,
+        -1055.3672
+      ],
+      "scale": [
+        0.92782,
+        0.92782,
+        0.92782
+      ],
+      "yaw": -339.96887,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.029",
+      "model": "Sedge1",
+      "point_cm": [
+        94376.4282,
+        98543.7195,
+        -1053.6002
+      ],
+      "scale": [
+        0.76181,
+        0.76181,
+        0.76181
+      ],
+      "yaw": -353.31626,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.016",
+      "model": "Sedge0",
+      "point_cm": [
+        94482.9163,
+        98522.7844,
+        -1057.5507
+      ],
+      "scale": [
+        0.90197,
+        0.90197,
+        0.90197
+      ],
+      "yaw": -316.97165,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.024",
+      "model": "Sedge2",
+      "point_cm": [
+        94393.5425,
+        98604.6143,
+        -1051.7295
+      ],
+      "scale": [
+        1.08361,
+        1.08361,
+        1.08361
+      ],
+      "yaw": -60.88061,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.017",
+      "model": "Sedge0",
+      "point_cm": [
+        94484.1309,
+        98521.1548,
+        -1057.6354
+      ],
+      "scale": [
+        1.1661,
+        1.1661,
+        1.1661
+      ],
+      "yaw": -64.28555,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.018",
+      "model": "Sedge0",
+      "point_cm": [
+        94439.1357,
+        98499.0662,
+        -1057.1418
+      ],
+      "scale": [
+        0.77792,
+        0.77792,
+        0.77792
+      ],
+      "yaw": -113.78064,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.019",
+      "model": "Sedge0",
+      "point_cm": [
+        94484.5154,
+        98520.6482,
+        -1057.6636
+      ],
+      "scale": [
+        0.91898,
+        0.91898,
+        0.91898
+      ],
+      "yaw": -71.82837,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.020",
+      "model": "Sedge0",
+      "point_cm": [
+        94439.7095,
+        98501.9836,
+        -1057.0685
+      ],
+      "scale": [
+        0.88755,
+        0.88755,
+        0.88755
+      ],
+      "yaw": -116.47811,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.030",
+      "model": "Sedge1",
+      "point_cm": [
+        94509.1309,
+        98588.147,
+        -1056.2797
+      ],
+      "scale": [
+        1.05402,
+        1.05402,
+        1.05402
+      ],
+      "yaw": -130.39787,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.021",
+      "model": "Sedge0",
+      "point_cm": [
+        94391.1743,
+        98489.3433,
+        -1056.2049
+      ],
+      "scale": [
+        0.97063,
+        0.97063,
+        0.97063
+      ],
+      "yaw": -155.32324,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.031",
+      "model": "Sedge1",
+      "point_cm": [
+        94493.6096,
+        98603.7292,
+        -1055.1475
+      ],
+      "scale": [
+        0.92218,
+        0.92218,
+        0.92218
+      ],
+      "yaw": -222.01038,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.025",
+      "model": "Sedge2",
+      "point_cm": [
+        94374.4629,
+        98531.2256,
+        -1054.0305
+      ],
+      "scale": [
+        0.98291,
+        0.98291,
+        0.98291
+      ],
+      "yaw": -23.03885,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.022",
+      "model": "Sedge0",
+      "point_cm": [
+        94406.0425,
+        98568.0664,
+        -1053.6178
+      ],
+      "scale": [
+        0.70353,
+        0.70353,
+        0.70353
+      ],
+      "yaw": -288.51528,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.023",
+      "model": "Sedge0",
+      "point_cm": [
+        94473.4192,
+        98500.0916,
+        -1057.9207
+      ],
+      "scale": [
+        0.95499,
+        0.95499,
+        0.95499
+      ],
+      "yaw": -128.04479,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.024",
+      "model": "Sedge0",
+      "point_cm": [
+        94423.6328,
+        98601.8188,
+        -1052.9105
+      ],
+      "scale": [
+        1.17782,
+        1.17782,
+        1.17782
+      ],
+      "yaw": -21.05588,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.032",
+      "model": "Sedge1",
+      "point_cm": [
+        94402.2461,
+        98482.1228,
+        -1056.8381
+      ],
+      "scale": [
+        1.06702,
+        1.06702,
+        1.06702
+      ],
+      "yaw": -136.85388,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.026",
+      "model": "Sedge2",
+      "point_cm": [
+        94424.3652,
+        98566.4429,
+        -1054.2563
+      ],
+      "scale": [
+        1.11886,
+        1.11886,
+        1.11886
+      ],
+      "yaw": -49.79788,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.024",
+      "model": "Shrub0",
+      "point_cm": [
+        96189.0259,
+        99614.2761,
+        -1057.5665
+      ],
+      "scale": [
+        0.39206,
+        0.39206,
+        0.39206
+      ],
+      "yaw": -254.81463,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.031",
+      "model": "Shrub2",
+      "point_cm": [
+        96248.9746,
+        99753.0273,
+        -1038.8462
+      ],
+      "scale": [
+        0.41576,
+        0.41576,
+        0.41576
+      ],
+      "yaw": -39.26372,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.032",
+      "model": "Shrub2",
+      "point_cm": [
+        96207.2021,
+        99640.3931,
+        -1055.624
+      ],
+      "scale": [
+        0.67572,
+        0.67572,
+        0.67572
+      ],
+      "yaw": -279.5424,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.025",
+      "model": "Shrub0",
+      "point_cm": [
+        96303.6255,
+        99657.2632,
+        -1056.0154
+      ],
+      "scale": [
+        0.58389,
+        0.58389,
+        0.58389
+      ],
+      "yaw": -253.77005,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.023",
+      "model": "Shrub1",
+      "point_cm": [
+        96307.6355,
+        99642.3706,
+        -1057.5459
+      ],
+      "scale": [
+        0.5794,
+        0.5794,
+        0.5794
+      ],
+      "yaw": -329.73659,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.026",
+      "model": "Shrub0",
+      "point_cm": [
+        96309.198,
+        99672.7417,
+        -1053.5427
+      ],
+      "scale": [
+        0.3652,
+        0.3652,
+        0.3652
+      ],
+      "yaw": -56.27625,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.027",
+      "model": "Shrub0",
+      "point_cm": [
+        96309.1187,
+        99744.1528,
+        -1041.589
+      ],
+      "scale": [
+        0.69142,
+        0.69142,
+        0.69142
+      ],
+      "yaw": -285.96478,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.025",
+      "model": "Sedge0",
+      "point_cm": [
+        96182.1106,
+        99566.4795,
+        -1062.1779
+      ],
+      "scale": [
+        1.08705,
+        1.08705,
+        1.08705
+      ],
+      "yaw": -339.41928,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.033",
+      "model": "Sedge1",
+      "point_cm": [
+        96214.4287,
+        99692.7124,
+        -1048.7197
+      ],
+      "scale": [
+        1.01546,
+        1.01546,
+        1.01546
+      ],
+      "yaw": -195.75024,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.034",
+      "model": "Sedge1",
+      "point_cm": [
+        96199.1943,
+        99585.8032,
+        -1060.8138
+      ],
+      "scale": [
+        0.6955,
+        0.6955,
+        0.6955
+      ],
+      "yaw": -47.24229,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.027",
+      "model": "Sedge2",
+      "point_cm": [
+        96311.1572,
+        99629.2725,
+        -1058.7943
+      ],
+      "scale": [
+        0.87978,
+        0.87978,
+        0.87978
+      ],
+      "yaw": -335.81385,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.026",
+      "model": "Sedge0",
+      "point_cm": [
+        96206.1523,
+        99627.1118,
+        -1057.2845
+      ],
+      "scale": [
+        0.9593,
+        0.9593,
+        0.9593
+      ],
+      "yaw": -153.8868,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.035",
+      "model": "Sedge1",
+      "point_cm": [
+        96305.5664,
+        99650.0427,
+        -1057.3203
+      ],
+      "scale": [
+        1.10996,
+        1.10996,
+        1.10996
+      ],
+      "yaw": -72.27973,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.028",
+      "model": "Sedge2",
+      "point_cm": [
+        96272.7051,
+        99772.0886,
+        -1036.6515
+      ],
+      "scale": [
+        0.82846,
+        0.82846,
+        0.82846
+      ],
+      "yaw": -36.18302,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.029",
+      "model": "Sedge2",
+      "point_cm": [
+        96246.0083,
+        99638.7268,
+        -1057.083
+      ],
+      "scale": [
+        0.8845,
+        0.8845,
+        0.8845
+      ],
+      "yaw": -190.86316,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.027",
+      "model": "Sedge0",
+      "point_cm": [
+        96370.7764,
+        99718.6646,
+        -1050.2852
+      ],
+      "scale": [
+        0.95688,
+        0.95688,
+        0.95688
+      ],
+      "yaw": -203.6122,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.028",
+      "model": "Sedge0",
+      "point_cm": [
+        96224.3652,
+        99669.7205,
+        -1052.7755
+      ],
+      "scale": [
+        1.15346,
+        1.15346,
+        1.15346
+      ],
+      "yaw": -203.34813,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.029",
+      "model": "Sedge0",
+      "point_cm": [
+        96170.8923,
+        99651.8372,
+        -1054.3464
+      ],
+      "scale": [
+        0.98639,
+        0.98639,
+        0.98639
+      ],
+      "yaw": -265.62893,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.030",
+      "model": "Sedge0",
+      "point_cm": [
+        96427.1851,
+        99792.8833,
+        -1042.5002
+      ],
+      "scale": [
+        0.88208,
+        0.88208,
+        0.88208
+      ],
+      "yaw": -115.83774,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.030",
+      "model": "Sedge2",
+      "point_cm": [
+        96156.1462,
+        99628.0457,
+        -1056.1561
+      ],
+      "scale": [
+        0.9343,
+        0.9343,
+        0.9343
+      ],
+      "yaw": -51.45166,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge2.031",
+      "model": "Sedge2",
+      "point_cm": [
+        96351.9775,
+        99776.5747,
+        -1039.0464
+      ],
+      "scale": [
+        1.10328,
+        1.10328,
+        1.10328
+      ],
+      "yaw": -349.03387,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.031",
+      "model": "Sedge0",
+      "point_cm": [
+        96257.7393,
+        99715.0696,
+        -1045.8816
+      ],
+      "scale": [
+        1.24332,
+        1.24332,
+        1.24332
+      ],
+      "yaw": -123.75758,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge1.036",
+      "model": "Sedge1",
+      "point_cm": [
+        96313.0371,
+        99622.2839,
+        -1059.0194
+      ],
+      "scale": [
+        1.03765,
+        1.03765,
+        1.03765
+      ],
+      "yaw": -217.26959,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Sedge0.032",
+      "model": "Sedge0",
+      "point_cm": [
+        96359.1431,
+        99714.7827,
+        -1049.9785
+      ],
+      "scale": [
+        0.70971,
+        0.70971,
+        0.70971
+      ],
+      "yaw": -99.52075,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.033",
+      "model": "Shrub2",
+      "point_cm": [
+        91548.2849,
+        97528.6499,
+        -1134.3454
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -241.60543,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.034",
+      "model": "Shrub2",
+      "point_cm": [
+        91516.4062,
+        97447.0398,
+        -1135.1252
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -90.38204,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.028",
+      "model": "Shrub0",
+      "point_cm": [
+        91571.0205,
+        97490.4236,
+        -1134.717
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -27.59856,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.035",
+      "model": "Shrub2",
+      "point_cm": [
+        91650.0427,
+        97459.6008,
+        -1134.7902
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -50.7729,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.029",
+      "model": "Shrub0",
+      "point_cm": [
+        91713.916,
+        97376.2573,
+        -1134.2051
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -2.2186,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.030",
+      "model": "Shrub0",
+      "point_cm": [
+        91657.2998,
+        97455.2124,
+        -1134.7589
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -113.87383,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.031",
+      "model": "Shrub0",
+      "point_cm": [
+        91614.1052,
+        97519.696,
+        -1134.6994
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -190.91235,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.032",
+      "model": "Shrub0",
+      "point_cm": [
+        91631.8237,
+        97514.3555,
+        -1134.8703
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -145.96262,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.036",
+      "model": "Shrub2",
+      "point_cm": [
+        91805.8899,
+        97934.5764,
+        -1130.6665
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -45.31795,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.037",
+      "model": "Shrub2",
+      "point_cm": [
+        91926.2207,
+        98017.8528,
+        -1147.8594
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -167.82317,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.038",
+      "model": "Shrub2",
+      "point_cm": [
+        91923.1079,
+        97831.958,
+        -1129.5801
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -40.47269,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.024",
+      "model": "Shrub1",
+      "point_cm": [
+        91812.8662,
+        98004.364,
+        -1148.176
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -121.39727,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.039",
+      "model": "Shrub2",
+      "point_cm": [
+        91930.3406,
+        97933.1299,
+        -1131.827
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -148.60261,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.025",
+      "model": "Shrub1",
+      "point_cm": [
+        91826.0193,
+        97944.2627,
+        -1131.679
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -306.8539,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.026",
+      "model": "Shrub1",
+      "point_cm": [
+        91793.6157,
+        97847.583,
+        -1130.2683
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -83.55926,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.040",
+      "model": "Shrub2",
+      "point_cm": [
+        91754.2419,
+        97946.5759,
+        -1127.8246
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -63.29207,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.033",
+      "model": "Shrub0",
+      "point_cm": [
+        91723.8159,
+        98298.2544,
+        -1149.4623
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -317.63975,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.027",
+      "model": "Shrub1",
+      "point_cm": [
+        91816.7908,
+        98146.4478,
+        -1146.512
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -71.46529,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.028",
+      "model": "Shrub1",
+      "point_cm": [
+        91869.458,
+        98219.6838,
+        -1144.9053
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -42.50344,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.041",
+      "model": "Shrub2",
+      "point_cm": [
+        91741.6687,
+        98232.5378,
+        -1149.9994
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -11.63601,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.042",
+      "model": "Shrub2",
+      "point_cm": [
+        91917.9321,
+        98165.9607,
+        -1142.6027
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -346.90331,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.034",
+      "model": "Shrub0",
+      "point_cm": [
+        91751.6113,
+        98143.811,
+        -1147.3558
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -109.12468,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.035",
+      "model": "Shrub0",
+      "point_cm": [
+        91917.4133,
+        98191.8091,
+        -1141.437
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -129.17654,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.036",
+      "model": "Shrub0",
+      "point_cm": [
+        91817.4316,
+        98131.2683,
+        -1145.9002
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -254.94176,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.037",
+      "model": "Shrub0",
+      "point_cm": [
+        92131.1218,
+        97759.7961,
+        -1107.4572
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -230.39283,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.038",
+      "model": "Shrub0",
+      "point_cm": [
+        91945.2087,
+        97724.1272,
+        -1122.043
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -248.03761,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.029",
+      "model": "Shrub1",
+      "point_cm": [
+        91960.4431,
+        97807.666,
+        -1125.3321
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -230.55041,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.043",
+      "model": "Shrub2",
+      "point_cm": [
+        91978.5889,
+        97674.646,
+        -1118.049
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -67.35321,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.044",
+      "model": "Shrub2",
+      "point_cm": [
+        91975.5737,
+        97764.9719,
+        -1121.6173
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -333.06431,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.030",
+      "model": "Shrub1",
+      "point_cm": [
+        91967.4255,
+        97649.9023,
+        -1117.8766
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -282.24798,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub0.039",
+      "model": "Shrub0",
+      "point_cm": [
+        92098.9807,
+        97706.2988,
+        -1107.7341
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -43.13415,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.031",
+      "model": "Shrub1",
+      "point_cm": [
+        92109.7168,
+        97694.2932,
+        -1106.5226
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -211.92891,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.032",
+      "model": "Shrub1",
+      "point_cm": [
+        92362.9456,
+        97532.019,
+        -1098.9641
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -128.99732,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.045",
+      "model": "Shrub2",
+      "point_cm": [
+        92405.9692,
+        97504.5288,
+        -1100.3237
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -332.13817,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.033",
+      "model": "Shrub1",
+      "point_cm": [
+        92449.8657,
+        97473.4009,
+        -1102.2219
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -100.12363,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.034",
+      "model": "Shrub1",
+      "point_cm": [
+        92368.4265,
+        97357.4829,
+        -1109.2249
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -73.19914,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.046",
+      "model": "Shrub2",
+      "point_cm": [
+        92534.1797,
+        97359.3872,
+        -1110.4227
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -19.44652,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.035",
+      "model": "Shrub1",
+      "point_cm": [
+        92484.9243,
+        97575.769,
+        -1097.793
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -246.16745,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub2.047",
+      "model": "Shrub2",
+      "point_cm": [
+        92526.3672,
+        97510.4065,
+        -1100.5419
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -108.66156,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Shrub1.036",
+      "model": "Shrub1",
+      "point_cm": [
+        92410.0586,
+        97544.0063,
+        -1098.6307
+      ],
+      "scale": [
+        0.62,
+        0.55,
+        0.42
+      ],
+      "yaw": -296.80276,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree0.005",
+      "model": "Tree0",
+      "point_cm": [
+        96079.9988,
+        99903.0029,
+        -1041.8755
+      ],
+      "scale": [
+        0.504,
+        0.504,
+        0.524
+      ],
+      "yaw": -215.65602,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Tree0.006",
+      "model": "Tree0",
+      "point_cm": [
+        96700.0,
+        99365.0024,
+        -1052.3003
+      ],
+      "scale": [
+        0.504,
+        0.504,
+        0.524
+      ],
+      "yaw": -238.91185,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1",
+      "model": "Hedge1",
+      "point_cm": [
+        86783.0872,
+        90940.8875,
+        -1185.7632
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -349.63703,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.001",
+      "model": "Hedge1",
+      "point_cm": [
+        86849.2676,
+        90942.6514,
+        -1192.3756
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -259.512,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.002",
+      "model": "Hedge1",
+      "point_cm": [
+        86915.4358,
+        90944.4092,
+        -1202.1832
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -257.21757,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0",
+      "model": "Hedge0",
+      "point_cm": [
+        86981.6162,
+        90946.1792,
+        -1211.9846
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -142.6342,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2",
+      "model": "Hedge2",
+      "point_cm": [
+        87047.7966,
+        90947.9431,
+        -1218.8374
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -289.34755,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.001",
+      "model": "Hedge0",
+      "point_cm": [
+        87113.9709,
+        90949.707,
+        -1212.9444
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -210.01232,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.002",
+      "model": "Hedge0",
+      "point_cm": [
+        87180.1514,
+        90951.4709,
+        -1207.0515
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -106.93184,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.003",
+      "model": "Hedge1",
+      "point_cm": [
+        87246.3196,
+        90953.241,
+        -1201.5705
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -151.96172,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.003",
+      "model": "Hedge0",
+      "point_cm": [
+        87312.5,
+        90955.0049,
+        -1200.2872
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -355.03613,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.001",
+      "model": "Hedge2",
+      "point_cm": [
+        87378.6804,
+        90956.7627,
+        -1199.004
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -56.31327,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.004",
+      "model": "Hedge0",
+      "point_cm": [
+        87444.8486,
+        90958.5327,
+        -1200.5909
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -157.73934,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.002",
+      "model": "Hedge2",
+      "point_cm": [
+        87511.0352,
+        90960.3027,
+        -1217.931
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -30.33152,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.004",
+      "model": "Hedge1",
+      "point_cm": [
+        87577.2034,
+        90962.0605,
+        -1235.1093
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -332.20119,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.003",
+      "model": "Hedge2",
+      "point_cm": [
+        87643.3838,
+        90963.8245,
+        -1250.3017
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -170.10868,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.004",
+      "model": "Hedge2",
+      "point_cm": [
+        87709.5581,
+        90965.5884,
+        -1258.3279
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -353.29888,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.005",
+      "model": "Hedge0",
+      "point_cm": [
+        87775.7324,
+        90967.3584,
+        -1266.3525
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -144.42577,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.006",
+      "model": "Hedge0",
+      "point_cm": [
+        87841.9067,
+        90969.1162,
+        -1272.1134
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -263.60779,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.007",
+      "model": "Hedge0",
+      "point_cm": [
+        87908.0933,
+        90970.8862,
+        -1270.1305
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -77.87933,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.005",
+      "model": "Hedge1",
+      "point_cm": [
+        87974.2676,
+        90972.644,
+        -1268.1553
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -295.16695,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.008",
+      "model": "Hedge0",
+      "point_cm": [
+        88040.4419,
+        90974.4141,
+        -1265.8306
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -150.16339,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.006",
+      "model": "Hedge1",
+      "point_cm": [
+        88106.6162,
+        90976.178,
+        -1261.2614
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -324.96882,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.007",
+      "model": "Hedge1",
+      "point_cm": [
+        88172.7905,
+        90977.9419,
+        -1256.6761
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -22.15993,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.005",
+      "model": "Hedge2",
+      "point_cm": [
+        88238.9709,
+        90979.7119,
+        -1252.7927
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -180.44666,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.008",
+      "model": "Hedge1",
+      "point_cm": [
+        88305.1453,
+        90981.4697,
+        -1247.826
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -183.63759,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.009",
+      "model": "Hedge0",
+      "point_cm": [
+        88371.3196,
+        90983.2397,
+        -1242.506
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -127.0154,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.006",
+      "model": "Hedge2",
+      "point_cm": [
+        88437.5,
+        90984.9976,
+        -1238.4037
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -308.16562,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.007",
+      "model": "Hedge2",
+      "point_cm": [
+        88503.6804,
+        90986.7615,
+        -1233.9558
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -232.37339,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.009",
+      "model": "Hedge1",
+      "point_cm": [
+        88569.8547,
+        90988.5315,
+        -1228.6861
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -178.32486,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.010",
+      "model": "Hedge0",
+      "point_cm": [
+        88636.0291,
+        90990.2954,
+        -1225.4856
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -21.65669,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.011",
+      "model": "Hedge0",
+      "point_cm": [
+        88702.2034,
+        90992.0593,
+        -1225.6176
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -247.88748,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge1.010",
+      "model": "Hedge1",
+      "point_cm": [
+        88768.3838,
+        90993.8232,
+        -1224.8211
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -316.05225,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.012",
+      "model": "Hedge0",
+      "point_cm": [
+        88834.5581,
+        90995.5872,
+        -1225.2987
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -205.33109,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge2.008",
+      "model": "Hedge2",
+      "point_cm": [
+        88900.7324,
+        90997.3511,
+        -1225.3231
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -333.83678,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    },
+    {
+      "id": "CTR_Zelen_Hedge0.013",
+      "model": "Hedge0",
+      "point_cm": [
+        88966.9128,
+        90999.115,
+        -1223.6225
+      ],
+      "scale": [
+        0.56,
+        0.64,
+        0.92
+      ],
+      "yaw": -208.16417,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "WK1",
+        "WK2",
+        "R25"
+      ]
+    }
+  ],
+  "prototypes": "../exports.json",
+  "replace_collections": {
+    "Stanice": "Strancice_Station",
+    "Jih": "Namesti_Jih",
+    "Vychod": "Namesti_Vychod",
+    "Sever": "Namesti_Sever"
+  }
+}

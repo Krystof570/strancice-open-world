@@ -1,0 +1,125 @@
+{
+  "blender": "4.3.2",
+  "checks": [
+    {
+      "file": "CTR_Jih_00.fbx",
+      "triangles": 19852,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Jih_00.glb",
+      "triangles": 19852,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Jih_01.fbx",
+      "triangles": 26749,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Jih_01.glb",
+      "triangles": 26749,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Jih_02.fbx",
+      "triangles": 17872,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Jih_02.glb",
+      "triangles": 17872,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Lavicky_00.fbx",
+      "triangles": 468,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Lavicky_00.glb",
+      "triangles": 468,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Plochy_00.fbx",
+      "triangles": 28924,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Plochy_00.glb",
+      "triangles": 28924,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Plochy_01.fbx",
+      "triangles": 18774,
+      "max_error_m": 3.8e-06
+    },
+    {
+      "file": "CTR_Plochy_01.glb",
+      "triangles": 18774,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Sever_00.fbx",
+      "triangles": 21046,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Sever_00.glb",
+      "triangles": 21046,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Sokolska_00.fbx",
+      "triangles": 10382,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Sokolska_00.glb",
+      "triangles": 10382,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Stanice_00.fbx",
+      "triangles": 16150,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Stanice_00.glb",
+      "triangles": 16150,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Vychod_00.fbx",
+      "triangles": 29390,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Vychod_00.glb",
+      "triangles": 29390,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Vychod_01.fbx",
+      "triangles": 1846,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Vychod_01.glb",
+      "triangles": 1846,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Zahony_00.fbx",
+      "triangles": 4848,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Zahony_00.glb",
+      "triangles": 4848,
+      "max_error_m": 0.0
+    }
+  ]
+}
