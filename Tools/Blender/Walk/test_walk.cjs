@@ -1,0 +1,112 @@
+// Run from the project root using Node and Playwright's Chromium.
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const { pathToFileURL } = require('node:url')
+const local = name => pathToFileURL(path.resolve('Saved/Review',name)).href
+const frames = page => page.evaluate(() => new Promise(resolve =>
+  requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))
+
+async function gallery(page) {
+  await page.goto(local('Strancice_14_pohledu.html'))
+  assert.equal(await page.locator('#shot option').count(),14)
+  const seen = new Set()
+  for (let i=0;i<14;i++) {
+    seen.add(await page.locator('#title').textContent())
+    assert(await page.evaluate(async () => {
+      await Promise.all([...document.images].map(img => img.decode()))
+      return [...document.images].every(img => img.naturalWidth===1280 && img.naturalHeight===720)
+    }))
+    await page.locator('#next').click()
+  }
+  assert.equal(seen.size,14)
+  assert.equal(await page.locator('#shot').inputValue(),'0')
+  for (let x of [0,100,50]) {
+    await page.locator('[data-pos="'+x+'"]').click()
+    assert.equal(await page.locator('#divider').inputValue(),String(x))
+  }
+}
+
+async function walk(page, mobile) {
+  await page.goto(local('Strancice_3D_prochazka.html'))
+  await page.locator('#loader').waitFor({state:'hidden',timeout:45000})
+  const shot = () => page.screenshot({clip:{x:125,y:150,width:125,height:270}})
+  await frames(page)
+  const before = await shot()
+  if (mobile) {
+    const session = await page.context().newCDPSession(page)
+    const touch = (type,points) => session.send('Input.dispatchTouchEvent',{
+      type, touchPoints:points.map(([x,y],id)=>({x,y,id}))
+    })
+    await touch('touchStart',[[75,630]])
+    await touch('touchMove',[[75,595]])
+    await frames(page)
+    await frames(page)
+    await touch('touchEnd',[])
+    await frames(page)
+    const after = await shot()
+    assert(!before.equals(after))
+    await touch('touchStart',[[200,375]])
+    await touch('touchMove',[[115,370]])
+    await touch('touchEnd',[])
+    await frames(page)
+    assert(!after.equals(await shot()))
+    await page.locator('#mode').tap()
+    await frames(page)
+    assert.equal(await page.locator('#mode').textContent(),'Na zem')
+    const old = await page.locator('#status').textContent()
+    await touch('touchStart',[[140,270],[260,270]])
+    await touch('touchMove',[[90,270],[320,270]])
+    await touch('touchEnd',[])
+    await frames(page)
+    assert.notEqual(await page.locator('#status').textContent(),old)
+    await page.locator('#home').tap()
+    await frames(page)
+    assert.equal(await page.locator('#mode').textContent(),'Nadhled')
+  } else {
+    await page.keyboard.down('w')
+    await frames(page)
+    await page.keyboard.up('w')
+    await frames(page)
+    assert(!before.equals(await shot()))
+    await page.mouse.move(280,330)
+    await page.mouse.down()
+    await page.mouse.move(380,310)
+    await page.mouse.up()
+    await page.locator('#home').click()
+    for (let i=1;i<=10;i++) {
+      await page.locator('#next').click()
+      await frames(page)
+      assert.equal(await page.locator('#place').inputValue(),String(i%10))
+    }
+    await page.locator('#mode').click()
+    await frames(page)
+    assert.equal(await page.locator('#mode').textContent(),'Na zem')
+    await page.locator('#mode').click()
+    await frames(page)
+    assert.equal(await page.locator('#mode').textContent(),'Nadhled')
+    await page.locator('#info').click()
+    await page.locator('dialog button').click()
+  }
+}
+async function run() {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
+    args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']})
+  try {
+    for (const width of [1120,375]) {
+      const mobile = width<400
+      const page = await browser.newPage({offline:true,viewport:{width,height:mobile?800:660},hasTouch:mobile})
+      const errors = []
+      page.on('pageerror',err=>errors.push(err.message))
+      for (const test of [gallery,walk]) {
+        await test(page,mobile)
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+        assert.deepEqual(errors,[])
+        console.log('PASS',test.name,width)
+      }
+      await page.close()
+    }
+  } finally {await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})
+
