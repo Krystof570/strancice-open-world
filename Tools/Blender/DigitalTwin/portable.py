@@ -8,6 +8,7 @@ root=Path(__file__).resolve().parents[3]
 sc=bpy.context.scene
 assert sc.get('v075')
 centre=bool(sc.get('centre_review'))
+school=bool(sc.get('school_review'))
 args=sys.argv[sys.argv.index('--')+1:]
 out=Path(args[0]).resolve()
 assert out!=Path(bpy.data.filepath).resolve() and out.suffix=='.blend'
@@ -41,7 +42,12 @@ for (path,_),im in images.items():
 sc['review_flat_normals']=','.join(sorted(missing))
 note=bpy.data.texts.new('ČTI MĚ · V0.7.5')
 if centre:
-    note.write('Strančice · centrum 15. 12. 2026 · Numerická 0 přepíná kameru. F12 zobrazí průhled k hodinám.\n')
+    if school:
+        note.write('Strančice · 18. 12. 2026 · Numerická 0 přepíná kameru. F12 zobrazí tělocvičnu z Pivovarské.\n')
+        note.write('Kolekce Škola · 18. 12. 2026 obsahuje úpravy u Revoluční. Umístění sloupů, výšky a počty panelů jsou přibližné.\n')
+        note.write('Kamera Centre_Hodiny míří na náměstí. Centre_Nadrazi ukazuje stanici a School_Branka novou cestu.\n')
+    else:
+        note.write('Strančice · centrum 15. 12. 2026 · Numerická 0 přepíná kameru. F12 zobrazí průhled k hodinám.\n')
     note.write('V kolekci Centrum · 15. 12. 2026 najdeš nové fasády. Původní verze zůstávají skryté. Výlohy a nápisy obchodů jsou návrh.\n')
     note.write('Obrazová reference · Palickap, Wikimedia Commons, Strančice, náměstí Emila Kolbena a nádraží (1 a 2), 13. 8. 2026, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\n')
     note.write('Úplný přehled zdrojů a odhadů · https://github.com/Krystof570/strancice-open-world/blob/work/v075-realistic-digital-twin/REFERENCE_AUDIT.md\n')
@@ -71,7 +77,7 @@ sc.render.filepath='//Pivovarska.png'
 if centre:
     sc.render.resolution_x,sc.render.resolution_y=1280,720
     sc.cycles.samples,sc.cycles.seed=32,751
-    sc.render.filepath='//Namesti.png'
+    sc.render.filepath='//Telocvicna.png' if school else '//Namesti.png'
 sc.render.image_settings.file_format='PNG'
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(out),relative_remap=False,compress=True)
@@ -80,8 +86,13 @@ sc=bpy.context.scene
 assert all(im.packed_file for im in bpy.data.images if im.source=='FILE')
 if centre:
     sys.path.insert(0,str(root/'Tools/Blender/Centre'))
-    from check_centre import check
-    check(sc,json.loads((root/'Geo/Centre/build.json').read_text(encoding="utf-8")))
+    if school:
+        sys.path.insert(0,str(root/'Tools/Blender/School'))
+        from check_school import check
+        check(sc,json.loads((root/'Geo/School/build.json').read_text(encoding="utf-8")))
+    else:
+        from check_centre import check
+        check(sc,json.loads((root/'Geo/Centre/build.json').read_text(encoding="utf-8")))
 else:
     assert sc.camera.name=='Twin_Pivovarska'
     assert len(sc.objects)==json.loads((root/'Geo/DigitalTwin/build.json').read_text(encoding="utf-8"))['scene_objects']

@@ -1,0 +1,45 @@
+{
+  "blender": "4.3.2",
+  "checks": [
+    {
+      "file": "SCH_Pivovarska_00.fbx",
+      "triangles": 9682,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "SCH_Pivovarska_00.glb",
+      "triangles": 9682,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Skola_00.fbx",
+      "triangles": 28292,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Skola_00.glb",
+      "triangles": 28292,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Skola_01.fbx",
+      "triangles": 2277,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "SCH_Skola_01.glb",
+      "triangles": 2277,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Vstup_00.fbx",
+      "triangles": 14550,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "SCH_Vstup_00.glb",
+      "triangles": 14550,
+      "max_error_m": 0.0
+    }
+  ]
+}

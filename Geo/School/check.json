@@ -1,0 +1,22 @@
+{
+  "original": {
+    "sha256": "728f2bbb37a39cef07e94d6036809980d01da1ccb962733736ea019f41be9dbc",
+    "objects": 2984
+  },
+  "checked_hidden": 84,
+  "camera_heights_m": {
+    "Branka": 1.903,
+    "Telocvicna": 2.091,
+    "Krizovatka": 2.02,
+    "Chodnik": 1.668,
+    "Kridlo": 2.738,
+    "Strechy": 62.112
+  },
+  "plants": 133,
+  "max_root_delta_m": 1.5e-05,
+  "walk_samples": 146,
+  "paving_above_ground_m": [
+    0.02475,
+    0.03413
+  ]
+}

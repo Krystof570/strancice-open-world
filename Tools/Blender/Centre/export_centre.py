@@ -10,29 +10,44 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'RealisticWorld'))
 import world_base as c
 
-OUT=c.ROOT/'Geo/Centre'
-ART=c.ROOT/'Assets/Source/DigitalTwin/Centre'
-ART.mkdir(parents=True,exist_ok=True)
 sc=bpy.context.scene
+school=bool(sc.get('school_review'))
+area='School' if school else 'Centre'
+prefix='SCH_' if school else 'CTR_'
+OUT=c.ROOT/'Geo'/area
+ART=c.ROOT/'Assets/Source/DigitalTwin'/area
+ART.mkdir(parents=True,exist_ok=True)
 report=c.read(OUT/'build.json')
 sys.path.insert(0,str(HERE))
-from check_centre import check
-check(sc,report)
+if school:
+    sys.path.insert(0,str(HERE.parent/'School'))
+    from check_school import check
+    c.dump(OUT/'check.json',check(sc,report))
+else:
+    from check_centre import check
+    check(sc,report)
 base=c.read(c.ROOT/'Assets/Source/DigitalTwin/exports.json')
 models={r['group'] for r in base['files'] if r['prototype']}
 assert all(row['model'] in models for row in report['instances'])
-shells=c.read(OUT/'plan.json')['shells']
-sources={'Stanice':'Strancice_Station','Jih':'Namesti_Jih','Vychod':'Namesti_Vychod','Sever':'Namesti_Sever'}
 groups=defaultdict(list)
-for o in bpy.data.collections['Centrum · 15. 12. 2026'].all_objects:
-    if 'centre_group' in o:groups[o['centre_group']].append(o)
-for k,name in sources.items():
-    groups[k].extend(o for o in bpy.data.collections[name].objects if o.type=='MESH' and not o.hide_render)
-assert len(groups)==8
+if school:
+    shells={'Skola':dict(id=c.read(OUT/'plan.json')['ruian'])}
+    sources={'Skola':'ZS_Emila_Kolbena'}
+    for o in bpy.data.collections['Škola · 18. 12. 2026'].all_objects:
+        if 'school_group' in o:groups[o['school_group']].append(o)
+    assert set(groups)=={'Skola','Vstup','Pivovarska'}
+else:
+    shells=c.read(OUT/'plan.json')['shells']
+    sources={'Stanice':'Strancice_Station','Jih':'Namesti_Jih','Vychod':'Namesti_Vychod','Sever':'Namesti_Sever'}
+    for o in bpy.data.collections['Centrum · 15. 12. 2026'].all_objects:
+        if 'centre_group' in o:groups[o['centre_group']].append(o)
+    for k,name in sources.items():
+        groups[k].extend(o for o in bpy.data.collections[name].objects if o.type=='MESH' and not o.hide_render)
+    assert len(groups)==8
 swatches={}
 def plain(mat):
     # Interchange models use solid swatches to avoid embedding inherited image paths.
-    k='C15_'+mat.name.replace('.','_')
+    k=('S18_' if school else 'C15_')+mat.name.replace('.','_')
     if k in swatches:return bpy.data.materials[k]
     srgb=lambda x:min(1,max(0,12.92*x if x<.0031308 else 1.055*x**(1/2.4)-.055))
     rgb=mat.diffuse_color[:3]
@@ -62,7 +77,7 @@ def bake(group,obs,offset):
     c.u.original.select(copies)
     if len(copies)>1:bpy.ops.object.join()
     obj=copies[0]
-    obj.name='CTR_'+group
+    obj.name=prefix+group
     bm=bmesh.new()
     bm.from_mesh(obj.data)
     bmesh.ops.triangulate(bm,faces=list(bm.faces))
@@ -126,4 +141,4 @@ c.dump(ART/'exports.json',dict(origin_en_bpv_m=c.ORIGIN,ue_axis='X east, Y south
        variant='visual only',files=files,swatches=swatches,instances=report['instances'],
        prototypes='../exports.json',replace_collections=sources))
 c.dump(OUT/'roundtrip.json',dict(blender=bpy.app.version_string,checks=checks))
-print('CENTRE REIMPORT',len(checks),max(v['max_error_m'] for v in checks))
+print(area,'REIMPORT',len(checks),max(v['max_error_m'] for v in checks))

@@ -10,20 +10,21 @@ from views import SHOTS
 from render_world import new_camera
 import world_base as c
 
-def camera(key):
-    eye,aim,lens,*_=SHOTS[key]
-    return bpy.data.objects.get("Centre_"+key) or new_camera("Centre_"+key,c.b(eye),c.b(aim),lens)
+def camera(key,shots=SHOTS,area='Centre'):
+    eye,aim,lens,*_=shots[key]
+    return bpy.data.objects.get(area+"_"+key) or new_camera(area+"_"+key,c.b(eye),c.b(aim),lens)
 
-def run():
+def run(shots=SHOTS,area='Centre'):
     cli=argparse.ArgumentParser()
     cli.add_argument('stage', choices=['Before','After'])
-    cli.add_argument('views',nargs='*',default=list(SHOTS))
+    cli.add_argument('views',nargs='*',default=list(shots))
     cli.add_argument('--width',type=int,default=1280)
     cli.add_argument('--samples',type=int,default=32)
-    cli.add_argument('--out',type=Path,default=c.ROOT/'Geo/Centre/Previews')
+    cli.add_argument('--out',type=Path,default=c.ROOT/'Geo'/area/'Previews')
     args=cli.parse_args(sys.argv[sys.argv.index('--')+1:])
     sc=bpy.context.scene
-    assert sc.get('v075') and bool(sc.get('centre_review'))==(args.stage=='After')
+    assert sc.get('v075') and bool(sc.get(area.lower()+'_review'))==(args.stage=='After')
+    if area=='School':assert sc.get('centre_review')
     args.out.mkdir(exist_ok=True,parents=True)
     missing=set()
     for mat in bpy.data.materials:
@@ -49,7 +50,7 @@ def run():
     sc.render.image_settings.file_format='JPEG'
     sc.render.image_settings.quality=95
     for name in args.views:
-        sc.camera=cam=camera(name)
+        sc.camera=cam=camera(name,shots,area)
         bpy.context.view_layer.update()
         prefix=args.out/f'{name}_{args.stage}'
         c.dump(prefix.with_suffix('.json'),dict(location=list(cam.location),rotation=list(cam.rotation_euler),

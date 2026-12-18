@@ -1,0 +1,3262 @@
+{
+  "origin_en_bpv_m": [
+    475997,
+    5533933,
+    425
+  ],
+  "ue_axis": "X east, Y south, Z up, cm",
+  "variant": "visual only",
+  "files": [
+    {
+      "file": "SCH_Pivovarska_00.fbx",
+      "group": "Pivovarska",
+      "part": 0,
+      "sha256": "3c70ad1961e5fdfc840ab2fa4bedff7aa3052bad2c91d775046dada9786c9d5a",
+      "bytes": 427548,
+      "anchor_cm": [
+        73459.9976,
+        111101.001,
+        327.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -25.2767333984375,
+          -16.359619140625,
+          -3.8665928840637207
+        ],
+        [
+          25.27044677734375,
+          16.3533935546875,
+          3.864555835723877
+        ]
+      ],
+      "triangles": 9682,
+      "materials": [
+        "S18_CTR_Bedding",
+        "S18_CTR_Buff",
+        "S18_CTR_Charcoal",
+        "S18_CTR_Kerb",
+        "S18_CTR_Letters",
+        "S18_CTR_Oak",
+        "S18_CTR_Pavers",
+        "S18_CTR_Plinth",
+        "S18_CTR_RailBlue",
+        "S18_CTR_RedRing",
+        "S18_CTR_Sash",
+        "S18_CTR_Sepia",
+        "S18_CTR_Sidewalk",
+        "S18_CTR_StLogo",
+        "S18_CTR_WhiteLine",
+        "S18_CTR_Wire",
+        "S18_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "SCH_Pivovarska_00.glb",
+      "group": "Pivovarska",
+      "part": 0,
+      "sha256": "c7f8af710af8c7d58957584c8bf1b9b503addabf070f7c04d39668132ad6ce08",
+      "bytes": 903508,
+      "anchor_cm": [
+        73459.9976,
+        111101.001,
+        327.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -25.2767333984375,
+          -16.359619140625,
+          -3.8665928840637207
+        ],
+        [
+          25.27044677734375,
+          16.3533935546875,
+          3.864555835723877
+        ]
+      ],
+      "triangles": 9682,
+      "materials": [
+        "S18_CTR_Bedding",
+        "S18_CTR_Buff",
+        "S18_CTR_Charcoal",
+        "S18_CTR_Kerb",
+        "S18_CTR_Letters",
+        "S18_CTR_Oak",
+        "S18_CTR_Pavers",
+        "S18_CTR_Plinth",
+        "S18_CTR_RailBlue",
+        "S18_CTR_RedRing",
+        "S18_CTR_Sash",
+        "S18_CTR_Sepia",
+        "S18_CTR_Sidewalk",
+        "S18_CTR_StLogo",
+        "S18_CTR_WhiteLine",
+        "S18_CTR_Wire",
+        "S18_CTR_Zinc"
+      ]
+    },
+    {
+      "file": "SCH_Skola_00.fbx",
+      "group": "Skola",
+      "part": 0,
+      "sha256": "d9288bc7d085564da2bebc746b17722849c25ffe9b9f7039a23abf32b4603f3d",
+      "bytes": 648668,
+      "anchor_cm": [
+        70813.0005,
+        114303.0029,
+        875.0
+      ],
+      "ruian": "14545942",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -41.543212890625,
+          -35.32666015625,
+          -8.0
+        ],
+        [
+          41.54150390625,
+          35.3309326171875,
+          8.007999420166016
+        ]
+      ],
+      "triangles": 28292,
+      "materials": [
+        "S18_Alloy_001",
+        "S18_CTR_Bedding",
+        "S18_CTR_BlueClad",
+        "S18_CTR_DarkRed",
+        "S18_CTR_FrameGrey",
+        "S18_CTR_Glass",
+        "S18_CTR_GlassShade",
+        "S18_CTR_Graphite",
+        "S18_CTR_HallYellow",
+        "S18_CTR_Kerb",
+        "S18_CTR_OldWall",
+        "S18_CTR_PaleGlass",
+        "S18_CTR_Plinth",
+        "S18_CTR_Sepia",
+        "S18_CTR_SkyPane",
+        "S18_CTR_Soffit",
+        "S18_CTR_Solar",
+        "S18_CTR_Turmeric",
+        "S18_CTR_WarmWhite",
+        "S18_CTR_Zinc",
+        "S18_DT_Plaster",
+        "S18_DarkStone_001",
+        "S18_GlassBlue_001",
+        "S18_MetalGrey_001",
+        "S18_RailBlack_001",
+        "S18_WhiteFrame"
+      ]
+    },
+    {
+      "file": "SCH_Skola_00.glb",
+      "group": "Skola",
+      "part": 0,
+      "sha256": "a9c9f70872b829d1963f20e78d1fe9876007ddf7e652dfe4f3991909fe21720e",
+      "bytes": 2068928,
+      "anchor_cm": [
+        70813.0005,
+        114303.0029,
+        875.0
+      ],
+      "ruian": "14545942",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -41.543212890625,
+          -35.32666015625,
+          -8.0
+        ],
+        [
+          41.54150390625,
+          35.3309326171875,
+          8.007999420166016
+        ]
+      ],
+      "triangles": 28292,
+      "materials": [
+        "S18_Alloy_001",
+        "S18_CTR_Bedding",
+        "S18_CTR_BlueClad",
+        "S18_CTR_DarkRed",
+        "S18_CTR_FrameGrey",
+        "S18_CTR_Glass",
+        "S18_CTR_GlassShade",
+        "S18_CTR_Graphite",
+        "S18_CTR_HallYellow",
+        "S18_CTR_Kerb",
+        "S18_CTR_OldWall",
+        "S18_CTR_PaleGlass",
+        "S18_CTR_Plinth",
+        "S18_CTR_Sepia",
+        "S18_CTR_SkyPane",
+        "S18_CTR_Soffit",
+        "S18_CTR_Solar",
+        "S18_CTR_Turmeric",
+        "S18_CTR_WarmWhite",
+        "S18_CTR_Zinc",
+        "S18_DT_Plaster",
+        "S18_DarkStone_001",
+        "S18_GlassBlue_001",
+        "S18_MetalGrey_001",
+        "S18_RailBlack_001",
+        "S18_WhiteFrame"
+      ]
+    },
+    {
+      "file": "SCH_Skola_01.fbx",
+      "group": "Skola",
+      "part": 1,
+      "sha256": "e3cf087ba7c53c4fc780cec6bda8e257b9f0d4ae81f41d1efc0aec4166aa0b59",
+      "bytes": 68524,
+      "anchor_cm": [
+        70813.0005,
+        114303.0029,
+        875.0
+      ],
+      "ruian": "14545942",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -41.27734375,
+          -35.061767578125,
+          -1.4442501068115234
+        ],
+        [
+          -0.29730224609375,
+          11.1031494140625,
+          8.007999420166016
+        ]
+      ],
+      "triangles": 2277,
+      "materials": [
+        "S18_CTR_Tile",
+        "S18_GlassBlue_001",
+        "S18_RailBlack_001",
+        "S18_WhiteFrame"
+      ]
+    },
+    {
+      "file": "SCH_Skola_01.glb",
+      "group": "Skola",
+      "part": 1,
+      "sha256": "fb7fd925262a8989ccb65b61a6e6bf0415108deca8f4c018774cd44ba4be9610",
+      "bytes": 113856,
+      "anchor_cm": [
+        70813.0005,
+        114303.0029,
+        875.0
+      ],
+      "ruian": "14545942",
+      "mode": "replace_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -41.27734375,
+          -35.061767578125,
+          -1.4442501068115234
+        ],
+        [
+          -0.29730224609375,
+          11.1031494140625,
+          8.007999420166016
+        ]
+      ],
+      "triangles": 2277,
+      "materials": [
+        "S18_CTR_Tile",
+        "S18_GlassBlue_001",
+        "S18_RailBlack_001",
+        "S18_WhiteFrame"
+      ]
+    },
+    {
+      "file": "SCH_Vstup_00.fbx",
+      "group": "Vstup",
+      "part": 0,
+      "sha256": "69de1101944d669a0f0dd0948bb12353c634bc7c73d44d2ffb1447fda57e2850",
+      "bytes": 472172,
+      "anchor_cm": [
+        69451.001,
+        112434.9976,
+        859.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -15.61737060546875,
+          -23.82568359375,
+          -4.549291133880615
+        ],
+        [
+          15.619140625,
+          23.829345703125,
+          4.554849624633789
+        ]
+      ],
+      "triangles": 14550,
+      "materials": [
+        "S18_CTR_Charcoal",
+        "S18_CTR_Flower",
+        "S18_CTR_Gate",
+        "S18_CTR_Graphite",
+        "S18_CTR_Kerb",
+        "S18_CTR_Metal",
+        "S18_CTR_Oak",
+        "S18_CTR_RedRing",
+        "S18_CTR_Sash",
+        "S18_CTR_Sidewalk",
+        "S18_CTR_ThinLeaf",
+        "S18_CTR_Wire"
+      ]
+    },
+    {
+      "file": "SCH_Vstup_00.glb",
+      "group": "Vstup",
+      "part": 0,
+      "sha256": "e6a7970baaf263ba1281095704c6d4e1a47d3ae8babf1762664e037360d7daa0",
+      "bytes": 1123948,
+      "anchor_cm": [
+        69451.001,
+        112434.9976,
+        859.0
+      ],
+      "ruian": null,
+      "mode": "add_visual",
+      "collision": false,
+      "blender_bounds_m": [
+        [
+          -15.61737060546875,
+          -23.82568359375,
+          -4.549291133880615
+        ],
+        [
+          15.619140625,
+          23.829345703125,
+          4.554849624633789
+        ]
+      ],
+      "triangles": 14550,
+      "materials": [
+        "S18_CTR_Charcoal",
+        "S18_CTR_Flower",
+        "S18_CTR_Gate",
+        "S18_CTR_Graphite",
+        "S18_CTR_Kerb",
+        "S18_CTR_Metal",
+        "S18_CTR_Oak",
+        "S18_CTR_RedRing",
+        "S18_CTR_Sash",
+        "S18_CTR_Sidewalk",
+        "S18_CTR_ThinLeaf",
+        "S18_CTR_Wire"
+      ]
+    }
+  ],
+  "swatches": {
+    "S18_CTR_Sidewalk": [
+      "#aaa395",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Wire": [
+      "#325946",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Charcoal": [
+      "#27272a",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Sepia": [
+      "#785d4a",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Zinc": [
+      "#858989",
+      0.38,
+      0.62
+    ],
+    "S18_CTR_Sash": [
+      "#f3f0e2",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_StLogo": [
+      "#124890",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Kerb": [
+      "#aaa595",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Letters": [
+      "#f7f5e6",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Oak": [
+      "#83512f",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Pavers": [
+      "#ae8b77",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Buff": [
+      "#d0b782",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_WhiteLine": [
+      "#ece9da",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Bedding": [
+      "#8c8672",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Plinth": [
+      "#85766e",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_RedRing": [
+      "#cf2924",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_RailBlue": [
+      "#164b90",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_WarmWhite": [
+      "#efede6",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Turmeric": [
+      "#e7b66b",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Graphite": [
+      "#50565c",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Solar": [
+      "#273747",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_FrameGrey": [
+      "#818b93",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_BlueClad": [
+      "#8baac5",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_HallYellow": [
+      "#e6ac21",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_DarkRed": [
+      "#6b4437",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_OldWall": [
+      "#d9c7aa",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_GlassShade": [
+      "#374956",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_PaleGlass": [
+      "#7a878c",
+      0.17,
+      0.46
+    ],
+    "S18_CTR_SkyPane": [
+      "#86a4b9",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Glass": [
+      "#455760",
+      0.17,
+      0.46
+    ],
+    "S18_CTR_Soffit": [
+      "#c6b8a6",
+      0.81,
+      0.0
+    ],
+    "S18_DarkStone_001": [
+      "#655c54",
+      0.94,
+      0.0
+    ],
+    "S18_MetalGrey_001": [
+      "#535457",
+      0.46,
+      0.71
+    ],
+    "S18_Alloy_001": [
+      "#afb0af",
+      0.34,
+      0.78
+    ],
+    "S18_RailBlack_001": [
+      "#343538",
+      0.41,
+      0.67
+    ],
+    "S18_WhiteFrame": [
+      "#e0dbce",
+      0.45,
+      0.05
+    ],
+    "S18_DT_Plaster": [
+      "#ece9dd",
+      0.85,
+      0.0
+    ],
+    "S18_GlassBlue_001": [
+      "#355466",
+      0.16,
+      0.15
+    ],
+    "S18_CTR_Tile": [
+      "#ac5336",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Gate": [
+      "#3f504e",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_ThinLeaf": [
+      "#47622f",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Flower": [
+      "#b25276",
+      0.81,
+      0.0
+    ],
+    "S18_CTR_Metal": [
+      "#363d40",
+      0.38,
+      0.62
+    ]
+  },
+  "instances": [
+    {
+      "id": "ZS_Zelen_Hedge2",
+      "model": "Hedge2",
+      "point_cm": [
+        68064.7217,
+        112230.0537,
+        663.4827
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.83604
+      ],
+      "yaw": -159.66472,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1",
+      "model": "Hedge1",
+      "point_cm": [
+        68112.2559,
+        112199.8047,
+        658.8066
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.69626
+      ],
+      "yaw": -133.28584,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.001",
+      "model": "Hedge2",
+      "point_cm": [
+        68159.79,
+        112169.5557,
+        654.9477
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.69927
+      ],
+      "yaw": -316.94651,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.001",
+      "model": "Hedge1",
+      "point_cm": [
+        68207.3242,
+        112139.2944,
+        652.494
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.8351
+      ],
+      "yaw": -38.38304,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.002",
+      "model": "Hedge2",
+      "point_cm": [
+        68254.8523,
+        112109.0454,
+        650.0412
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.77506
+      ],
+      "yaw": -173.0095,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.002",
+      "model": "Hedge1",
+      "point_cm": [
+        68302.3926,
+        112078.7964,
+        648.1239
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.75719
+      ],
+      "yaw": -87.73281,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.003",
+      "model": "Hedge1",
+      "point_cm": [
+        68349.9207,
+        112048.5474,
+        646.3989
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.77665
+      ],
+      "yaw": -294.47044,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.004",
+      "model": "Hedge1",
+      "point_cm": [
+        68397.4548,
+        112018.2861,
+        645.0203
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.74931
+      ],
+      "yaw": -196.93872,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.003",
+      "model": "Hedge2",
+      "point_cm": [
+        68444.989,
+        111988.0371,
+        644.4473
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.81531
+      ],
+      "yaw": -4.35034,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0",
+      "model": "Hedge0",
+      "point_cm": [
+        68492.5232,
+        111957.7881,
+        642.9611
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.75885
+      ],
+      "yaw": -308.98749,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.001",
+      "model": "Hedge0",
+      "point_cm": [
+        68540.0574,
+        111927.5269,
+        640.8539
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.70076
+      ],
+      "yaw": -258.67749,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.005",
+      "model": "Hedge1",
+      "point_cm": [
+        68587.5854,
+        111897.2778,
+        638.4247
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.72125
+      ],
+      "yaw": -148.71848,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.006",
+      "model": "Hedge1",
+      "point_cm": [
+        68635.1257,
+        111867.0288,
+        635.6369
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.79493
+      ],
+      "yaw": -67.32496,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.002",
+      "model": "Hedge0",
+      "point_cm": [
+        68682.6599,
+        111836.7798,
+        632.0793
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.79273
+      ],
+      "yaw": -260.32334,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.007",
+      "model": "Hedge1",
+      "point_cm": [
+        68730.188,
+        111806.5308,
+        627.2591
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.71855
+      ],
+      "yaw": -97.51318,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.008",
+      "model": "Hedge1",
+      "point_cm": [
+        68777.7283,
+        111776.2695,
+        622.8783
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.74378
+      ],
+      "yaw": -125.18178,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.009",
+      "model": "Hedge1",
+      "point_cm": [
+        68825.2563,
+        111746.0205,
+        618.7073
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.77836
+      ],
+      "yaw": -177.95159,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.003",
+      "model": "Hedge0",
+      "point_cm": [
+        68872.7905,
+        111715.7715,
+        614.151
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.69267
+      ],
+      "yaw": -144.28724,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.004",
+      "model": "Hedge2",
+      "point_cm": [
+        68920.3308,
+        111685.5103,
+        609.1759
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.76628
+      ],
+      "yaw": -328.91486,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.005",
+      "model": "Hedge2",
+      "point_cm": [
+        68967.8589,
+        111655.2612,
+        604.0337
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.7952
+      ],
+      "yaw": -101.05792,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.004",
+      "model": "Hedge0",
+      "point_cm": [
+        69015.3931,
+        111625.0122,
+        599.1249
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.74148
+      ],
+      "yaw": -30.0828,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.005",
+      "model": "Hedge0",
+      "point_cm": [
+        69062.9211,
+        111594.7632,
+        594.3031
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.8171
+      ],
+      "yaw": -71.18672,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2",
+      "model": "Shrub2",
+      "point_cm": [
+        67913.9587,
+        111947.8271,
+        676.725
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -310.02827,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0",
+      "model": "Shrub0",
+      "point_cm": [
+        67971.6797,
+        111911.0962,
+        672.0428
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -165.60302,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1",
+      "model": "Shrub1",
+      "point_cm": [
+        68029.4006,
+        111874.3652,
+        667.2615
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -283.53979,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.001",
+      "model": "Shrub1",
+      "point_cm": [
+        68087.1216,
+        111837.6343,
+        662.3039
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -316.3404,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.001",
+      "model": "Shrub0",
+      "point_cm": [
+        68144.8364,
+        111800.8911,
+        659.3239
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -93.14268,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.002",
+      "model": "Shrub1",
+      "point_cm": [
+        68202.5574,
+        111764.1479,
+        656.3065
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -260.0662,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.002",
+      "model": "Shrub0",
+      "point_cm": [
+        68260.2722,
+        111727.417,
+        653.5255
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -46.75156,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.001",
+      "model": "Shrub2",
+      "point_cm": [
+        68317.9932,
+        111690.686,
+        651.8044
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -337.0609,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.003",
+      "model": "Shrub0",
+      "point_cm": [
+        68375.7202,
+        111653.9551,
+        649.6338
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -125.52895,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.003",
+      "model": "Shrub1",
+      "point_cm": [
+        68433.4351,
+        111617.2119,
+        647.7638
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -353.73151,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.004",
+      "model": "Shrub0",
+      "point_cm": [
+        68491.156,
+        111580.481,
+        644.5244
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -121.91612,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.002",
+      "model": "Shrub2",
+      "point_cm": [
+        68548.8708,
+        111543.75,
+        640.8966
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -153.69252,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.005",
+      "model": "Shrub0",
+      "point_cm": [
+        68606.5918,
+        111507.019,
+        637.426
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -51.28592,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.003",
+      "model": "Shrub2",
+      "point_cm": [
+        68664.3127,
+        111470.2759,
+        634.1209
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -63.90178,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.004",
+      "model": "Shrub2",
+      "point_cm": [
+        68722.0337,
+        111433.5449,
+        629.9622
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -321.6977,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.006",
+      "model": "Shrub0",
+      "point_cm": [
+        68779.7546,
+        111396.814,
+        626.0101
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -276.77828,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.004",
+      "model": "Shrub1",
+      "point_cm": [
+        68837.4695,
+        111360.083,
+        622.0688
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -261.30927,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.007",
+      "model": "Shrub0",
+      "point_cm": [
+        68895.1904,
+        111323.3276,
+        618.0946
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -210.12766,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.006",
+      "model": "Hedge0",
+      "point_cm": [
+        69320.9656,
+        111430.5298,
+        558.1444
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.70872
+      ],
+      "yaw": -231.882,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.010",
+      "model": "Hedge1",
+      "point_cm": [
+        69368.4998,
+        111400.2808,
+        553.2173
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.71034
+      ],
+      "yaw": -238.27312,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.006",
+      "model": "Hedge2",
+      "point_cm": [
+        69416.0339,
+        111370.0317,
+        549.5544
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.76426
+      ],
+      "yaw": -138.21216,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.007",
+      "model": "Hedge0",
+      "point_cm": [
+        69463.5681,
+        111339.7705,
+        546.0922
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.72486
+      ],
+      "yaw": -30.65231,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.008",
+      "model": "Hedge0",
+      "point_cm": [
+        69511.1023,
+        111309.5215,
+        544.8135
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.79403
+      ],
+      "yaw": -278.74417,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.007",
+      "model": "Hedge2",
+      "point_cm": [
+        69558.6304,
+        111279.2725,
+        542.7917
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.81854
+      ],
+      "yaw": -81.04015,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.008",
+      "model": "Hedge2",
+      "point_cm": [
+        69606.1707,
+        111249.0234,
+        540.9912
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.74926
+      ],
+      "yaw": -42.8209,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.011",
+      "model": "Hedge1",
+      "point_cm": [
+        69653.7048,
+        111218.7744,
+        539.5287
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.73291
+      ],
+      "yaw": -118.45635,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.012",
+      "model": "Hedge1",
+      "point_cm": [
+        69701.2329,
+        111188.5132,
+        537.1658
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.73845
+      ],
+      "yaw": -114.69852,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.013",
+      "model": "Hedge1",
+      "point_cm": [
+        69748.7732,
+        111158.2642,
+        535.7903
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.77185
+      ],
+      "yaw": -22.29219,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.009",
+      "model": "Hedge0",
+      "point_cm": [
+        69796.3013,
+        111128.0151,
+        534.6916
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.68852
+      ],
+      "yaw": -270.20794,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.009",
+      "model": "Hedge2",
+      "point_cm": [
+        69843.8354,
+        111097.7539,
+        532.515
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.77704
+      ],
+      "yaw": -18.34361,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.010",
+      "model": "Hedge0",
+      "point_cm": [
+        69891.3696,
+        111067.5049,
+        526.5038
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.80555
+      ],
+      "yaw": -348.04486,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.010",
+      "model": "Hedge2",
+      "point_cm": [
+        69938.9038,
+        111037.2559,
+        520.3957
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.71268
+      ],
+      "yaw": -24.49427,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.014",
+      "model": "Hedge1",
+      "point_cm": [
+        69986.438,
+        111007.0068,
+        516.3765
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.69272
+      ],
+      "yaw": -109.56615,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.015",
+      "model": "Hedge1",
+      "point_cm": [
+        70033.9661,
+        110976.7578,
+        513.2477
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.7137
+      ],
+      "yaw": -217.3009,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.011",
+      "model": "Hedge2",
+      "point_cm": [
+        70081.5063,
+        110946.4966,
+        509.7633
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.72932
+      ],
+      "yaw": -68.84359,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.011",
+      "model": "Hedge0",
+      "point_cm": [
+        70129.0405,
+        110916.2476,
+        506.2485
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.6996
+      ],
+      "yaw": -218.7344,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.012",
+      "model": "Hedge0",
+      "point_cm": [
+        70176.5686,
+        110885.9985,
+        501.5869
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.76826
+      ],
+      "yaw": -133.71006,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.012",
+      "model": "Hedge2",
+      "point_cm": [
+        70224.1089,
+        110855.7373,
+        496.8704
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.82896
+      ],
+      "yaw": -113.24706,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.016",
+      "model": "Hedge1",
+      "point_cm": [
+        70271.637,
+        110825.4883,
+        491.7633
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.75464
+      ],
+      "yaw": -187.85336,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.013",
+      "model": "Hedge2",
+      "point_cm": [
+        70319.1711,
+        110795.2393,
+        486.6264
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.70265
+      ],
+      "yaw": -258.76543,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.014",
+      "model": "Hedge2",
+      "point_cm": [
+        70366.7114,
+        110764.9902,
+        483.4114
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.77992
+      ],
+      "yaw": -289.48724,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.013",
+      "model": "Hedge0",
+      "point_cm": [
+        70414.2395,
+        110734.729,
+        480.1964
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.79675
+      ],
+      "yaw": -41.6282,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.017",
+      "model": "Hedge1",
+      "point_cm": [
+        70461.7737,
+        110704.48,
+        477.3659
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.83043
+      ],
+      "yaw": -35.96557,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.018",
+      "model": "Hedge1",
+      "point_cm": [
+        70509.3018,
+        110674.231,
+        475.1945
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.75877
+      ],
+      "yaw": -358.45366,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.015",
+      "model": "Hedge2",
+      "point_cm": [
+        70556.842,
+        110643.9819,
+        473.0225
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.74543
+      ],
+      "yaw": -267.21285,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.014",
+      "model": "Hedge0",
+      "point_cm": [
+        70604.3762,
+        110613.7207,
+        470.2789
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.78115
+      ],
+      "yaw": -30.93839,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.015",
+      "model": "Hedge0",
+      "point_cm": [
+        70651.9043,
+        110583.4717,
+        467.9787
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.72439
+      ],
+      "yaw": -122.18795,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.016",
+      "model": "Hedge2",
+      "point_cm": [
+        70699.4446,
+        110553.2227,
+        466.2933
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.74706
+      ],
+      "yaw": -17.60531,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge0.016",
+      "model": "Hedge0",
+      "point_cm": [
+        70746.9727,
+        110522.9736,
+        464.2731
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.742
+      ],
+      "yaw": -116.02239,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.019",
+      "model": "Hedge1",
+      "point_cm": [
+        70794.5068,
+        110492.7124,
+        462.0544
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.72348
+      ],
+      "yaw": -122.30951,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.020",
+      "model": "Hedge1",
+      "point_cm": [
+        70842.0471,
+        110462.4634,
+        457.1388
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.76295
+      ],
+      "yaw": -8.83042,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge2.017",
+      "model": "Hedge2",
+      "point_cm": [
+        70889.5752,
+        110432.2144,
+        451.7654
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.71148
+      ],
+      "yaw": -266.72766,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Hedge1.021",
+      "model": "Hedge1",
+      "point_cm": [
+        70937.1094,
+        110401.9653,
+        445.8549
+      ],
+      "scale": [
+        0.95,
+        0.94,
+        1.7777
+      ],
+      "yaw": -129.29495,
+      "precision": "C",
+      "sources": [
+        "ORT",
+        "Z25A",
+        "Z25B"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.008",
+      "model": "Shrub0",
+      "point_cm": [
+        69170.2087,
+        111148.3154,
+        595.3674
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -78.16936,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.005",
+      "model": "Shrub2",
+      "point_cm": [
+        69227.9236,
+        111111.5845,
+        589.6271
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -229.10969,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.009",
+      "model": "Shrub0",
+      "point_cm": [
+        69285.6445,
+        111074.8291,
+        584.8717
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -168.57011,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.006",
+      "model": "Shrub2",
+      "point_cm": [
+        69343.3655,
+        111038.0981,
+        580.8876
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -223.19812,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.005",
+      "model": "Shrub1",
+      "point_cm": [
+        69401.0864,
+        111001.3672,
+        576.8211
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -103.37414,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.007",
+      "model": "Shrub2",
+      "point_cm": [
+        69458.8013,
+        110964.6362,
+        572.7684
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -170.35626,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.006",
+      "model": "Shrub1",
+      "point_cm": [
+        69516.5222,
+        110927.8931,
+        569.6518
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -54.77258,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.010",
+      "model": "Shrub0",
+      "point_cm": [
+        69574.2432,
+        110891.1621,
+        566.9624
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -59.92241,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.011",
+      "model": "Shrub0",
+      "point_cm": [
+        69631.958,
+        110854.4312,
+        564.7408
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -73.5082,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.007",
+      "model": "Shrub1",
+      "point_cm": [
+        69689.6851,
+        110817.7002,
+        561.6547
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -36.21536,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.008",
+      "model": "Shrub1",
+      "point_cm": [
+        69747.3999,
+        110780.9692,
+        558.3519
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -102.60799,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.008",
+      "model": "Shrub2",
+      "point_cm": [
+        69805.1208,
+        110744.2261,
+        555.2864
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -281.92464,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.009",
+      "model": "Shrub2",
+      "point_cm": [
+        69862.8418,
+        110707.4951,
+        551.96
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -160.45781,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.010",
+      "model": "Shrub2",
+      "point_cm": [
+        69920.5566,
+        110670.752,
+        546.2891
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -262.66615,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.012",
+      "model": "Shrub0",
+      "point_cm": [
+        69978.2776,
+        110634.021,
+        539.7415
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -83.97005,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.013",
+      "model": "Shrub0",
+      "point_cm": [
+        70035.9985,
+        110597.2778,
+        531.9099
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -301.42294,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.011",
+      "model": "Shrub2",
+      "point_cm": [
+        70093.7195,
+        110560.5469,
+        525.3662
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -94.33941,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.012",
+      "model": "Shrub2",
+      "point_cm": [
+        70151.4343,
+        110523.8159,
+        519.7006
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -154.74806,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.009",
+      "model": "Shrub1",
+      "point_cm": [
+        70209.1553,
+        110487.085,
+        514.7316
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -359.82857,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.010",
+      "model": "Shrub1",
+      "point_cm": [
+        70266.8762,
+        110450.354,
+        509.6535
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -134.66777,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.011",
+      "model": "Shrub1",
+      "point_cm": [
+        70323.2727,
+        110410.9131,
+        504.5204
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -341.8649,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.013",
+      "model": "Shrub2",
+      "point_cm": [
+        70376.5015,
+        110365.0269,
+        498.6359
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -209.71099,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.012",
+      "model": "Shrub1",
+      "point_cm": [
+        70429.7241,
+        110319.1406,
+        491.9861
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -70.29069,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.013",
+      "model": "Shrub1",
+      "point_cm": [
+        70482.9468,
+        110273.2544,
+        487.2871
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -80.76724,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.014",
+      "model": "Shrub1",
+      "point_cm": [
+        70536.1694,
+        110227.3438,
+        484.2819
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -177.69856,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.015",
+      "model": "Shrub1",
+      "point_cm": [
+        70589.3982,
+        110181.4575,
+        483.0467
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -329.08447,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.016",
+      "model": "Shrub1",
+      "point_cm": [
+        70642.627,
+        110135.5713,
+        480.5405
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -352.52612,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.017",
+      "model": "Shrub1",
+      "point_cm": [
+        70695.8496,
+        110089.6851,
+        477.5627
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -320.63348,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.014",
+      "model": "Shrub0",
+      "point_cm": [
+        70749.0784,
+        110043.7988,
+        473.9716
+      ],
+      "scale": [
+        0.51,
+        0.49,
+        0.42
+      ],
+      "yaw": -268.08064,
+      "precision": "C",
+      "sources": [
+        "Z25A"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.014",
+      "model": "Shrub2",
+      "point_cm": [
+        71498.1323,
+        110637.4512,
+        384.0134
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -337.97738,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.015",
+      "model": "Shrub0",
+      "point_cm": [
+        71537.0422,
+        110689.5874,
+        381.4667
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -268.14823,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.016",
+      "model": "Shrub0",
+      "point_cm": [
+        71601.1353,
+        110702.832,
+        362.7495
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -131.34487,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.015",
+      "model": "Shrub2",
+      "point_cm": [
+        71668.9758,
+        110710.2905,
+        348.2071
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -279.48913,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.017",
+      "model": "Shrub0",
+      "point_cm": [
+        71720.8191,
+        110742.4561,
+        339.6454
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -241.36965,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.018",
+      "model": "Shrub0",
+      "point_cm": [
+        71767.8833,
+        110782.0068,
+        333.0338
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -313.87744,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.018",
+      "model": "Shrub1",
+      "point_cm": [
+        71820.2942,
+        110813.2812,
+        324.4568
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -280.80266,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.019",
+      "model": "Shrub1",
+      "point_cm": [
+        71869.3237,
+        110849.8169,
+        315.9424
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -311.74612,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.016",
+      "model": "Shrub2",
+      "point_cm": [
+        71916.9922,
+        110888.4155,
+        307.9224
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -205.00102,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.019",
+      "model": "Shrub0",
+      "point_cm": [
+        71974.8169,
+        110911.3403,
+        295.9175
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -250.90309,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.020",
+      "model": "Shrub1",
+      "point_cm": [
+        71997.6257,
+        110988.3545,
+        297.8714
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -97.42895,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.020",
+      "model": "Shrub0",
+      "point_cm": [
+        72060.2905,
+        111003.8086,
+        283.8989
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -158.01828,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.021",
+      "model": "Shrub0",
+      "point_cm": [
+        72128.1677,
+        111011.2061,
+        269.2001
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -83.52833,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.021",
+      "model": "Shrub1",
+      "point_cm": [
+        72169.3054,
+        111059.9121,
+        263.1912
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -334.73407,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.017",
+      "model": "Shrub2",
+      "point_cm": [
+        72231.4636,
+        111076.1475,
+        252.9808
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -186.06819,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.018",
+      "model": "Shrub2",
+      "point_cm": [
+        72279.8889,
+        111113.5864,
+        245.5879
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -120.58823,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.019",
+      "model": "Shrub2",
+      "point_cm": [
+        72334.259,
+        111141.8579,
+        239.1212
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -26.45674,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.022",
+      "model": "Shrub1",
+      "point_cm": [
+        72367.0776,
+        111203.4058,
+        240.3236
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -81.97631,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.023",
+      "model": "Shrub1",
+      "point_cm": [
+        72417.4072,
+        111237.9028,
+        235.5812
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -336.36862,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.020",
+      "model": "Shrub2",
+      "point_cm": [
+        72478.8086,
+        111255.3223,
+        226.1879
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -171.63235,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.024",
+      "model": "Shrub1",
+      "point_cm": [
+        72519.4519,
+        111304.7729,
+        224.1127
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -68.25713,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.025",
+      "model": "Shrub1",
+      "point_cm": [
+        72586.5356,
+        111313.4033,
+        212.7136
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -310.66662,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.021",
+      "model": "Shrub2",
+      "point_cm": [
+        72645.6299,
+        111334.3628,
+        203.7994
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -266.5825,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.022",
+      "model": "Shrub2",
+      "point_cm": [
+        72684.8816,
+        111385.9863,
+        199.5972
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -2.89047,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.022",
+      "model": "Shrub0",
+      "point_cm": [
+        72725.8057,
+        111435.0098,
+        195.6108
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -315.83939,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub0.023",
+      "model": "Shrub0",
+      "point_cm": [
+        72761.7493,
+        111491.7358,
+        194.1505
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -233.97663,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.023",
+      "model": "Shrub2",
+      "point_cm": [
+        72839.1724,
+        111484.3994,
+        179.2351
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -57.07942,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub1.026",
+      "model": "Shrub1",
+      "point_cm": [
+        72872.644,
+        111544.9463,
+        178.3875
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -102.03659,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    },
+    {
+      "id": "ZS_Zelen_Shrub2.024",
+      "model": "Shrub2",
+      "point_cm": [
+        72915.8875,
+        111590.3809,
+        176.5297
+      ],
+      "scale": [
+        0.79,
+        0.65,
+        0.694
+      ],
+      "yaw": -352.83888,
+      "precision": "C",
+      "sources": [
+        "Z25C",
+        "Z25D"
+      ]
+    }
+  ],
+  "prototypes": "../exports.json",
+  "replace_collections": {
+    "Skola": "ZS_Emila_Kolbena"
+  }
+}
