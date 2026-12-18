@@ -5,6 +5,7 @@
 - Přepracovaná tři průčelí náměstí s hodinami, výlohami, schodišti, zábradlím a zelení. Opravený vstup do nádraží ze Sokolské.
 - Samostatná školní hala, přístavba a zachované západní křídlo. Žluté panely přesunuty podle nových pohledů z Pivovarské. Doplněna branka, cesta a úpravy u stání.
 - Offline 3D prohlídka deseti míst a posuvné porovnání 14 dvojic. Přenosná scéna s přibalenými texturami.
+- Úsporný režim prohlídky, překážky podle scény, nastavení pohledu ke školní brance a test průchodu.
 - Šestnáct částí pro import ve dvou formátech. Oprava prázdného slotu materiálu po výřezu školy a zachování číselných přípon definovaných v manifestu.
 
 ## 2026-12-14 · V0.7.5 · První úsek podrobné mapy

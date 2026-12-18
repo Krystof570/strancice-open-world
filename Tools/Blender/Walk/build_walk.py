@@ -4,7 +4,7 @@ import base64,gzip,json,sys,hashlib
 import numpy as np
 from shapely import get_parts
 from shapely.geometry import box
-from PIL import Image,ImageDraw
+from PIL import Image,ImageDraw,ImageFilter
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 sys.path.insert(0,str(HERE.parent/'CompleteWorld'))
@@ -16,22 +16,36 @@ scene=json.loads((folder/'index.json').read_text('utf8'))
 assert len(packed)==scene['triangles']*30
 # Simple footprint blocking for the walkthrough only. Deliberately independent of UE collision.
 surface=np.fromfile(folder/'surface.bin',dtype='<i2').reshape((825,853))
-mask=Image.new('L',(853,825))
+scale=8
+mask=Image.new('L',(426*scale+1,412*scale+1))
 draw=ImageDraw.Draw(mask)
-def ring(line):return [(round((x-630)*2),round((s-804)*2))for x,s in line.coords]
+def point(x,s):return (round((x-630)*scale),round((s-804)*scale))
+def ring(line):return [point(x,s) for x,s in line.coords]
 bounds=box(*[630,805,1056,1216])
 total=0
 for shape,row in features(GEO/'strancice_ruian.gpkg','buildings_ruian'):
     if not shape.intersects(bounds):continue
-    for geom in get_parts(shape.buffer(.16)):
+    for geom in get_parts(shape):
+        if geom.geom_type!='Polygon':continue
         draw.polygon(ring(geom.exterior),1)
         for hole in geom.interiors:draw.polygon(ring(hole),0)
     total+=1
 for shape,row in features(GEO/'strancice_osm.gpkg','water_areas'):
     if not shape.intersects(bounds):continue
     for geom in get_parts(shape):
-        if geom.geom_type=='Polygon':draw.polygon(ring(geom.exterior),1)
-blocked=np.asarray(mask)
+        if geom.geom_type=='Polygon':
+            draw.polygon(ring(geom.exterior),1)
+            for hole in geom.interiors:draw.polygon(ring(hole),0)
+barriers=np.fromfile(folder/'barriers.bin',dtype='<f4').reshape(-1,3,2)
+for triangle in np.rint((barriers-[630,804])*scale).astype(int).reshape(-1,6).tolist():
+    draw.polygon(triangle,1)
+trees=np.fromfile(folder/'trunks.bin',dtype='<f4').reshape(-1,3)
+assert len(trees)==scene['stats']['trees'] and len(barriers)>0
+for x,s,r in trees:
+    draw.ellipse([point(x-r,s-r),point(x+r,s+r)],1)
+# Extending blockers by 2 cells keeps the camera near plane outside of obstacles.
+blocked=np.asarray(mask.filter(ImageFilter.MaxFilter(5)))
+scene['barrier_grid']={'width':mask.width,'height':mask.height,'per_m':scale}
 assert total>20
 scene['footprints']=total
 grid=surface.tobytes()+blocked.tobytes()

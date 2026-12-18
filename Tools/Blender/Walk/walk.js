@@ -6,7 +6,7 @@ const places=[
  ['Podloubí',925,977,939,963,.10],
  ['Nádraží',888.8,909.4,880.9,897.6,.15],
  ['Sokolská',864.7,904,881,897,.12],
- ['Škola od Revoluční',688.16,1108.85,699.6,1121.8,.035],
+ ['Škola od Revoluční',688.16,1108.85,694.9,1121.8,.035],
  ['Tělocvična',729.54,1105.9,716,1119.25,.17],
  ['Pivovarská',720.31,1100.04,736,1124,-.01],
  ['Pivovarský rybník',828,1163,813,1127,-.04],
@@ -29,7 +29,9 @@ async function start(){
  if(!gl)throw Error('Pro 3D prohlídku je potřeba WebGL 2. Zkus aktuální Chrome nebo Edge, případně otevři galerii 14 pohledů.');
  const [geo,grid]=await Promise.all([unzip('__GEOMETRY__'),unzip('__GRID__')]);
  const W=853,H=825,heights=new Int16Array(grid,0,W*H),block=new Uint8Array(grid,W*H*2);
- if(geo.byteLength!==spec.triangles*30||block.length!==W*H)throw Error('Model není kompletní.');
+ const mask=spec.barrier_grid;
+ if(geo.byteLength!==spec.triangles*30||block.length!==mask.width*mask.height)throw Error('Model není kompletní.');
+ const obstacle=(x,s)=>block[Math.round((s-804)*mask.per_m)*mask.width+Math.round((x-630)*mask.per_m)];
  const cell=(x,s)=>Math.round((s-804)*2)*W+Math.round((x-630)*2);
  function height(x,s){
    let u=(x-630)*2,v=(s-804)*2,a=Math.floor(u),b=Math.floor(v),i=b*W+a;
@@ -78,11 +80,13 @@ async function start(){
    uniform vec3 light,eye;
    uniform highp sampler2DShadow dark;
    uniform float span;
+   uniform bool eco;
    out vec4 pixel;
    float random(vec2 p){vec3 v=fract(p.xyx*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
    float sampleLight(float dotL){
      if(any(greaterThan(abs(sm.xy-.5),vec2(.497))))return 1.;
-     float bias=(.022+.086*(1.-dotL))/330.;
+     float bias=(.009+.021*(1.-dotL))/330.;
+     if(eco)return mix(texture(dark,vec3(sm.xy,sm.z-1.85*bias)),1.,smoothstep(.41,.498,max(abs(sm.x-.5),abs(sm.y-.5))));
      float s=0.;
      for(int i=0;i<4;i++){
        vec2 q=vec2(float(i%2)-.5,float(i/2)-.5)/2048.;
@@ -96,7 +100,7 @@ async function start(){
      vec3 base=rgb;
      float grain=random(floor(pos.xz*32.+vec2(pos.y*47.,pos.y*19.)))-.5;
      float dist=length(pos-eye);
-     if(kind==5. && dist<16.){
+     if(!eco && kind==5. && dist<16.){
        vec2 q=pos.xz*vec2(4.,8.);q.x+=.5*mod(floor(q.y),2.);
        vec2 edge=min(fract(q),1.-fract(q));
        base*=1.-.135*(1.-smoothstep(.0,.053,min(edge.x,edge.y)))*(1.-smoothstep(4.,16.,dist));
@@ -127,12 +131,19 @@ async function start(){
     void main(){col=vec4(mix(vec3(.816,.878,.902),vec3(.34,.61,.81),smoothstep(.0,1.4,y+1.6*tilt)),1.);}`);
  const target=gl.createFramebuffer(),shadow=gl.createTexture();
  gl.bindTexture(gl.TEXTURE_2D,shadow);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,2048,2048,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
  for(const [key,val]of [[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,key,val);
  gl.bindFramebuffer(gl.FRAMEBUFFER,target);
  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shadow,0);
  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
- if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Zařízení nepodporuje stínovou mapu.');
+ let eco=false,shadowSize;
+ function resizeShadow(){
+   shadowSize=eco?1024:2048;
+   gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,shadowSize,shadowSize,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Zařízení nepodporuje stínovou mapu.');
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ }
+ resizeShadow();
  const u=(p,name)=>gl.getUniformLocation(p,name);
  for(let p of [view,depth]){
    gl.useProgram(p);
@@ -143,14 +154,16 @@ async function start(){
  function cast(){
    anchor=[x,height(x,s),s];
    gl.bindFramebuffer(gl.FRAMEBUFFER,target);
-   gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+   gl.viewport(0,0,shadowSize,shadowSize);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(eco?1.32:1.98,3);
    gl.useProgram(depth);gl.uniform3fv(u(depth,'anchor'),anchor);
-   for(const [a,b,start,count]of spec.tiles)if(Math.hypot(x-a,s-b)<155)gl.drawArrays(gl.TRIANGLES,start,count);
-   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+   for(const [a,,b,radius,start,count]of spec.tiles)if(Math.hypot(x-a,s-b)<132+radius)gl.drawArrays(gl.TRIANGLES,start,count);
+   gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  }
  function draw(){
    if(Math.hypot(x-anchor[0],s-anchor[2])>39)cast();
-   const ratio=Math.min(1.45,devicePixelRatio,1390/innerWidth,990/innerHeight);
+   const ratio=eco?Math.min(.85,devicePixelRatio,840/innerWidth,540/innerHeight):
+       Math.min(1.45,devicePixelRatio,1390/innerWidth,990/innerHeight);
    let w=Math.max(2,Math.round(innerWidth*ratio)),h=Math.max(2,Math.round(innerHeight*ratio));
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
    gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -159,13 +172,18 @@ async function start(){
    gl.enable(gl.DEPTH_TEST);gl.useProgram(view);
    const sin=Math.sin(yaw),cos=Math.cos(yaw),cp=Math.cos(pitch);
    const f=[sin*cp,Math.sin(pitch),-cos*cp],r=[cos,0,sin],alt=height(x,s)+1.72+flight;
-   for(let [name,v]of Object.entries({eye:[x,alt,s],forward:f,right:r,up:cross(r,f),anchor}))gl.uniform3fv(u(view,name),v);
-   const lens=w/h>1?1.54:1.04,span=flight?250:152;
-   gl.uniform2f(u(view,'projection'),lens*h/w,lens);gl.uniform1f(u(view,'span'),span);
-   for(const [a,b,start,count]of spec.tiles){
-      let dx=a-x,ds=b-s;
-      if(Math.hypot(dx,ds)>span+23)continue;
-      if(!flight&&Math.abs(pitch)<.62&&dx*sin-ds*cos< -30)continue;
+   const vUp=cross(r,f);
+   for(let [name,v]of Object.entries({eye:[x,alt,s],forward:f,right:r,up:vUp,anchor}))gl.uniform3fv(u(view,name),v);
+   const lens=w/h>1?1.54:1.04,lensX=lens*h/w,span=flight?(eco?180:250):(eco?98:152);
+   gl.uniform2f(u(view,'projection'),lensX,lens);gl.uniform1f(u(view,'span'),span);
+   gl.uniform1i(u(view,'eco'),Number(eco));
+   // Sphere vs. the four side planes. Include tiles which intersect a plane at any angle.
+   const normX=Math.hypot(lensX,1),normY=Math.hypot(lens,1);
+   for(const [a,mid,b,radius,start,count]of spec.tiles){
+      let dx=a-x,dy=mid-alt,ds=b-s;
+      if(Math.hypot(dx,dy,ds)>span+radius)continue;
+      const dot=v=>dx*v[0]+dy*v[1]+ds*v[2],d=dot(f);
+      if(d+radius<.09 || Math.abs(dot(r))*lensX>d+radius*normX || Math.abs(dot(vUp))*lens>d+radius*normY)continue;
       gl.drawArrays(gl.TRIANGLES,start,count);
    }
    $('needle').style.transform='rotate('+(-yaw)+'rad)';
@@ -174,7 +192,7 @@ async function start(){
    $('mode').setAttribute('aria-pressed',String(!!flight));dirty=false;
  }
 
- const clear=(a,b)=>a>641&&a<1045&&b>816&&b<1204&&heights[cell(a,b)]>-30000&&!block[cell(a,b)];
+ const clear=(a,b)=>a>641&&a<1045&&b>816&&b<1204&&heights[cell(a,b)]>-30000&&!obstacle(a,b);
  function jump(i){
    id=(i+places.length)%places.length;
    let [name,a,b,c,d,tilt]=places[id];x=a;s=b;flight=0;yaw=Math.atan2(c-a,b-d);pitch=tilt;
@@ -213,6 +231,12 @@ async function start(){
  button('prev',()=>jump(id-1));button('next',()=>jump(id+1));
  button('home',()=>jump(id));button('info',()=>{reset();$('help').showModal()});
  button('compass',()=>{yaw=0;dirty=true});button('mode',fly);
+ button('quality',()=>{
+    eco=!eco;
+    $('quality').setAttribute('aria-pressed',String(eco));
+    resizeShadow();anchor=[-1,0,-1];dirty=true;
+    message(eco?'Úsporný režim zapnutý':'Plná kvalita');
+ });
  const touches=new Map();
  function distance(){
    let [a,b]=touches.values();
@@ -265,7 +289,7 @@ async function start(){
    if(flight&&lift){flight=clamp(flight+lift*dt*24,8,88);dirty=true}
    if(a||b){
      let dx=(a*Math.sin(yaw)+b*Math.cos(yaw))*rate,ds=(-a*Math.cos(yaw)+b*Math.sin(yaw))*rate;
-     let steps=Math.ceil(rate/.155)||1;
+     let steps=flight?1:Math.max(1,Math.ceil(Math.hypot(dx,ds)*mask.per_m*1.1));
      for(let j=0;j<steps;j++){
        let nx=clamp(x+dx/steps,641.1,1044.9),ns=clamp(s+ds/steps,816.1,1203.9);
        if(flight||clear(nx,s))x=nx;

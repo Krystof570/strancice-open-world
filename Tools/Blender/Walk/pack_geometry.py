@@ -19,6 +19,25 @@ rng=random.Random(582)
 chunks=[]
 counts=Counter()
 floor_v=[];floor_f=[]
+barriers=[]
+trunks=[]
+
+def barrier(o):
+    # Project actual meshes, keeping gaps such as the two folded school gate leaves.
+    # Do not project elevated obstacles (balcony rails, overhead wires, canopies).
+    key=o.users_collection[0].name
+    if key.startswith(('Lípa 1.6','Vltava ·')):return 'vehicles'
+    if o.name.startswith(('DT_Fence_','ZS_Vstup_Plot','ZS_Vstup_Branka',
+                           'ZS_Pivovarska_PlotProtistrana','ZS_Pivovarska_PilirePlotu',
+                           'ZS_Pivovarska_Zidka','CTR_Sokolska_Zidka')):return 'fences_walls'
+    if o.name.startswith(('CTR_Lavicky_','CTR_Plochy_Sloupky','ZS_Pivovarska_Kose',
+                           'ZS_Vstup_Lavice','ZS_Vstup_Sloup','DT_Bin','DT_Pole','DT_Seat',
+                           'CTR_Stanice_Kos')):return 'furniture'
+    if key.startswith('Public_') and any(part in o.name for part in (
+            '_Bus pole_','_Tapered powder coated mast_','_Shelter back gla',
+            '_Shelter side gla','_Bench slat_','_Concrete bearing piers_')):return 'furniture'
+    return None
+
 def append(v,rgb,k):
     if not len(v):return
     xyz=np.rint((v-bias)*factor)
@@ -55,6 +74,8 @@ def push(o):
     layer=o.get('source_layer','')
     walking=terrain or layer in ('Walk','Asphalt','Curb','Setts','Square') or o.name.startswith(
         ('DT_Deck','DT_Walk','CTR_Plochy_Pas','ZS_Vstup_Chodnik','ZS_Pivovarska_Dlazba','ZS_Pivovarska_Stani','ZS_Pivovarska_Prijezd'))
+    walking |= (o.name.startswith('CTR_') and o.name.endswith('_Schody')) or o.name.startswith(
+        ('CTR_Stanice_Pristup','CTR_Sokolska_Chodnik','ZS_Pivovarska_Propojeni'))
     mesh.calc_loop_triangles()
     ids=np.empty((len(mesh.loop_triangles),3),np.int32)
     mesh.loop_triangles.foreach_get('vertices',ids.ravel())
@@ -62,6 +83,10 @@ def push(o):
     center=tri.mean(axis=1)
     keep=(center[:,0]>box[0])&(center[:,0]<box[1])&(center[:,2]>box[2])&(center[:,2]<box[3])
     if not keep.any():return
+    kind=barrier(o)
+    if kind:
+        counts[kind]+=1
+        barriers.append(tri[keep][:,:,[0,2]].astype('<f4'))
     if walking:
         start=len(floor_v)
         floor_v.extend(world.tolist())
@@ -120,6 +145,7 @@ def crowns(o,lo,hi):
     base=rng.choice([(62,100,51),(81,114,52),(69,93,55),(93,117,64),(70,105,42)])
     if tree:
         x,y,z=center
+        trunks.append([x,-y,min(.23,h*.039)])
         for i in range(6):
             def trunk(j,t):
                 r=min(.23,h*.039)*(1-t*.37)
@@ -159,9 +185,17 @@ order=np.argsort(indices,kind='stable')
 table=table[order]
 tiles=[]
 for tile,i,n in zip(*np.unique(indices[order],return_index=True,return_counts=True)):
-    tiles.append([int(tile//20)*32+616,int(tile%20)*32+786,int(i)*3,int(n)*3])
+    # Bound the actual vertices. A triangle assigned by centroid can extend outside its tile.
+    verts=np.ascontiguousarray(table[i:i+n,:,:6]).view('<u2').reshape(-1,3)
+    lo,hi=verts.min(axis=0)/factor+bias,verts.max(axis=0)/factor+bias
+    mid=(hi+lo)/2
+    ext=(hi-lo)/2
+    radius=float(np.linalg.norm(ext))
+    tiles.append([*mid.tolist(),round(radius+.001,4),int(i)*3,int(n)*3])
 assert sum(t[-1] for t in tiles)==len(table)*3
 (OUT/'geometry.bin').write_bytes(table.tobytes())
+np.concatenate(barriers).tofile(OUT/'barriers.bin')
+np.asarray(trunks,dtype='<f4').tofile(OUT/'trunks.bin')
 print('WALK GEOMETRY',len(table),len(tiles),counts,flush=True)
 # A separate 50 cm field for the review camera. No physics or NavMesh modification.
 tree=BVHTree.FromPolygons(floor_v,floor_f,all_triangles=True)

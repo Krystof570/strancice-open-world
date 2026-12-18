@@ -21,7 +21,7 @@ python Tools/Blender/School/assemble_review.py
 | `--render` | Znovu vyrenderovat všech 28 snímků. Vyžaduje všechny tři fáze scény. |
 | `--validate-only` | Ověřit publikované snímky, materiály, geometrie i plán importu bez přestavby mapy. |
 
-Samotnou galerii sestaví `python Tools/Blender/School/gallery_school.py`. Pro test ovládání spusť s instalací Node, Playwright a Chromium příkaz `node Tools/Blender/Walk/test_walk.cjs`. Proměnná `CHROMIUM_PATH` umožňuje použít vlastní spustitelný soubor. Při změnách geometrie nebo kamer obnov také rendery, exporty a odvozenou evidenci.
+Samotnou galerii sestaví `python Tools/Blender/School/gallery_school.py`. Po vytvoření procházky příkazem výše ověří sestavení automaticky také zabalené souřadnice, překážky a pěší spojení. Samostatnou kontrolu lze zopakovat příkazem `python Tools/Blender/Walk/check_walk.py` při zachování `Saved/V075/plan.json`. Pro test ovládání spusť s instalací Node, Playwright a Chromium příkaz `node Tools/Blender/Walk/test_walk.cjs`. Proměnná `CHROMIUM_PATH` umožňuje použít vlastní spustitelný soubor. Při změnách geometrie nebo kamer obnov také rendery, exporty a odvozenou evidenci.
 
 ### Samostatný náhled v Unreal Editoru
 

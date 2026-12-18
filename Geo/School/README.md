@@ -25,7 +25,13 @@ V této vrstvě je 71 viditelných modelových objektů, 133 instancí zeleně a
 
 [Generátor](../../Tools/Blender/Walk) vybere přibližně 426 × 411 m kolem školy, nádraží, náměstí a rybníka. Hranice pro pohyb jsou odsazeny dovnitř. Soubor funguje offline v prohlížeči s WebGL 2 a podporou dekomprese gzip přes DecompressionStream. Umožňuje přepnout deset stanovišť, ovládat směr tažením a chodit klávesami W A S D, šipkami nebo dotykovým ovladačem. Nadhled nabízí změnu výšky kolečkem, dvěma prsty nebo Q a E. R obnoví pohled.
 
-Webový model má [207 prostorových dílů](walk.json). Snímek kreslí jen blízké díly v zorném směru. Model zjednodušuje vegetaci a materiály. Výška kamery vychází z rastru s krokem 0,5 m, měřeného proti trojúhelníkům podkladu a vybraných pochůzných ploch. Blokování budov používá 141 půdorysů a voda obrysy OSM. Drobné překážky včetně plotů a vozidel zůstávají průchozí. V prohlídce neběží simulace života, řízení auta ani fyzika Unreal Enginu.
+![Pohled přes náměstí v offline prohlídce](Previews/Prochazka.jpg)
+
+Na slabším počítači nebo telefonu stiskni tlačítko s baterií. Sníží se rozlišení, dohled i rozlišení stínů. Dalším stisknutím vrátíš plnou kvalitu. V pohledu **Škola od Revoluční** lze po obnovení klávesou R projít brankou přímo dopředu pomocí W.
+
+Webový model má [207 prostorových dílů](walk.json). Pro každý díl zná prohlížeč prostorové meze všech jeho vrcholů. Vyřazuje části mimo zorné pole i za hranicí dohledu. Materiály a vegetace jsou zjednodušené. Kamera sleduje terén a vybrané pochůzné plochy včetně schodů na náměstí podle výškového rastru s krokem 0,5 m.
+
+[Kontrola pohybu](walk_check.json) čte přímo data zabalená v HTML. Mřížka překážek po 12,5 cm kombinuje 141 půdorysů budov, vodní plochy OSM, průměty vybraných plotů, zdí, vozidel a vybavení i 276 zjednodušených kmenů. Kontrola propojení stanovišť se týká volných buněk v modelu. Nezaručuje legální přístup v terénu ani průjezdnost pro auta. Drobné překážky, část zeleně a zábradlí zůstávají průchozí. V prohlídce neběží simulace života, řízení auta ani fyzika Unreal Enginu.
 
 ## Ověření a import
 

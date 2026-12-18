@@ -51,6 +51,7 @@ def main():
         execute('DigitalTwin/portable.py',SCHOOL,'Saved/Review/Strancice_V075_Centrum_a_skola.blend')
         execute('Walk/pack_geometry.py',SCHOOL)
         run(sys.executable,'Tools/Blender/Walk/build_walk.py')
+        run(sys.executable,'Tools/Blender/Walk/check_walk.py')
     for area,count in [('Centre',8),('School',6)]:
         src=ROOT/'Geo'/area
         pairs=json.loads((src/'renders.json').read_text(encoding='utf-8'))

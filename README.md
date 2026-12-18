@@ -6,7 +6,7 @@
 
 [Osm pohledů na centrum](Geo/Centre/README.md) · [Šest pohledů na školu](Geo/School/README.md) · [Sestavení 3D procházky, galerie a scény](DIGITAL_TWIN_HANDOFF.md)
 
-Prohlídka funguje offline na výřezu přibližně 426 × 411 m. Přepíná deset výchozích stanovišť a podporuje pohyb klávesnicí i dotykem. Půdorysy budov pocházejí z RÚIAN. Část fasád a výšek je odhadnutá. Pro srovnání verzí jsou k dispozici dvojice renderů ze stejné kamery. Herní integrace a výkon na Windows zatím čekají na ověření.
+Prohlídka funguje offline na výřezu přibližně 426 × 411 m. Přepíná deset výchozích stanovišť a podporuje pohyb klávesnicí i dotykem. V [prohlídce](Geo/School/README.md#procházka-ve-webovém-prohlížeči) zapneš tlačítkem s baterií úsporný režim. Půdorysy budov pocházejí z RÚIAN. Část fasád a výšek je odhadnutá. Pro srovnání verzí jsou k dispozici dvojice renderů ze stejné kamery. Herní integrace a výkon na Windows zatím čekají na ověření.
 
 Pracovní verze V0.7.5 obsahuje editovatelnou mapu Strančic v měřítku 1:1 na výřezu 2 016 × 2 016 m. Hra cílí na Unreal Engine 5.9.0 na Windows. Nové detaily u rybníka, školy a v Revoluční byly ověřené v Blenderu.
 
