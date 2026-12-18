@@ -1,0 +1,198 @@
+{
+  "Centre": [
+    {
+      "file": "CTR_Jih_00.fbx",
+      "materials": 8,
+      "triangles": 19852,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Jih_00.glb",
+      "materials": 8,
+      "triangles": 19852,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Jih_01.fbx",
+      "materials": 25,
+      "triangles": 26749,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Jih_01.glb",
+      "materials": 25,
+      "triangles": 26749,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Jih_02.fbx",
+      "materials": 15,
+      "triangles": 17872,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Jih_02.glb",
+      "materials": 15,
+      "triangles": 17872,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Lavicky_00.fbx",
+      "materials": 3,
+      "triangles": 468,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Lavicky_00.glb",
+      "materials": 3,
+      "triangles": 468,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Plochy_00.fbx",
+      "materials": 4,
+      "triangles": 28924,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Plochy_00.glb",
+      "materials": 4,
+      "triangles": 28924,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Plochy_01.fbx",
+      "materials": 5,
+      "triangles": 18774,
+      "max_error_m": 3.8e-06
+    },
+    {
+      "file": "CTR_Plochy_01.glb",
+      "materials": 5,
+      "triangles": 18774,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Sever_00.fbx",
+      "materials": 21,
+      "triangles": 21046,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Sever_00.glb",
+      "materials": 21,
+      "triangles": 21046,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Sokolska_00.fbx",
+      "materials": 9,
+      "triangles": 10382,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Sokolska_00.glb",
+      "materials": 9,
+      "triangles": 10382,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Stanice_00.fbx",
+      "materials": 23,
+      "triangles": 16150,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Stanice_00.glb",
+      "materials": 23,
+      "triangles": 16150,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Vychod_00.fbx",
+      "materials": 19,
+      "triangles": 29390,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Vychod_00.glb",
+      "materials": 19,
+      "triangles": 29390,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Vychod_01.fbx",
+      "materials": 5,
+      "triangles": 1846,
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "CTR_Vychod_01.glb",
+      "materials": 5,
+      "triangles": 1846,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "CTR_Zahony_00.fbx",
+      "materials": 5,
+      "triangles": 4848,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "CTR_Zahony_00.glb",
+      "materials": 5,
+      "triangles": 4848,
+      "max_error_m": 0.0
+    }
+  ],
+  "School": [
+    {
+      "file": "SCH_Pivovarska_00.fbx",
+      "materials": 17,
+      "triangles": 9682,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "SCH_Pivovarska_00.glb",
+      "materials": 17,
+      "triangles": 9682,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Skola_00.fbx",
+      "materials": 25,
+      "triangles": 28292,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Skola_00.glb",
+      "materials": 25,
+      "triangles": 28292,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Skola_01.fbx",
+      "materials": 3,
+      "triangles": 2277,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "SCH_Skola_01.glb",
+      "materials": 3,
+      "triangles": 2277,
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SCH_Vstup_00.fbx",
+      "materials": 12,
+      "triangles": 14550,
+      "max_error_m": 1.9e-06
+    },
+    {
+      "file": "SCH_Vstup_00.glb",
+      "materials": 12,
+      "triangles": 14550,
+      "max_error_m": 0.0
+    }
+  ]
+}

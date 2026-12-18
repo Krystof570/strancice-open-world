@@ -11,7 +11,7 @@
       "file": "SCH_Pivovarska_00.fbx",
       "group": "Pivovarska",
       "part": 0,
-      "sha256": "3c70ad1961e5fdfc840ab2fa4bedff7aa3052bad2c91d775046dada9786c9d5a",
+      "sha256": "cf15d434a503d23ca16dcc9a854f34b844f810f4df9643bcd5dc64aa7fb5af0d",
       "bytes": 427548,
       "anchor_cm": [
         73459.9976,
@@ -105,8 +105,8 @@
       "file": "SCH_Skola_00.fbx",
       "group": "Skola",
       "part": 0,
-      "sha256": "d9288bc7d085564da2bebc746b17722849c25ffe9b9f7039a23abf32b4603f3d",
-      "bytes": 648668,
+      "sha256": "56ff238c6f62a71c59fd34f6ef33fc75a232a2086f1098a9f99da0e4865064d0",
+      "bytes": 647580,
       "anchor_cm": [
         70813.0005,
         114303.0029,
@@ -153,7 +153,6 @@
         "S18_DarkStone_001",
         "S18_GlassBlue_001",
         "S18_MetalGrey_001",
-        "S18_RailBlack_001",
         "S18_WhiteFrame"
       ]
     },
@@ -209,7 +208,6 @@
         "S18_DarkStone_001",
         "S18_GlassBlue_001",
         "S18_MetalGrey_001",
-        "S18_RailBlack_001",
         "S18_WhiteFrame"
       ]
     },
@@ -217,8 +215,8 @@
       "file": "SCH_Skola_01.fbx",
       "group": "Skola",
       "part": 1,
-      "sha256": "e3cf087ba7c53c4fc780cec6bda8e257b9f0d4ae81f41d1efc0aec4166aa0b59",
-      "bytes": 68524,
+      "sha256": "c1336c36b299d76c77472a7cd9e466155d45fc935ba3486311d6a7f8fad0d227",
+      "bytes": 67420,
       "anchor_cm": [
         70813.0005,
         114303.0029,
@@ -243,7 +241,6 @@
       "materials": [
         "S18_CTR_Tile",
         "S18_GlassBlue_001",
-        "S18_RailBlack_001",
         "S18_WhiteFrame"
       ]
     },
@@ -277,7 +274,6 @@
       "materials": [
         "S18_CTR_Tile",
         "S18_GlassBlue_001",
-        "S18_RailBlack_001",
         "S18_WhiteFrame"
       ]
     },
@@ -285,7 +281,7 @@
       "file": "SCH_Vstup_00.fbx",
       "group": "Vstup",
       "part": 0,
-      "sha256": "69de1101944d669a0f0dd0948bb12353c634bc7c73d44d2ffb1447fda57e2850",
+      "sha256": "e61a92da8ef8f27cc0a861f2e14003016e5ddcbc63984739b6a2a08a1ab86a92",
       "bytes": 472172,
       "anchor_cm": [
         69451.001,

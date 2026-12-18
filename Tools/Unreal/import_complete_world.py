@@ -51,7 +51,11 @@ def static_mesh(path, record, palette):
     mesh = import_asset(path, f"{CONTENT}/Meshes/{record.get('layer', 'Foliage')}", "SM_" + path.stem,
                         unreal.StaticMesh, options)
     check_bounds(mesh, record)
-    slots = [re.sub(r"[._]\d{3}$", "", slot_name(s)) for s in mesh.get_editor_property("static_materials")]
+    # Keep authored numeric suffixes (e.g. C15_RoofRed_002). Strip only
+    # importer-added duplicate suffixes absent from the source manifest.
+    expected = set(record.get("materials", ()))
+    raw_slots = [slot_name(s) for s in mesh.get_editor_property("static_materials")]
+    slots = [s if s in expected else re.sub(r"[._]\d{3}$", "", s) for s in raw_slots]
     if "materials" in record and set(slots) != set(record["materials"]):
         raise RuntimeError(f"{path.name}: FBX material slots {slots} differ from {record['materials']}")
     for index, slot in enumerate(slots):

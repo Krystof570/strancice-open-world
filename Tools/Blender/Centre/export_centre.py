@@ -92,6 +92,11 @@ def bake(group,obs,offset):
     bm.to_mesh(obj.data)
     bm.free()
     obj.data.update()
+    # Clipping the original school wing can leave a source slot with no faces.
+    # glTF omits it, so remove it before either writer and the manifest see it.
+    used={p.material_index for p in obj.data.polygons}
+    for i in reversed(range(len(obj.data.materials))):
+        if i not in used:obj.data.materials.pop(index=i)
     assert obj.data.uv_layers and c.face_count([obj])>0
     return obj
 
@@ -131,6 +136,7 @@ def validate(r):
     else:bpy.ops.import_scene.gltf(filepath=str(path))
     obs=[o for o in bpy.context.scene.objects if o.type=='MESH']
     assert len(obs)==1 and obs[0].data.uv_layers and len(obs[0].data.materials),path
+    assert {m.name for m in obs[0].data.materials}==set(r['materials']),path
     assert c.face_count(obs)==r['triangles'],(path,c.face_count(obs),r['triangles'])
     observed=np.array(c.u.original.volume(obs[0]))
     delta=float(np.max(np.abs(observed-np.array(r['blender_bounds_m']))))
