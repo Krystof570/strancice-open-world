@@ -3,7 +3,13 @@ const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
-const local = name => pathToFileURL(path.resolve('Saved/Review',name)).href
+// Managed Chromium may block file URLs. Fulfill both standalone HTML files
+// in the test itself so the browser remains offline in either mode.
+const testOrigin='http://127.0.0.1:8765'
+const reviewPath=name=>path.resolve('Saved/Review',name)
+const local=name=>process.env.WALK_TEST_HTTP
+  ?testOrigin+'/'+encodeURIComponent(name)
+  :pathToFileURL(reviewPath(name)).href
 const frames = page => page.evaluate(() => new Promise(resolve =>
   requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))
 
@@ -90,6 +96,11 @@ async function walk(page, mobile) {
     await page.locator('#home').tap()
     await frames(page)
     assert.equal(await page.locator('#mode').textContent(),'Nadhled')
+    await page.locator('#map-open').tap()
+    await page.locator('#destination').selectOption('2')
+    assert.match(await page.locator('#trip').textContent(),/Nádraží/)
+    await page.locator('#map-dialog').getByRole('button',{name:'Pokračovat'}).tap()
+    assert.equal(await page.locator('#map-dialog').isVisible(),false)
   } else {
     await page.keyboard.down('w')
     await frames(page)
@@ -113,7 +124,52 @@ async function walk(page, mobile) {
     await frames(page)
     assert.equal(await page.locator('#mode').textContent(),'Nadhled')
     await page.locator('#info').click()
-    await page.locator('dialog button').click()
+    await page.locator('#help button').click()
+    await page.locator('#place').selectOption('1')
+    await page.locator('#quality').click()
+    await frames(page)
+    await page.keyboard.press('m')
+    const map=page.locator('#map-dialog')
+    await map.waitFor()
+    const savedEye=await page.evaluate(()=>window.testEye)
+    await page.keyboard.down('w')
+    await frames(page)
+    await page.keyboard.up('w')
+    assert.deepEqual(await page.evaluate(()=>window.testEye),savedEye)
+    const mapView=page.locator('#map-view')
+    const bounds=await mapView.boundingBox()
+    await mapView.click({position:{x:(688.16-630)/426*bounds.width,y:(1108.85-804)/412*bounds.height}})
+    assert.equal(await page.locator('#destination').inputValue(),'4')
+    assert.match(await page.locator('#trip').textContent(),/Škola od Revoluční.*vzdušnou čarou/)
+    await page.locator('#save').click()
+    assert.match(await page.locator('#save-status').textContent(),/uložena/)
+    await page.screenshot({path:'Saved/Review/Strancice_mapa.png'})
+    await page.keyboard.press('Escape')
+    await page.locator('#place').selectOption('2')
+    await frames(page)
+    assert.notDeepEqual(await page.evaluate(()=>window.testEye),savedEye)
+    await page.reload()
+    await page.locator('#loader').waitFor({state:'hidden',timeout:45000})
+    await page.locator('#map-open').click()
+    await page.locator('#load').click()
+    assert.match(await page.locator('#save-status').textContent(),/načtena/)
+    assert.equal(await page.locator('#destination').inputValue(),'4')
+    assert.equal(await page.locator('#quality').getAttribute('aria-pressed'),'true')
+    assert.equal(await page.locator('#place').inputValue(),'1')
+    await map.getByRole('button',{name:'Pokračovat'}).click()
+    await frames(page)
+    assert.deepEqual(await page.evaluate(()=>window.testEye),savedEye)
+    await page.evaluate(()=>{
+      const key='strancice-walk-v075-save'
+      localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)),x:0}))
+    })
+    await page.locator('#map-open').click()
+    await page.locator('#load').click()
+    assert.match(await page.locator('#save-status').textContent(),/není pro tuto mapu platná/)
+    await map.getByRole('button',{name:'Pokračovat'}).click()
+    await frames(page)
+    assert.deepEqual(await page.evaluate(()=>window.testEye),savedEye)
+    await page.screenshot({path:'Saved/Review/Strancice_hra.png'})
     await page.locator('#place').selectOption('4')
     await frames(page)
     const eye=await page.evaluate(()=>window.testEye)
@@ -142,6 +198,13 @@ async function run() {
     for (const width of [1120,375]) {
       const mobile = width<400
       const page = await browser.newPage({offline:true,viewport:{width,height:mobile?800:660},hasTouch:mobile})
+      if(process.env.WALK_TEST_HTTP){
+        for(const name of ['Strancice_14_pohledu.html','Strancice_3D_prochazka.html']){
+          await page.route(local(name),route=>route.fulfill({
+            path:reviewPath(name),contentType:'text/html; charset=utf-8'
+          }))
+        }
+      }
       const errors = []
       page.on('pageerror',err=>errors.push(err.message))
       for (const test of [gallery,walk]) {

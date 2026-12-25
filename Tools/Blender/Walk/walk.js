@@ -144,13 +144,114 @@ async function start(){
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  }
  resizeShadow();
- const u=(p,name)=>gl.getUniformLocation(p,name);
+ const locations=new Map();
+ function u(program,name){
+   if(!locations.has(program))locations.set(program,new Map());
+   const uniforms=locations.get(program);
+   if(!uniforms.has(name))uniforms.set(name,gl.getUniformLocation(program,name));
+   return uniforms.get(name);
+ }
  for(let p of [view,depth]){
    gl.useProgram(p);
    for(let [name,v]of Object.entries({light,lr:right,lu:up}))gl.uniform3fv(u(p,name),v);
  }
  let x=0,s=0,yaw=0,pitch=0,flight=0,id=0,anchor=[-1,0,-1],dirty=true;
  let sticks=[0,0],hold=false,time=0;
+ const mapDialog=$('map-dialog'),destination=$('destination'),trip=$('trip');
+ const saveKey='strancice-walk-v075-save';
+ let waypoint=null,mapBackground;
+ function paintMap(){
+   const map=$('map-view'),ctx=map.getContext('2d');
+   if(!mapBackground){
+     mapBackground=ctx.createImageData(map.width,map.height);
+     for(let row=0;row<map.height;row++){
+       for(let col=0;col<map.width;col++){
+         const a=630+col,b=804+row,i=(row*map.width+col)*4;
+         const inside=a>641&&a<1045&&b>816&&b<1204;
+         const shade=inside&&!obstacle(a,b)?clamp(Math.round(112+height(a,b)*1.5),82,158):43;
+         mapBackground.data.set([shade-23,shade,shade-12,255],i);
+       }
+     }
+   }
+   ctx.putImageData(mapBackground,0,0);
+   function marker(a,b,color,radius){
+     ctx.fillStyle=color;
+     ctx.beginPath();
+     ctx.arc(a-630,b-804,radius,0,Math.PI*2);
+     ctx.fill();
+   }
+   const goal=places[waypoint];
+   places.forEach(([,a,b])=>marker(a,b,'#f3f5e5',2));
+   if(goal)marker(goal[1],goal[2],'#ffc85e',6);
+   ctx.save();
+   ctx.translate(x-630,s-804);
+   ctx.rotate(yaw);
+   ctx.fillStyle='#d6fb8b';
+   ctx.strokeStyle='#182b24';
+   ctx.beginPath();
+   ctx.moveTo(0,-10);
+   ctx.lineTo(6,5);
+   ctx.lineTo(0,2);
+   ctx.lineTo(-6,5);
+   ctx.closePath();
+   ctx.fill();
+   ctx.stroke();
+   ctx.restore();
+   map.setAttribute('aria-label','Mapa centra Strančic. Cíl: '+(goal?goal[0]:'nevybrán'));
+ }
+ function updateTrip(){
+   const goal=places[waypoint];
+   trip.hidden=!goal;
+   const distance=goal?Math.hypot(goal[1]-x,goal[2]-s):0;
+   const label=goal?goal[0]+' · '+(!flight&&distance<=5?'v cíli':Math.round(distance)+' m vzdušnou čarou'):'';
+   if(trip.textContent!==label)trip.textContent=label;
+ }
+ function showMap(){
+   reset();
+   $('save-status').textContent='';
+   paintMap();
+   mapDialog.showModal();
+ }
+ function validIndex(i){return Number.isInteger(i)&&i>=0&&i<places.length}
+ function saveWalk(){
+   if(flight){
+     $('save-status').textContent='Před uložením se vrať na zem.';
+     return;
+   }
+   try{
+     localStorage.setItem(saveKey,JSON.stringify({version:1,x,s,yaw,pitch,id,waypoint,eco}));
+     $('save-status').textContent='Procházka uložena v tomto prohlížeči.';
+   }catch{
+     $('save-status').textContent='Prohlížeč místní uložení nepovolil.';
+   }
+ }
+ function loadWalk(){
+   const status=$('save-status');
+   let saved;
+   try{saved=JSON.parse(localStorage.getItem(saveKey))}
+   catch{
+     status.textContent='Uloženou procházku nelze přečíst.';
+     return;
+   }
+   if(!saved){
+     status.textContent='Zatím není uložena žádná procházka.';
+     return;
+   }
+   if(saved.version!==1||![saved.x,saved.s,saved.yaw,saved.pitch].every(Number.isFinite)||
+      !validIndex(saved.id)||(saved.waypoint!==null&&!validIndex(saved.waypoint))||
+      typeof saved.eco!=='boolean'||!clear(saved.x,saved.s)){
+     status.textContent='Uložená poloha není pro tuto mapu platná.';
+     return;
+   }
+   jump(saved.id);
+   x=saved.x;s=saved.s;yaw=saved.yaw;pitch=clamp(saved.pitch,-1.47,1.3);
+   waypoint=saved.waypoint;
+   destination.value=waypoint===null?'':String(waypoint);
+   setQuality(saved.eco);
+   paintMap();
+   updateTrip();
+   status.textContent='Procházka načtena.';
+ }
  function cast(){
    anchor=[x,height(x,s),s];
    gl.bindFramebuffer(gl.FRAMEBUFFER,target);
@@ -189,7 +290,9 @@ async function start(){
    $('needle').style.transform='rotate('+(-yaw)+'rad)';
    $('status').textContent=(flight?'Nadhled · '+Math.round(flight)+' m':'Terén · '+Math.round(height(x,s)+425)+' m n. m.');
    $('mode').textContent=flight?'Na zem':'Nadhled';
-   $('mode').setAttribute('aria-pressed',String(!!flight));dirty=false;
+   $('mode').setAttribute('aria-pressed',String(!!flight));
+   updateTrip();
+   dirty=false;
  }
 
  const clear=(a,b)=>a>641&&a<1045&&b>816&&b<1204&&heights[cell(a,b)]>-30000&&!obstacle(a,b);
@@ -231,12 +334,42 @@ async function start(){
  button('prev',()=>jump(id-1));button('next',()=>jump(id+1));
  button('home',()=>jump(id));button('info',()=>{reset();$('help').showModal()});
  button('compass',()=>{yaw=0;dirty=true});button('mode',fly);
- button('quality',()=>{
-    eco=!eco;
+ function setQuality(enabled){
+    if(eco===enabled)return;
+    eco=enabled;
     $('quality').setAttribute('aria-pressed',String(eco));
     resizeShadow();anchor=[-1,0,-1];dirty=true;
-    message(eco?'Úsporný režim zapnutý':'Plná kvalita');
+ }
+ button('quality',()=>{
+   setQuality(!eco);
+   message(eco?'Úsporný režim zapnutý':'Plná kvalita');
  });
+ button('map-open',showMap);
+ $('save').onclick=saveWalk;
+ $('load').onclick=loadWalk;
+ destination.add(new Option('Bez cíle',''));
+ places.forEach(([name],i)=>destination.add(new Option(name,i)));
+ function selectWaypoint(value){
+   waypoint=value;
+   destination.value=value===null?'':String(value);
+   paintMap();
+   updateTrip();
+ }
+ destination.onchange=()=>selectWaypoint(destination.value===''?null:Number(destination.value));
+ $('map-view').onclick=event=>{
+   const rect=event.currentTarget.getBoundingClientRect();
+   const a=630+(event.clientX-rect.left)*event.currentTarget.width/rect.width;
+   const b=804+(event.clientY-rect.top)*event.currentTarget.height/rect.height;
+   let nearest=null,radius=12;
+   places.forEach(([,east,south],index)=>{
+     const distance=Math.hypot(east-a,south-b);
+     if(distance>=radius)return;
+     nearest=index;
+     radius=distance;
+   });
+   if(nearest!==null)selectWaypoint(nearest);
+ };
+ mapDialog.addEventListener('close',reset);
  const touches=new Map();
  function distance(){
    let [a,b]=touches.values();
@@ -271,7 +404,13 @@ async function start(){
  pad.onpointerup=pad.onlostpointercapture=pad.onpointercancel=reset;
  window.onblur=reset;window.onresize=()=>{dirty=true};
  window.onkeydown=e=>{
-    if($('help').open||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.altKey||e.ctrlKey||e.metaKey||$('help').open)return;
+    if(e.code==='KeyM'&&!e.repeat){
+      if(mapDialog.open)mapDialog.close();
+      else showMap();
+      return;
+    }
+    if(mapDialog.open)return;
     if(e.target.tagName==='SELECT'&&e.key.startsWith('Arrow'))return;
     if(e.code==='KeyR'){jump(id);return}
     if(e.code==='KeyF'&&!e.repeat){fly();return}
@@ -281,6 +420,8 @@ async function start(){
  window.onkeyup=e=>keys.delete(e.code);
  function frame(now){
    let dt=clamp((now-time)/1000,0,.098);time=now;
+   requestAnimationFrame(frame);
+   if(mapDialog.open||$('help').open)return;
    const hit=(...codes)=>Number(codes.some(c=>keys.has(c)));
    const a=hit('KeyW','ArrowUp')-hit('KeyS','ArrowDown')+sticks[1];
    const b=hit('KeyD','ArrowRight')-hit('KeyA','ArrowLeft')+sticks[0];
@@ -297,7 +438,7 @@ async function start(){
      }
      dirty=true;
    }
-   if(dirty)draw();requestAnimationFrame(frame);
+   if(dirty)draw();
  }
  jump(0);draw();
  if(gl.getError()!==gl.NO_ERROR)throw Error('Grafický ovladač nepřijal model.');

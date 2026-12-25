@@ -1,5 +1,9 @@
 # Stav projektu
 
+## Paralelní vývoj · webová procházka
+
+Webový výřez V0.7.5 má mapu s cílem, pauzu a místní uložení. Audit, ověření a navazující kroky jsou v [předání paralelního vývoje](docs/PARALLEL_DEVELOPMENT_STATUS.md).
+
 ## V0.7.5 · 18. 12. 2026
 
 Pracovní scéna má 11 530 objektů včetně skrytých verzí. [Nové centrum](Geo/Centre/README.md) a [škola](Geo/School/README.md) navazují na úpravy u rybníka. Výřez pro WebGL obsahuje deset pohledů s volným pohybem a nadhledem. Verze pro Blender zachovává plný rozsah 2 016 × 2 016 m.

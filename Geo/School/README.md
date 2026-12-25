@@ -23,6 +23,8 @@ V této vrstvě je 71 viditelných modelových objektů, 133 instancí zeleně a
 
 ## Procházka ve webovém prohlížeči
 
+Tlačítko **Mapa** nebo klávesa **M** pozastaví procházku. Cíl lze vybrat v nabídce nebo kliknutím na bod v mapě. Uložit lze polohu na zemi, směr, cíl a grafický režim do tohoto prohlížeče. **Načíst** obnoví uložený stav a **Pokračovat** nebo **Esc** mapu zavře. Vzdálenost k cíli se měří vzdušnou čarou.
+
 [Generátor](../../Tools/Blender/Walk) vybere přibližně 426 × 411 m kolem školy, nádraží, náměstí a rybníka. Hranice pro pohyb jsou odsazeny dovnitř. Soubor funguje offline v prohlížeči s WebGL 2 a podporou dekomprese gzip přes DecompressionStream. Umožňuje přepnout deset stanovišť, ovládat směr tažením a chodit klávesami W A S D, šipkami nebo dotykovým ovladačem. Nadhled nabízí změnu výšky kolečkem, dvěma prsty nebo Q a E. R obnoví pohled.
 
 ![Pohled přes náměstí v offline prohlídce](Previews/Prochazka.jpg)

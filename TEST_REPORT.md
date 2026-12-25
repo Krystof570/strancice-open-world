@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## Paralelní vývoj · webová procházka
+
+Plná procházka byla znovu sestavena v Blenderu 4.3.2. Prošly kontroly webové geometrie a překážek, přenositelné testy s GIS a automatizace Chromium v desktopovém i mobilním rozměru. Podrobné výsledky, omezení UE a reprodukci uvádí [předání paralelního vývoje](docs/PARALLEL_DEVELOPMENT_STATUS.md).
+
 ## V0.7.5 · 18. 12. 2026
 
 | Kontrola | Výsledek |

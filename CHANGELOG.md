@@ -1,5 +1,11 @@
 # Změny
 
+## Paralelní vývoj · webová procházka
+
+- Mapa centra v pauze zobrazuje polohu, směr a volitelný cíl. Ukazatel v procházce měří vzdálenost vzdušnou čarou.
+- Uložení v prohlížeči obnoví polohu, pohled, kvalitu a cíl. Neplatné pozice se odmítnou.
+- WebGL po prvním snímku používá uložené odkazy na shaderové proměnné.
+
 ## 2026-12-18 · V0.7.5 · Centrum, nádraží a škola
 
 - Přepracovaná tři průčelí náměstí s hodinami, výlohami, schodišti, zábradlím a zelení. Opravený vstup do nádraží ze Sokolské.
