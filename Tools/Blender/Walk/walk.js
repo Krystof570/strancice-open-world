@@ -13,6 +13,14 @@ const places=[
  ['Revoluční',826,999.4,793,983,.07],
  ['Výlohy na náměstí',943.7,976.8,937,987,.065]
 ];
+const extraPlaces=[
+ ['Krytá lávka',906.5,881.05,923.3157,859.2341,0,-7.55],
+ ['Nástupiště 1',945,875.1,914,873,.07],
+ ['Dvůr u pošty',907.1,916.97,914.7,918.4,0],
+ ['Obecní průchod',923.45,926.95,915,918.5,0],
+ ['Náves',891,1006,893,1015,-.05]
+];
+if(spec.photo)places.push(...extraPlaces);
 const canvas=$('scene'),keys=new Set(),clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
 const unit=p=>{let l=Math.hypot(...p);return p.map(v=>v/l)};
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -105,6 +113,7 @@ async function start(){
        vec2 edge=min(fract(q),1.-fract(q));
        base*=1.-.135*(1.-smoothstep(.0,.053,min(edge.x,edge.y)))*(1.-smoothstep(4.,16.,dist));
      }
+     if(kind==7. && mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),3.)!=0.)discard;
      if(kind==2.)base=mix(base,vec3(.69,.80,.85),.09+.35*pow(1.-abs(dot(n,normalize(eye-pos))),2.));
      if(kind==3.){
        float edge=1.-abs(normalize(eye-pos).y);
@@ -158,7 +167,7 @@ async function start(){
  let x=0,s=0,yaw=0,pitch=0,flight=0,id=0,anchor=[-1,0,-1],dirty=true;
  let sticks=[0,0],hold=false,time=0;
  const mapDialog=$('map-dialog'),destination=$('destination'),trip=$('trip');
- const saveKey='strancice-walk-v075-save';
+ const saveKey=spec.photo?'strancice-walk-v076-save':'strancice-walk-v075-save';
  let waypoint=null,mapBackground;
  function paintMap(){
    const map=$('map-view'),ctx=map.getContext('2d');
@@ -219,7 +228,7 @@ async function start(){
      return;
    }
    try{
-     localStorage.setItem(saveKey,JSON.stringify({version:1,x,s,yaw,pitch,id,waypoint,eco}));
+     localStorage.setItem(saveKey,JSON.stringify({version:1,deck,x,s,yaw,pitch,id,waypoint,eco}));
      $('save-status').textContent='Procházka uložena v tomto prohlížeči.';
    }catch{
      $('save-status').textContent='Prohlížeč místní uložení nepovolil.';
@@ -239,13 +248,13 @@ async function start(){
    }
    if(saved.version!==1||![saved.x,saved.s,saved.yaw,saved.pitch].every(Number.isFinite)||
       !validIndex(saved.id)||(saved.waypoint!==null&&!validIndex(saved.waypoint))||
-      typeof saved.eco!=='boolean'||!clear(saved.x,saved.s)){
+      typeof saved.eco!=='boolean'||!safe(saved.x,saved.s,saved.deck)){
      status.textContent='Uložená poloha není pro tuto mapu platná.';
      return;
    }
    jump(saved.id);
    x=saved.x;s=saved.s;yaw=saved.yaw;pitch=clamp(saved.pitch,-1.47,1.3);
-   waypoint=saved.waypoint;
+   deck=saved.deck??null;waypoint=saved.waypoint;
    destination.value=waypoint===null?'':String(waypoint);
    setQuality(saved.eco);
    paintMap();
@@ -272,7 +281,7 @@ async function start(){
    gl.drawArrays(gl.TRIANGLES,0,3);
    gl.enable(gl.DEPTH_TEST);gl.useProgram(view);
    const sin=Math.sin(yaw),cos=Math.cos(yaw),cp=Math.cos(pitch);
-   const f=[sin*cp,Math.sin(pitch),-cos*cp],r=[cos,0,sin],alt=height(x,s)+1.72+flight;
+   const f=[sin*cp,Math.sin(pitch),-cos*cp],r=[cos,0,sin],alt=(deck??height(x,s))+1.72+flight;
    const vUp=cross(r,f);
    for(let [name,v]of Object.entries({eye:[x,alt,s],forward:f,right:r,up:vUp,anchor}))gl.uniform3fv(u(view,name),v);
    const lens=w/h>1?1.54:1.04,lensX=lens*h/w,span=flight?(eco?180:250):(eco?98:152);
@@ -288,7 +297,7 @@ async function start(){
       gl.drawArrays(gl.TRIANGLES,start,count);
    }
    $('needle').style.transform='rotate('+(-yaw)+'rad)';
-   $('status').textContent=(flight?'Nadhled · '+Math.round(flight)+' m':'Terén · '+Math.round(height(x,s)+425)+' m n. m.');
+   $('status').textContent=(flight?'Nadhled · '+Math.round(flight)+' m':(deck===null?'Terén · ':'Lávka · ')+Math.round((deck??height(x,s))+425)+' m n. m.');
    $('mode').textContent=flight?'Na zem':'Nadhled';
    $('mode').setAttribute('aria-pressed',String(!!flight));
    updateTrip();
@@ -296,22 +305,57 @@ async function start(){
  }
 
  const clear=(a,b)=>a>641&&a<1045&&b>816&&b<1204&&heights[cell(a,b)]>-30000&&!obstacle(a,b);
+ // Separate height layer for the bridge. Do not snap walkers underneath to the deck.
+ let deck=null;
+ function upper(a,b,from,enter=false){
+   let best=Infinity,result=null;
+   for(const [p,q,r] of spec.photo||[]){
+     const dx=q[0]-p[0],ds=q[1]-p[1],u=a-p[0],v=b-p[1];
+     const t=clamp((dx*u+ds*v)/(dx*dx+ds*ds),0,1);
+     if(enter&&(p[2]<=q[2]||t<.84||t>=1))continue;
+     const dist=Math.hypot(u-dx*t,v-ds*t),z=p[2]+(q[2]-p[2])*t;
+     const dz=Math.abs(z-from);
+     if(dist>r||dz>(enter?.31:.21))continue;
+     if(dist+dz*.15<best){best=dist+dz*.15;result=z}
+   }
+   return result;
+ }
+ function safe(a,b,z){
+   if(z==null)return clear(a,b);
+   const p=Number.isFinite(z)?upper(a,b,z):null;
+   return p!==null&&Math.abs(z-p)<.015;
+ }
+ function step(a,b){
+   if(!flight){
+     const h=height(a,b);
+     if(deck!==null){
+       const z=upper(a,b,deck);
+       if(z===null&&(Math.abs(h-deck)>.32||!clear(a,b)))return false;
+       deck=z;
+     }else{
+       if(!clear(a,b))return false;
+       if(spec.photo)deck=upper(a,b,h,true);
+     }
+   }
+   x=a;s=b;return true;
+ }
  function jump(i){
    id=(i+places.length)%places.length;
    let [name,a,b,c,d,tilt]=places[id];x=a;s=b;flight=0;yaw=Math.atan2(c-a,b-d);pitch=tilt;
-   if(!clear(x,s))throw Error('Chybné umístění výchozího bodu – '+name);
+   deck=places[id][6]??null;
+   if(!safe(x,s,deck))throw Error('Chybné umístění výchozího bodu – '+name);
    $('place').value=id;
    $('count').textContent='MÍSTO '+String(id+1).padStart(2,'0')+' / '+places.length;
    dirty=true
  }
  function fly(){
-   if(!flight){flight=35;pitch=-.78}
+   if(!flight){deck=null;flight=35;pitch=-.78}
    else if(!clear(x,s)){message('Přesuň se nad volné prostranství.');return}
    else{flight=0;pitch=.03}
    dirty=true;
  }
  places.forEach(([name,a,b],i)=>{
-    if(!clear(a,b))throw Error('Pohled uvnitř překážky – '+name);
+    if(!safe(a,b,places[i][6]))throw Error('Pohled uvnitř překážky – '+name);
     $('place').add(new Option(name,i))
  });
  $('place').onchange=e=>jump(Number(e.target.value));
@@ -433,8 +477,8 @@ async function start(){
      let steps=flight?1:Math.max(1,Math.ceil(Math.hypot(dx,ds)*mask.per_m*1.1));
      for(let j=0;j<steps;j++){
        let nx=clamp(x+dx/steps,641.1,1044.9),ns=clamp(s+ds/steps,816.1,1203.9);
-       if(flight||clear(nx,s))x=nx;
-       if(flight||clear(x,ns))s=ns;
+       step(nx,s);
+       step(x,ns);
      }
      dirty=true;
    }

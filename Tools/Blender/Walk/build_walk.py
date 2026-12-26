@@ -30,6 +30,9 @@ for shape,row in features(GEO/'strancice_ruian.gpkg','buildings_ruian'):
         draw.polygon(ring(geom.exterior),1)
         for hole in geom.interiors:draw.polygon(ring(hole),0)
     total+=1
+if scene.get('photo'):
+    passage=json.loads((ROOT/'Geo/Photo/plan.json').read_text())['passage']
+    draw.line([point(*p) for p in passage],0,width=17)
 for shape,row in features(GEO/'strancice_osm.gpkg','water_areas'):
     if not shape.intersects(bounds):continue
     for geom in get_parts(shape):
@@ -56,11 +59,14 @@ for key,replacement in [('/*CODE*/',(HERE/'walk.js').read_text('utf8')),('/*SCEN
     assert html.count(key)==1,key
     html=html.replace(key,replacement)
 path=ROOT/'Saved/Review/Strancice_3D_prochazka.html'
+if scene.get('photo'):
+    path=path.with_name('Strancice_V076_prochazka.html')
+    html=html.replace('Procházka centrem</h1>', 'Procházka centrem · 0.7.6</h1><p>V nabídce vyber Krytá lávka. Na nástupiště sejdi po schodech. Výtahy jsou pouze modely.</p>')
 path.parent.mkdir(exist_ok=True,parents=True)
 path.write_text(html,encoding='utf-8')
 log={k:v for k,v in scene.items() if k!='tiles'}
 log.update(tiles=len(scene['tiles']),geometry_sha256=hashlib.sha256(packed).hexdigest(),
            grid_sha256=hashlib.sha256(grid).hexdigest(),html_bytes=path.stat().st_size)
-(ROOT/'Geo/School/walk.json').write_text(json.dumps(log,indent=2)+'\n',encoding='utf8')
+(ROOT/'Geo'/('Photo' if scene.get('photo') else 'School')/'walk.json').write_text(json.dumps(log,indent=2)+'\n',encoding='utf8')
 print(log)
 

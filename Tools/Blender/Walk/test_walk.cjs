@@ -6,6 +6,10 @@ const { pathToFileURL } = require('node:url')
 // Managed Chromium may block file URLs. Fulfill both standalone HTML files
 // in the test itself so the browser remains offline in either mode.
 const testOrigin='http://127.0.0.1:8765'
+const photo=!!process.env.PHOTO
+const shots=photo?7:14, stops=photo?15:10
+const slides=photo?'Strancice_V076_porovnani.html':'Strancice_14_pohledu.html'
+const game=photo?'Strancice_V076_prochazka.html':'Strancice_3D_prochazka.html'
 const reviewPath=name=>path.resolve('Saved/Review',name)
 const local=name=>process.env.WALK_TEST_HTTP
   ?testOrigin+'/'+encodeURIComponent(name)
@@ -14,18 +18,19 @@ const frames = page => page.evaluate(() => new Promise(resolve =>
   requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))
 
 async function gallery(page) {
-  await page.goto(local('Strancice_14_pohledu.html'))
-  assert.equal(await page.locator('#shot option').count(),14)
+  await page.goto(local(slides))
+  assert.equal(await page.locator('#shot option').count(),shots)
+  await page.evaluate(v=>window.photo=v,photo)
   const seen = new Set()
-  for (let i=0;i<14;i++) {
+  for (let i=0;i<shots;i++) {
     seen.add(await page.locator('#title').textContent())
     assert(await page.evaluate(async () => {
       await Promise.all([...document.images].map(img => img.decode()))
-      return [...document.images].every(img => img.naturalWidth===1280 && img.naturalHeight===720)
+      return [...document.images].every(img => img.naturalWidth===(window.photo?1024:1280) && img.naturalHeight===(window.photo?576:720))
     }))
     await page.locator('#next').click()
   }
-  assert.equal(seen.size,14)
+  assert.equal(seen.size,shots)
   assert.equal(await page.locator('#shot').inputValue(),'0')
   for (let x of [0,100,50]) {
     await page.locator('[data-pos="'+x+'"]').click()
@@ -48,7 +53,7 @@ async function walk(page, mobile) {
       return write.call(this,location,vector,...args)
     }
   })
-  await page.goto(local('Strancice_3D_prochazka.html'))
+  await page.goto(local(game))
   await page.locator('#loader').waitFor({state:'hidden',timeout:45000})
   const shot = () => page.screenshot({clip:{x:125,y:150,width:125,height:270}})
   await frames(page)
@@ -112,10 +117,10 @@ async function walk(page, mobile) {
     await page.mouse.move(380,310)
     await page.mouse.up()
     await page.locator('#home').click()
-    for (let i=1;i<=10;i++) {
+    for (let i=1;i<=stops;i++) {
       await page.locator('#next').click()
       await frames(page)
-      assert.equal(await page.locator('#place').inputValue(),String(i%10))
+      assert.equal(await page.locator('#place').inputValue(),String(i%stops))
     }
     await page.locator('#mode').click()
     await frames(page)
@@ -160,7 +165,7 @@ async function walk(page, mobile) {
     await frames(page)
     assert.deepEqual(await page.evaluate(()=>window.testEye),savedEye)
     await page.evaluate(()=>{
-      const key='strancice-walk-v075-save'
+      const key=document.querySelectorAll('#place option').length===15?'strancice-walk-v076-save':'strancice-walk-v075-save'
       localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)),x:0}))
     })
     await page.locator('#map-open').click()
@@ -199,7 +204,7 @@ async function run() {
       const mobile = width<400
       const page = await browser.newPage({offline:true,viewport:{width,height:mobile?800:660},hasTouch:mobile})
       if(process.env.WALK_TEST_HTTP){
-        for(const name of ['Strancice_14_pohledu.html','Strancice_3D_prochazka.html']){
+        for(const name of [slides,game]){
           await page.route(local(name),route=>route.fulfill({
             path:reviewPath(name),contentType:'text/html; charset=utf-8'
           }))

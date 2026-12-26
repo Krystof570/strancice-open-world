@@ -1,5 +1,5 @@
 """Read the actual offline HTML. Verify view bounds, accessibility and gate/fence regressions."""
-import ast
+import ast,sys
 import base64
 import gzip
 import json
@@ -11,6 +11,11 @@ from scipy.ndimage import label
 ROOT=Path(__file__).resolve().parents[3]
 DATA=ROOT/'Geo/School'
 PATH=ROOT/'Saved/Review/Strancice_3D_prochazka.html'
+
+photo='--photo' in sys.argv
+if photo:
+    DATA=ROOT/'Geo/Photo'
+    PATH=PATH.with_name('Strancice_V076_prochazka.html')
 
 def read(path):
     return json.loads(path.read_text(encoding='utf8'))
@@ -57,7 +62,17 @@ def verify():
     labels,_=label(visible)
     region=labels[cells([p[1:3] for p in places])]
     assert region[0]>0 and np.all(region==region[0]),region
-    plan=read(DATA/'plan.json')
+    if photo:
+        plan=read(DATA/'plan.json')
+        extra=ast.literal_eval(html.split('const extraPlaces=',1)[1].split(';',1)[0])
+        assert len(extra)==5
+        pts=np.linspace(*plan['passage'],151)
+        assert not blocked[cells(pts)].any()
+        assert blocked[cells(plan['well'])]
+        entrances=[p[1:3] for p in extra[1:]]+[plan['routes'][key][idx] for key,idx in
+                   [('196689677',-1),('367956649',0),('375916696',-1),('375916699',-1)]]
+        assert (labels[cells(entrances)]==region[0]).all(),labels[cells(entrances)]
+    plan=read(ROOT/'Geo/School/plan.json')
     # Both sides of the open gate and the full approach must stay clear of furniture.
     def local(u,v):
         return np.stack(np.broadcast_arrays(u,v),axis=-1)@plan['basis']+plan['origin']
@@ -80,6 +95,7 @@ def verify():
     result=dict(connected_starts=len(region),tile_spheres=len(spec['tiles']),gate_samples=3*len(v),
                 blocked_fence_probes=5,straight_school_m=40,bridge_centre_samples=len(bridge),
                 grid_sha256=manifest['grid_sha256'])
+    if photo:result.update(passage_samples=151,extra_ground_starts=4,connected_stair_ends=4)
     (DATA/'walk_check.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
     print('WALK CHECK',result)
 

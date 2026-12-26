@@ -1,0 +1,12 @@
+{
+  "connected_starts": 10,
+  "tile_spheres": 207,
+  "gate_samples": 2361,
+  "blocked_fence_probes": 5,
+  "straight_school_m": 40,
+  "bridge_centre_samples": 151,
+  "grid_sha256": "7b8f21a41a6faa168499349349fbcacbbd7d7f87fdc9ad64015860c263010a6e",
+  "passage_samples": 151,
+  "extra_ground_starts": 4,
+  "connected_stair_ends": 4
+}

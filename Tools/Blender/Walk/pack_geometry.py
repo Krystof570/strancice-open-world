@@ -26,6 +26,7 @@ def barrier(o):
     # Project actual meshes, keeping gaps such as the two folded school gate leaves.
     # Do not project elevated obstacles (balcony rails, overhead wires, canopies).
     key=o.users_collection[0].name
+    if o.get('photo_group') in ('Well','Lifts'):return 'furniture'
     if key.startswith(('Lípa 1.6','Vltava ·')):return 'vehicles'
     if o.name.startswith(('DT_Fence_','ZS_Vstup_Plot','ZS_Vstup_Branka',
                            'ZS_Pivovarska_PlotProtistrana','ZS_Pivovarska_PilirePlotu',
@@ -61,6 +62,8 @@ def tone(mat):
     if any(w in name for w in ('water','hladina','dt_pond','dt_stream')):kind=3
     if 'asphalt' in name:kind=4
     if any(w in name for w in ['pavers','sidewalk','paving','buff','setts']):kind=5
+    if name=='pr_pane':kind=7
+    if name.startswith('pr_paver'):kind=5
     return [*rgb,kind]
 
 def push(o):
@@ -76,6 +79,9 @@ def push(o):
         ('DT_Deck','DT_Walk','CTR_Plochy_Pas','ZS_Vstup_Chodnik','ZS_Pivovarska_Dlazba','ZS_Pivovarska_Stani','ZS_Pivovarska_Prijezd'))
     walking |= (o.name.startswith('CTR_') and o.name.endswith('_Schody')) or o.name.startswith(
         ('CTR_Stanice_Pristup','CTR_Sokolska_Chodnik','ZS_Pivovarska_Propojeni'))
+    if scene.get('photo_revision'):
+        walking |= o.get('photo_group')=='CivicPavers' or (
+            o.users_collection[0].name=='Station_Platform' and 'paving' in o.name)
     mesh.calc_loop_triangles()
     ids=np.empty((len(mesh.loop_triangles),3),np.int32)
     mesh.loop_triangles.foreach_get('vertices',ids.ravel())
@@ -207,6 +213,8 @@ for iz,row in enumerate(heights):
 (OUT/'surface.bin').write_bytes(heights.tobytes())
 assert (heights[12:-12,12:-12]!=-32768).mean()>.995
 info=dict(tiles=tiles,triangles=len(table),stats=dict(counts),bounds=box)
+if scene.get('photo_revision'):
+    info['photo']=json.loads((ROOT/'Geo/Photo/build.json').read_text('utf8'))['navigation']
 (OUT/'index.json').write_text(json.dumps(info,separators=(',',':')),encoding='utf-8')
 print('WALK HEIGHTS',int(heights.min()),int(heights.max()))
 
