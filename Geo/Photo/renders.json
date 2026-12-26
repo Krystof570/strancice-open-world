@@ -1,0 +1,240 @@
+[
+  {
+    "view": "Lavka",
+    "settings": {
+      "eye": [
+        906.5,
+        881.05,
+        -6.12
+      ],
+      "aim": [
+        923.3,
+        859.2,
+        -6.3
+      ],
+      "lens": 18,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "1edb853fdd8c81ad4e0365e083e614e165d10d049abdb8a5549212e112e020f4",
+      "477a60f6311c97e9557d63e862b0603b8f3727743ac3d1f4dcddb2a09b1b4e0b"
+    ]
+  },
+  {
+    "view": "Stanice",
+    "settings": {
+      "eye": [
+        876,
+        928,
+        24
+      ],
+      "aim": [
+        916,
+        863,
+        -12
+      ],
+      "lens": 34,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "6502d6c65a6edfab8c363df274a0b1dfbb0357094c38551cb2f542d0b4916f45",
+      "4bc4fb8ce559d94e2cc1bdd570fabf8f1df17ca555652b8fd8d0f1e06d863210"
+    ]
+  },
+  {
+    "view": "Peron",
+    "settings": {
+      "eye": [
+        945,
+        875.26,
+        -12.52
+      ],
+      "aim": [
+        914,
+        873.1,
+        -10.7
+      ],
+      "lens": 25,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "e9f38caf9fe3d3154972b30a15f098ea66d7bf9f59ec09d0e7e4fcc2830f0de8",
+      "61c39eacf6e585c1822ce5d79f2a74eb25a0ba9acfa04a34816c4d60410f6240"
+    ]
+  },
+  {
+    "view": "Balkony",
+    "settings": {
+      "eye": [
+        923.7,
+        966.7,
+        -9.6
+      ],
+      "aim": [
+        936.8,
+        964,
+        -5.7
+      ],
+      "lens": 22,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "9342b6f0a9e8db01e403ff39ed9d961231a0937c5b8ebc7fa42f4da67944493b",
+      "ea80167433b2c2d96b6224c63b69e1b0dc32db582e243bfbc65ef4d01ef442fd"
+    ]
+  },
+  {
+    "view": "Dvur",
+    "settings": {
+      "eye": [
+        907.1,
+        916.97,
+        -10.86
+      ],
+      "aim": [
+        914.7,
+        918.4,
+        -10.74
+      ],
+      "lens": 19,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "9d7ef34dfa77c80eb9febfd33c16139bd12cb048ed5d80049e1d5ed3c4a032da",
+      "232bfcf306adffa4d3d9d3f7938de46d4aca4ffc8421fd7d0dd893219b54ae15"
+    ]
+  },
+  {
+    "view": "Pruchod",
+    "settings": {
+      "eye": [
+        929.4,
+        933.33,
+        -10.05
+      ],
+      "aim": [
+        921.9,
+        922.4,
+        -10.47
+      ],
+      "lens": 23,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "43435c1c51eaee7c1ae2a3d6dd0499054e9194760e531bcef408ba94bc233d69",
+      "c377593fc0a5564159f4853cd5c7abc3328f61bb4602b0873917df96788e6c60"
+    ]
+  },
+  {
+    "view": "Naves",
+    "settings": {
+      "eye": [
+        869,
+        986,
+        11
+      ],
+      "aim": [
+        896,
+        1003,
+        -10.9
+      ],
+      "lens": 32,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "32009b3743a36a4eed08148f4396595de33974ff71080cae05597f960a3025c1",
+      "be9fb4f0eec91b381da40cfb07e8aaef1829c1fc6c3070bdeb1d16a14a9f6fe9"
+    ]
+  }
+]
