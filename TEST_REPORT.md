@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.7.6 · 26. 12. 2026
+
+[Postup, provedené testy a omezení V0.7.6](Geo/Photo/README.md) zahrnují zpětný import 28 souborů, testy výškové vrstvy, kontrolu průchodu, starší scény a Chromium. Výsledky platí pro Blender a webovou procházku. Kontrola v Unreal Enginu zbývá.
+
 ## Paralelní vývoj · webová procházka
 
 Plná procházka byla znovu sestavena v Blenderu 4.3.2. Prošly kontroly webové geometrie a překážek, přenositelné testy s GIS a automatizace Chromium v desktopovém i mobilním rozměru. Podrobné výsledky, omezení UE a reprodukci uvádí [předání paralelního vývoje](docs/PARALLEL_DEVELOPMENT_STATUS.md).

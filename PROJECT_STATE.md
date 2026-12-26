@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.7.6 · 26. 12. 2026
+
+[V0.7.6](Geo/Photo/README.md) upravuje nádraží, nároží náměstí, obecní průchod, křižovatku, hřiště a střechu průmyslového objektu. Procházka zahrnuje lávku, schody a průchod do dvora. Výtahy jsou statické. Unreal zatím nebyl spuštěn.
+
 ## Paralelní vývoj · webová procházka
 
 Webový výřez V0.7.5 má mapu s cílem, pauzu a místní uložení. Audit, ověření a navazující kroky jsou v [předání paralelního vývoje](docs/PARALLEL_DEVELOPMENT_STATUS.md).

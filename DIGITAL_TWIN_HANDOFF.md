@@ -1,4 +1,8 @@
-# Strančice 1:1 · pracovní verze V0.7.5
+# Strančice 1:1 · pracovní verze V0.7.6
+
+## V0.7.6 · 26. 12. 2026
+
+[Sestavení a kontrola V0.7.6](Geo/Photo/README.md) navazují na přenosnou scénu centra a školy. Výstupem je upravitelná scéna, 14 dvojic FBX a GLB, galerie devíti srovnání a offline procházka se 17 místy. Níže zůstává postup pro výchozí verzi.
 
 ## Aktuální předání · 18. 12. 2026
 
