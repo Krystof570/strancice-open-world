@@ -18,7 +18,9 @@ const extraPlaces=[
  ['Nástupiště 1',945,875.1,914,873,.07],
  ['Dvůr u pošty',907.1,916.97,914.7,918.4,0],
  ['Obecní průchod',923.45,926.95,915,918.5,0],
- ['Náves',891,1006,893,1015,-.05]
+ ['Náves',891,1006,893,1015,-.05],
+ ['Dětské hřiště',980.4,778.9,972.5,768.3,-.08],
+ ['Za kolejemi',881.4,850.7,868,817,.32]
 ];
 if(spec.photo)places.push(...extraPlaces);
 const canvas=$('scene'),keys=new Set(),clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
@@ -36,13 +38,13 @@ async function start(){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:false,powerPreference:'low-power'});
  if(!gl)throw Error('Pro 3D prohlídku je potřeba WebGL 2. Zkus aktuální Chrome nebo Edge, případně otevři galerii 14 pohledů.');
  const [geo,grid]=await Promise.all([unzip('__GEOMETRY__'),unzip('__GRID__')]);
- const W=853,H=825,heights=new Int16Array(grid,0,W*H),block=new Uint8Array(grid,W*H*2);
+ const W=853,north=spec.north??804,H=(1216-north)*2+1,heights=new Int16Array(grid,0,W*H),block=new Uint8Array(grid,W*H*2);
  const mask=spec.barrier_grid;
  if(geo.byteLength!==spec.triangles*30||block.length!==mask.width*mask.height)throw Error('Model není kompletní.');
- const obstacle=(x,s)=>block[Math.round((s-804)*mask.per_m)*mask.width+Math.round((x-630)*mask.per_m)];
- const cell=(x,s)=>Math.round((s-804)*2)*W+Math.round((x-630)*2);
+ const obstacle=(x,s)=>block[Math.round((s-north)*mask.per_m)*mask.width+Math.round((x-630)*mask.per_m)];
+ const cell=(x,s)=>Math.round((s-north)*2)*W+Math.round((x-630)*2);
  function height(x,s){
-   let u=(x-630)*2,v=(s-804)*2,a=Math.floor(u),b=Math.floor(v),i=b*W+a;
+   let u=(x-630)*2,v=(s-north)*2,a=Math.floor(u),b=Math.floor(v),i=b*W+a;
    u-=a;v-=b;
    return ((1-v)*((1-u)*heights[i]+u*heights[i+1])+v*((1-u)*heights[i+W]+u*heights[i+W+1]))*.001;
  }
@@ -65,7 +67,7 @@ async function start(){
  const common=`
    layout(location=0) in vec3 point;
    uniform vec3 light,lr,lu,anchor;
-   vec3 world(){return point/vec3(128.,512.,128.)+vec3(600.,-45.,770.);}
+   vec3 world(){return point/vec3(128.,512.,128.)+vec3(600.,-45.,${spec.bias??770}.);}
    vec3 shade(vec3 p){
      vec3 rel=p-anchor;
      return vec3(dot(rel,lr)/92.,dot(rel,lu)/92.,-dot(rel,light)/165.);
@@ -175,8 +177,8 @@ async function start(){
      mapBackground=ctx.createImageData(map.width,map.height);
      for(let row=0;row<map.height;row++){
        for(let col=0;col<map.width;col++){
-         const a=630+col,b=804+row,i=(row*map.width+col)*4;
-         const inside=a>641&&a<1045&&b>816&&b<1204;
+         const a=630+col,b=north+row,i=(row*map.width+col)*4;
+         const inside=a>641&&a<1045&&b>north+12&&b<1204;
          const shade=inside&&!obstacle(a,b)?clamp(Math.round(112+height(a,b)*1.5),82,158):43;
          mapBackground.data.set([shade-23,shade,shade-12,255],i);
        }
@@ -186,14 +188,14 @@ async function start(){
    function marker(a,b,color,radius){
      ctx.fillStyle=color;
      ctx.beginPath();
-     ctx.arc(a-630,b-804,radius,0,Math.PI*2);
+     ctx.arc(a-630,b-north,radius,0,Math.PI*2);
      ctx.fill();
    }
    const goal=places[waypoint];
    places.forEach(([,a,b])=>marker(a,b,'#f3f5e5',2));
    if(goal)marker(goal[1],goal[2],'#ffc85e',6);
    ctx.save();
-   ctx.translate(x-630,s-804);
+   ctx.translate(x-630,s-north);
    ctx.rotate(yaw);
    ctx.fillStyle='#d6fb8b';
    ctx.strokeStyle='#182b24';
@@ -304,7 +306,7 @@ async function start(){
    dirty=false;
  }
 
- const clear=(a,b)=>a>641&&a<1045&&b>816&&b<1204&&heights[cell(a,b)]>-30000&&!obstacle(a,b);
+ const clear=(a,b)=>a>641&&a<1045&&b>north+12&&b<1204&&heights[cell(a,b)]>-30000&&!obstacle(a,b);
  // Separate height layer for the bridge. Do not snap walkers underneath to the deck.
  let deck=null;
  function upper(a,b,from,enter=false){
@@ -403,7 +405,7 @@ async function start(){
  $('map-view').onclick=event=>{
    const rect=event.currentTarget.getBoundingClientRect();
    const a=630+(event.clientX-rect.left)*event.currentTarget.width/rect.width;
-   const b=804+(event.clientY-rect.top)*event.currentTarget.height/rect.height;
+   const b=north+(event.clientY-rect.top)*event.currentTarget.height/rect.height;
    let nearest=null,radius=12;
    places.forEach(([,east,south],index)=>{
      const distance=Math.hypot(east-a,south-b);
@@ -476,7 +478,7 @@ async function start(){
      let dx=(a*Math.sin(yaw)+b*Math.cos(yaw))*rate,ds=(-a*Math.cos(yaw)+b*Math.sin(yaw))*rate;
      let steps=flight?1:Math.max(1,Math.ceil(Math.hypot(dx,ds)*mask.per_m*1.1));
      for(let j=0;j<steps;j++){
-       let nx=clamp(x+dx/steps,641.1,1044.9),ns=clamp(s+ds/steps,816.1,1203.9);
+       let nx=clamp(x+dx/steps,641.1,1044.9),ns=clamp(s+ds/steps,north+12.1,1203.9);
        step(nx,s);
        step(x,ns);
      }

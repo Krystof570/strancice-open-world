@@ -7,7 +7,7 @@ const { pathToFileURL } = require('node:url')
 // in the test itself so the browser remains offline in either mode.
 const testOrigin='http://127.0.0.1:8765'
 const photo=!!process.env.PHOTO
-const shots=photo?7:14, stops=photo?15:10
+const shots=photo?9:14, stops=photo?17:10
 const slides=photo?'Strancice_V076_porovnani.html':'Strancice_14_pohledu.html'
 const game=photo?'Strancice_V076_prochazka.html':'Strancice_3D_prochazka.html'
 const reviewPath=name=>path.resolve('Saved/Review',name)
@@ -143,7 +143,7 @@ async function walk(page, mobile) {
     assert.deepEqual(await page.evaluate(()=>window.testEye),savedEye)
     const mapView=page.locator('#map-view')
     const bounds=await mapView.boundingBox()
-    await mapView.click({position:{x:(688.16-630)/426*bounds.width,y:(1108.85-804)/412*bounds.height}})
+    await mapView.click({position:{x:(688.16-630)/426*bounds.width,y:(1108.85-(photo?732:804))/(photo?484:412)*bounds.height}})
     assert.equal(await page.locator('#destination').inputValue(),'4')
     assert.match(await page.locator('#trip').textContent(),/Škola od Revoluční.*vzdušnou čarou/)
     await page.locator('#save').click()
@@ -165,7 +165,7 @@ async function walk(page, mobile) {
     await frames(page)
     assert.deepEqual(await page.evaluate(()=>window.testEye),savedEye)
     await page.evaluate(()=>{
-      const key=document.querySelectorAll('#place option').length===15?'strancice-walk-v076-save':'strancice-walk-v075-save'
+      const key=document.querySelectorAll('#place option').length===17?'strancice-walk-v076-save':'strancice-walk-v075-save'
       localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)),x:0}))
     })
     await page.locator('#map-open').click()

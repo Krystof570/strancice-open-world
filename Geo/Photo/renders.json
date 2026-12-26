@@ -30,7 +30,7 @@
     },
     "sha256": [
       "1edb853fdd8c81ad4e0365e083e614e165d10d049abdb8a5549212e112e020f4",
-      "477a60f6311c97e9557d63e862b0603b8f3727743ac3d1f4dcddb2a09b1b4e0b"
+      "70f3b14ef50ebe10ad6fa11787c77a2c538995a017e5f204b7e57a6eb48192a4"
     ]
   },
   {
@@ -64,7 +64,7 @@
     },
     "sha256": [
       "6502d6c65a6edfab8c363df274a0b1dfbb0357094c38551cb2f542d0b4916f45",
-      "4bc4fb8ce559d94e2cc1bdd570fabf8f1df17ca555652b8fd8d0f1e06d863210"
+      "21a98eca30d13b763dc3a20b77e1f6efe42ea0d97ae4a6ec4022388e7dcf8e4b"
     ]
   },
   {
@@ -98,7 +98,7 @@
     },
     "sha256": [
       "e9f38caf9fe3d3154972b30a15f098ea66d7bf9f59ec09d0e7e4fcc2830f0de8",
-      "61c39eacf6e585c1822ce5d79f2a74eb25a0ba9acfa04a34816c4d60410f6240"
+      "9e5ffcbf268ae2ab0be98731044c00db650fc90a2cc4c0427a773d8db1f1342c"
     ]
   },
   {
@@ -132,7 +132,7 @@
     },
     "sha256": [
       "9342b6f0a9e8db01e403ff39ed9d961231a0937c5b8ebc7fa42f4da67944493b",
-      "ea80167433b2c2d96b6224c63b69e1b0dc32db582e243bfbc65ef4d01ef442fd"
+      "47e16e330ed875742193999830862a408f9026d3f1c2420457c4a0783bd7b64f"
     ]
   },
   {
@@ -166,7 +166,7 @@
     },
     "sha256": [
       "9d7ef34dfa77c80eb9febfd33c16139bd12cb048ed5d80049e1d5ed3c4a032da",
-      "232bfcf306adffa4d3d9d3f7938de46d4aca4ffc8421fd7d0dd893219b54ae15"
+      "17cf8062d3a52af72fac1dec4dae101a1f11d2ee953420415e978f0f758e8544"
     ]
   },
   {
@@ -200,7 +200,7 @@
     },
     "sha256": [
       "43435c1c51eaee7c1ae2a3d6dd0499054e9194760e531bcef408ba94bc233d69",
-      "c377593fc0a5564159f4853cd5c7abc3328f61bb4602b0873917df96788e6c60"
+      "0b60bd211d046c86ece9942771c120392c82ddc13f7f452990910e541325a88c"
     ]
   },
   {
@@ -234,7 +234,75 @@
     },
     "sha256": [
       "32009b3743a36a4eed08148f4396595de33974ff71080cae05597f960a3025c1",
-      "be9fb4f0eec91b381da40cfb07e8aaef1829c1fc6c3070bdeb1d16a14a9f6fe9"
+      "f5657cf9f4bf4c7ccb9b0eebf84235a8aefd067deb358a0ad10ddd679281e0bb"
+    ]
+  },
+  {
+    "view": "Park",
+    "settings": {
+      "eye": [
+        980.4,
+        778.9,
+        -6.29
+      ],
+      "aim": [
+        972.5,
+        768.3,
+        -8.6
+      ],
+      "lens": 26,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "7c5e01b8d4e3506988bde733bfcf63aefab58f2ceb6fce3b7e2027930c14c1f5",
+      "a121aded449f2b4a8816493f2d21a75a7d025877074a250e63cb7c4e42f54f54"
+    ]
+  },
+  {
+    "view": "Mlyn",
+    "settings": {
+      "eye": [
+        897,
+        883,
+        24
+      ],
+      "aim": [
+        868,
+        817,
+        -2
+      ],
+      "lens": 38,
+      "seed": 761,
+      "samples": 12,
+      "world": "Denn\u00ed obloha",
+      "sun": [
+        [
+          "Odpoledn\u00ed slunce",
+          [
+            0.7066672444343567,
+            3.2134131799921306e-08,
+            0.6747409701347351
+          ],
+          2.700000047683716
+        ]
+      ]
+    },
+    "sha256": [
+      "7baba1552a7aab1f52a8e966eb21a90e131f96b0d47d94b4a9cd359e9dea9f9f",
+      "73183c50f15995a46443c95f4ce146c94d46dd4394a1886e8083dda96f51d356"
     ]
   }
 ]

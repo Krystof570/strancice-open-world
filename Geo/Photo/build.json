@@ -16,7 +16,9 @@
     "passage_cut_layers": 11,
     "wells": 1,
     "corner_balconies": 3,
-    "green_island": 1
+    "green_island": 1,
+    "playgrounds": 1,
+    "factory_roof": 1
   },
   "hidden": [
     "existing-footbridge-anchor_Overpass deck_L0",
@@ -68,7 +70,11 @@
     "CTR_Sever_Pilire",
     "CTR_Sever_Oblouky",
     "CTR_Sever_Podhled",
-    "Tiled roof.002"
+    "Tiled roof.002",
+    "DT_Fence_mini-park-0",
+    "DT_Swing_156615894",
+    "DT_Sand_156615894",
+    "DT_Seat_156615894"
   ],
   "substitutions": [
     [
@@ -163,9 +169,12 @@
     "PR76_CivicPavers_Solid",
     "PR76_Well_Solid",
     "PR76_Corner_Solid",
-    "PR76_Junction_Solid"
+    "PR76_Junction_Solid",
+    "PR76_Play_Solid",
+    "PR76_ParkTrees_Solid",
+    "PR76_Factory_Solid"
   ],
-  "triangles": 82569,
+  "triangles": 98197,
   "navigation": [
     [
       [

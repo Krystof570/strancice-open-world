@@ -12,7 +12,9 @@ shots=[
 ('Balkony','Náměstí Emila Kolbena','Tři balkony obepínají nároží. Spodní má zelenou clonu. Oblouky a okna zůstaly na původních místech.'),
 ('Dvur','Dvůr u pošty','Dřevěná studna s kolem a členěnou střechou, dlažba a prosklená stěna. Poloha studny je přibližná.'),
 ('Pruchod','Od chodníku do dvora','Krytý průchod pod stávajícím podlažím má dřevěný rám a vývěsky. Jeho šířku zbývá změřit.'),
-('Naves','Revoluční a náves','Zeleň uvnitř rozvětvení a obruby u přechodu. Polohy os a šířky komunikací zůstaly zachované.')]
+('Naves','Revoluční a náves','Zeleň uvnitř rozvětvení a obruby u přechodu. Polohy os a šířky komunikací zůstaly zachované.'),
+('Park','Hřiště u parku','Skluzavka, hrazdy, kolotoč, pískoviště, lavičky a dvě provedení plotu. Poloha vybavení a okolních stromů je orientační.'),
+('Mlyn','Průmyslový areál za kolejemi','Dvě barvy střešního pláště a vyvýšená věžička. Půdorys i původní řady oken zůstaly zachované.')]
 def clean(p):
     # Blender writes scene paths into COM segments. Copy entropy data verbatim.
     src=p.read_bytes()

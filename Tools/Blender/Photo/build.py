@@ -16,7 +16,7 @@ X,Y,Z=V((1,0,0)),V((0,1,0)),V((0,0,1))
 def es(x,s,h=0):return V((x,-s,h))
 def xyz(p):return [round(float(i),5) for i in [p.x,-p.y,p.z]]
 rng=random.Random(761)
-colors=dict(Steel='d7d9d4',Zinc='898e91',Iron='344153',Dark='293238',Light='f4f4ec',Pane='8fb9b6',
+colors=dict(Coral='b96660',Slide='269563',Berry='c4353f',RedTin='9d4342',Steel='d7d9d4',Zinc='898e91',Iron='344153',Dark='293238',Light='f4f4ec',Pane='8fb9b6',
             Glass='62919a',Sun='ffce25',Sign='154f90',Oak='795444',Larch='a56950',Rust='9b6047',Grate='777b7a',
             Cream='e3ded0',Clay='b08580',Rose='d88c71',Pale='e1d4bb',Shade='77756e',Paver='ae8d7a',
             Paver2='b89984',Paver3='917268',Moss='52693b',Leaf='6d893f',Petal='a7454e',Sand='b7ad9a',
@@ -498,7 +498,11 @@ def intersection():
         pipe(base+Z*.48,base+Z*.609,.396,'Moss',8,.21)
     stats['green_island']=1
 def run():
-    station();courtyard();square();intersection();flush()
+    station();courtyard();square();intersection()
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import north
+    north.build(sys.modules[__name__])
+    flush()
     assert original==guard()
     objects=[o for o in S.objects if o.get('photo_group')]
     S['photo_revision']='0.7.6'

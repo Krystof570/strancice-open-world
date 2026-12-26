@@ -51,7 +51,19 @@ island=max(get_parts(candidate.difference(unary_union(list(lanes.values())).buff
 assert island.area>12 and island.is_valid
 corner=json.loads((ROOT/'Geo/Centre/plan.json').read_text(encoding='utf8'))['shells']['Sever']
 assert corner['id']=='27498506' and Polygon(corner['perimeter']).symmetric_difference(buildings[corner['id']]).area<.02
-data=dict(origin=ORIGIN,epsg=[25833,8357],axes='east south up, m',routes=route,roofs=roofs,
+areas=layer('landcover')
+play=areas['156615894'][0]
+court=areas['156615895'][0]
+depot=max(get_parts(buildings['14546922']),key=lambda p:p.area)
+factory=max(get_parts(buildings['14544644']),key=lambda p:p.area)
+assert 105<play.area<115 and 465<court.area<490
+assert court.centroid.y<play.centroid.y<depot.centroid.y<LineString(route['196689676']).centroid.y
+assert 10<depot.centroid.distance(highways['1518976250'][0])<35
+assert factory.intersection(areas['367956650'][0]).area>.96*factory.area
+assert 660<factory.area<690
+north={key:coords(poly.exterior)[:-1]for key,poly in
+       [('156615894',play),('156615895',court),('14546922',depot),('14544644',factory)]}
+data=dict(north=north,origin=ORIGIN,epsg=[25833,8357],axes='east south up, m',routes=route,roofs=roofs,
           lengths={k:round(LineString(v).length,3)for k,v in route.items()},passage=coords(passage),well=[911.4,918.35],
           corner=corner['perimeter'][:3],crossing=coords(cross)[0],width=roads.width(highways['1525239669'][1]),
           island=coords(island.exterior)[:-1],island_area=round(island.area,3),roads=road_ids,

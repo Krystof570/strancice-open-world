@@ -32,31 +32,33 @@ def verify():
     assert sha256(geometry).hexdigest()==manifest['geometry_sha256']
     assert sha256(grid).hexdigest()==manifest['grid_sha256']
     assert len(spec['tiles'])==manifest['tiles']
+    north=spec.get('north',804)
+    depth=1216-north
     vertices=np.frombuffer(geometry,dtype=np.uint8).reshape((-1,10))
     assert len(vertices)==3*manifest['triangles']==3*spec['triangles']
     end=0
     for ex,h,s,radius,start,count in spec['tiles']:
         assert start==end and count>0 and count%3==0
         end=start+count
-        coords=np.ascontiguousarray(vertices[start:end,:6]).view('<u2')/[128,512,128]+[600,-45,770]
+        coords=np.ascontiguousarray(vertices[start:end,:6]).view('<u2')/[128,512,128]+[600,-45,spec.get('bias',770)]
         assert np.linalg.norm(coords-[ex,h,s],axis=1).max()<=radius
     assert end==len(vertices)
     mask=spec['barrier_grid']
     rate=mask['per_m']
-    surface=np.frombuffer(grid,dtype='<i2',count=825*853).reshape(825,853)
+    surface=np.frombuffer(grid,dtype='<i2',count=(2*depth+1)*853).reshape(2*depth+1,853)
     blocked=np.frombuffer(grid,dtype='u1',offset=surface.nbytes).reshape(mask['height'],mask['width'])
     assert rate==8 and mask==manifest['barrier_grid']
-    assert surface[24:801,22:831].min()>-30000
+    assert surface[24:-24,22:831].min()>-30000
 
     def cells(points):
-        col,row=np.floor((np.asarray(points)-[630,804])*rate+.5).astype(int).T
+        col,row=np.floor((np.asarray(points)-[630,north])*rate+.5).astype(int).T
         assert (col>=0).all() and (row>=0).all() and (col<blocked.shape[1]).all() and (row<blocked.shape[0]).all()
         return row,col
 
     # Only use cardinal neighbors in the permitted area, so diagonals do not jump across fences.
     visible=blocked==0
     visible[:12*rate+1,:]=False
-    visible[400*rate:,:]=False
+    visible[(depth-12)*rate:,:]=False
     visible[:,:11*rate+1]=False
     visible[:,415*rate:]=False
     labels,_=label(visible)
@@ -65,7 +67,7 @@ def verify():
     if photo:
         plan=read(DATA/'plan.json')
         extra=ast.literal_eval(html.split('const extraPlaces=',1)[1].split(';',1)[0])
-        assert len(extra)==5
+        assert len(extra)==7
         pts=np.linspace(*plan['passage'],151)
         assert not blocked[cells(pts)].any()
         assert blocked[cells(plan['well'])]
@@ -95,7 +97,7 @@ def verify():
     result=dict(connected_starts=len(region),tile_spheres=len(spec['tiles']),gate_samples=3*len(v),
                 blocked_fence_probes=5,straight_school_m=40,bridge_centre_samples=len(bridge),
                 grid_sha256=manifest['grid_sha256'])
-    if photo:result.update(passage_samples=151,extra_ground_starts=4,connected_stair_ends=4)
+    if photo:result.update(passage_samples=151,extra_ground_starts=6,connected_stair_ends=4)
     (DATA/'walk_check.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
     print('WALK CHECK',result)
 

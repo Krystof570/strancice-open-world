@@ -5,6 +5,8 @@ from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[3]
 OUT=ROOT/'Geo/Photo/Previews'
 SHOTS={
+'Park':((980.4,778.9,-6.29),(972.5,768.3,-8.6),26,'Hřiště u parku'),
+'Mlyn':((897,883,24),(868,817,-2),38,'Průmyslový areál'),
 'Stanice':((876,928,24),(916,863,-12),34,'Lávka a přístřešky'),
 'Lavka':((906.5,881.05,-6.12),(923.3,859.2,-6.3),18,'Přes kolejiště'),
 'Peron':((945,875.26,-12.52),(914,873.1,-10.7),25,'První nástupiště'),

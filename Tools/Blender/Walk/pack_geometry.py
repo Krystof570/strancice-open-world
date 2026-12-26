@@ -12,9 +12,10 @@ OUT.mkdir(exist_ok=True,parents=True)
 scene=bpy.context.scene
 assert scene.get('school_review') and tuple(scene['origin_en_bpv_m'])==(475997,5533933,425)
 # East, height, south -> positive model axes on the GPU. Keep small raised surfaces distinct.
-bias=np.array([600,-45,770])
+north=732 if scene.get('photo_revision') else 804
+bias=np.array([600,-45,718 if scene.get('photo_revision') else 770])
 factor=np.array([128,512,128])
-box=(630,1056,805,1216)
+box=(630,1056,north+1,1216)
 rng=random.Random(582)
 chunks=[]
 counts=Counter()
@@ -26,7 +27,7 @@ def barrier(o):
     # Project actual meshes, keeping gaps such as the two folded school gate leaves.
     # Do not project elevated obstacles (balcony rails, overhead wires, canopies).
     key=o.users_collection[0].name
-    if o.get('photo_group') in ('Well','Lifts'):return 'furniture'
+    if o.get('photo_group') in ('Well','Lifts','Play'):return 'furniture'
     if key.startswith(('Lípa 1.6','Vltava ·')):return 'vehicles'
     if o.name.startswith(('DT_Fence_','ZS_Vstup_Plot','ZS_Vstup_Branka',
                            'ZS_Pivovarska_PlotProtistrana','ZS_Pivovarska_PilirePlotu',
@@ -205,15 +206,16 @@ np.asarray(trunks,dtype='<f4').tofile(OUT/'trunks.bin')
 print('WALK GEOMETRY',len(table),len(tiles),counts,flush=True)
 # A separate 50 cm field for the review camera. No physics or NavMesh modification.
 tree=BVHTree.FromPolygons(floor_v,floor_f,all_triangles=True)
-heights=np.full((825,853),-32768,dtype='<i2')
+heights=np.full(((1216-north)*2+1,853),-32768,dtype='<i2')
 for iz,row in enumerate(heights):
     for ix in range(len(row)):
-        hit=tree.ray_cast((630+ix*.5,-804-iz*.5,90),(0,0,-1),180)[0]
+        hit=tree.ray_cast((630+ix*.5,-north-iz*.5,90),(0,0,-1),180)[0]
         if hit is not None:row[ix]=round(hit.z*1000)
 (OUT/'surface.bin').write_bytes(heights.tobytes())
 assert (heights[12:-12,12:-12]!=-32768).mean()>.995
 info=dict(tiles=tiles,triangles=len(table),stats=dict(counts),bounds=box)
 if scene.get('photo_revision'):
+    info.update(north=north,bias=int(bias[2]))
     info['photo']=json.loads((ROOT/'Geo/Photo/build.json').read_text('utf8'))['navigation']
 (OUT/'index.json').write_text(json.dumps(info,separators=(',',':')),encoding='utf-8')
 print('WALK HEIGHTS',int(heights.min()),int(heights.max()))

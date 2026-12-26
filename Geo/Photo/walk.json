@@ -1,9 +1,9 @@
 {
-  "triangles": 1246309,
+  "triangles": 1293168,
   "stats": {
     "vehicles": 135,
-    "mesh_triangles": 1014493,
-    "furniture": 46,
+    "mesh_triangles": 1061352,
+    "furniture": 51,
     "fences_walls": 23,
     "low_plants": 1016,
     "trees": 276
@@ -11,9 +11,11 @@
   "bounds": [
     630,
     1056,
-    805,
+    733,
     1216
   ],
+  "north": 732,
+  "bias": 718,
   "photo": [
     [
       [
@@ -368,12 +370,12 @@
   ],
   "barrier_grid": {
     "width": 3409,
-    "height": 3297,
+    "height": 3873,
     "per_m": 8
   },
-  "footprints": 141,
-  "tiles": 207,
-  "geometry_sha256": "128db3171e6722278fa322dfa0da78ad3ba704af19aa42d5354c7bb9b577b0f3",
-  "grid_sha256": "7b8f21a41a6faa168499349349fbcacbbd7d7f87fdc9ad64015860c263010a6e",
-  "html_bytes": 13443301
+  "footprints": 153,
+  "tiles": 240,
+  "geometry_sha256": "72c9fec2c4c3740c92b10403194c9e6c2332310009929635904c348a0ed553cc",
+  "grid_sha256": "d62b15fd154e7510edde64ccd369239ea7113db660a984343b113d0652da8b06",
+  "html_bytes": 14110900
 }

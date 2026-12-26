@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 ART=ROOT/'Saved/Photo/Models'
 LEVEL='/Game/Strancice/Maps/L_Strancice_Photo_Review'
-GROUPS={'Bridge','Lifts','Stairs','Shelters','Civic','CivicShell','CivicPavers','Corner','NorthFront','Junction','Well'}
+GROUPS={'Bridge','Lifts','Stairs','Shelters','Civic','CivicShell','CivicPavers','Corner','NorthFront','Junction','Well','ParkTrees','Factory','Play'}
 
 def prepare(folder=ART):
     report=json.loads((folder/'exports.json').read_text(encoding='utf8'))
@@ -24,7 +24,7 @@ def prepare(folder=ART):
         if not row['materials'] or any(k not in report['swatches'] or not re.fullmatch('[A-Za-z0-9_]+',k)
                                       for k in row['materials']):raise ValueError(name)
         x,y,z=row['anchor_cm']
-        if not (80000<x<103000 and 80000<y<110000 and abs(z)<5000):raise ValueError(name)
+        if not (80000<x<103000 and 74000<y<110000 and abs(z)<5000):raise ValueError(name)
         if not all(isfinite(x) for v in row['blender_bounds_m'] for x in v):raise ValueError(name)
         files[name]=row
     for key in GROUPS:

@@ -46,7 +46,7 @@
     {
       "file": "SM_PR76_Bridge.fbx",
       "group": "Bridge",
-      "sha256": "68de8d53ff57ec7c9a6299adc865cb315b0a5b8b8b7e1dcd6ebd9fd26219b39c",
+      "sha256": "566ec43112f18bc412dd3b5685669d87b038bf405df99ce1ee1cf748c961fe8a",
       "bytes": 616140,
       "anchor_cm": [
         91633.246,
@@ -120,7 +120,7 @@
     {
       "file": "SM_PR76_Civic.fbx",
       "group": "Civic",
-      "sha256": "a42a6cb3b86190c46791b914cf7bf4c6b41e11964fdc99dc3f1da6965c79d8f9",
+      "sha256": "6bb3dd4e552329bc225edc1aabfa1f9e601986b3ec5f162f3df74805ebe9a543",
       "bytes": 91212,
       "anchor_cm": [
         92055.304,
@@ -189,7 +189,7 @@
     {
       "file": "SM_PR76_CivicPavers.fbx",
       "group": "CivicPavers",
-      "sha256": "2d2f5f4c6a2b106bf35ce5dc9c05f2b582edfcd5a22de953e4bad14b93e04b6b",
+      "sha256": "c1dade9e399c51457de2f0fd0075ec222007f8e5c183d666851423dcc080c96e",
       "bytes": 83532,
       "anchor_cm": [
         91543.213,
@@ -254,7 +254,7 @@
     {
       "file": "SM_PR76_CivicShell.fbx",
       "group": "CivicShell",
-      "sha256": "0a58c024089a0123673272c49cf466d255d0780c45c59f6a71e000902244bb13",
+      "sha256": "3e486843c9a8893f9ba6a1fbd176a5327f0a06b71f42c48216b0ae90403757bd",
       "bytes": 235852,
       "anchor_cm": [
         91917.474,
@@ -322,7 +322,7 @@
     {
       "file": "SM_PR76_Corner.fbx",
       "group": "Corner",
-      "sha256": "008ca3cf6ba786fde3868d3c535b955e45dcf9345e28d66fce7e103fe7cb770b",
+      "sha256": "e9f4fcf28940ddce4ee81833b1c77c04533fa23f0e2aff804f0364e004061236",
       "bytes": 210204,
       "anchor_cm": [
         93745.587,
@@ -352,6 +352,74 @@
         ]
       ],
       "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Factory.glb",
+      "group": "Factory",
+      "sha256": "8011f441243189708f39b198f4e71970bc8592a9284b45abfe2b4a365115eb41",
+      "bytes": 197364,
+      "anchor_cm": [
+        86824.438,
+        81653.033,
+        901.0
+      ],
+      "collision": false,
+      "triangles": 2644,
+      "materials": [
+        "PR_Iron",
+        "PR_RedTin",
+        "PR_Rust",
+        "PR_Shade",
+        "PR_Steel",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -24.103455,
+          -7.868469,
+          -4.1
+        ],
+        [
+          24.103455,
+          7.86853,
+          4.1
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Factory.fbx",
+      "group": "Factory",
+      "sha256": "fd76a44d4200d6f71b17227db656a6be4ff92610629b540d8a3f91816fc49b1f",
+      "bytes": 112732,
+      "anchor_cm": [
+        86824.438,
+        81653.033,
+        901.0
+      ],
+      "collision": false,
+      "triangles": 2644,
+      "materials": [
+        "PR_Iron",
+        "PR_RedTin",
+        "PR_Rust",
+        "PR_Shade",
+        "PR_Steel",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -24.103455,
+          -7.868469,
+          -4.1
+        ],
+        [
+          24.103455,
+          7.86853,
+          4.1
+        ]
+      ],
+      "max_error_m": 2e-06
     },
     {
       "file": "SM_PR76_Junction.glb",
@@ -389,7 +457,7 @@
     {
       "file": "SM_PR76_Junction.fbx",
       "group": "Junction",
-      "sha256": "64dda9fbf7c1ed375f4a9716798ecfc1c4b849acca05348622fd9d2f50bc9f13",
+      "sha256": "c0fbae7572bc39318320af7a635600355a8b17623000c004efda91e023838f75",
       "bytes": 91324,
       "anchor_cm": [
         89221.582,
@@ -457,7 +525,7 @@
     {
       "file": "SM_PR76_Lifts.fbx",
       "group": "Lifts",
-      "sha256": "080936a024ae3785111f91da3f98c6a7cd07b4e7a826c26017e92124e39eb461",
+      "sha256": "6e0237b5bcc1c3944d3268f27831c4917bf4b767be00d45bc3c918aff4e397be",
       "bytes": 106748,
       "anchor_cm": [
         91514.789,
@@ -523,7 +591,7 @@
     {
       "file": "SM_PR76_NorthFront.fbx",
       "group": "NorthFront",
-      "sha256": "29d5bdf39f4d944102bbef06f310fb4b98a04d2155a147108254bfa879d52a90",
+      "sha256": "98372ba0a0dcf61a08040a189e1bc9399060a2b6f5a64fc628bde1ee350c9c27",
       "bytes": 54300,
       "anchor_cm": [
         94258.093,
@@ -547,6 +615,154 @@
           12.179932,
           12.381042,
           6.623762
+        ]
+      ],
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "SM_PR76_ParkTrees.glb",
+      "group": "ParkTrees",
+      "sha256": "497b670767b6cd9802229f386a671091ccb65d17fb92d8f797d974b76ab2d60a",
+      "bytes": 488592,
+      "anchor_cm": [
+        97422.052,
+        76995.099,
+        -420.875
+      ],
+      "collision": false,
+      "triangles": 5136,
+      "materials": [
+        "PR_Boards",
+        "PR_Hedge"
+      ],
+      "blender_bounds_m": [
+        [
+          -14.339905,
+          -12.197205,
+          -6.177558
+        ],
+        [
+          14.339905,
+          12.197144,
+          6.177558
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_ParkTrees.fbx",
+      "group": "ParkTrees",
+      "sha256": "6baf72d54166a958f8c7ad3a9d1d7d57a18decea431a621482e25e987c57ee1b",
+      "bytes": 246892,
+      "anchor_cm": [
+        97422.052,
+        76995.099,
+        -420.875
+      ],
+      "collision": false,
+      "triangles": 5136,
+      "materials": [
+        "PR_Boards",
+        "PR_Hedge"
+      ],
+      "blender_bounds_m": [
+        [
+          -14.339905,
+          -12.197205,
+          -6.177558
+        ],
+        [
+          14.339905,
+          12.197144,
+          6.177558
+        ]
+      ],
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "SM_PR76_Play.glb",
+      "group": "Play",
+      "sha256": "74903cef25bbe82728e27bfa55483dfaa1407239abe15b1f623cb2c8ce4da0f9",
+      "bytes": 574976,
+      "anchor_cm": [
+        97246.765,
+        76737.402,
+        -832.595
+      ],
+      "collision": false,
+      "triangles": 7848,
+      "materials": [
+        "PR_Berry",
+        "PR_Boards",
+        "PR_Coral",
+        "PR_Dark",
+        "PR_Iron",
+        "PR_Oak",
+        "PR_Pale",
+        "PR_Sand",
+        "PR_Screen",
+        "PR_Shade",
+        "PR_Sign",
+        "PR_Slide",
+        "PR_Steel",
+        "PR_Sun",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -9.622131,
+          -8.971375,
+          -1.543511
+        ],
+        [
+          9.622131,
+          8.971436,
+          1.54351
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Play.fbx",
+      "group": "Play",
+      "sha256": "dcb99c7e40a80d0ac1501a8e5dad2ed21bee3b694481f65c1aba66cded4791fd",
+      "bytes": 278028,
+      "anchor_cm": [
+        97246.765,
+        76737.402,
+        -832.595
+      ],
+      "collision": false,
+      "triangles": 7848,
+      "materials": [
+        "PR_Berry",
+        "PR_Boards",
+        "PR_Coral",
+        "PR_Dark",
+        "PR_Iron",
+        "PR_Oak",
+        "PR_Pale",
+        "PR_Sand",
+        "PR_Screen",
+        "PR_Shade",
+        "PR_Sign",
+        "PR_Slide",
+        "PR_Steel",
+        "PR_Sun",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -9.622131,
+          -8.971375,
+          -1.543511
+        ],
+        [
+          9.622131,
+          8.971436,
+          1.54351
         ]
       ],
       "max_error_m": 1e-06
@@ -587,7 +803,7 @@
     {
       "file": "SM_PR76_Shelters.fbx",
       "group": "Shelters",
-      "sha256": "ed8a14b27c0aeb1f495c4f006261ab85e26b4da090216420b5a72eef1b514446",
+      "sha256": "709ff4ae02b028e6cc7580b7905354244122fdbb13a4517ecd7dc7748bd1ec08",
       "bytes": 382604,
       "anchor_cm": [
         91799.719,
@@ -653,7 +869,7 @@
     {
       "file": "SM_PR76_Stairs.fbx",
       "group": "Stairs",
-      "sha256": "a37ce280b7f8a6bb753dc08bc457316fc29e36dafa74e1d62325c5584e4b95e8",
+      "sha256": "fdbed604a05b38bebae9328799079d66af95d592c35c2d00516200fe2787a8cc",
       "bytes": 817116,
       "anchor_cm": [
         91861.78,
@@ -721,7 +937,7 @@
     {
       "file": "SM_PR76_Well.fbx",
       "group": "Well",
-      "sha256": "1cbbdb9b42f33e562f6b3446c81a84dcfed2a69e02994ffdcbc08b883ae91531",
+      "sha256": "72057d29930f5e493ae32187bcffbafea6cb05d54826e33a6e5c2d4feac39176",
       "bytes": 69820,
       "anchor_cm": [
         91140.002,
@@ -875,6 +1091,16 @@
       0.82,
       0.0
     ],
+    "PR_RedTin": [
+      "#9e4140",
+      0.82,
+      0.0
+    ],
+    "PR_Rust": [
+      "#9c6045",
+      0.82,
+      0.0
+    ],
     "PR_Sand": [
       "#b8ae9b",
       0.82,
@@ -900,15 +1126,30 @@
       0.82,
       0.0
     ],
-    "PR_Grate": [
-      "#787c7b",
-      0.47,
-      0.38
+    "PR_Coral": [
+      "#ba6660",
+      0.82,
+      0.0
+    ],
+    "PR_Slide": [
+      "#219663",
+      0.82,
+      0.0
     ],
     "PR_Sun": [
       "#ffcf20",
       0.82,
       0.0
+    ],
+    "PR_Berry": [
+      "#c5323d",
+      0.82,
+      0.0
+    ],
+    "PR_Grate": [
+      "#787c7b",
+      0.47,
+      0.38
     ],
     "PR_Shingle": [
       "#3f3c36",
