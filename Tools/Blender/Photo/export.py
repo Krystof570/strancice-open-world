@@ -78,7 +78,9 @@ def bake(group,obs):
                 export_yup=True,export_extras=False,export_materials='EXPORT')
         else:
             bpy.ops.export_scene.fbx(filepath=str(path),use_selection=True,axis_forward='-Y',axis_up='Z',
-                apply_unit_scale=True,add_leaf_bones=False,bake_anim=False,path_mode='STRIP',use_custom_props=False)
+                apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',use_tspace=False,
+                use_triangles=True,mesh_smooth_type='FACE',object_types={'MESH'},
+                add_leaf_bones=False,bake_anim=False,path_mode='STRIP',use_custom_props=False)
             # Blender records ApplicationNativeFile even with STRIP. Preserve binary offsets.
             src=bpy.data.filepath.encode('utf8')
             data=path.read_bytes()

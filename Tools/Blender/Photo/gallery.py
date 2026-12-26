@@ -45,5 +45,6 @@ html=template.replace('14. 12. 2026','26. 12. 2026').replace('V0.7.5 &nbsp; Po',
 assert html.count('/*RENDERS*/[]')==1
 target=root/'Saved/Review/Strancice_V076_porovnani.html'
 target.parent.mkdir(exist_ok=True,parents=True)
-target.write_text(html.replace('/*RENDERS*/[]',json.dumps(frames,ensure_ascii=False)),encoding='utf8')
+rendered=html.replace('/*RENDERS*/[]',json.dumps(frames,ensure_ascii=False)).encode('utf8')
+if not target.exists() or target.read_bytes()!=rendered:target.write_bytes(rendered)
 print('MATCHED',len(report))

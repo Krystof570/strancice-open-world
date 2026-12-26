@@ -46,8 +46,8 @@
     {
       "file": "SM_PR76_Bridge.fbx",
       "group": "Bridge",
-      "sha256": "566ec43112f18bc412dd3b5685669d87b038bf405df99ce1ee1cf748c961fe8a",
-      "bytes": 616140,
+      "sha256": "0c3ce3bf2ed175952a01f681209c23903a34e1407bc2da603744d05c7334e2c9",
+      "bytes": 616780,
       "anchor_cm": [
         91633.246,
         86814.178,
@@ -120,8 +120,8 @@
     {
       "file": "SM_PR76_Civic.fbx",
       "group": "Civic",
-      "sha256": "6bb3dd4e552329bc225edc1aabfa1f9e601986b3ec5f162f3df74805ebe9a543",
-      "bytes": 91212,
+      "sha256": "f826d1479882bc44e1d4c0afef62793a5792b2cf5c51ffc7849e8e0826907e9e",
+      "bytes": 91548,
       "anchor_cm": [
         92055.304,
         92051.703,
@@ -189,8 +189,8 @@
     {
       "file": "SM_PR76_CivicPavers.fbx",
       "group": "CivicPavers",
-      "sha256": "c1dade9e399c51457de2f0fd0075ec222007f8e5c183d666851423dcc080c96e",
-      "bytes": 83532,
+      "sha256": "35828422540913e4af440d50321b5cd42362cf3479877b798d41d80eda62cee1",
+      "bytes": 83836,
       "anchor_cm": [
         91543.213,
         92065.973,
@@ -254,8 +254,8 @@
     {
       "file": "SM_PR76_CivicShell.fbx",
       "group": "CivicShell",
-      "sha256": "3e486843c9a8893f9ba6a1fbd176a5327f0a06b71f42c48216b0ae90403757bd",
-      "bytes": 235852,
+      "sha256": "aa571b4a8923031bbd27136215215b6e63c9b70da2d71027e328794271e125a2",
+      "bytes": 236268,
       "anchor_cm": [
         91917.474,
         91161.78,
@@ -322,8 +322,8 @@
     {
       "file": "SM_PR76_Corner.fbx",
       "group": "Corner",
-      "sha256": "e9f4fcf28940ddce4ee81833b1c77c04533fa23f0e2aff804f0364e004061236",
-      "bytes": 210204,
+      "sha256": "411ca8391bfa3fa5aba516a0049f91b93e0e0f179ca6965cc1460acc1ca72984",
+      "bytes": 210604,
       "anchor_cm": [
         93745.587,
         96479.596,
@@ -390,8 +390,8 @@
     {
       "file": "SM_PR76_Factory.fbx",
       "group": "Factory",
-      "sha256": "fd76a44d4200d6f71b17227db656a6be4ff92610629b540d8a3f91816fc49b1f",
-      "bytes": 112732,
+      "sha256": "ff745693f736df9227a42414b4c6d93df58c596612eb8bac99cea4a51ae38424",
+      "bytes": 113068,
       "anchor_cm": [
         86824.438,
         81653.033,
@@ -457,8 +457,8 @@
     {
       "file": "SM_PR76_Junction.fbx",
       "group": "Junction",
-      "sha256": "c0fbae7572bc39318320af7a635600355a8b17623000c004efda91e023838f75",
-      "bytes": 91324,
+      "sha256": "0eb54cd1002814f5e5d385b61c34b6ce31c658b4de804cf75683ed8a6baa17c7",
+      "bytes": 91644,
       "anchor_cm": [
         89221.582,
         100211.017,
@@ -525,8 +525,8 @@
     {
       "file": "SM_PR76_Lifts.fbx",
       "group": "Lifts",
-      "sha256": "6e0237b5bcc1c3944d3268f27831c4917bf4b767be00d45bc3c918aff4e397be",
-      "bytes": 106748,
+      "sha256": "5720be07a7c850ae5dfedab6d236cb79e007aa4e6a507a9abed247657ddd09ca",
+      "bytes": 107084,
       "anchor_cm": [
         91514.789,
         86780.432,
@@ -591,8 +591,8 @@
     {
       "file": "SM_PR76_NorthFront.fbx",
       "group": "NorthFront",
-      "sha256": "98372ba0a0dcf61a08040a189e1bc9399060a2b6f5a64fc628bde1ee350c9c27",
-      "bytes": 54300,
+      "sha256": "223e73c3e15d4fad966352ff965f098cb49dbfde248aeabe0fe11e785bd8fab5",
+      "bytes": 54620,
       "anchor_cm": [
         94258.093,
         95285.907,
@@ -652,8 +652,8 @@
     {
       "file": "SM_PR76_ParkTrees.fbx",
       "group": "ParkTrees",
-      "sha256": "6baf72d54166a958f8c7ad3a9d1d7d57a18decea431a621482e25e987c57ee1b",
-      "bytes": 246892,
+      "sha256": "a82a6ae0d850e021b24211cb38ceeb76f691c7c2378a9846aa0e3d76e5f9db22",
+      "bytes": 247260,
       "anchor_cm": [
         97422.052,
         76995.099,
@@ -726,8 +726,8 @@
     {
       "file": "SM_PR76_Play.fbx",
       "group": "Play",
-      "sha256": "dcb99c7e40a80d0ac1501a8e5dad2ed21bee3b694481f65c1aba66cded4791fd",
-      "bytes": 278028,
+      "sha256": "4a3259d685a6afe82ce428ea6bedb73f977063eb866f9697dc8dea9a1b929513",
+      "bytes": 278444,
       "anchor_cm": [
         97246.765,
         76737.402,
@@ -803,8 +803,8 @@
     {
       "file": "SM_PR76_Shelters.fbx",
       "group": "Shelters",
-      "sha256": "709ff4ae02b028e6cc7580b7905354244122fdbb13a4517ecd7dc7748bd1ec08",
-      "bytes": 382604,
+      "sha256": "3cb1fc4dbdb80a3d7c55e0dc7dfff7323d7290e2eee2d012c6ad4b53ed420181",
+      "bytes": 383068,
       "anchor_cm": [
         91799.719,
         86618.835,
@@ -869,8 +869,8 @@
     {
       "file": "SM_PR76_Stairs.fbx",
       "group": "Stairs",
-      "sha256": "fdbed604a05b38bebae9328799079d66af95d592c35c2d00516200fe2787a8cc",
-      "bytes": 817116,
+      "sha256": "3b0c808783eab521c82598dde775aa8277d25eb1647698c1f3c5238074593282",
+      "bytes": 817868,
       "anchor_cm": [
         91861.78,
         86480.664,
@@ -937,8 +937,8 @@
     {
       "file": "SM_PR76_Well.fbx",
       "group": "Well",
-      "sha256": "72057d29930f5e493ae32187bcffbafea6cb05d54826e33a6e5c2d4feac39176",
-      "bytes": 69820,
+      "sha256": "da99ce9f881bd285eade6c03b69e8ef2b3d7e83b826c90ebc6e3b26a6e0c7422",
+      "bytes": 70140,
       "anchor_cm": [
         91140.002,
         91834.998,
