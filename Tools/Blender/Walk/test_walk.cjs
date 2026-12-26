@@ -193,6 +193,23 @@ async function walk(page, mobile) {
     await page.keyboard.press('r')
     await frames(page)
     assert.deepEqual(await page.evaluate(()=>window.testEye),eye)
+    if(photo){
+      await page.selectOption('#place','10')
+      await frames(page)
+      const upper=await page.evaluate(()=>window.testEye)
+      assert(Math.abs(upper[1]-(-7.55+1.72))<.001)
+      await page.locator('#map-open').click()
+      await page.locator('#save').click()
+      await map.getByRole('button',{name:'Pokračovat'}).click()
+      await page.selectOption('#place','16')
+      await frames(page)
+      assert.equal(await page.locator('#mode').textContent(),'Na zem')
+      await page.locator('#map-open').click()
+      await page.locator('#load').click()
+      await map.getByRole('button',{name:'Pokračovat'}).click()
+      await frames(page)
+      assert.deepEqual(await page.evaluate(()=>window.testEye),upper)
+    }
   }
   assert.equal(await page.locator('#scene').evaluate(c=>c.getContext('webgl2').getError()),0)
 }

@@ -20,7 +20,7 @@ const extraPlaces=[
  ['Obecní průchod',923.45,926.95,915,918.5,0],
  ['Náves',891,1006,893,1015,-.05],
  ['Dětské hřiště',980.4,778.9,972.5,768.3,-.08],
- ['Za kolejemi',881.4,850.7,868,817,.32]
+ ['Za kolejemi',881.4,850.7,868,817,-.54,null,39]
 ];
 if(spec.photo)places.push(...extraPlaces);
 const canvas=$('scene'),keys=new Set(),clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
@@ -133,7 +133,10 @@ async function start(){
      }
      base*=illum+grain*(kind==1.?.10:.046)*(1.-smoothstep(8.,45.,dist));
      vec3 mist=vec3(.816,.878,.902);
-     pixel=vec4(mix(base,mist,smoothstep(span*.22,span,dist)*.94),1.);
+     // Fade the bounded terrain into sky before the last row of terrain triangles.
+     float border=min(min(pos.x-630.,1056.-pos.x),min(pos.z-${north}.,1216.-pos.z));
+     float fog=max(1.-smoothstep(4.,16.,border),smoothstep(span*.22,span,dist)*.94);
+     pixel=vec4(mix(base,mist,fog),1.);
    }`);
  const sky=program(`
     out float y;
@@ -255,7 +258,7 @@ async function start(){
      return;
    }
    jump(saved.id);
-   x=saved.x;s=saved.s;yaw=saved.yaw;pitch=clamp(saved.pitch,-1.47,1.3);
+   flight=0;x=saved.x;s=saved.s;yaw=saved.yaw;pitch=clamp(saved.pitch,-1.47,1.3);
    deck=saved.deck??null;waypoint=saved.waypoint;
    destination.value=waypoint===null?'':String(waypoint);
    setQuality(saved.eco);
@@ -343,7 +346,7 @@ async function start(){
  }
  function jump(i){
    id=(i+places.length)%places.length;
-   let [name,a,b,c,d,tilt]=places[id];x=a;s=b;flight=0;yaw=Math.atan2(c-a,b-d);pitch=tilt;
+   let [name,a,b,c,d,tilt]=places[id];x=a;s=b;flight=places[id][7]??0;yaw=Math.atan2(c-a,b-d);pitch=tilt;
    deck=places[id][6]??null;
    if(!safe(x,s,deck))throw Error('Chybné umístění výchozího bodu – '+name);
    $('place').value=id;

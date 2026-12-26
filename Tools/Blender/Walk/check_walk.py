@@ -66,13 +66,15 @@ def verify():
     assert region[0]>0 and np.all(region==region[0]),region
     if photo:
         plan=read(DATA/'plan.json')
-        extra=ast.literal_eval(html.split('const extraPlaces=',1)[1].split(';',1)[0])
+        extra=ast.literal_eval(html.split('const extraPlaces=',1)[1].split(';',1)[0].replace('null','None'))
         assert len(extra)==7
         pts=np.linspace(*plan['passage'],151)
         assert not blocked[cells(pts)].any()
         assert blocked[cells(plan['well'])]
         entrances=[p[1:3] for p in extra[1:]]+[plan['routes'][key][idx] for key,idx in
                    [('196689677',-1),('367956649',0),('375916696',-1),('375916699',-1)]]
+        park=np.mean(plan['north']['156615894'],axis=0)
+        assert labels[cells(park)]==region[0]
         assert (labels[cells(entrances)]==region[0]).all(),labels[cells(entrances)]
     plan=read(ROOT/'Geo/School/plan.json')
     # Both sides of the open gate and the full approach must stay clear of furniture.

@@ -101,7 +101,10 @@ def push(o):
     # Remove sub-centimetre fittings first and smaller triangles on secondary facades.
     if not walking:
         mag=np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1)
-        if o.get('v07') and not o.get('centre_group'):keep &= (mag>.028)
+        if o.get('photo_group') in ('Shelters','Bridge','Lifts'):
+            # Preserve the small triangles forming direction boards and station lettering.
+            keep &= mag>1e-8
+        elif o.get('v07') and not o.get('centre_group'):keep &= (mag>.028)
         elif o.users_collection[0].name=='Station_Track':keep &= (mag>.024)
         else:keep &= mag>.00038
     if not keep.any():return
