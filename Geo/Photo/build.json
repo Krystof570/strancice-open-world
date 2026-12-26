@@ -1,0 +1,521 @@
+{
+  "origin": [
+    475997,
+    5533933,
+    425
+  ],
+  "original": [
+    5481,
+    "8e7d62e81c50bafc10ba497378038c3c22cf94a79a60e07c3a4b27158cceed96"
+  ],
+  "counts": {
+    "stair_treads": 158,
+    "lift_shafts": 4,
+    "canopy_braces": 32,
+    "shelters": 2,
+    "passage_cut_layers": 11,
+    "wells": 1,
+    "corner_balconies": 3,
+    "green_island": 1
+  },
+  "hidden": [
+    "existing-footbridge-anchor_Overpass deck_L0",
+    "existing-footbridge-anchor_Walkway steel mullions_L0",
+    "existing-footbridge-anchor_Side glazing_L0",
+    "existing-footbridge-anchor_Diagonal bracing_L0",
+    "existing-footbridge-anchor_Handrails_L0",
+    "existing-footbridge-anchor_Curved canopy_L0",
+    "existing-footbridge-anchor_Curved steel canopy ribs_L0",
+    "existing-footbridge-anchor_Continuous chords_L0",
+    "existing-footbridge-anchor_Concrete bearing piers_L0",
+    "existing-footbridge-anchor_Lift frame posts_L0",
+    "existing-footbridge-anchor_Lift slab_L0",
+    "existing-footbridge-anchor_Lift glass_L0",
+    "existing-footbridge-anchor_Lift return glass_L0",
+    "existing-footbridge-anchor_Lift door_L0",
+    "existing-footbridge-anchor_Lift indicator_L0",
+    "existing-footbridge-anchor_Overpass light_L0",
+    "existing-platform-1-canopy_Steel column_L0",
+    "existing-platform-1-canopy_Column pedestal_L0",
+    "existing-platform-1-canopy_Canopy cantilever_L0",
+    "existing-platform-1-canopy_Platform canopy LED_L0",
+    "existing-platform-1-canopy_Canopy zinc pans_L0",
+    "existing-platform-1-canopy_Roof standing seams_L0",
+    "existing-platform-1-canopy_Rain gutter_L0",
+    "existing-platform-1-canopy_Information display housing_L0",
+    "existing-platform-1-canopy_Information dark display_L0",
+    "existing-platform-1-canopy_Platform display_L0",
+    "existing-platform-1-canopy_Platform sign_L0",
+    "existing-platform-1-canopy_Bench supports_L0",
+    "existing-platform-1-canopy_Platform bench timber_L0",
+    "station-forecourt-sign_Post_L0",
+    "station-forecourt-sign_Sign body_L0",
+    "station-forecourt-sign_Station identity_L0",
+    "Transoms.002",
+    "Reveals.002",
+    "Rainwater pipes.001",
+    "Rainwater clamps.001",
+    "Mullions.002",
+    "Jambs.002",
+    "Glazing.002",
+    "Frames.002",
+    "Facade.002",
+    "Exposed timber braces",
+    "Cornices.002",
+    "CTR_Sever_Balkony",
+    "CTR_Sever_Zasteny",
+    "CTR_Sever_Omitka",
+    "CTR_Sever_Pilire",
+    "CTR_Sever_Oblouky",
+    "CTR_Sever_Podhled",
+    "Tiled roof.002"
+  ],
+  "substitutions": [
+    [
+      "Transoms.002",
+      "PR76_Transoms.002"
+    ],
+    [
+      "Reveals.002",
+      "PR76_Reveals.002"
+    ],
+    [
+      "Rainwater pipes.001",
+      "PR76_Rainwater pipes.001"
+    ],
+    [
+      "Rainwater clamps.001",
+      "PR76_Rainwater clamps.001"
+    ],
+    [
+      "Mullions.002",
+      "PR76_Mullions.002"
+    ],
+    [
+      "Jambs.002",
+      "PR76_Jambs.002"
+    ],
+    [
+      "Glazing.002",
+      "PR76_Glazing.002"
+    ],
+    [
+      "Frames.002",
+      "PR76_Frames.002"
+    ],
+    [
+      "Facade.002",
+      "PR76_Facade.002"
+    ],
+    [
+      "Exposed timber braces",
+      "PR76_Exposed timber braces"
+    ],
+    [
+      "Cornices.002",
+      "PR76_Cornices.002"
+    ],
+    [
+      "CTR_Sever_Omitka",
+      "PR76_CTR_Sever_Omitka"
+    ],
+    [
+      "CTR_Sever_Pilire",
+      "PR76_CTR_Sever_Pilire"
+    ],
+    [
+      "CTR_Sever_Oblouky",
+      "PR76_CTR_Sever_Oblouky"
+    ],
+    [
+      "CTR_Sever_Podhled",
+      "PR76_CTR_Sever_Podhled"
+    ],
+    [
+      "Tiled roof.002",
+      "PR76_Tiled roof.002"
+    ]
+  ],
+  "objects": [
+    "PR76_Transoms.002",
+    "PR76_Reveals.002",
+    "PR76_Rainwater pipes.001",
+    "PR76_Rainwater clamps.001",
+    "PR76_Mullions.002",
+    "PR76_Jambs.002",
+    "PR76_Glazing.002",
+    "PR76_Frames.002",
+    "PR76_Facade.002",
+    "PR76_Exposed timber braces",
+    "PR76_Cornices.002",
+    "PR76_Tiled roof.002",
+    "PR76_CTR_Sever_Omitka",
+    "PR76_CTR_Sever_Pilire",
+    "PR76_CTR_Sever_Oblouky",
+    "PR76_CTR_Sever_Podhled",
+    "PR76_Bridge_Solid",
+    "PR76_Bridge_Pane",
+    "PR76_Stairs_Solid",
+    "PR76_Lifts_Solid",
+    "PR76_Lifts_Pane",
+    "PR76_Shelters_Solid",
+    "PR76_Civic_Solid",
+    "PR76_CivicPavers_Solid",
+    "PR76_Well_Solid",
+    "PR76_Corner_Solid",
+    "PR76_Junction_Solid"
+  ],
+  "triangles": 82569,
+  "navigation": [
+    [
+      [
+        902.68213,
+        885.98547,
+        -7.55
+      ],
+      [
+        912.72223,
+        873.57593,
+        -7.55
+      ],
+      1.08,
+      "196689676"
+    ],
+    [
+      [
+        912.72223,
+        873.57593,
+        -7.55
+      ],
+      [
+        923.31567,
+        859.23407,
+        -7.55
+      ],
+      1.08,
+      "196689676"
+    ],
+    [
+      [
+        923.31567,
+        859.23407,
+        -7.55
+      ],
+      [
+        929.86188,
+        850.13391,
+        -7.55
+      ],
+      1.08,
+      "196689676"
+    ],
+    [
+      [
+        929.86188,
+        850.13391,
+        -7.55
+      ],
+      [
+        930.1651,
+        849.71271,
+        -7.55
+      ],
+      1.08,
+      "196689676"
+    ],
+    [
+      [
+        912.72223,
+        873.57593,
+        -7.55
+      ],
+      [
+        915.3717,
+        873.63,
+        -7.55001
+      ],
+      0.7949999999999999,
+      "375916696"
+    ],
+    [
+      [
+        915.3717,
+        873.63,
+        -7.55001
+      ],
+      [
+        932.74402,
+        873.98438,
+        -14.47373
+      ],
+      0.7949999999999999,
+      "375916696"
+    ],
+    [
+      [
+        923.31567,
+        859.23407,
+        -7.55
+      ],
+      [
+        920.66595,
+        859.19513,
+        -7.55
+      ],
+      0.7949999999999999,
+      "375916699"
+    ],
+    [
+      [
+        920.66595,
+        859.19513,
+        -7.55
+      ],
+      [
+        903.00647,
+        858.93549,
+        -14.38452
+      ],
+      0.7949999999999999,
+      "375916699"
+    ],
+    [
+      [
+        902.68213,
+        885.98547,
+        -7.55
+      ],
+      [
+        905.36932,
+        887.46503,
+        -7.55
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        905.36932,
+        887.46503,
+        -7.55
+      ],
+      [
+        905.4812,
+        888.24017,
+        -7.55
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        905.4812,
+        888.24017,
+        -7.55
+      ],
+      [
+        904.97321,
+        888.75281,
+        -7.84451
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        904.97321,
+        888.75281,
+        -7.84451
+      ],
+      [
+        903.76562,
+        889.29242,
+        -8.38426
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        903.76562,
+        889.29242,
+        -8.38426
+      ],
+      [
+        902.73352,
+        889.88977,
+        -8.8709
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        902.73352,
+        889.88977,
+        -8.8709
+      ],
+      [
+        900.79462,
+        889.64984,
+        -9.66816
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        900.79462,
+        889.64984,
+        -9.66816
+      ],
+      [
+        899.79822,
+        888.52844,
+        -10.28032
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        899.79822,
+        888.52844,
+        -10.28032
+      ],
+      [
+        899.42688,
+        887.20569,
+        -10.84098
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        899.42688,
+        887.20569,
+        -10.84098
+      ],
+      [
+        899.0954,
+        885.87,
+        -11.40258
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        899.0954,
+        885.87,
+        -11.40258
+      ],
+      [
+        899.24432,
+        884.61432,
+        -11.91859
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        899.24432,
+        884.61432,
+        -11.91859
+      ],
+      [
+        899.87378,
+        883.39392,
+        -12.47895
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        899.87378,
+        883.39392,
+        -12.47895
+      ],
+      [
+        900.5943,
+        882.67432,
+        -12.89451
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        900.5943,
+        882.67432,
+        -12.89451
+      ],
+      [
+        901.47882,
+        882.1889,
+        -13.30624
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        901.47882,
+        882.1889,
+        -13.30624
+      ],
+      [
+        902.99371,
+        881.9397,
+        -13.93275
+      ],
+      0.62,
+      "196689677"
+    ],
+    [
+      [
+        930.1651,
+        849.71271,
+        -7.55
+      ],
+      [
+        938.12921,
+        839.55121,
+        -12.72192
+      ],
+      0.8500000000000001,
+      "367956649"
+    ],
+    [
+      [
+        912.72223,
+        873.57593,
+        -7.55
+      ],
+      [
+        909.67285,
+        873.51373,
+        -7.55
+      ],
+      0.86,
+      "lift"
+    ],
+    [
+      [
+        923.31567,
+        859.23407,
+        -7.55
+      ],
+      [
+        925.25543,
+        859.26257,
+        -7.55
+      ],
+      0.86,
+      "lift"
+    ]
+  ]
+}

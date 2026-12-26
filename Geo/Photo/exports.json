@@ -1,0 +1,925 @@
+{
+  "origin_en_bpv_m": [
+    475997,
+    5533933,
+    425
+  ],
+  "ue_axis": "X east, Y south, Z up, cm",
+  "variant": "isolated visual review",
+  "files": [
+    {
+      "file": "SM_PR76_Bridge.glb",
+      "group": "Bridge",
+      "sha256": "86c84512910a1e71ca41e596a04a7869c87faf59bcdc16263248ada6799a7e2c",
+      "bytes": 1450512,
+      "anchor_cm": [
+        91633.246,
+        86814.178,
+        -979.854
+      ],
+      "collision": false,
+      "triangles": 19812,
+      "materials": [
+        "PR_Boards",
+        "PR_Dark",
+        "PR_Iron",
+        "PR_Oak",
+        "PR_Pane",
+        "PR_Steel",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -15.251587,
+          -19.450684,
+          -5.180544
+        ],
+        [
+          15.251648,
+          19.450623,
+          5.180545
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Bridge.fbx",
+      "group": "Bridge",
+      "sha256": "68de8d53ff57ec7c9a6299adc865cb315b0a5b8b8b7e1dcd6ebd9fd26219b39c",
+      "bytes": 616140,
+      "anchor_cm": [
+        91633.246,
+        86814.178,
+        -979.854
+      ],
+      "collision": false,
+      "triangles": 19812,
+      "materials": [
+        "PR_Boards",
+        "PR_Dark",
+        "PR_Iron",
+        "PR_Oak",
+        "PR_Pane",
+        "PR_Steel",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -15.251587,
+          -19.450684,
+          -5.180544
+        ],
+        [
+          15.251648,
+          19.450623,
+          5.180545
+        ]
+      ],
+      "max_error_m": 2e-06
+    },
+    {
+      "file": "SM_PR76_Civic.glb",
+      "group": "Civic",
+      "sha256": "f7da33ea63c20432553df035fc8c9d0dfd331fc62d3d39f13113b258d0afed9b",
+      "bytes": 180684,
+      "anchor_cm": [
+        92055.304,
+        92051.703,
+        -1022.402
+      ],
+      "collision": false,
+      "triangles": 2460,
+      "materials": [
+        "PR_Cream",
+        "PR_Glass",
+        "PR_Iron",
+        "PR_Larch",
+        "PR_Light",
+        "PR_Oak",
+        "PR_Pale",
+        "PR_Shade",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -8.398376,
+          -6.834961,
+          -2.73125
+        ],
+        [
+          8.398438,
+          6.835022,
+          2.731249
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Civic.fbx",
+      "group": "Civic",
+      "sha256": "a42a6cb3b86190c46791b914cf7bf4c6b41e11964fdc99dc3f1da6965c79d8f9",
+      "bytes": 91212,
+      "anchor_cm": [
+        92055.304,
+        92051.703,
+        -1022.402
+      ],
+      "collision": false,
+      "triangles": 2460,
+      "materials": [
+        "PR_Cream",
+        "PR_Glass",
+        "PR_Iron",
+        "PR_Larch",
+        "PR_Light",
+        "PR_Oak",
+        "PR_Pale",
+        "PR_Shade",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -8.398376,
+          -6.834961,
+          -2.73125
+        ],
+        [
+          8.398438,
+          6.835022,
+          2.731249
+        ]
+      ],
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "SM_PR76_CivicPavers.glb",
+      "group": "CivicPavers",
+      "sha256": "d27c2bcb2f58b248748ebb672b0974c49eecdb8827f8fa89db6e1e2beee592e2",
+      "bytes": 126596,
+      "anchor_cm": [
+        91543.213,
+        92065.973,
+        -1247.82
+      ],
+      "collision": false,
+      "triangles": 1366,
+      "materials": [
+        "PR_Paver",
+        "PR_Paver2",
+        "PR_Paver3"
+      ],
+      "blender_bounds_m": [
+        [
+          -9.19574,
+          -7.46814,
+          -0.13273
+        ],
+        [
+          9.19574,
+          7.468079,
+          0.13273
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_CivicPavers.fbx",
+      "group": "CivicPavers",
+      "sha256": "2d2f5f4c6a2b106bf35ce5dc9c05f2b582edfcd5a22de953e4bad14b93e04b6b",
+      "bytes": 83532,
+      "anchor_cm": [
+        91543.213,
+        92065.973,
+        -1247.82
+      ],
+      "collision": false,
+      "triangles": 1366,
+      "materials": [
+        "PR_Paver",
+        "PR_Paver2",
+        "PR_Paver3"
+      ],
+      "blender_bounds_m": [
+        [
+          -9.19574,
+          -7.46814,
+          -0.13273
+        ],
+        [
+          9.19574,
+          7.468079,
+          0.13273
+        ]
+      ],
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "SM_PR76_CivicShell.glb",
+      "group": "CivicShell",
+      "sha256": "777a30a2d0972143138b6bb1b5a8a44ef1a2760300aaa6bca89ada6e76191329",
+      "bytes": 512708,
+      "anchor_cm": [
+        91917.474,
+        91161.78,
+        -1058.994
+      ],
+      "collision": false,
+      "triangles": 7565,
+      "materials": [
+        "PR76_DarkStone_002",
+        "PR76_GlassBlue_002",
+        "PR76_LimeWhite_002",
+        "PR76_MetalGrey_002",
+        "PR76_WoodBrown_001",
+        "PR76_WoodRed_001"
+      ],
+      "blender_bounds_m": [
+        [
+          -18.077515,
+          -20.388245,
+          -3.90906
+        ],
+        [
+          18.077576,
+          20.388184,
+          3.90906
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_CivicShell.fbx",
+      "group": "CivicShell",
+      "sha256": "0a58c024089a0123673272c49cf466d255d0780c45c59f6a71e000902244bb13",
+      "bytes": 235852,
+      "anchor_cm": [
+        91917.474,
+        91161.78,
+        -1058.994
+      ],
+      "collision": false,
+      "triangles": 7565,
+      "materials": [
+        "PR76_DarkStone_002",
+        "PR76_GlassBlue_002",
+        "PR76_LimeWhite_002",
+        "PR76_MetalGrey_002",
+        "PR76_WoodBrown_001",
+        "PR76_WoodRed_001"
+      ],
+      "blender_bounds_m": [
+        [
+          -18.077515,
+          -20.388245,
+          -3.90906
+        ],
+        [
+          18.077576,
+          20.388184,
+          3.90906
+        ]
+      ],
+      "max_error_m": 2e-06
+    },
+    {
+      "file": "SM_PR76_Corner.glb",
+      "group": "Corner",
+      "sha256": "ccf91130cbd931b190d3bd118f8c20545aa1e96b2e04055dc32d2ae19eba8d95",
+      "bytes": 497184,
+      "anchor_cm": [
+        93745.587,
+        96479.596,
+        -684.048
+      ],
+      "collision": false,
+      "triangles": 6916,
+      "materials": [
+        "PR_Boards",
+        "PR_Cream",
+        "PR_Oak",
+        "PR_Screen",
+        "PR_Steel",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -2.85437,
+          -1.568726,
+          -4.452995
+        ],
+        [
+          2.85437,
+          1.568787,
+          4.452994
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Corner.fbx",
+      "group": "Corner",
+      "sha256": "008ca3cf6ba786fde3868d3c535b955e45dcf9345e28d66fce7e103fe7cb770b",
+      "bytes": 210204,
+      "anchor_cm": [
+        93745.587,
+        96479.596,
+        -684.048
+      ],
+      "collision": false,
+      "triangles": 6916,
+      "materials": [
+        "PR_Boards",
+        "PR_Cream",
+        "PR_Oak",
+        "PR_Screen",
+        "PR_Steel",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -2.85437,
+          -1.568726,
+          -4.452995
+        ],
+        [
+          2.85437,
+          1.568787,
+          4.452994
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Junction.glb",
+      "group": "Junction",
+      "sha256": "6ae9330524be45ad6c67acd61b82adc95f7a016715133235d758d0f94c2bc344",
+      "bytes": 137744,
+      "anchor_cm": [
+        89221.582,
+        100211.017,
+        -1008.896
+      ],
+      "collision": false,
+      "triangles": 1812,
+      "materials": [
+        "PR_Hedge",
+        "PR_Iron",
+        "PR_Moss",
+        "PR_Sand",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -5.706604,
+          -20.666931,
+          -1.082645
+        ],
+        [
+          5.706604,
+          20.666992,
+          1.082645
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Junction.fbx",
+      "group": "Junction",
+      "sha256": "64dda9fbf7c1ed375f4a9716798ecfc1c4b849acca05348622fd9d2f50bc9f13",
+      "bytes": 91324,
+      "anchor_cm": [
+        89221.582,
+        100211.017,
+        -1008.896
+      ],
+      "collision": false,
+      "triangles": 1812,
+      "materials": [
+        "PR_Hedge",
+        "PR_Iron",
+        "PR_Moss",
+        "PR_Sand",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -5.706604,
+          -20.666931,
+          -1.082645
+        ],
+        [
+          5.706604,
+          20.666992,
+          1.082645
+        ]
+      ],
+      "max_error_m": 2e-06
+    },
+    {
+      "file": "SM_PR76_Lifts.glb",
+      "group": "Lifts",
+      "sha256": "1c4bf033dc2c0a353d06b2815d3064569d7b202b626502315c37d5cb2620dc66",
+      "bytes": 197016,
+      "anchor_cm": [
+        91514.789,
+        86780.432,
+        -967.242
+      ],
+      "collision": false,
+      "triangles": 2440,
+      "materials": [
+        "PR_Iron",
+        "PR_Pane",
+        "PR_Shade",
+        "PR_Sign",
+        "PR_Steel",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -14.672729,
+          -21.324951,
+          -5.007417
+        ],
+        [
+          14.672729,
+          21.324951,
+          5.007417
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Lifts.fbx",
+      "group": "Lifts",
+      "sha256": "080936a024ae3785111f91da3f98c6a7cd07b4e7a826c26017e92124e39eb461",
+      "bytes": 106748,
+      "anchor_cm": [
+        91514.789,
+        86780.432,
+        -967.242
+      ],
+      "collision": false,
+      "triangles": 2440,
+      "materials": [
+        "PR_Iron",
+        "PR_Pane",
+        "PR_Shade",
+        "PR_Sign",
+        "PR_Steel",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -14.672729,
+          -21.324951,
+          -5.007417
+        ],
+        [
+          14.672729,
+          21.324951,
+          5.007417
+        ]
+      ],
+      "max_error_m": 2e-06
+    },
+    {
+      "file": "SM_PR76_NorthFront.glb",
+      "group": "NorthFront",
+      "sha256": "6bc9fdae1492f7a04e47181d6a4356268b9dc74026bac6c4fcedec1c1cfb3c31",
+      "bytes": 85844,
+      "anchor_cm": [
+        94258.093,
+        95285.907,
+        -545.512
+      ],
+      "collision": false,
+      "triangles": 1766,
+      "materials": [
+        "PR_Boards",
+        "PR_Clay",
+        "PR_Cream"
+      ],
+      "blender_bounds_m": [
+        [
+          -12.179871,
+          -12.381104,
+          -6.623762
+        ],
+        [
+          12.179932,
+          12.381042,
+          6.623762
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_NorthFront.fbx",
+      "group": "NorthFront",
+      "sha256": "29d5bdf39f4d944102bbef06f310fb4b98a04d2155a147108254bfa879d52a90",
+      "bytes": 54300,
+      "anchor_cm": [
+        94258.093,
+        95285.907,
+        -545.512
+      ],
+      "collision": false,
+      "triangles": 1766,
+      "materials": [
+        "PR_Boards",
+        "PR_Clay",
+        "PR_Cream"
+      ],
+      "blender_bounds_m": [
+        [
+          -12.179871,
+          -12.381104,
+          -6.623762
+        ],
+        [
+          12.179932,
+          12.381042,
+          6.623762
+        ]
+      ],
+      "max_error_m": 1e-06
+    },
+    {
+      "file": "SM_PR76_Shelters.glb",
+      "group": "Shelters",
+      "sha256": "62f751eec7f77aa982ffc343553b1d0c49be282cc6a738e69a6bc12bcf1828bb",
+      "bytes": 801356,
+      "anchor_cm": [
+        91799.719,
+        86618.835,
+        -954.174
+      ],
+      "collision": false,
+      "triangles": 10072,
+      "materials": [
+        "PR_Iron",
+        "PR_Sign",
+        "PR_Steel",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -52.031982,
+          -10.368591,
+          -5.149736
+        ],
+        [
+          52.031921,
+          10.36853,
+          5.149736
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Shelters.fbx",
+      "group": "Shelters",
+      "sha256": "ed8a14b27c0aeb1f495c4f006261ab85e26b4da090216420b5a72eef1b514446",
+      "bytes": 382604,
+      "anchor_cm": [
+        91799.719,
+        86618.835,
+        -954.174
+      ],
+      "collision": false,
+      "triangles": 10072,
+      "materials": [
+        "PR_Iron",
+        "PR_Sign",
+        "PR_Steel",
+        "PR_White",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -52.031982,
+          -10.368591,
+          -5.149736
+        ],
+        [
+          52.031921,
+          10.36853,
+          5.149736
+        ]
+      ],
+      "max_error_m": 5e-06
+    },
+    {
+      "file": "SM_PR76_Stairs.glb",
+      "group": "Stairs",
+      "sha256": "f86d49265f2dbffe4e8d4522d0fb87040a6f89fbdefc7b71627e659d5362857d",
+      "bytes": 2061564,
+      "anchor_cm": [
+        91861.78,
+        86480.664,
+        -1069.201
+      ],
+      "collision": false,
+      "triangles": 26712,
+      "materials": [
+        "PR_Grate",
+        "PR_Iron",
+        "PR_Steel",
+        "PR_Sun",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -20.426636,
+          -25.985962,
+          -4.389009
+        ],
+        [
+          20.426575,
+          25.985962,
+          4.389009
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Stairs.fbx",
+      "group": "Stairs",
+      "sha256": "a37ce280b7f8a6bb753dc08bc457316fc29e36dafa74e1d62325c5584e4b95e8",
+      "bytes": 817116,
+      "anchor_cm": [
+        91861.78,
+        86480.664,
+        -1069.201
+      ],
+      "collision": false,
+      "triangles": 26712,
+      "materials": [
+        "PR_Grate",
+        "PR_Iron",
+        "PR_Steel",
+        "PR_Sun",
+        "PR_Zinc"
+      ],
+      "blender_bounds_m": [
+        [
+          -20.426636,
+          -25.985962,
+          -4.389009
+        ],
+        [
+          20.426575,
+          25.985962,
+          4.389009
+        ]
+      ],
+      "max_error_m": 2e-06
+    },
+    {
+      "file": "SM_PR76_Well.glb",
+      "group": "Well",
+      "sha256": "c9c3f3ef4fdb124bfbb3e3175f3d9cc4a4a97d51594f1b29e7b7bc1aa650eb53",
+      "bytes": 121924,
+      "anchor_cm": [
+        91140.002,
+        91834.998,
+        -1065.367
+      ],
+      "collision": false,
+      "triangles": 1648,
+      "materials": [
+        "PR_Boards",
+        "PR_Dark",
+        "PR_Moss",
+        "PR_Oak",
+        "PR_Petal",
+        "PR_Shade",
+        "PR_Shingle"
+      ],
+      "blender_bounds_m": [
+        [
+          -1.349976,
+          -1.349976,
+          -1.8505
+        ],
+        [
+          1.349976,
+          1.349976,
+          1.8505
+        ]
+      ],
+      "max_error_m": 0.0
+    },
+    {
+      "file": "SM_PR76_Well.fbx",
+      "group": "Well",
+      "sha256": "1cbbdb9b42f33e562f6b3446c81a84dcfed2a69e02994ffdcbc08b883ae91531",
+      "bytes": 69820,
+      "anchor_cm": [
+        91140.002,
+        91834.998,
+        -1065.367
+      ],
+      "collision": false,
+      "triangles": 1648,
+      "materials": [
+        "PR_Boards",
+        "PR_Dark",
+        "PR_Moss",
+        "PR_Oak",
+        "PR_Petal",
+        "PR_Shade",
+        "PR_Shingle"
+      ],
+      "blender_bounds_m": [
+        [
+          -1.349976,
+          -1.349976,
+          -1.8505
+        ],
+        [
+          1.349976,
+          1.349976,
+          1.8505
+        ]
+      ],
+      "max_error_m": 0.0
+    }
+  ],
+  "swatches": {
+    "PR_Boards": [
+      "#574536",
+      0.82,
+      0.0
+    ],
+    "PR_Oak": [
+      "#7a5342",
+      0.82,
+      0.0
+    ],
+    "PR_Dark": [
+      "#242e35",
+      0.82,
+      0.0
+    ],
+    "PR_Steel": [
+      "#d8dad5",
+      0.47,
+      0.38
+    ],
+    "PR_Zinc": [
+      "#8a8f92",
+      0.47,
+      0.38
+    ],
+    "PR_Iron": [
+      "#313f52",
+      0.47,
+      0.38
+    ],
+    "PR_White": [
+      "#f2efde",
+      0.82,
+      0.0
+    ],
+    "PR_Pane": [
+      "#90bab7",
+      0.24,
+      0.0
+    ],
+    "PR_Cream": [
+      "#e4dfd1",
+      0.82,
+      0.0
+    ],
+    "PR_Larch": [
+      "#a6694f",
+      0.82,
+      0.0
+    ],
+    "PR_Shade": [
+      "#78766e",
+      0.82,
+      0.0
+    ],
+    "PR_Pale": [
+      "#e2d5bc",
+      0.82,
+      0.0
+    ],
+    "PR_Light": [
+      "#f4f4ed",
+      0.82,
+      0.0
+    ],
+    "PR_Glass": [
+      "#62929b",
+      0.24,
+      0.0
+    ],
+    "PR_Paver2": [
+      "#b99a85",
+      0.82,
+      0.0
+    ],
+    "PR_Paver": [
+      "#af8e7b",
+      0.82,
+      0.0
+    ],
+    "PR_Paver3": [
+      "#927368",
+      0.82,
+      0.0
+    ],
+    "PR76_WoodRed_001": [
+      "#823f28",
+      0.4,
+      0.0
+    ],
+    "PR76_LimeWhite_002": [
+      "#ddd5be",
+      0.4,
+      0.0
+    ],
+    "PR76_MetalGrey_002": [
+      "#535457",
+      0.4,
+      0.0
+    ],
+    "PR76_GlassBlue_002": [
+      "#355466",
+      0.4,
+      0.0
+    ],
+    "PR76_WoodBrown_001": [
+      "#5c3223",
+      0.4,
+      0.0
+    ],
+    "PR76_DarkStone_002": [
+      "#655c54",
+      0.4,
+      0.0
+    ],
+    "PR_Screen": [
+      "#1e5e5e",
+      0.82,
+      0.0
+    ],
+    "PR_Sand": [
+      "#b8ae9b",
+      0.82,
+      0.0
+    ],
+    "PR_Moss": [
+      "#516938",
+      0.82,
+      0.0
+    ],
+    "PR_Hedge": [
+      "#406032",
+      0.82,
+      0.0
+    ],
+    "PR_Sign": [
+      "#0d4e91",
+      0.82,
+      0.0
+    ],
+    "PR_Clay": [
+      "#b18681",
+      0.82,
+      0.0
+    ],
+    "PR_Grate": [
+      "#787c7b",
+      0.47,
+      0.38
+    ],
+    "PR_Sun": [
+      "#ffcf20",
+      0.82,
+      0.0
+    ],
+    "PR_Shingle": [
+      "#3f3c36",
+      0.82,
+      0.0
+    ],
+    "PR_Petal": [
+      "#a8434d",
+      0.82,
+      0.0
+    ]
+  },
+  "blender": "4.3.2"
+}
