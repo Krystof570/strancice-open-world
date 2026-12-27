@@ -1,4 +1,4 @@
-# Strančice Open World · V0.7.7 · 27. 12. 2026
+# Strančice Open World · V0.7.7.1 · 27. 12. 2026
 
 První hratelný webový okruh na základě `codex/v076-photo-reference` v commitu `7bdf301`. Větev `codex/v077-web-first-playable` zachovává model centra a školy. Další větve s policií, interiéry a simulací mají odlišnou historii. Jejich herní kód se neslučoval. Žádné nové domy ani ulice nebyly domodelovány.
 
@@ -6,7 +6,7 @@ První hratelný webový okruh na základě `codex/v076-photo-reference` v commi
 
 ## Hra
 
-Otevři `Strancice_V077.html` v aktuálním Chromu nebo Edge s WebGL 2. Hra nepotřebuje server. Pro slabší notebook začni profilem Ultra Low. Ukládání závisí na povoleném místním úložišti prohlížeče a umístění souboru.
+Otevři `Strancice_V0771.html` v aktuálním Chromu nebo Edge s WebGL 2. Hra nepotřebuje server. Pro slabší notebook začni profilem Ultra Low. Ukládání závisí na povoleném místním úložišti prohlížeče a umístění souboru.
 
 | Klávesa | Činnost |
 |---|---|
@@ -16,7 +16,8 @@ Otevři `Strancice_V077.html` v aktuálním Chromu nebo Edge s WebGL 2. Hra nepo
 | Mezerník | Ruční brzda |
 | C | Zadní kamera, přední pohled a vysoká kamera |
 | R | Návrat na volný bod okruhu a zrušení rozjetého kola, pěšky návrat na vybrané místo |
-| Esc / M | Menu s nastavením a uložením / mapa s cílem |
+| Myš | Klikni do scény, pak se rozhlížej bez držení tlačítka. Citlivost v menu. |
+| Esc / M | Uvolnit kurzor / menu s nastavením a uložením / mapa s cílem |
 | F | Nadhled při chůzi |
 
 Začni na Revoluční. Sleduj zelenou trasu na minimapě a projížděj oranžové body ve správném pořadí. Po osmi bodech hra zaznamená čas kola. Pro návrat k zaparkovanému autu slouží tlačítko K autu. Pozice, kamera, postup kola, nejlepší čas a nastavení se ukládají ručně. Po načtení auto stojí. Stav okolního provozu se neukládá. Staré uložené pozice z procházky mají vlastní klíč.
@@ -62,6 +63,7 @@ python Tools/Blender/Playable/route.py
 python Tools/Blender/Playable/build.py
 node Tools/Blender/Playable/test.cjs
 node Tools/Blender/Playable/browser.cjs
+node Tools/Blender/Playable/look-test.cjs
 python Tools/Blender/Playable/test_footage.py
 ```
 
@@ -71,3 +73,9 @@ python Tools/Blender/Playable/test_footage.py
 - FFmpeg prošel syntetickým testem se stopou i bez ní. Skutečné nahrávky DJI, import a fyzika Unreal Enginu čekají na ověření.
 
 Podklady © ČÚZK a Zeměměřický úřad (CC BY 4.0), © OpenStreetMap contributors (ODbL 1.0).
+
+## V0.7.7.1 — pohled myší
+
+Kliknutí do 3D scény aktivuje Pointer Lock. Bez držení tlačítka myši se pohled otáčí stejným směrem jako myš (obraz světa opačným). Pokud prohlížeč uzamčení nepovolí, lze myš táhnout. Esc uvolní kurzor; C obnoví směr kamery auta při změně pohledu. Citlivost pohledu je nezávislá na řízení auta a ukládá se s hrou. Držení kurzoru se ukončí při otevření menu/mapy/nápovědy nebo ztrátě fokusu okna. Nový název HTML může znamenat jiné úložiště uložených her.
+
+Ověřeno v offline Chromium: skutečné kliknutí a získání/opuštění zámku kurzoru, kontrolované události MouseEvent s movementX/Y (headless CDP nepředává spolehlivě fyzická relativní data myši), správné směry a citlivost, přetrvání natočení kamery ve vozidle a reset pohledu. Celý předchozí prohlížečový test a simulace čtyř kol rovněž prošly. Fyzická myš na uživatelově zařízení zatím neověřena.

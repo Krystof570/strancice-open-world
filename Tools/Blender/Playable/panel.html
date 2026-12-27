@@ -29,7 +29,7 @@
 </style><div hidden id="checkpoint"></div>
 <div id="dash"><canvas width="164" height="164" id="radar"></canvas><div id="speed">Pěšky</div><div id="timing"></div><small id="lap"></small><button id="action">E · Nastoupit</button><div id="controls" hidden><button id="camera">C · Kamera</button><button id="hand">Brzda</button><button id="resetCar">R · Vrátit</button></div></div>
 <button id="pause">Menu</button>
-<dialog id="start"><small>STRANČICE   /   0.7.7</small><h1>První okruh</h1>
+<dialog id="start"><small>STRANČICE   /   0.7.7.1</small><h1>První okruh</h1>
 <p>Nastup klávesou E do modré Lípy. Sleduj zelenou trasu přes Pivovarskou a projeď osm oranžových bodů.</p>
 <button id="resume">Hrát / pokračovat</button>
 <div class="row"><button id="store">Uložit</button><button id="continue">Načíst</button></div>
@@ -37,5 +37,7 @@
 <label>Grafika<select id="preset"><option value="0">Ultra Low</option><option value="1" selected>Low</option><option value="2">Medium</option><option value="3">High</option></select></label>
 <label>Automaticky snižovat detaily<input id="adaptive" type="checkbox" checked></label>
 <label>Citlivost řízení<input id="gain" type="range" min="0.5" max="1.5" step=".1" value="1"></label>
+<label>Citlivost myši<input id="mouseGain" type="range" min="0.3" max="2.5" step=".1" value="1"></label>
+<p>Klikni do 3D scény pro volný pohled myší. Esc uvolní kurzor.</p>
 <p>W / S plyn, brzda a zpátečka · A / D směr · mezerník ruční brzda · C kamera · R vyproštění · M mapa · Esc pauza</p>
 <button id="restart">Znovu ke startu</button></dialog>

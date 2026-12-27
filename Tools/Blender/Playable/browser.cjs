@@ -4,7 +4,7 @@ const path=require('node:path')
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']})
  try{
- for(const name of ['V077','V076_prochazka']){
+ for(const name of ['V0771','V076_prochazka']){
  const page=await b.newPage({viewport:{width:1080,height:680},offline:true})
  const errors=[]
  page.on('pageerror',e=>{errors.push(e.message);console.log(String(e).slice(0,200))})
@@ -19,7 +19,7 @@ const path=require('node:path')
  await page.locator('#loader').waitFor({state:'hidden',timeout:15000})
  const report=()=>page.evaluate(()=>window.report())
  console.log(name,await report())
- if(name==='V077'){
+ if(name==='V0771'){
    await page.waitForTimeout(1800)
    await page.screenshot({path:'Saved/Review/menu77.jpg'})
    await page.click('#resume')
@@ -35,7 +35,7 @@ const path=require('node:path')
     }
     return [30000/(performance.now()-start),window.report()]
  }))
- if(name==='V077'){
+ if(name==='V0771'){
  await page.selectOption('#place','17')
  await page.waitForFunction(()=>window.playStats?.revision>=8)
  await page.waitForTimeout(1400)

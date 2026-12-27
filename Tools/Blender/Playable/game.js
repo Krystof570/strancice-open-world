@@ -2,6 +2,7 @@ const road=driving(spec.route,clear,height)
 const car=road.spawn(),traffic=[42,103,179,262,337,403,480,539].map(i=>road.spawn(i))
 const walkers=Array.from({length:6},(_,i)=>({d:i*14,dir:1}))
 let elapsedLap=0,best=0
+let carLookYaw=0,carLookPitch=0
 let drivingNow=false,camera=0,sim=0,laps=0,gate=1,braking=false,auto=true
 const menu=$('start'),radar=$('radar').getContext('2d')
 const distanceTo=(a,b)=>Math.hypot(a.x-b.x,a.s-b.s)
@@ -29,22 +30,23 @@ function enter(){
    return message('Dveře jsou zablokované')
  }
  if(flight||deck!==null||nearest()>3.8)return message('Přijdi blíž k modré Lípě')
- drivingNow=true;flight=0;reset();sync()
+ drivingNow=true;flight=0;reset();centerLook();sync()
 }
+function centerLook(){carLookYaw=0;carLookPitch=0}
 function sync(){
- x=car.x;s=car.s;yaw=car.y;pitch=camera===1?-.08:camera===2?-.68:-.27;dirty=true
+ x=car.x;s=car.s;yaw=car.y+carLookYaw;pitch=defaultPitch()+carLookPitch;dirty=true
 }
 function recover(){
  gate=1;elapsedLap=0
  for(let i=0;i<spec.route.length;i++){
    const candidate=road.spawn((road.near(car.x,car.s)[0]+i)%spec.route.length)
    if(road.fit(candidate)&&!occupied(candidate,car)){
-     Object.assign(car,candidate);sync();message('Auto vráceno na silnici');return
+     Object.assign(car,candidate);centerLook();sync();message('Auto vráceno na silnici');return
    }
  }
 }
 function begin(){
- drivingNow=false;camera=0;gate=1;laps=0;elapsedLap=0;waypoint=null;destination.value='';jump(places.length-1)
+ drivingNow=false;camera=0;centerLook();gate=1;laps=0;elapsedLap=0;waypoint=null;destination.value='';jump(places.length-1)
  Object.assign(car,road.spawn())
  traffic.forEach((v,i)=>Object.assign(v,road.spawn([42,103,179,262,337,403,480,539][i])))
  yaw=Math.atan2(car.x-x,s-car.s)
@@ -133,7 +135,7 @@ function hud(){
  $('count').textContent=drivingNow?'LÍPA 1.6   ·   OKRUH 595 M':'MÍSTO '+(id+1)+' / '+places.length
  $('place').hidden=drivingNow
  $('prev').hidden=$('next').hidden=drivingNow
- $('keys').textContent=drivingNow?'W S   Plyn a brzda   ·   A D   Zatáčet   ·   Mezerník   Ruční brzda':'W A S D   Chůze   ·   Myš   Rozhlédnutí'
+ $('keys').textContent=drivingNow?'W S   Plyn a brzda   ·   A D   Zatáčet   ·   Mezerník   Ruční brzda   ·   Myš   Rozhlédnutí':'W A S D   Chůze   ·   Klikni do scény, myší se rozhlížej'
 }
 function resolveTraffic(){
  const list=activeCars()
@@ -148,7 +150,7 @@ function resolveTraffic(){
 function quality(i){
  profile=i;resolveTraffic();setQuality(i<2);$('preset').value=i;dirty=true
 }
-function pause(){reset();braking=false;menu.showModal()}
+function pause(){releaseLook();reset();braking=false;menu.showModal()}
 $('action').onclick=()=>{
  if(drivingNow||nearest()<3.8)return enter()
  for(let j=0;j<20;j++){
@@ -159,7 +161,7 @@ $('action').onclick=()=>{
  message('U auta není místo')
 }
 $('resetCar').onclick=recover
-$('camera').onclick=()=>{camera=(camera+1)%3;sync()}
+$('camera').onclick=()=>{camera=(camera+1)%3;centerLook();sync()}
 $('hand').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);braking=true}
 $('hand').onlostpointercapture=()=>braking=false
 $('pause').onclick=pause
@@ -175,5 +177,5 @@ function monitor(now){
  const elapsed=now-last;last=now
  if(drivingNow&&elapsed>42)slow++;else slow=Math.max(0,slow-1)
  if(auto&&slow>=48&&profile>0){quality(profile-1);slow=0;message('Snížena grafická náročnost')}
- window.playStats={tiles:resident.size,bytes:[...resident.values(),carMesh,personMesh].reduce((v,m)=>v+(m.count||0)*10,0),profile,drivingNow,speed:car.v,position:[x,s],pending,revision}
+ window.playStats={tiles:resident.size,bytes:[...resident.values(),carMesh,personMesh].reduce((v,m)=>v+(m.count||0)*10,0),profile,drivingNow,speed:car.v,position:[x,s],yaw,pitch,mouseLocked:document.pointerLockElement===canvas,pending,revision}
 }

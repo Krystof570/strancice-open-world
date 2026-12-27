@@ -84,7 +84,7 @@ replace('eye:[x,alt,s]','eye:[ex,ey,es]')
 replace('let dx=a-x,dy=mid-alt,ds=b-s','let dx=a-ex,dy=mid-ey,ds=b-es')
 replace("   $('needle').style", "   drawActors(span);showGate(ex,ey,es,f,r,vUp,lensX,lens);hud();\n   $('needle').style")
 replace("const saveKey=spec.photo?'strancice-walk-v076-save':'strancice-walk-v075-save'","const saveKey='strancice-play-v077'")
-replace('{version:1,deck','{version:1,car,drivingNow,camera,gate,laps,elapsedLap,best,profile,gain:$(\"gain\").value,auto,deck')
+replace('{version:1,deck','{version:1,car,drivingNow,camera,gate,laps,elapsedLap,best,profile,gain:$(\"gain\").value,mouseGain:$(\"mouseGain\").value,auto,deck')
 replace('if(saved.version!==1||',"""if(saved.version!==1||!saved.car||!road.fit(saved.car)||!Number.isInteger(saved.camera)||saved.camera<0||saved.camera>2||
      !Number.isInteger(saved.gate)||saved.gate<1||saved.gate>8||!Number.isInteger(saved.profile)||saved.profile<0||saved.profile>3||
      ![saved.best,saved.elapsedLap,saved.laps].every(v=>Number.isFinite(v)&&v>=0)||
@@ -92,7 +92,7 @@ replace('if(saved.version!==1||',"""if(saved.version!==1||!saved.car||!road.fit(
 replace('   jump(saved.id);','   drivingNow=false;jump(saved.id);')
 replace('setQuality(saved.eco);',"""Object.assign(car,road.spawn(),{x:saved.car.x,s:saved.car.s,y:saved.car.y})
    drivingNow=saved.drivingNow;camera=saved.camera;gate=saved.gate;laps=saved.laps;elapsedLap=saved.elapsedLap;best=saved.best
-   $('gain').value=saved.gain;auto=$('adaptive').checked=saved.auto;quality(saved.profile)
+   $('gain').value=saved.gain;$('mouseGain').value=Number.isFinite(+saved.mouseGain)?clamp(+saved.mouseGain,.3,2.5):1;auto=$('adaptive').checked=saved.auto;quality(saved.profile)
    if(drivingNow)sync();dirty=true""")
 replace('function jump(i){',"function jump(i){if(drivingNow)return message('Nejdřív vystup');")
 replace('function fly(){',"function fly(){if(drivingNow)return;")
@@ -102,7 +102,12 @@ replace('if(!flight){\n     const h=height(a,b);',"""if(!flight){
        return Math.abs(dx*Math.sin(v.y)-ds*Math.cos(v.y))<2.38&&Math.abs(dx*Math.cos(v.y)+ds*Math.sin(v.y))<1.17
      }))return false
      const h=height(a,b);""")
-replace('window.onblur=reset;',read('game.js')+"""\n window.onblur=()=>{reset();if(!menu.open&&!mapDialog.open&&!$('help').open)pause()};""")
+# Replace legacy inverted click-drag with normal desktop mouselook.
+between(' canvas.onpointerdown=e=>{',' canvas.onpointercancel=',read('look.js'))
+replace('function showMap(){','function showMap(){releaseLook();')
+replace("reset();$('help').showModal()", "releaseLook();reset();$('help').showModal()")
+replace('ex=x-sin*back;es=s+cos*back','ex=x-(camera===1?Math.sin(car.y):sin)*back;es=s+(camera===1?Math.cos(car.y):cos)*back')
+replace('window.onblur=reset;',read('game.js')+"""\n window.onblur=()=>{releaseLook();reset();if(!menu.open&&!mapDialog.open&&!$('help').open)pause()};""")
 replace("if(e.altKey||", """if(menu.open)return;
     if(e.code==='Escape'&&!mapDialog.open&&!$('help').open){e.preventDefault();pause();return}
     if(e.altKey||""")
@@ -125,6 +130,7 @@ replace("/*SCENE*/null",json.dumps(spec,separators=(',',':')))
 replace('__GRID__',grid)
 html=(walk/'walk.html').read_text('utf8').replace('height="412"','height="484"').replace('/*CODE*/',read('drive.js')+'\n'+js)
 html=html.replace('<script>',read('panel.html')+'<script>').replace('3D PROCHÁZKA','OPEN WORLD').replace('Strančice · Procházka centrem','Strančice · První okruh')
-out=root/'Saved/Review/Strancice_V077.html'
+html=html.replace('Táhnutím se rozhlížej','Klikni do scény a pohybuj myší').replace('Táhni myší pro rozhlížení','Klikni do scény pro rozhlížení').replace('Táhni po obraze pro změnu směru.','Klikni do scény a pohybuj myší bez držení tlačítka. Esc uvolní kurzor. Na dotykovém displeji táhni prstem.')
+out=root/'Saved/Review/Strancice_V0771.html'
 out.write_text(html,encoding='utf8')
 print(out.stat().st_size)
