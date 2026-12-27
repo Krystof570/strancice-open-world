@@ -1,0 +1,39 @@
+<style>
+#start{width:min(420px,95vw);padding:26px;border:1px solid #617666;background:#152b29;color:white;border-radius:20px;box-shadow:0 20px 70px #0006}
+#start::backdrop{background:#071d2466;backdrop-filter:blur(4px)}
+#start h1{font-size:38px;letter-spacing:-1.6px;margin:6px 0}
+#start p{color:#c8d6cf;margin:6px 0 16px}
+#start small,#lap{color:#d6fb8b;font-weight:700;letter-spacing:1px}
+#start label,#start .row,#controls{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}
+#start button,#start select,#dash button,#pause{border:1px solid #ffffff36;background:#29433f;color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer;font:inherit}
+#start .row button{flex:1}
+#start #resume,#dash #action:not(:disabled){background:#d6fb8b;color:#142520;font-weight:700}
+#start #resume,#action{width:100%}
+#dash,#pause{position:fixed;left:16px;top:82px;padding:12px;background:#102422ed;border-radius:16px}
+#pause{left:auto;top:86px;right:84px}
+#radar{position:static;width:164px;height:164px;display:block;border-radius:12px}
+#speed{font-size:24px;font-weight:750;margin:4px 0}
+#lap{font-size:11px;display:block;margin-bottom:8px}
+#controls[hidden],#quality{display:none}
+#controls button{padding:7px;font-size:12px}
+#controls{margin-bottom:0}
+#keys{max-width:320px}
+@media(max-width:760px),(max-height:620px){
+#dash{top:128px;left:8px;padding:6px}#radar{width:98px;height:98px}#speed{font-size:15px}#lap{font-size:9px;letter-spacing:0}#dash button{font-size:11px;padding:6px}
+#controls{position:fixed;right:9px;bottom:102px;flex-direction:column}#pause{right:74px;top:78px;padding:7px}
+}
+@media(max-height:520px){#radar,#lap{display:none}#dash{top:65px;left:105px}#speed{display:inline}}
+#start label:after{display:none}#start select{width:55%;min-width:0;height:44px;appearance:auto}#start button{height:auto}#dash{top:94px}@media(max-width:760px){#dash{top:128px}}@media(max-height:520px){#dash{top:65px}}
+</style>
+<div id="dash"><canvas width="164" height="164" id="radar"></canvas><div id="speed">Pěšky</div><small id="lap"></small><button id="action">E · Nastoupit</button><div id="controls" hidden><button id="camera">C · Kamera</button><button id="hand">Brzda</button><button id="resetCar">R · Vrátit</button></div></div>
+<button id="pause">Menu</button>
+<dialog id="start"><small>STRANČICE   /   0.7.7</small><h1>První okruh</h1>
+<p>Nastup klávesou E do modré Lípy. Sleduj zelenou trasu přes Pivovarskou a projeď osm oranžových bodů.</p>
+<button id="resume">Hrát / pokračovat</button>
+<div class="row"><button id="store">Uložit</button><button id="continue">Načíst</button></div>
+<div id="feedback" role="status"></div>
+<label>Grafika<select id="preset"><option value="0">Ultra Low</option><option value="1" selected>Low</option><option value="2">Medium</option><option value="3">High</option></select></label>
+<label>Automaticky snižovat detaily<input id="adaptive" type="checkbox" checked></label>
+<label>Citlivost řízení<input id="gain" type="range" min="0.5" max="1.5" step=".1" value="1"></label>
+<p>W / S plyn, brzda a zpátečka · A / D směr · mezerník ruční brzda · C kamera · R vyproštění · M mapa · Esc pauza</p>
+<button id="restart">Znovu ke startu</button></dialog>
