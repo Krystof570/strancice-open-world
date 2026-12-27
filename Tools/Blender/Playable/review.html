@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Kontrola záběrů</title>
+<style>body{background:#102527;color:white;font:16px system-ui;margin:4vw}img{width:49%;vertical-align:middle}button,input{padding:10px;margin:6px}input{width:45%}</style>
+<h1>Strančice · kontrola podkladů</h1>
+<p>Vlevo je záznam, vpravo nejbližší dostupný modelový pohled. Směr kamery není ověřen. Polohu budovy ověř ručně.</p>
+<div id="caption"></div><img id="frame" alt="Záznam"> <img id="model" alt="V blízkosti chybí pohled">
+<p><button id="prev">Zpět</button><button id="next">Další</button>
+<input id="note" placeholder="Ověřená odchylka nebo potřebné měření"><button id="save">Stáhnout seznam oprav</button></p>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id)
+let i=0
+function show(n){
+ i=(n+data.length)%data.length
+ const r=data[i]
+ el('frame').src=r.frame
+ if(r.view)el('model').src=r.view
+ else el('model').removeAttribute('src')
+ el('note').value=r.note||''
+ el('caption').textContent=[i+1+' / '+data.length,r.seconds+' s',r.road?.name||'Ulice neurčena',r.nearest_building?.id||'',r.blur_candidate?'Možné rozmazání':'',r.duplicate_candidate?'Možná duplicita':''].filter(Boolean).join(' · ')
+}
+el('note').oninput=e=>data[i].note=e.target.value
+el('prev').onclick=()=>show(i-1)
+el('next').onclick=()=>show(i+1)
+el('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data.filter(r=>r.note),null,2)],{type:'application/json'}))
+ link.download='opravy.json';link.click()
+}
+show(0)
+</script>
