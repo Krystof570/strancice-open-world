@@ -1,6 +1,7 @@
 const road=driving(spec.route,clear,height)
 const car=road.spawn(),traffic=[42,103,179,262,337,403,480,539].map(i=>road.spawn(i))
 const walkers=Array.from({length:6},(_,i)=>({d:i*14,dir:1}))
+let elapsedLap=0,best=0
 let drivingNow=false,camera=0,sim=0,laps=0,gate=1,braking=false,auto=true
 const menu=$('start'),radar=$('radar').getContext('2d')
 const distanceTo=(a,b)=>Math.hypot(a.x-b.x,a.s-b.s)
@@ -34,6 +35,7 @@ function sync(){
  x=car.x;s=car.s;yaw=car.y;pitch=camera===1?-.08:camera===2?-.68:-.27;dirty=true
 }
 function recover(){
+ gate=1;elapsedLap=0
  for(let i=0;i<spec.route.length;i++){
    const candidate=road.spawn((road.near(car.x,car.s)[0]+i)%spec.route.length)
    if(road.fit(candidate)&&!occupied(candidate,car)){
@@ -42,7 +44,7 @@ function recover(){
  }
 }
 function begin(){
- drivingNow=false;camera=0;gate=1;laps=0;waypoint=null;destination.value='';jump(places.length-1)
+ drivingNow=false;camera=0;gate=1;laps=0;elapsedLap=0;waypoint=null;destination.value='';jump(places.length-1)
  Object.assign(car,road.spawn())
  traffic.forEach((v,i)=>Object.assign(v,road.spawn([42,103,179,262,337,403,480,539][i])))
  yaw=Math.atan2(car.x-x,s-car.s)
@@ -70,14 +72,34 @@ function tick(dt,a,b){
    road.follow(c,stop?0:4.6,dt,q=>occupied(q,c)||(!drivingNow&&!flight&&deck===null&&distanceTo(q,{x,s})<2.55))
  }
  if(drivingNow){
+   if(elapsedLap||a>0)elapsedLap+=dt
    road.advance(car,a,b,braking||keys.has('Space'),dt,q=>occupied(q,car))
    sync()
    const target=spec.route[Math.floor(gate*spec.route.length/8)%spec.route.length]
    if(Math.hypot(car.x-target[0],car.s-target[1])<7){
-     if(++gate>8){laps++;gate=1;message('Okruh dokončen!')}
+     if(++gate>8){
+       laps++;gate=1
+       if(elapsedLap>0)best=best?Math.min(best,elapsedLap):elapsedLap
+       message('Okruh dokončen za '+elapsedLap.toFixed(1)+' s');elapsedLap=0
+     }
    }
  }
  if(!drivingNow&&(cars.some(c=>distanceTo(c,{x,s})<ranges[profile]+10)||ped.some(p=>distanceTo(pedestrian(p),{x,s})<ranges[profile])))dirty=true
+}
+function showGate(ex,ey,es,f,r,vUp,lensX,lens){
+ const marker=$('checkpoint')
+ marker.hidden=true
+ if(!drivingNow)return
+ const [a,b]=spec.route[Math.floor(gate*spec.route.length/8)%spec.route.length]
+ const project=v=>(a-ex)*v[0]+(height(a,b)+2.35-ey)*v[1]+(b-es)*v[2]
+ const z=project(f)
+ if(z<2||z>85)return
+ const u=project(r)*lensX/z,w=project(vUp)*lens/z
+ if(Math.abs(u)>.89||Math.abs(w)>.74)return
+ marker.style.left=(50+50*u)+'%'
+ marker.style.top=(50-50*w)+'%'
+ marker.textContent=gate+'  ·  '+Math.round(Math.hypot(a-x,b-s))+' m'
+ marker.hidden=false
 }
 function drawActors(span){
  const visible=v=>Math.hypot(v.x-x,v.s-s)<span
@@ -101,8 +123,10 @@ function hud(){
  cx.beginPath();cx.moveTo(0,-10);cx.lineTo(7,7);cx.lineTo(0,4);cx.lineTo(-7,7);cx.fill();cx.restore()
  $('speed').textContent=drivingNow?(car.v<-.1?'R  ':'')+Math.round(Math.abs(car.v)*3.6)+' km/h':flight?'Nadhled':deck!==null?'Lávka':'Pěšky'
  $('lap').textContent='Kolo '+(laps+1)+'   ·   Bod '+gate+'/8   ·   '+Math.round(Math.hypot(goal[0]-x,goal[1]-s))+' m'
+ $('timing').textContent=drivingNow?elapsedLap.toFixed(1)+' s'+(best?'   ·   Nejlepší '+best.toFixed(1)+' s':''):''
  $('action').textContent=drivingNow?'E   Vystoupit':nearest()<3.8?'E   Nastoupit':'Auto   '+Math.round(nearest())+' m'
- $('action').disabled=!drivingNow&&nearest()>=3.8
+ $('action').disabled=false
+ if(!drivingNow&&nearest()>=3.8)$('action').textContent='K autu  ·  '+Math.round(nearest())+' m'
  $('controls').hidden=!drivingNow
  $('place').disabled=drivingNow
  $('status').hidden=drivingNow
@@ -125,7 +149,15 @@ function quality(i){
  profile=i;resolveTraffic();setQuality(i<2);$('preset').value=i;dirty=true
 }
 function pause(){reset();braking=false;menu.showModal()}
-$('action').onclick=enter
+$('action').onclick=()=>{
+ if(drivingNow||nearest()<3.8)return enter()
+ for(let j=0;j<20;j++){
+   const a=car.x+3.45*Math.cos(j*Math.PI/10),b=car.s+3.45*Math.sin(j*Math.PI/10)
+   if(!clear(a,b)||activeCars().some(c=>distanceTo(c,{x:a,s:b})<2.6))continue
+   deck=null;flight=0;x=a;s=b;pitch=-.25;yaw=Math.atan2(car.x-x,s-car.s);dirty=true;return
+ }
+ message('U auta není místo')
+}
 $('resetCar').onclick=recover
 $('camera').onclick=()=>{camera=(camera+1)%3;sync()}
 $('hand').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);braking=true}

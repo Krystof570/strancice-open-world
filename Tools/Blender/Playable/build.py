@@ -82,15 +82,16 @@ replace('const vUp=cross(r,f);',"""const vUp=cross(r,f);
    }""")
 replace('eye:[x,alt,s]','eye:[ex,ey,es]')
 replace('let dx=a-x,dy=mid-alt,ds=b-s','let dx=a-ex,dy=mid-ey,ds=b-es')
-replace("   $('needle').style", "   drawActors(span);hud();\n   $('needle').style")
+replace("   $('needle').style", "   drawActors(span);showGate(ex,ey,es,f,r,vUp,lensX,lens);hud();\n   $('needle').style")
 replace("const saveKey=spec.photo?'strancice-walk-v076-save':'strancice-walk-v075-save'","const saveKey='strancice-play-v077'")
-replace('{version:1,deck','{version:1,car,drivingNow,camera,gate,laps,profile,gain:$(\"gain\").value,auto,deck')
+replace('{version:1,deck','{version:1,car,drivingNow,camera,gate,laps,elapsedLap,best,profile,gain:$(\"gain\").value,auto,deck')
 replace('if(saved.version!==1||',"""if(saved.version!==1||!saved.car||!road.fit(saved.car)||!Number.isInteger(saved.camera)||saved.camera<0||saved.camera>2||
      !Number.isInteger(saved.gate)||saved.gate<1||saved.gate>8||!Number.isInteger(saved.profile)||saved.profile<0||saved.profile>3||
+     ![saved.best,saved.elapsedLap,saved.laps].every(v=>Number.isFinite(v)&&v>=0)||
      typeof saved.drivingNow!=='boolean'||""")
 replace('   jump(saved.id);','   drivingNow=false;jump(saved.id);')
 replace('setQuality(saved.eco);',"""Object.assign(car,road.spawn(),{x:saved.car.x,s:saved.car.s,y:saved.car.y})
-   drivingNow=saved.drivingNow;camera=saved.camera;gate=saved.gate;laps=saved.laps
+   drivingNow=saved.drivingNow;camera=saved.camera;gate=saved.gate;laps=saved.laps;elapsedLap=saved.elapsedLap;best=saved.best
    $('gain').value=saved.gain;auto=$('adaptive').checked=saved.auto;quality(saved.profile)
    if(drivingNow)sync();dirty=true""")
 replace('function jump(i){',"function jump(i){if(drivingNow)return message('Nejdřív vystup');")

@@ -24,3 +24,32 @@ for(let t=0;t<18000;t++){
  off=Math.max(off,d.near(car.x,car.s)[1])
 }
 console.log({laps,off,car});assert(laps>=3)
+// Run the same traffic update as the game without a DOM or a GPU.
+const code=fs.readFileSync(__dirname+'/game.js','utf8').split('function drawActors')[0]
+const spec=JSON.parse(fs.readFileSync('Saved/Review/Strancice_V077.html','utf8').split('const spec=')[1].split(';')[0])
+const world=Function('spec','driving','clear','height',`
+ let x=930,s=980,deck=null,flight=0,dirty=false,profile=1,ranges=[56,78]
+ const $=()=>({getContext:()=>null})
+ ${code}
+ return {car,traffic,walkers,tick,activeCars,activeWalkers,pedestrian}
+`)(spec,require('./drive.js'),clear,height)
+let stopped=false,resumed=false,crossed=false
+const first=world.traffic[0]
+Object.assign(world.car,d.spawn(62))
+for(let i=0;i<3600;i++){
+ if(i===240)Object.assign(world.car,{x:930,s:980})
+ world.tick(1/30,0,0)
+ if(i===230)stopped=first.v===0&&first.i>45&&first.i<62
+ if(i===350)resumed=first.v>2
+ if(world.walkers[0].d>70)crossed=true
+ for(const c of world.activeCars()){
+   assert(d.fit(c))
+   assert(Math.hypot(c.x-world.car.x,c.s-world.car.s)>=4.64)
+   for(const p of world.activeWalkers()){
+     const pt=world.pedestrian(p)
+     assert(Math.hypot(c.x-pt.x,c.s-pt.s)>=2.34)
+   }
+ }
+}
+console.log({stopped,resumed,crossed})
+assert(stopped&&resumed&&crossed)
