@@ -19,17 +19,22 @@ function builder(){
  function upload(reuse){
   const obj=reuse?.obj||gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER,obj)
-  const data=new Float32Array(a)
+  const data=new Uint8Array(a.length/7*16),xyz=new Float32Array(data.buffer)
+  for(let i=0,j=0;i<a.length;i+=7,j+=4){
+   xyz[j]=a[i];xyz[j+1]=a[i+1];xyz[j+2]=a[i+2]
+   const k=j*4+12
+   data[k]=a[i+3];data[k+1]=a[i+4];data[k+2]=a[i+5];data[k+3]=a[i+6]
+  }
   gl.bufferData(gl.ARRAY_BUFFER,data,reuse?gl.DYNAMIC_DRAW:gl.STATIC_DRAW)
-  return {obj,count:data.length/7,bytes:data.byteLength}
+  return {obj,count:data.length/16,bytes:data.byteLength}
  }
  return {box,beam,tri,quad,upload}
 }
 function display(m){
  if(!m?.count)return
  gl.bindBuffer(gl.ARRAY_BUFFER,m.obj)
- gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0)
- gl.vertexAttribPointer(1,4,gl.FLOAT,false,28,12)
+ gl.vertexAttribPointer(0,3,gl.FLOAT,false,16,0)
+ gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,false,16,12)
  gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1)
  gl.vertexAttrib4f(3,0,0,0,-1)
  gl.drawArrays(gl.TRIANGLES,0,m.count)

@@ -15,6 +15,7 @@ if(kind==2.){
 if(dist<50.){
  vec2 uv=abs(n.y)>.68?pos.xz:vec2(abs(n.z)>abs(n.x)?pos.x:pos.z,pos.y);
  float variation=random(floor(uv*1.7))-.5;
+ if(kind==24.)base*=1.-nearMask*(.22*step(.88,fract(uv.x*9.))+.07*variation);
  if(kind==4.||kind==22.){
    base*=.98+grain*.14+variation*.048;
    vec2 joint=fract(uv*vec2(.26,.35)+.022*sin(uv.yx*2.35));

@@ -1,7 +1,9 @@
 from shafts import elevators
+from integrate import expand,pack
 
 def upgrade(compose,spec,grid,root,here):
     elevators(spec,grid)
+    spec['region']=pack(root/'Geo/Processed')
     def read(file):return (here/file).read_text('utf8')
     page=compose(spec,grid)
     def patch(a,b):
@@ -43,4 +45,9 @@ def upgrade(compose,spec,grid,root,here):
       places.push(['Výtah '+(i+1)+' · lávka',tx,tz,a,b,-.12,-7.55])
     }""")
     patch('jump(places.length-1)','jump(17)')
+    def section(a,b,code):
+        nonlocal page
+        i=page.index(a)
+        page=page[:i]+code+'\n'+page[page.index(b,i):]
+    expand(patch,insert,read,section)
     return page
