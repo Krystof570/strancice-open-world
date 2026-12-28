@@ -1,0 +1,53 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const page=fs.readFileSync('Saved/Review/Strancice_V08.html','utf8')
+const spec=JSON.parse(page.split('const spec=')[1].split(';')[0])
+const bytes=require('node:zlib').gunzipSync(Buffer.from(page.split('const grid=await unzip("')[1].split('"')[0],'base64'))
+const world=vm.createContext({grid:Uint8Array.from(bytes).buffer,spec,console})
+function part(a,b){const i=page.indexOf(a),j=page.indexOf(b,i);assert(i>=0&&j>i,a);return page.slice(i,j)}
+const run=s=>vm.runInContext(s,world)
+run(`let x,s,yaw=0,pitch=0,flight=0,dirty=false,drivingNow=false
+const clamp=(x,l,h)=>Math.max(l,Math.min(x,h)),car={x:-10,s:-10,y:0}
+const activeCars=()=>[],reset=()=>{},message=()=>{},$=()=>({})
+`+part('const W=853','function program(')+part('const clear=(a,b)','function jump(')+
+ part('const lifts=spec.lifts','function renderLifts()')+
+ 'function set([a,b,h]){x=a;s=b;deck=h}function state(){return [x,s,deck,height(x,s)]}')
+let count=0
+function follow(a,b){
+ const n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.07)
+ for(let i=1;i<=n;i++){
+  const [x,s,z]=a.map((v,k)=>v+(b[k]-v)*i/n)
+  assert(world.step(x,world.state()[1])&&world.step(x,s),JSON.stringify({a,b,i,at:world.state()}))
+  const [,,deck,h]=world.state()
+  assert(Math.abs((deck??h)-z)<.33)
+  assert(world.safe(x,s,deck));count++
+ }
+}
+for(const k of new Set(spec.photo.map(p=>p[3]))){
+ if(k==='lift')continue
+ const path=spec.photo.filter(p=>p[3]===k)
+ const end=path.at(-1)[1]
+ world.set(path[0][0])
+ for(const [a,b] of path)follow(a,b)
+ if(k!=='196689676'){
+   const a=path.at(-1)[0],len=Math.hypot(end[0]-a[0],end[1]-a[1])
+   const off=[end[0]+(end[0]-a[0])/len,end[1]+(end[1]-a[1])/len,end[2]]
+   follow(end,off);assert.equal(world.state()[2],null);follow(off,end)
+ }
+ for(const [a,b] of path.reverse())follow(b,a)
+}
+for(const [i,[,,, ,a,b,c,d]] of spec.lifts.entries()){
+ world.set([c,d,null])
+ for(const up of [true,false]){
+  assert.equal(world.approach().i,i)
+  world.requestLift()
+  assert(run('ride!==null'))
+  for(let j=0;j<90;j++)world.animateLift(.05)
+  assert(run('deck < -7.55 && deck > ride.l.h && ride.l.open===0'))
+  for(let j=0;j<90;j++)world.animateLift(.05)
+  assert(run('ride===null'))
+  const [x,s,z]=world.state()
+  assert(world.safe(x,s,z));assert.equal(z,up?-7.55:null)
+  assert(Math.hypot(x-(up?a:c),s-(up?b:d))<.01)
+ }
+}
+console.log('PASS',count,'walk steps, four stairs, 8 lift trips')
