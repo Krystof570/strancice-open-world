@@ -134,3 +134,22 @@ def paving(spec,db):
         p['tiles'][str(k)]=[len(buf)//2,len(arr)]
         buf.extend(arr.tobytes())
     p['raw']=grade.encode(buf)
+def guard(spec):
+    """Constrain the verge nodes of the nine failing cells, including adjacent triangles.
+    Dense subsampling catches differences between grid interpolation and the spline.
+    Outside the local tiles the two height fields remain byte-identical.
+    """
+    r=spec['region']
+    dem=(np.frombuffer(decode(r['raw']),'<u2').reshape(2,1009,1009).astype(float)-32768)/512
+    old=dem[1].copy()
+    for X,Z in [(256,1792),(224,1792),(256,1760),(224,1760),(608,1984),(1760,736),(1568,800),(1280,832),(1824,1152)]:
+        z,x=np.mgrid[Z:Z+32:.125,X:X+32:.125]*.5
+        i,j=x.astype(int),z.astype(int)
+        u,v=x-i,z-j
+        h=old[j,i]*(1-np.maximum(u,v))+old[j+1,i+1]*np.minimum(u,v)+old[j,i+1]*np.maximum(0,u-v)+old[j+1,i]*np.maximum(0,v-u)
+        road=map_coordinates(dem[0],[z,x],order=3,prefilter=False,mode='nearest')
+        drop=np.maximum(h-road-.059,0)
+        for c,d in ((0,0),(1,0),(1,1),(0,1)):
+            np.minimum.at(dem[1],(j+c,i+d),old[j+c,i+d]-drop)
+    print('Local subgrade corrections',np.count_nonzero(old>dem[1]),np.max(old-dem[1]))
+    r['raw']=grade.encode(np.rint(dem*512+32768).astype('<u2').tobytes())

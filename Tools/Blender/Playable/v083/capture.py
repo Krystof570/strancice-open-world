@@ -48,6 +48,8 @@ views.update({
  'zahrada':[960,643,955,671,-.04,0],
  'spodek':[170,607,196,619,-.08,0]
 })
+keys=['celo', 'vlak', 'sterk', 'oblouk', 'koleje', 'jazyk', 'prejezd', 'vyjezd', 'tunel', 'dalnice', 'spodek', 'most', 'rez', 'sit', 'zahrada', 'vyhlidka', 'domy', 'sidle', 'sokol', 'hala', 'radnice', 'podlipami', 'prumyslova', 'rev', 'skolka', 'souprava', 'jednotka', 'lavka']
+views={k:views[k] for k in keys}
 def run(file,out,names):
  out.mkdir(parents=True,exist_ok=True)
  page=file.read_text('utf8').replace('function jump(i){','window.snap=(a,b,c,d,tilt,H,Y=null)=>{x=a;s=b;deck=Y;flight=H;yaw=Math.atan2(c-a,b-d);pitch=tilt;dirty=true;window.frame=null;window.take=true};function jump(i){')

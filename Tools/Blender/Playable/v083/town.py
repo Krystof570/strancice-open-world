@@ -53,3 +53,12 @@ replace('const yaw=Math.atan2(v,u),W=2*w-.232',"""if(!gate&&Math.abs(Math.floor(
    if(passable(a,b)&&!overlapsPaving(a,b,1,0,1.12,1.12))tree(m,a,b,4+kind%3,kind+11)
   }
   const yaw=Math.atan2(v,u),W=2*w-.232""")
+# Refine draping over steep transverse slopes of the motorway cutting.
+replace('for(let i=2;i<p.length;i++)m.tri(p[0],p[i-1],p[i],color,kind)',"""function face(a,b,c,depth){
+   if(depth>0){
+    const mid=(p,q)=>{const u=(p[0]+q[0])/2,v=(p[2]+q[2])/2;return [u,fn(u,v)+(typeof h==='function'?h(u,v):h),v]}
+    const u=mid(a,b),v=mid(b,c),w=mid(c,a)
+    for(const t of [[a,u,w],[b,v,u],[c,w,v],[u,v,w]])face(...t,depth-1)
+   }else m.tri(a,b,c,color,kind)
+  }
+  for(let i=2;i<p.length;i++)face(p[0],p[i-1],p[i],Math.abs(p[0][0]-266)<25&&Math.abs(p[0][2]-1799)<24?2:0)""")

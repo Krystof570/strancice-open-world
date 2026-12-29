@@ -53,6 +53,8 @@ else:
     spec=json.loads(data)
     route,db=prepare(spec,root)
     paving(spec,db)
+    from network import guard
+    guard(spec)
     from fences import plan
     plan(spec,db)
     clean(spec)
