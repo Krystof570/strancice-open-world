@@ -1,5 +1,15 @@
 # Stav projektu
 
+## V0.8.2 · webová hra
+
+Na samostatné větvi `codex/v082-realism-overhaul` je [aktuální stav](docs/v082/README.md) a [přehled 92 položek](docs/v082/stav.csv). Základ tvoří V0.8.1 `9456715` a audit `39e68e3`. Webové sestavení používá vydanou V0.8 jako zdroj indexované geometrie centra. K dispozici je 70 míst a 28 dvojic kontrolních pohledů. Hlavní větev ani samostatná větev V0.8.1 se nemění.
+
+Další práce má začít u Pod Lipami, východního křížení železnice a šířkových poměrů na Kunické. Zbývá terénní kontrola fasád, přednádražního prostoru a 13 neurčitých obrysů OSM. [Sestavení a kontrola](Tools/Blender/Playable/v082/README.md).
+
+## Samostatná větev auditu V0.8
+
+[Nezávislá kontrola V0.8](docs/v081-audit/README.md) vychází z 1360dda. Pracuje s dodanou webovou hrou, ORT a osami projektu. Přímé porovnání 421 soukromých fotografií a nové ověření Street View chybí. Žádné úpravy hry ani souběžné V0.8.1.
+
 ## V0.8.1 · web a S9
 
 Větev codex/v081-cityelefant vychází z codex/v081-world-detail (9456715) a zahrnuje i změny komunikací. [Návod, zdroje, ovládání a sestavení](Tools/Blender/Playable/v081/README.md) a [evidence všech úseků](Tools/Blender/Playable/v081/COVERAGE.md). Hratelná verze běží offline v Chromu. Původní mapový a UE projekt zůstává samostatný.

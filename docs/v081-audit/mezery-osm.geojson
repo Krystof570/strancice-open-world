@@ -1,0 +1,668 @@
+{
+ "type": "FeatureCollection",
+ "credit": "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86125839,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.676113,
+       49.947944
+      ],
+      [
+       14.67611,
+       49.947935
+      ],
+      [
+       14.676025,
+       49.947886
+      ],
+      [
+       14.675963,
+       49.947931
+      ],
+      [
+       14.676056,
+       49.947985
+      ],
+      [
+       14.676113,
+       49.947944
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86125960,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.67932,
+       49.948953
+      ],
+      [
+       14.67921,
+       49.948935
+      ],
+      [
+       14.679156,
+       49.949069
+      ],
+      [
+       14.679264,
+       49.949085
+      ],
+      [
+       14.67932,
+       49.948953
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86125984,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.6777,
+       49.947993
+      ],
+      [
+       14.677691,
+       49.947925
+      ],
+      [
+       14.677621,
+       49.947928
+      ],
+      [
+       14.677633,
+       49.948021
+      ],
+      [
+       14.677639,
+       49.948028
+      ],
+      [
+       14.6777,
+       49.947993
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86125992,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.676326,
+       49.94829
+      ],
+      [
+       14.676261,
+       49.948255
+      ],
+      [
+       14.676121,
+       49.948359
+      ],
+      [
+       14.676189,
+       49.948394
+      ],
+      [
+       14.676326,
+       49.94829
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126003,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.676789,
+       49.948015
+      ],
+      [
+       14.676766,
+       49.94799
+      ],
+      [
+       14.67666,
+       49.948028
+      ],
+      [
+       14.676685,
+       49.948059
+      ],
+      [
+       14.676789,
+       49.948015
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126012,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.674813,
+       49.946499
+      ],
+      [
+       14.674854,
+       49.946465
+      ],
+      [
+       14.674814,
+       49.946446
+      ],
+      [
+       14.674774,
+       49.946479
+      ],
+      [
+       14.674813,
+       49.946499
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126210,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.675136,
+       49.949123
+      ],
+      [
+       14.675074,
+       49.949056
+      ],
+      [
+       14.675041,
+       49.949066
+      ],
+      [
+       14.675105,
+       49.949138
+      ],
+      [
+       14.675136,
+       49.949123
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126219,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.679531,
+       49.949146
+      ],
+      [
+       14.67955,
+       49.949108
+      ],
+      [
+       14.679405,
+       49.949083
+      ],
+      [
+       14.67939,
+       49.949115
+      ],
+      [
+       14.679531,
+       49.949146
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126471,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.679829,
+       49.949125
+      ],
+      [
+       14.67979,
+       49.949066
+      ],
+      [
+       14.679777,
+       49.949066
+      ],
+      [
+       14.679693,
+       49.949078
+      ],
+      [
+       14.679739,
+       49.949149
+      ],
+      [
+       14.679829,
+       49.949125
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126598,
+    "procent_nad_2m": 1.76,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.67621,
+       49.946635
+      ],
+      [
+       14.67617,
+       49.946603
+      ],
+      [
+       14.676118,
+       49.946635
+      ],
+      [
+       14.676104,
+       49.946636
+      ],
+      [
+       14.676144,
+       49.946665
+      ],
+      [
+       14.67621,
+       49.946635
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126753,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.67473,
+       49.949138
+      ],
+      [
+       14.674731,
+       49.94913
+      ],
+      [
+       14.674795,
+       49.94912
+      ],
+      [
+       14.674781,
+       49.949074
+      ],
+      [
+       14.674698,
+       49.949084
+      ],
+      [
+       14.674714,
+       49.949139
+      ],
+      [
+       14.67473,
+       49.949138
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 86126755,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.676431,
+       49.94642
+      ],
+      [
+       14.676406,
+       49.946399
+      ],
+      [
+       14.676361,
+       49.946421
+      ],
+      [
+       14.676369,
+       49.946428
+      ],
+      [
+       14.676354,
+       49.946436
+      ],
+      [
+       14.676371,
+       49.946451
+      ],
+      [
+       14.676431,
+       49.94642
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 180241441,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.677418,
+       49.948626
+      ],
+      [
+       14.67739,
+       49.948593
+      ],
+      [
+       14.677365,
+       49.9486
+      ],
+      [
+       14.677395,
+       49.948634
+      ],
+      [
+       14.677418,
+       49.948626
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 180241446,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.676948,
+       49.947747
+      ],
+      [
+       14.676888,
+       49.94769
+      ],
+      [
+       14.67685,
+       49.947706
+      ],
+      [
+       14.676905,
+       49.947764
+      ],
+      [
+       14.676948,
+       49.947747
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 180241463,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.677621,
+       49.948686
+      ],
+      [
+       14.677604,
+       49.94867
+      ],
+      [
+       14.677547,
+       49.948694
+      ],
+      [
+       14.677568,
+       49.948712
+      ],
+      [
+       14.677621,
+       49.948686
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 367956645,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.677498,
+       49.949341
+      ],
+      [
+       14.677256,
+       49.949343
+      ],
+      [
+       14.677254,
+       49.949252
+      ],
+      [
+       14.677496,
+       49.94925
+      ],
+      [
+       14.677498,
+       49.949341
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 375936623,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.675849,
+       49.949163
+      ],
+      [
+       14.675886,
+       49.949183
+      ],
+      [
+       14.675802,
+       49.949247
+      ],
+      [
+       14.675765,
+       49.949227
+      ],
+      [
+       14.675849,
+       49.949163
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 459811863,
+    "procent_nad_2m": 0.0,
+    "status": "ověřit na ortofotu"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.677708,
+       49.94668
+      ],
+      [
+       14.677724,
+       49.946705
+      ],
+      [
+       14.677762,
+       49.946695
+      ],
+      [
+       14.677746,
+       49.94667
+      ],
+      [
+       14.677708,
+       49.94668
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
