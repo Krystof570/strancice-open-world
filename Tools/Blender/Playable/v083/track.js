@@ -6,7 +6,8 @@ for(let i=1;i<line.length;i++){
 }
 function interp(t,array){
  let j=1
- while(j<array.length-1&&array[j]<t)j++
+ let hi=array.length-1
+ while(j<hi){const m=(j+hi)>>1;if(array[m]<t)j=m+1;else hi=m}
  return [j,(t-array[j-1])/(array[j]-array[j-1])]
 }
 const along=X=>{
@@ -65,10 +66,12 @@ function advance(dt){
  }else{
   const target=phase==='in'?start:dir>0?end:west
   const left=Math.abs(target-t)
-  const next=Math.min(17.5,speed+.78*dt,Math.sqrt(Math.max(0,1.76*left)))
+  const margin=.44*dt
+  const safe=Math.sqrt(Math.max(0,margin*margin+1.76*left-2*margin*speed))-margin
+  const next=Math.min(17.5,speed+.78*dt,Math.max(0,safe))
   const dx=(speed+next)*dt*.5
   speed=next
-  if(dx>=left||left<.006){
+  if(dx>=left||next===0&&left<.006){
    speed=0;t=target
    phase=target===start?'station':'turn';hold=target===start?40:6
   }else t+=dir*dx

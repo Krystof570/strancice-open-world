@@ -53,6 +53,8 @@ else:
     spec=json.loads(data)
     route,db=prepare(spec,root)
     paving(spec,db)
+    from fences import plan
+    plan(spec,db)
     clean(spec)
     s=pre+'const spec='+json.dumps(spec,ensure_ascii=False,separators=(',',':'))+';'+post
     cache.write_text(s)

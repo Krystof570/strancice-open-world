@@ -67,13 +67,13 @@ function drawWays(m,tile,near){
     const [u,h,v]=pt([x,z,y,a],side*.7525,-.156)
     m.module(u,h,v,.342,.041,.19,0x403b36,yaw)
    }
-   if(bridge)m.module(x-Math.sin(a)*2.49,y+.2,z+Math.cos(a)*2.49,.074,1.14,.074,0x506062,a)
+   if(bridge)for(const side of [-1,1])m.module(x-side*Math.sin(a)*2.49,y+.2,z+side*Math.cos(a)*2.49,.074,1.14,.074,0x506062,a)
   }
   if(id>7)continue
   bar(0,5.817,.027,.02,0x373a38)
   if(near&&Math.abs(cx-173)>8){
    const sag=s=>6.13+.48*Math.pow((s%46)/23-1,2)
-   band(-.011,sag(S),.011,sag(S)+.021,0x474848)
+   m.quad(pt(p,-.012,sag(S)),pt(q,-.012,sag(S+L)),pt(q,.012,sag(S+L)+.021),pt(p,.012,sag(S)+.021),0x474848)
    if(Math.floor(S/9.2)!==Math.floor((S+L)/9.2))
     m.module(cx,(p[2]+q[2])/2+(5.817+sag(S))/2,cz,.021,sag(S)-5.817,.021,0x454947,0)
   }

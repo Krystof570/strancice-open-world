@@ -47,3 +47,7 @@ for(const [name,x,z,a,b] of rows){
 }
 console.log('Outside paired sample',status)
 fs.writeFileSync('Saved/Review/excluded.csv','\ufeff'+excluded.join('\n')+'\n')
+const added=rows.filter(r=>!road(r[3])&&road(r[4]))
+const max=(rs,i)=>Math.max(...rs.map(r=>r[4][i]))
+console.log('New samples',added.length,'max pp / step',max(added,2),max(added,3),'blocked',added.filter(r=>!r[4][4]).length)
+console.log('All paved samples',rows.filter(r=>road(r[4])).length,'max pp / step',max(rows,2),max(rows,3))

@@ -32,10 +32,27 @@ views={
  'sidle':[1106,820,1109,801,-.07,0],
  'sever':[724,720,724,733,-.06,0],
 }
+views.update({
+ 'celo':[998.4,875.1,982,879,.025,0],
+ 'sokol':[812,923,839,936,-.51,25],
+ 'hala':[737,1106,709,1128,-.52,25],
+ 'radnice':[895,890,917,905,-.422,23],
+ 'oblouk':[1562,932,1525,921,-.14,2],
+ 'sterk':[1427,905.27,1411,900,-.385,0],
+ 'jazyk':[1161,878,1190,876,-.27,5],
+ 'tunel':[1956.7,1276,1967,1258,.02,0],
+ 'dalnice':[261,1823,267,1796,.014,0],
+ 'podlipami':[958.93,953.98,938,969,-.163,0],
+ 'vyjezd':[1272.5,891,1271,878,-.18,0],
+ 'sit':[1103,810,1111,799,-.09,0],
+ 'zahrada':[960,643,955,671,-.04,0],
+ 'spodek':[170,607,196,619,-.08,0]
+})
 def run(file,out,names):
  out.mkdir(parents=True,exist_ok=True)
  page=file.read_text('utf8').replace('function jump(i){','window.snap=(a,b,c,d,tilt,H,Y=null)=>{x=a;s=b;deck=Y;flight=H;yaw=Math.atan2(c-a,b-d);pitch=tilt;dirty=true;window.frame=null;window.take=true};function jump(i){')
  page=page.replace('todo.slice(0,3)','todo.slice(0,999)').replace('4-pending','100-pending')
+ page=page.replace("stream(span);streamLand(span)","stream(span);streamLand(span);if(pending||landRevision){dirty=true;return}")
  page=page.replace(';showGate',';if(window.take&&!pending&&!landRevision){window.frame=canvas.toDataURL("image/jpeg",.94);window.take=false};showGate')
  with sync_playwright() as pp:
   b=pp.chromium.launch(executable_path='/usr/bin/chromium',args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
