@@ -1,0 +1,40 @@
+def apply(page,here):
+    def patch(a,b):
+        nonlocal page
+        if a not in page:raise ValueError(a)
+        page=page.replace(a,b)
+    def read(name):return (here/name).read_text('utf8')
+    patch('V0.8.1','V0.8.2')
+    patch('STRANČICE   /   0.8.1','STRANČICE   /   0.8.2')
+    patch('0xe3e1d5]', '0xe3e1d5,0x897a59]')
+    patch('26,23,27,23,0]', '26,23,27,23,0,26]')
+    patch('if(k===8)continue','if(k>=8)continue')
+    patch('if(kind===8)continue','if(kind>=8)continue')
+    patch('const offset=walk?', 'const offset=kind===9?(a,b)=>Math.max(earth(a,b,1009)+.012,spec.lake[4]+.004)-earth(a,b):walk?')
+    patch('drape(m,cell,.035,0x335559,3)', '''{
+    const [l,t,r,b,y]=spec.lake
+    if(ring[0][0]>=l&&ring[0][0]<=r&&ring[0][1]>=t&&ring[0][1]<=b){
+     const surface=cell.map(([a,,c])=>[a,y,c])
+     for(let i=2;i<surface.length;i++)m.tri(surface[0],surface[i-1],surface[i],0x325957,3)
+    }else drape(m,cell,.035,0x335559,3)
+   }''')
+    patch('function program(vs,fs)',read('clearance.js')+'\nfunction program(vs,fs)')
+    patch('tile.props.push([a,b,u,v,1.12,hedge?.42:.26])','''const envelope=[a,b,u,v,1.12,hedge?.42:.26]
+    if(overlapsPaving(...envelope))continue
+    tile.props.push(envelope)''')
+    patch('!byRoad(a,b,name))tree','!byRoad(a,b,name)&&!overlapsPaving(a,b,1,0,.25,.25))tree')
+    patch('1273+side*2.39','side<0?1267.94:1275.84')
+    patch('post(x,z,3.22,.13,0x6a6b69)','post(x,z,3.22,.13,0x6a6b69);fixedWalls.push([x,z,1,0,.37,.38],[x+side*.61,z,1,0,.19,.2])')
+    patch('1273-side*1.41,z+side*1.45,.14','side<0?1274.47:1270.12,z+side*1.45,side<0?-.12:.16')
+    patch('paint(0,0,5.63,.24','paint(0,0,2.77,.24')
+    patch('for(const d of [-.718,.718])band(d-.057,d+.057,.159,0x939899)', '''const crossing=Math.abs(x-1273)<5.2&&Math.abs(z-881)<5
+    if(crossing){
+     for(const [a,b] of [[-1.52,-.81],[-.59,.59],[.81,1.52]])band(a,b,.153,0x484645,22)
+     for(const side of [-1,1])band(side*.61,side*.69,.151,0x201e1c)
+    }
+    for(const d of [-.718,.718])band(d-.047,d+.047,.159,0xb5b6b4)''')
+    patch('if(near){\n     for(const e of [t,(q+t)/2])','if(near&&!crossing){\n     for(const e of [t,(q+t)/2])')
+    patch('const t=clamp(d/1.26','''if(Math.abs(z-620.56)<7&&Math.abs(x-1180.49)<8)d=Math.min(d,Math.abs(z-620.56)-2.9)
+ const t=clamp(d/1.26''')
+    patch(' jump(0);quality(1);begin();',read('places.js')+'\n jump(0);quality(1);begin();')
+    return page
