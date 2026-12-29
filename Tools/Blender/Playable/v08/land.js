@@ -59,9 +59,15 @@ function terrainTile(m,tile,x,z){
  const color=({farmland:0xa69c6d,industrial:0x958e83,forest:0x556c43,scrub:0x6a824b,meadow:0x91a45e})[cover]||0x82934f
  for(let a=x;a<x+chunk;a+=2)for(let b=z;b<z+chunk;b+=2){
   if(core(a,b))continue
-  let c=color,k=1
-  if(tile.water.some(r=>contains(r,a+1,b+1)))k=3
-  m.quad(p(a,b),p(a,b+2),p(a+2,b+2),p(a+2,b),c,k)
+  m.quad(p(a,b),p(a,b+2),p(a+2,b+2),p(a+2,b),color,1)
+ }
+ for(const ring of tile.water){
+  if(core(x+16,z+16))continue
+  roof({tri:(a,b,c)=>{
+   let cell=half(half([a,b,c],p=>p[0]-x),p=>x+chunk-p[0])
+   cell=half(half(cell,p=>p[2]-z),p=>z+chunk-p[2])
+   if(cell.length>2)drape(m,cell,.035,0x335559,3)
+  }},ring,0,0)
  }
 }
 function drawWays(m,tile,near){

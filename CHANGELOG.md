@@ -1,5 +1,13 @@
 # Změny
 
+## V0.8 · web · 29. 12. 2026
+
+- Čtyři výtahy s přivoláním, automatickým nástupem a dveřmi. Úpravy lávky, nástupišť, trolejí, vybavení stanice a podloubí na náměstí.
+- Mapový podklad 2 016 × 2 016 m, načítání okolí po 32 m, přesnější napojení asfaltu na svahy, chodníky, stromy, oplocení, doplňkové domy a vodní plochy.
+- Nové místní prvky na Průmyslové, u školky, na Partyzánské, u výlohy, v parku a u přejezdu. Cíl lze nastavit kliknutím na celou mapu.
+- Indexované vykreslování a vynechání částí scény mimo záběr. Oprava zastaralých atributů WebGL při přechodu mezi scénami. Výchozí profil Low používá nižší vnitřní rozlišení.
+- [Podklady a omezení](Tools/Blender/Playable/v08/README.md). Změny jsou omezené na samostatnou webovou větev.
+
 ## Paralelní vývoj · webová procházka
 
 - Mapa centra v pauze zobrazuje polohu, směr a volitelný cíl. Ukazatel v procházce měří vzdálenost vzdušnou čarou.

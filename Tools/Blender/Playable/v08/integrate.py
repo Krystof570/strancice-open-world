@@ -27,6 +27,17 @@ def expand(patch,insert,read,section):
     patch('distance>[12,22,42,70]', 'distance>[7,15,42,70]')
     patch('gl.disable(gl.DEPTH_TEST);gl.useProgram(sky);','gl.disableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.disable(gl.DEPTH_TEST);gl.useProgram(sky);')
     patch('const wanted=[]','const wanted=[];frontToBack(x,s)')
+    section('function renderTile(key){','function stream(span){',read('batch.js'))
+    patch('gl.deleteBuffer(mesh.obj)','dispose(mesh)')
+    patch('...buffer(data),low','...indexed(data,key,low),low')
+    patch('v+(m.count||0)*10','v+(m.bytes||(m.count||0)*10)')
+    patch('renderTile(start);\n   }\n   renderLand(span,f);', '''renderTile(start,(a,h,b,radius)=>{
+        const dx=a-ex,dy=h-ey,ds=b-es
+        const dot=p=>dx*p[0]+dy*p[1]+ds*p[2],d=dot(f)
+        return d+radius>.09&&d<span+radius&&Math.abs(dot(r))*lensX<d+radius*normX&&Math.abs(dot(vUp))*lens<d+radius*normY
+      });
+   }
+   renderLand(span,f);''')
     insert('function stream(span){',"""let sortX=-Infinity,sortS=-Infinity
 function frontToBack(a,b){
  if(Math.abs(a-sortX)+Math.abs(b-sortS)<5)return

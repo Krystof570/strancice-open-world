@@ -7,7 +7,7 @@ const {pathToFileURL}=require('node:url')
  try{
   const p=await b.newPage({viewport:{width:960,height:600},offline:true})
   const errors=[]
-  p.on('pageerror',e=>errors.push(String(e)))
+  p.on('pageerror',e=>{if(errors.length<3)errors.push(String(e))})
   p.setDefaultTimeout(180000)
   const stats=()=>p.evaluate(()=>window.playStats)
   async function shot(name){
@@ -45,6 +45,7 @@ const {pathToFileURL}=require('node:url')
   await p.click('#restart')
   await go(26)
   const school=await stats()
+  assert(school.land>0&&school.landBytes>0)
   assert(Math.hypot(school.position[0]-1396,school.position[1]-1017)<1)
   await p.keyboard.down('w')
   await p.waitForFunction(a=>playStats.position[0]>a+1,school.position[0])

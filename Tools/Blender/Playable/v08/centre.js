@@ -115,12 +115,20 @@ district(932,975,36,({box},post,bench)=>{
  }
 })
 district(976,768,24,({box},post,bench)=>{
- // Steel table-tennis net, green table and a two-tone bench.
- const a=980.5,b=766.3,h=height(a,b)
- box(a,h+.77,b,2.74,.07,1.525,0x336d5e,.64)
- box(a,h+.88,b,.034,.18,1.55,0xd1dad5,.64)
- for(const i of [-1,1])box(a+i*.76,h+.37,b+i*.56,.21,.76,1.11,0x606966,.64)
- bench(979.6,772.25,-.91)
+ // Reuse the single table baked by Photo/north.py. Add its end lines and net tape.
+ const a=964.395,b=762.495,angle=.651
+ box(a,-8.035,b,.027,.02,1.63,0xe3e0cf,angle)
+ for(const side of [-1,1]){
+  box(a+side*1.078,-8.184,b+side*.821,.025,.014,1.52,0xecebdd,angle)
+  box(a-side*.494,-8.104,b+side*.651,.04,.205,.04,0x586165,angle)
+ }
+ fixedWalls.push([a,b,.795,.606,1.47,.9])
+ const x=979.6,z=772.25,y=height(x,z)
+ for(const sign of [-1,1])box(x+sign*.44,y+.24,z-sign*.568,.13,.5,.5,0xe7be3e,-.91)
+ for(let i=0;i<3;i++){
+  box(x+.13*i,y+.5,z+.1*i,1.8,.062,.15,0x387856,-.91)
+  box(x+.289,y+.68+.126*i,z+.224,1.8,.111,.052,0x458363,-.91)
+ }
 })
 function renderCentre(span){
  for(const d of districts)if(Math.hypot(x-d.a,s-d.b)<span+d.r)display(d.mesh)

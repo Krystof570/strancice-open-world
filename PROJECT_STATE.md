@@ -1,5 +1,13 @@
 # Stav projektu
 
+## V0.8 · web · 29. 12. 2026
+
+[Sestavení a ovládání](Tools/Blender/Playable/v08/README.md) · [Stav 76 úseků](Tools/Blender/Playable/v08/COVERAGE.md)
+
+Na větvi codex/v08-real-world-overhaul navazuje samostatná offline hra na V0.7.7.1. Zachovává webový okruh, NPC, pohled myší a původní jádro. Nabízí 42 pohledů a výtahy u čtyř šachet. Terén pokrývá čtverec o straně 2 016 m. Vnější zástavba vychází z půdorysů a typových pravidel. Ulice, ploty a výšky zůstávají zčásti odhadnuté. Doprava se nadále soustředí na okruh. Tato verze nemění Unreal ani hlavní větev.
+
+Z 76 úseků má 24 dílčí místní zásah a 31 základ mapy. Dalších 15 čeká na detail a 6 nemá spolehlivou lokalizaci. Náměstí je doloženo staršími pohledy. Soukromé materiály zůstávají mimo repozitář. Další krok je ověřit okolí vstupů do stanice a kolize na přechodu mezi dvěma výškovými rastry, poté upravit fasády jednotlivých domů.
+
 ## V0.7.6 · 26. 12. 2026
 
 [V0.7.6](Geo/Photo/README.md) upravuje nádraží, nároží náměstí, obecní průchod, křižovatku, hřiště a střechu průmyslového objektu. Procházka zahrnuje lávku, schody a průchod do dvora. Výtahy jsou statické. Unreal zatím nebyl spuštěn.

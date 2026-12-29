@@ -103,6 +103,26 @@ district(962,1098,28,(m,post)=>{
  m.box(a,height(a,b)+4.53,b,.44,.16,.44,0x515555)
 })
 district(670,457,22,m=>nameplate(m,667.35,459,-.31,'ÚZKÁ'))
+district(1099,850,14,m=>nameplate(m,1094.83,848.5,-.32,'8. KVĚTNA'))
+district(1360,828,51,m=>{
+ // Leave the opening towards the north bank clear.
+ for(const [x,z] of [[1322,831],[1325,847],[1331,856],[1348,855],[1362,854],[1384,852],[1397,839],[1398,817],[1388,805]]){
+  if(passable(x,z)&&!byRoad(x,z,null))tree(m,x,z,5+x%5,x)
+ }
+ const ring=geoData.ponds.find(r=>contains(r,1361,829))
+ if(!ring)return
+ for(let i=1;i<ring.length;i++){
+  const [a,b]=ring[i-1],[x,z]=ring[i]
+  for(let j=0;j<20;j++){
+   const k=(j+.75)/20,X=a+k*(x-a),Z=b+k*(z-b)
+   if(Z<818||j%6<2)continue
+   for(let f=-1;f<=1;f++){
+    const h=height(X,Z),y=h+.25+(i*j%7)*.055
+    m.tri([X-.11,h,Z],[X+.11,h,Z+.09],[X+f*.23,y,Z+.08],0x758047,6)
+   }
+  }
+ }
+})
 district(1377,1061,18,m=>{
  const {paint}=frontage(m,1376.9,1060.9,.357)
  for(let i=-3;i<=3;i++)paint(0,i*.83,3.1,.425,.079,0xeae6d8)

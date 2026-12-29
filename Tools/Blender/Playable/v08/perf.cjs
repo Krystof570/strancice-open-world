@@ -4,8 +4,9 @@ const {pathToFileURL}=require('node:url'),path=require('node:path')
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--enable-gpu']})
  try{
   for(const name of (process.argv.length>2?process.argv.slice(2):['V0771','V08'])){
-   const p=await b.newPage({viewport:{width:1366,height:768},offline:true})
-   p.on('pageerror',e=>console.error(e.message))
+   const p=await b.newPage({viewport:process.env.MATCH?{width:752,height:423}:{width:1366,height:768},offline:true})
+   let failure
+   p.on('pageerror',e=>{failure=e})
    let warnings=0
    p.on('console',e=>{if(/INVALID|GL Error|WebGL:/.test(e.text())&&warnings++<4)console.warn(e.text().slice(-180))})
    await p.goto(pathToFileURL(path.resolve('Saved/Review/Strancice_'+name+'.html')).href)
@@ -18,7 +19,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path')
    if(!renderer||renderer.includes('SwiftShader'))throw Error('No accelerated WebGL')
    await p.uncheck('#adaptive')
    await p.click('#resume')
-   const cases=name==='V08'?[0,11,26,32,35]:[0,11]
+   const cases=name==='V08'&&!process.env.MATCH?[0,11,26,32,35]:[0,11]
    for(const i of cases){
     await p.selectOption('#place',String(i))
     await p.evaluate(()=>document.activeElement.blur())
@@ -45,6 +46,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path')
       rotation:+Math.abs(y-playStats.yaw).toFixed(3),pending:playStats.pending,gl:scene.getContext('webgl2').getError()}
     })
     console.log(name,i,JSON.stringify(result))
+    if(failure)throw failure
     if(!result.rotation||result.gl&&name==='V08')throw Error('Camera movement or GL error')
     await p.evaluate(()=>document.exitPointerLock())
     await p.waitForTimeout(500)

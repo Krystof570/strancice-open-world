@@ -61,4 +61,25 @@ assert(!world.passable(-1,500))
 assert(world.passable(1396,1017))
 run('const places=[];'+part('const extraStops=','places.forEach(([name,a,b],i)=>{'))
 assert(run('places.every(p=>clear(p[1],p[2]))'))
+for(const [k,pair] of Object.entries(spec.chunks)){
+ for(const [i,s] of pair.entries()){
+  const [offset,width,count,groups]=spec.batches[k][i]
+  const data=require('node:zlib').gunzipSync(Buffer.from(s,'base64'))
+  assert.equal(offset+width*count,data.length)
+  let first=0
+  for(const [x,y,z,r,base,n] of groups){
+   assert.equal(first,base)
+   assert.equal(n%3,0)
+   for(let j=base;j<base+n;j++){
+    const v=data.readUIntLE(offset+width*j,width)*10
+    assert(v+10<=offset)
+    const a=data.readUInt16LE(v)/128+600,b=data.readUInt16LE(v+4)/128+spec.bias,h=data.readUInt16LE(v+2)/512-45
+    assert((a-x)**2+(h-y)**2+(b-z)**2<=r*r)
+   }
+   first+=n
+  }
+  assert.equal(first,count)
+ }
+}
+console.log('PASS indices and culling bounds for both detail levels')
 console.log('PASS terrain, map boundaries, outside locations',run('places.map(p=>[p[0],Math.round(p[1]),Math.round(p[2])])'))

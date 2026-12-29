@@ -1,8 +1,10 @@
 from shafts import elevators
+from compact import compact
 from integrate import expand,pack
 
 def upgrade(compose,spec,grid,root,here):
     elevators(spec,grid)
+    compact(spec)
     spec['region']=pack(root/'Geo/Processed')
     def read(file):return (here/file).read_text('utf8')
     page=compose(spec,grid)
@@ -13,6 +15,12 @@ def upgrade(compose,spec,grid,root,here):
     def insert(a,b):patch(a,b+'\n'+a)
     patch('0.7.7.1','0.8')
     patch('První okruh','Strančice • V0.8')
+    patch('<title>Strančice · Strančice • V0.8</title>','<title>Strančice Online V0.8</title>')
+    patch('Procházka centrem','Pohyb po Strančicích')
+    patch('Pracovní model V0.7.5 ze dne 18. 12. 2026.', 'Pracovní verze V0.8. U výtahu stiskni V, u auta E. M otevře mapu.')
+    patch('Tlačítko s baterií sníží rozlišení, dohled a náročnost stínů. Dalším stisknutím vrátíš plnou kvalitu.', 'V menu změníš grafiku a citlivost myši. Pro plynulejší pohyb v centru zkus Ultra Low.')
+    patch('Mapa centra','Mapa Strančic')
+    patch('Sever nahoře · zelená: poloha a směr · žlutá: cíl · tmavé plochy: překážky','Sever nahoře · šipka ukazuje polohu · kliknutím u bodu vybereš cíl')
     patch('Nastup klávesou E do modré Lípy. Sleduj zelenou trasu přes Pivovarskou a projeď osm oranžových bodů.',
           'Vyber místo ve spodní liště nebo nastup klávesou E do modré Lípy. U šachty stiskni V pro jízdu výtahem.')
     insert('<script>',"""<style>

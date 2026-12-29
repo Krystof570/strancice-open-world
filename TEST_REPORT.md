@@ -1,5 +1,37 @@
 # Zpráva o testování
 
+## V0.8 · web · 29. 12. 2026
+
+Výsledky patří k místnímu sestavení Strancice_V08.html. Spuštěno bez sítě přes file v Chromu. Větví je codex/v08-real-world-overhaul. Spouštěcí postup je v Tools/Blender/Playable/v08/README.md.
+
+### Funkčnost
+
+- Výpočet navigace prošel 3 522 dílčích kroků přes lávku, čtyři schodiště oběma směry a jejich výstupy. Ověřeno osm jízd výtahů včetně zavřených dveří za pohybu, podlaží a výstupu. Jsou to zkoušky navigace a stavu kabiny, nikoli fyzické zaměření šachet.
+- V Chromu prošla jízda prvním výtahem nahoru klávesou V a dolů tlačítkem. Ověřeno nastoupení a jízda autem, pohyb NPC aut i chodců, chůze mimo původní centrum, přesun k MŠ a výběr Průmyslové na mapě kliknutím. Nulová chyba WebGL a bez zachycené chyby JavaScriptu v závěrečném scénáři. Poloha byla ověřena na celé mapě, poloha středu minimapy používá stejné lokální metry. Každý pixel minimapy se nekontroloval.
+- Ověřen zámek ukazatele, otočení vlevo a vpravo, pohled vzhůru, uvolnění přes Esc, uložení citlivosti, rozhlížení při jízdě a návrat kamery. Test používá skutečný zámek a simulované posuny myši.
+- Ověřena výška terénu po 8 m na 63 504 bodech, hranice, kolize půdorysu MŠ, 16 přidaných vnějších a místních výchozích bodů a rozsahy indexů i ořezových těles obou úrovní detailu centra. Součet nekomprimovaných bloků centra pro obě úrovně klesl z 66 700 770 na 40 304 734 B. Jde o součet dat modelů, nikoli spotřebu celé aplikace.
+- V sérii kontrol načteno 42 pohledů V0.8, po posledním zásahu znovu pořízeno 11 z nich. Dále 3 snímky z funkčního testu. Pro 16 pohledů existuje skutečný snímek staršího modelu ve stejné kameře. U čtyř doplněných míst v centru se ve staré verzi rozšířil seznam kamer. Mimo původní hranici chybí protějšek. Pohledy se srovnávají podle lokality, skutečné fotografie nemají zaměřenou pozici kamery.
+
+### Výkon
+
+Intel HD Graphics 4600, ANGLE D3D11, Chrome bez viditelného okna, profil Low, automatická změna vypnutá. Hodnotou je průměrná frekvence 120 intervalů requestAnimationFrame při změnách pohledu po načtení scény. Zátěž počítače a velikost okna ovlivňují výsledky. Údaj není měřením dlouhé jízdy ani garantovaným FPS.
+
+V okně 1 366 × 768 se scéna V0.8 vykreslovala do 752 × 423. Průměrná frekvence a 95. percentil délky snímku v posledním běhu byly následující.
+
+|Pohled|Snímky/s|P95 v ms|
+|---|---:|---:|
+|Náměstí|27,8|50,1|
+|Nástupiště 1|34,5|33,4|
+|MŠ|46,8|33,4|
+|Přejezd|44,2|33,4|
+|K Pískovně|50,7|33,4|
+
+V samostatném srovnání v menším okně i scéně 752 × 423 (proměnná MATCH=1) vyšla V0.7.7.1 na náměstí 39,8 a na nástupišti 44,7 snímku/s. V0.8 dosáhla 43,4 a 48,7 snímku/s. Starší verze hlásila při přepnutí místa chybu WebGL 1282, V0.8 v tomto testu žádnou. Rozdíl z jediného krátkého běhu nedokládá trvalé zrychlení. Stabilních 60 FPS není ověřeno.
+
+### Zbývající rizika
+
+Není prověřen každý metr chodníků, všechny kolize s mobiliářem, spoje obou terénních mřížek, všechna křížení ani dlouhodobá jízda a úniky paměti. Doprava NPC zůstává na původním okruhu. Závory jsou statické. Voda kopíruje podklad. Některé chodníky, stromy, ploty, výlohy a šířky jsou vizuální odhady. Chybí měřené GPS trasy. Herní mapa vychází z projektových geodat. Změny nebyly testovány v Unreal Enginu.
+
 ## V0.7.6 · 26. 12. 2026
 
 [Postup, provedené testy a omezení V0.7.6](Geo/Photo/README.md) zahrnují zpětný import 28 souborů, testy výškové vrstvy, kontrolu průchodu, starší scény a Chromium. Výsledky platí pro Blender a webovou procházku. Kontrola v Unreal Enginu zbývá.
