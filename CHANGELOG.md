@@ -1,5 +1,12 @@
 # Změny
 
+## V0.8.2 · web
+
+- Samostatná mostovka Rudé armády nad tratí, opravené okraje K10 a K11, vyhlazení profilů, úpravy chodníků, odstranění kolizí s domy a ploty.
+- Západní budova u stanice a čtyři další objemy podle OSM a ortofota. Nové střechy obchodu a náměstí, výsadba na návsi, úpravy přejezdu Hrdinů, vodorovná hladina Dolejšáku.
+- Třívozová statická jednotka inspirovaná řadou 471 místo krátkého vozu. Výběr fasády pro dveře, nové detaily blízkých staveb, bran a veřejných ploch.
+- Osm nových výchozích pohledů. [Výsledky, srovnání a omezení](docs/v082/README.md).
+
 ## Samostatná větev auditu V0.8
 
 Přidán [atlas V0.8 a zadání pro modelování](docs/v081-audit/README.md) pro 76 evidovaných úseků a 16 dalších kontrol. Součástí jsou lokální přepínání ortofota a modelu, geometrické výpočty a samostatné vrstvy GIS. Herní kód beze změny.

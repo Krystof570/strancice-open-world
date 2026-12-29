@@ -1,5 +1,14 @@
 # Zpráva o testování
 
+## V0.8.2 · web
+
+[Protokol a vymezení testů](docs/v082/README.md) · [Jízdy obou verzí](docs/v082/jizdy.json) · [Zbylé nerovnosti](docs/v082/profily.csv)
+
+- Fyzika vozidla dokončila 22 z 22 tras. V části Revoluční předchozí verzi zastavila kolize. Na 30 783 společných vzorcích os je nula neprůchozích bodů a nula půlmetrových úseků s výškovým rozdílem přes 18 cm. Maximum rozdílu sklonu se zmenšilo, průměr i medián se mírně zvýšily.
+- Kontrola indexů a prostorových mezí obou LOD, 3 522 dílčích kroků na schodištích a lávce, osm jízd výtahů a 726 vzorků chodníků prošlo. Plošné testy dekódovaných povrchů proti 1 338 obrysům a 3 141 generovaným kolizím oplocení vyšly bez průniku.
+- Chromium s WebGL 2 běželo offline přes odpověď z lokální paměti. Chůze, myš, mapa, volba cíle, nástup a výstup, změna kamery a brzda byly prověřeny. První zkouška výtahu překročila časový limit softwarového WebGL. Následně prošla zkouška s omezeným vykreslováním i závěrečný běh nezměněného HTML bez omezení snímků. Kabina dokončila jízdu nahoru přes klávesu V i dolů přes tlačítko. Bez chyb JS a WebGL. Výkon na uživatelově zařízení zůstává neověřený.
+- Offline mapa a porovnávací galerie prošly zkouškou filtru, přepínačů, výběru záběrů a posuvníku včetně mobilní šířky 390 px. K dispozici je 28 dvojic záběrů s pevnou kamerou.
+
 ## Samostatná větev auditu V0.8
 
 [Technická kontrola V0.8](docs/v081-audit/technika.md) porovnala herní HTML s moduly větve, 1 338 obrysy a 3 927 segmenty. Zpracováno 1 296 730 trojúhelníků jemné sítě a 19 651 vzorků os. Reprodukční skript otestován na původním ZIPu. V Chromiu zkontrolovány doplňkové pohledy WebGL a samostatný atlas v šířkách 1 400 a 390 px včetně filtru, hledání, galerie a srovnání. Bez ověření soukromých snímků, aktuálních panoramat, nového sestavení hry nebo Unreal Enginu.

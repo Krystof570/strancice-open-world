@@ -37,3 +37,13 @@ for(const [n,x,z,a,b] of sorted.slice(0,40)){
 }
 fs.writeFileSync('Saved/Review/profiles.csv','\ufeff'+csv.join('\n')+'\n')
 for(const [n,x,z,a,b] of compare)if(!b[4]||b[3]>.18) console.log(n,x.toFixed(2),z.toFixed(2),b[3].toFixed(3),current.world.blocked(x,z),current.world.passable(x,z))
+const excluded=['osa;X;Z;vrstva_V081;vrstva_V082;volno_V081;volno_V082']
+const status={}
+for(const [name,x,z,a,b] of rows){
+ if(road(a)&&road(b))continue
+ const key=a[0]+' -> '+b[0]
+ status[key]=(status[key]||0)+1
+ excluded.push([name,x.toFixed(2),z.toFixed(2),a[0],b[0],a[4]?'ano':'ne',b[4]?'ano':'ne'].join(';'))
+}
+console.log('Outside paired sample',status)
+fs.writeFileSync('Saved/Review/excluded.csv','\ufeff'+excluded.join('\n')+'\n')

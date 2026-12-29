@@ -49,3 +49,18 @@ Metry se měří od severozápadu. X roste k východu a Z k jihu. Svislá souřa
 `browser.py` vykonává hru offline v Chromiu. Parametr `--sample-lift` v testovací kopii omezí počet vykreslených snímků pouze během jízdy kabinou při pomalém softwarovém WebGL. Simulace běží dál. `capture.py` přidá pouze pro měření ovládání kamery, zvýší počet najednou zpracovaných dlaždic a odečte canvas po jejich načtení. Doplňková jména na příkazové řádce vyberou konkrétní záběry. Hodnoty FPS z tohoto postupu nelze vztahovat na hráčův počítač.
 
 [Stav vydání, podklady a omezení](../../../../docs/v082/README.md)
+
+### Samostatné výstupy
+
+Přiložené dvojice herních pohledů lze bez nového běhu prohlížeče spojit s původním atlasem. Vytvořená mapa uchovává staré skóre i podklady a přidává stav prací V0.8.2. Přepínač dvojic zobrazuje nové srovnání.
+
+```sh
+python docs/v082/atlas.py docs/v082/pred docs/v082/po Saved/Review/Mapa_V082.html
+python Tools/Blender/Playable/v082/gallery.py docs/v082/pred docs/v082/po Saved/Review/Srovnani_V082.html
+```
+
+Herní ZIP lze sestavit samostatně následujícím příkazem po vytvoření herního HTML. Skript načte poslední uložené dvojice z repozitáře. Před vydáním další verze je proto potřeba aktualizovat oba adresáře a výsledky testů.
+
+```sh
+python Tools/Blender/Playable/v082/release.py Saved/Review/Strancice_V082.html Saved/Review/v082
+```

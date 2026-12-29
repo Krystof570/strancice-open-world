@@ -1,0 +1,151 @@
+Chromium • vydané HTML bez úprav
+--------------------------------
+Start Strančice Online V0.8.2 17
+PASS walk [1396.3423484870418, 1017.1162496081786] [1397.5592121212196, 1017.3999627481948]
+PASS camera 1.7998554642751416 2.1898554642751415
+PASS map and target
+PASS T C W Space E [601.4206336512651, 572.6149516896339] [604.8555016980957, 576.3672628912557] 6.645202187910751
+PASS lift up
+PASS lift down
+PASS offline, WebGL2 and JS
+
+Předchozí kontrola s výběrem snímků výtahu
+------------------------------------------
+Software lift rendering sampled
+Start Strančice Online V0.8.2 17
+PASS walk [1396.3423484870418, 1017.1162496081786] [1397.5592121212196, 1017.3999627481948]
+PASS camera 1.7998554642751416 2.1898554642751415
+PASS map and target
+PASS T C W Space E [601.4206336512651, 572.6149516896339] [604.9215429564949, 576.4394075414376] 6.70448278765241
+PASS lift up
+PASS lift down
+PASS offline, WebGL2 and JS
+
+Kontrola obou úrovní detailu a navigace
+---------------------------------------
+PASS 3522 walk steps, four stairs, 8 lift trips
+PASS indices and culling bounds for both detail levels
+PASS terrain, map boundaries, outside locations [
+  [ 'Ke Školce • mateřská škola', 1396, 1017 ],
+  [ 'Průmyslová • chodník', 601, 573 ],
+  [ 'Úzká • u Topolové', 677, 476 ],
+  [ 'Partyzánská', 979, 1088 ],
+  [ 'Revoluční • východ', 1357, 1051 ],
+  [ '8. května', 1247, 811 ],
+  [ 'Hrdinů • přejezd', 1270, 863 ],
+  [ 'Dolejšák • okolí', 1355, 805 ],
+  [ 'Na Vráž', 1127, 1323 ],
+  [ 'K Pískovně', 1052, 1597 ],
+  [ 'Spojovací', 955, 579 ],
+  [ 'U Parku', 958, 627 ],
+  [ 'Rudé armády • nároží', 754, 989 ],
+  [ 'Průmyslová • areál', 851, 744 ],
+  [ 'Stanice • autobusy', 948, 837 ],
+  [ 'Strančice • sever', 1200, 565 ],
+  [ 'Parčík mezi ulicemi', 1248, 821 ],
+  [ 'Galerie v 8. května', 1207, 818 ],
+  [ 'Náves • kostky', 881, 1030 ],
+  [ 'Přechod v Sokolské', 784, 959 ],
+  [ 'Vstup do parku', 912, 780 ],
+  [ 'Hala z Průmyslové', 881, 757 ],
+  [ 'Přístup od Hrdinů', 1054, 851 ],
+  [ 'Východní přechod', 1188, 956 ],
+  [ 'Řadové domy', 1014, 1573 ],
+  [ 'Výjezd od Pivovarské', 716, 1098 ],
+  [ 'Sokolská • stanice', 882, 903 ],
+  [ 'Rudé armády • přechod', 749, 956 ],
+  [ 'Okraj zahrad', 1340, 801 ],
+  [ 'Průmyslová • sjezdy', 621, 592 ],
+  [ 'Školka • podél plotu', 1392, 1027 ],
+  [ 'U Parku • odbočení', 920, 748 ],
+  [ 'Napojení Březové', 1199, 1192 ],
+  [ 'Zahrady nad tratí', 1159, 950 ],
+  [ 'Nádraží • vstup', 871, 904 ],
+  [ 'Cesta podél Dolejšáku', 1351, 805 ],
+  [ 'Most nad tratí • západ', 173, 567 ],
+  [ 'Západní křídlo stanice', 851, 906 ],
+  [ 'Čelo patrové jednotky', 947, 865 ],
+  [ 'Souprava z výšky', 908, 902 ],
+  [ 'Valby nad obchodem', 767, 996 ],
+  [ 'Štíty nad náměstím', 943, 966 ],
+  [ 'Zeleň na návsi', 881, 1030 ],
+  [ 'Zahradní • k obchodu', 729, 1001 ]
+]
+
+Objekty, chodníky, most
+-----------------------
+Padded fence colliders 3141
+{
+  doors: 1175,
+  short: 145,
+  miss: [],
+  waterVertices: 168,
+  waterY: [ -22.89453125 ],
+  triangles: 13873
+}
+Edge 719.9 735.38 -2.6589839999999985 m, max delta in 5 cm 0.0016667968749985995
+Edge 859.2 1215.74 4.677015625000004 m, max delta in 5 cm 0.004882812500017764
+Footpath 848.6 896.72 0 undefined 0.008150716145836512 { '7': 121 }
+Footpath 619.1 596 0 undefined 0.00207942708333686 { '5': 121 }
+Footpath 622.11 599 0 undefined 0.011435181284781493 { '5': 121 }
+Footpath 627.53 604 0 undefined 0.0031104586700667625 { '5': 121 }
+Footpath 1269.57 874.4 0 undefined 0.00020654296875122213 { '5': 121 }
+Footpath 1269.65 878.55 0 undefined 0.017513617706754303 { '5': 121 }
+Bridge maximum longitudinal grade 0.019745247083623563 vertical separation at track 6.60030390625
+
+Plošné průniky
+--------------
+Listed buildings 9 positive areas 0 total m2 0.0
+All footprints 1338 positive areas 0 total m2 0.0
+Fences including 17 regression sites 3141 positive areas 0 total m2 0.0
+Checked 20158 facets including paint and pond rim
+
+Profily silnic
+--------------
+Samples 31020 with asphalt/sett/paving in both builds 30783
+V081 mean 0.10265083335325904 p50 p95 p99 max 0.02192566294070275 0.4463988311516509 1.1856207022134413 17.328051585553794 step above .18m 18 axis point blocked 6
+V082 mean 0.10565256083445156 p50 p95 p99 max 0.03903303980710149 0.4244056865594814 0.9136717191211119 6.247003999494893 step above .18m 0 axis point blocked 0
+Outside paired sample { '-1 -> -1': 237 }
+
+Jízdy • úsek, m, RMS před a po, příčný sklon v %, stav před a po
+----------------------------------------------------------------
+Rudé armády 69.9 1.033 0.052 0.38 OK OK
+Revoluční 37.3 0.03 0.04 0.75 stop 908.5,953.9 OK
+Průmyslová 84.7 0.042 0.036 0.57 OK OK
+Úzká 94.6 0.046 0.046 0.09 OK OK
+Rudé armády 77 0.027 0.023 1.14 OK OK
+Partyzánská 107.7 0.067 0.06 3.97 OK OK
+Revoluční 80.6 0.038 0.032 2.6 OK OK
+Revoluční 94.5 0.081 0.069 4.02 OK OK
+Ke Školce 43.4 0.109 0.079 0.67 OK OK
+Na Vráž 129.8 0.094 0.063 4.77 OK OK
+Hrdinů 95.3 0.018 0.018 0.12 OK OK
+8. května 80.5 0.034 0.034 0.06 OK OK
+K Pískovně 94.9 0.033 0.031 1.07 OK OK
+U Parku 92.9 0.148 0.101 3.93 OK OK
+Spojovací 119.1 0.139 0.094 4.05 OK OK
+Sokolská 69.6 0.058 0.058 0.51 OK OK
+Březová 90.5 0.076 0.068 6.84 OK OK
+Pivovarská 70.3 0.074 0.072 1.77 OK OK
+Pražská 149 0.097 0.069 3.46 OK OK
+V Březince 102.3 0.078 0.062 5 OK OK
+Hrdinů 14.3 0.111 0.103 0.35 OK OK
+Družstevní 64.5 0.238 0.159 1.85 OK OK
+
+Interaktivní mapa a galerie
+---------------------------
+Mapa Strančice Online · Mapa oprav V0.8.2 []
+92 z 92 karet　·　7 bez bodu
+mobile dialog width 356
+width [390, 390] []
+Srovnani Strančice Online · srovnání světa []
+width [390, 390] []
+
+Opakované sestavení
+-------------------
+Road tiles 1555 triangles 20158
+Invalid core samples 4209 lake [1323.4, 808.37, 1395.36, 854.41, -22.89453125]
+Frontages 1175 annexes 5
+Replaced train triangles per LOD [9698, 1281]
+Strancice_V082.html 34510639
+rebuild ec8d89e5facba9ec00315628d3e430eadae4ca5507bf8da4a1f01ff04ca672eb artifact ec8d89e5facba9ec00315628d3e430eadae4ca5507bf8da4a1f01ff04ca672eb
