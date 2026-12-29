@@ -1,0 +1,6 @@
+#service{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;color:#f6fafb;background:#0b2433ed;border-radius:10px;padding:9px 16px 10px;box-shadow:0 4px 16px #13263c26;font:600 14px/1.5 system-ui;min-width:305px}
+#service b{display:inline-block;background:#65cd9e;color:#052632;padding:0 7px;border-radius:4px;margin-right:8px}
+#service small{display:block;color:#c3d6e0;font-size:12px;margin-top:3px}
+#service em{float:right;color:#ffd273;font-style:normal;padding-left:14px}
+.aboard #dash,.aboard footer,.aboard #checkpoint,.aboard #mode,.aboard #lift,.aboard #status,.aboard #tip{display:none!important}
+@media(max-width:850px){#service{top:68px;min-width:220px;font-size:11px}#service small{font-size:10px}}
