@@ -1,5 +1,10 @@
 # Změny
 
+## Samostatná větev auditu V0.8
+
+Přidán [atlas V0.8 a zadání pro modelování](docs/v081-audit/README.md) pro 76 evidovaných úseků a 16 dalších kontrol. Součástí jsou lokální přepínání ortofota a modelu, geometrické výpočty a samostatné vrstvy GIS. Herní kód beze změny.
+
+
 ## V0.8 · web · 29. 12. 2026
 
 - Čtyři výtahy s přivoláním, automatickým nástupem a dveřmi. Úpravy lávky, nástupišť, trolejí, vybavení stanice a podloubí na náměstí.

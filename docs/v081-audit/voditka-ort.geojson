@@ -1,0 +1,560 @@
+{
+ "type": "FeatureCollection",
+ "credit": "© ČÚZK a Zeměměřický úřad · CC BY 4.0 · převod EPSG:25833 do WGS84",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "30",
+    "typ": "přechod Sokolská",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      894,
+      901
+     ],
+     [
+      894,
+      905
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.67789,
+      49.949198
+     ],
+     [
+      14.67789,
+      49.949162
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "37",
+    "typ": "přechod Rudé armády",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      758,
+      974
+     ],
+     [
+      764,
+      970
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.675998,
+      49.948536
+     ],
+     [
+      14.676082,
+      49.948572
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "38",
+    "typ": "druhá zebra u Zahradní",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      730,
+      1006
+     ],
+     [
+      732,
+      998
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.67561,
+      49.948247
+     ],
+     [
+      14.675638,
+      49.948319
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "K9",
+    "typ": "přes hlavní komunikaci",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      914,
+      939
+     ],
+     [
+      920,
+      946
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.678171,
+      49.948857
+     ],
+     [
+      14.678255,
+      49.948794
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "K9",
+    "typ": "přes parkovací příjezd",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      922,
+      949
+     ],
+     [
+      929,
+      957
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.678283,
+      49.948767
+     ],
+     [
+      14.678381,
+      49.948695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "K9",
+    "typ": "jižní přechod",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      890,
+      987
+     ],
+     [
+      897,
+      989
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.677839,
+      49.948424
+     ],
+     [
+      14.677937,
+      49.948406
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "K7",
+    "typ": "přechod u školy",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      683,
+      1106
+     ],
+     [
+      687,
+      1113
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.674961,
+      49.947346
+     ],
+     [
+      14.675017,
+      49.947283
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "33",
+    "typ": "severní krytí",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      866,
+      855.5
+     ],
+     [
+      932,
+      857
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.677497,
+      49.949606
+     ],
+     [
+      14.678417,
+      49.949595
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "33",
+    "typ": "jižní krytí",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      905,
+      871.5
+     ],
+     [
+      970,
+      873
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.678041,
+      49.949463
+     ],
+     [
+      14.678947,
+      49.949452
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "31",
+    "typ": "lávka přibližně",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      902,
+      886
+     ],
+     [
+      932,
+      849
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.678,
+      49.949333
+     ],
+     [
+      14.678416,
+      49.949667
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "K2",
+    "typ": "delší křídlo, vodítko hřebene",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      925,
+      980
+     ],
+     [
+      961,
+      1006
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.678327,
+      49.948488
+     ],
+     [
+      14.67883,
+      49.948256
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "41",
+    "typ": "vnější lem zeleně včetně korun",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      882,
+      1025
+     ],
+     [
+      887,
+      1018
+     ],
+     [
+      893,
+      1011
+     ],
+     [
+      897,
+      1012
+     ],
+     [
+      898,
+      1020
+     ],
+     [
+      901,
+      1029
+     ],
+     [
+      895,
+      1036
+     ],
+     [
+      887,
+      1032
+     ],
+     [
+      882,
+      1025
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.67773,
+      49.948082
+     ],
+     [
+      14.677799,
+      49.948145
+     ],
+     [
+      14.677882,
+      49.948208
+     ],
+     [
+      14.677938,
+      49.948199
+     ],
+     [
+      14.677953,
+      49.948127
+     ],
+     [
+      14.677995,
+      49.948047
+     ],
+     [
+      14.677912,
+      49.947983
+     ],
+     [
+      14.6778,
+      49.948019
+     ],
+     [
+      14.67773,
+      49.948082
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "34",
+    "typ": "západní střecha",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      848,
+      882
+     ],
+     [
+      866,
+      882
+     ],
+     [
+      866,
+      896
+     ],
+     [
+      848,
+      896
+     ],
+     [
+      848,
+      882
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.677247,
+      49.949367
+     ],
+     [
+      14.677498,
+      49.949367
+     ],
+     [
+      14.677499,
+      49.949241
+     ],
+     [
+      14.677248,
+      49.949241
+     ],
+     [
+      14.677247,
+      49.949367
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "usek": "39",
+    "typ": "světlá západní střecha",
+    "zdroj": "ORT · ruční odečet, řádově jednotky metrů",
+    "XZ_m": [
+     [
+      702,
+      964
+     ],
+     [
+      708,
+      960
+     ],
+     [
+      724,
+      983
+     ],
+     [
+      732,
+      979
+     ],
+     [
+      739,
+      988
+     ],
+     [
+      723,
+      996
+     ],
+     [
+      702,
+      964
+     ]
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.675217,
+      49.948623
+     ],
+     [
+      14.675301,
+      49.94866
+     ],
+     [
+      14.675525,
+      49.948453
+     ],
+     [
+      14.675636,
+      49.94849
+     ],
+     [
+      14.675734,
+      49.948409
+     ],
+     [
+      14.675512,
+      49.948336
+     ],
+     [
+      14.675217,
+      49.948623
+     ]
+    ]
+   }
+  }
+ ]
+}

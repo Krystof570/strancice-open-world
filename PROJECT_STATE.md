@@ -1,5 +1,10 @@
 # Stav projektu
 
+## Samostatná větev auditu V0.8
+
+[Nezávislá kontrola V0.8](docs/v081-audit/README.md) vychází z 1360dda. Pracuje s dodanou webovou hrou, ORT a osami projektu. Přímé porovnání 421 soukromých fotografií a nové ověření Street View chybí. Žádné úpravy hry ani souběžné V0.8.1.
+
+
 ## V0.8 · web · 29. 12. 2026
 
 [Sestavení a ovládání](Tools/Blender/Playable/v08/README.md) · [Stav 76 úseků](Tools/Blender/Playable/v08/COVERAGE.md)
