@@ -12,6 +12,20 @@ function capRoof(m,id,eave,clay,sections){
   m.tri(at(a),at(l),at(d),color)
   m.tri(at(c),at(r),at(b),color)
   rail(l,r,.21,.157,color)
+  // Recessed rooflights in the street-facing pitch. The visible roof quad
+  // is triangulated on d-r, so project each corner to its own exact facet.
+  if((id===14545101&&color===clay)||id===26715023){
+   const pitch=(s,t,h)=>{
+    const A=at(d),B=at(c),C=at(r),D=at(l)
+    return A.map((a,j)=>a+(s>=t?(B[j]-a)*s+(C[j]-B[j])*t:(D[j]-a)*t+(C[j]-D[j])*s)+(j===1?h:0))
+   }
+   for(const f of [.41,.69]){
+    const pane=(w,h,offset,col,k)=>m.quad(pitch(f-w,.36-h,offset),pitch(f+w,.36-h,offset),pitch(f+w,.36+h,offset),pitch(f-w,.36+h,offset),col,k)
+    pane(.038,.081,.063,0xa29589,0)
+    pane(.032,.068,.084,0x354956,2)
+    pane(.002,.07,.092,0xab9d91,0)
+   }
+  }
   for(const [p,q] of [[a,l],[d,l],[b,r],[c,r]]){
    const dx=q[0]-p[0],dz=q[1]-p[1],L=Math.hypot(dx,dz)
    const edge=(t,f)=>[p[0]+t*dx-f*dz/L,eave+t*q[2]+.045,p[1]+t*dz+f*dx/L]
@@ -190,11 +204,34 @@ district(892,1021,27,(m,post,bench)=>{
  }
  for(let i=0;i<26;i++){
   const x=890+4.4*Math.cos(i*2.4),z=1025+3.1*Math.sin(i*.94)+i*.19
-  if(Math.abs(x-893)<1||!contains(ring,x,z))continue
-  broadleaf(m,x,z,1.32+.64*Math.cos(i*.72),i)
+  if(Math.abs(x-893)<1.17||!contains(ring,x,z))continue
+  shrub(m,x,z,1.09+.44*Math.cos(i*.72),i)
  }
  bench(891.36,1021.31,-1.42)
  fixedWalls.push([891.36,1021.31,.15,-.989,1.02,.37])
  lamp(m,894.94,1019.21,-.5)
  fixedWalls.push([894.94,1019.21,1,0,.18,.18])
+})
+function shrub(m,x,z,r,k){
+ const y=height(x,z)
+ for(let i=0;i<8;i++){
+  const p=(j,f)=>[x+r*Math.cos(.7854*j+f*.23)*(1-.24*f),y+r*(f*.69+.056*Math.sin(2.3562*j+k)),z+.78*r*Math.sin(.7854*j+f*.23)]
+  const color=[0x476237,0x496832,0x637738,0x556f3c][k%4]
+  m.quad(p(i,0),p(i,1),p(i+1,1),p(i+1,0),color,6)
+  m.tri(p(i,1),[x+.19*r,y+1.03*r,z],p(i+1,1),color,6)
+ }
+}
+district(1361,829,49,m=>{
+ const ring=geoData.ponds.find(r=>contains(r,1361,829))
+ for(let i=0;i<ring.length-1;i++){
+  const [a,b]=ring[i],[c,d]=ring[i+1],L=Math.hypot(c-a,d-b)
+  for(let j=0;j<L;j+=1.67){
+   const f=j/L,seed=i*31+Math.floor(j*7),dist=2.1+Math.cos(seed*.44)*1.17
+   const x=a+(c-a)*f,z=b+(d-b)*f
+   if(z<818||seed%5===1)continue
+   const sign=contains(ring,x+(d-b)/L,z-(c-a)/L)?-1:1
+   const u=x+sign*(d-b)*dist/L,v=z-sign*(c-a)*dist/L
+   if(passable(u,v)&&!overlapsPaving(u,v,1,0,.79,.79))shrub(m,u,v,.53+.11*(seed%9),seed)
+  }
+ }
 })

@@ -42,4 +42,23 @@ def apply(page,here):
     i=page.index(' // The grass island')
     page=page[:i]+page[page.index(' post(894.58',i):]
     patch('0,1.46,y+2.82','0,1.64,y+2.82')
+    patch("core(a+32,b+32)&&!spec.paving","core(a+32,b+32)&&a>642&&a+32<1044&&b>746&&b+32<1204&&!spec.paving")
+    patch("for(const row of extraStops){",read("stops.js")+"\nfor(const row of extraStops){")
+    patch("if(!clear(a,b)||activeCars()", "if(!clear(a,b)||blocked(a,b)||activeCars()")
+    patch('Math.hypot(x-d.a,s-d.b)<span+d.r','Math.hypot(x-d.a,s-d.b)<Math.min(span+d.r,d.range??Infinity)')
+    patch('if(j>=L*.42&&j<L*.42+3.1)continue','''if(j>=L*.42&&j<L*.42+3.1){
+     // A recessed paired gate is generated at both levels of detail.
+     if(high){
+      const [x,z]=point(j,offset+.38)
+      if(passable(x,z)&&!overlapsPaving(x,z,u,v,1.02,.16)){
+       const y=height(x,z)
+       for(const side of [-1,1]){
+        m.box(x+side*.495*u,y+.88,z+side*.495*v,.958,1.58,.084,0x535756,yaw,24)
+        m.box(x+side*.495*u,y+1.68,z+side*.495*v,.972,.064,.125,0x363937,yaw)
+       }
+       tile.props.push([x,z,u,v,.993,.142])
+      }
+     }
+     continue
+    }''')
     return page

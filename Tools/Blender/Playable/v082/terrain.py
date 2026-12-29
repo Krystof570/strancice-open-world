@@ -30,6 +30,10 @@ def prepare(spec,root):
     z,x=np.mgrid[:2018:2,:2018:2]
     rail=np.maximum.reduce([851-z,z-886,876-x,x-950])
     blend=(1-ease((d-1.6)/4))*ease((rail-2)/8)
+    # These approaches already had a gentler longitudinal grade in V081.
+    # Feather to that solution across the verge instead of smoothing twice.
+    for left,top,right,bottom in [(661,460,720,579),(1130,799,1264,863),(774,898,850,970)]:
+        blend*=ease(np.maximum.reduce([left-x,x-right,top-z,z-bottom])/14)
     for sigma in (1.42,1.14):
         new+=blend*np.clip(gaussian_filter(new,sigma)-new,-.15,.15)
     verge=new+.130*(1-ease((d-2.85)/3))
@@ -57,7 +61,8 @@ def prepare(spec,root):
     layers[8]=layers[8].difference(neck)
     # Forecourt and shop pedestrian connections stop at the carriageway.
     pads=[Polygon(p) for p in (
-        [(848,894.52),(866,894.87),(874,895.22),(874,898.52),(848,898.02)],
+        [(848,894.52),(866,894.87),(874,895.22),(874,899.35),(848,898.92)],
+        [(755.03,974.83),(758.09,972.67),(760.93,979.45),(752.91,983.81),(746.4,988.55),(739.42,994.19),(733.55,997.19),(733.04,995.44),(755.12,976.81)],
         [(733,995.31),(743.8,986.12),(750.3,981),(754.7,977.4),(755.66,979.73),(734,997.28)],
         [(732.54,1002),(731.48,1006.9),(729.72,1006.5),(730.61,1002)])]
     layers[7]=layers[7].union(sh.union_all(pads).difference(sh.union_all([layers[k] for k in range(7)])))

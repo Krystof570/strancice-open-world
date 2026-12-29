@@ -60,6 +60,11 @@ def remove_old(spec):
         remove=inside&(np.isin(col,[0x37383b,0x447380,0xdddcd0,0x2b3036,0x292a29,0x983331,0xc6a743,0x575b53,
                                      0xaba299,0xf0e8cd,0xd4dfde,0x56524c])|((y>-14.96)&np.isin(col,[0x76573f,0x9b9a98])))
         counts[lod]+=int(remove.sum())
+        # Duplicated half of the border house belongs to a clipped centre
+        # tile. The complete generated footprint supersedes it.
+        old=(x>719.37)&(x<729.76)&(z>730.2)&(z<739.25)&(y>-3.34)
+        remove|=old&np.isin(col,[0x545352,0x9da78c,0x566c74,0x899399,0xa1a099,0x736f6b,0xd6dad4,0x685448,0x567381,0x41535a])
+        remove|=(x>886)&(x<895.6)&(z>1011)&(z<1023.2)&np.isin(col,[0x52693b,0x426035,0xb7ad9a])
         for i,area in areas.items():
             a,b,c,d=area.bounds
             near=(x>a)&(x<c)&(z>b)&(z<d)&(y>roofs[i]-.07)

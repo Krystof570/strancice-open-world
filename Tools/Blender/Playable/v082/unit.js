@@ -106,4 +106,5 @@ function railcar(m,X,dir,series,detail){
 for(const [x,dir,id] of consist){
  district(x,868,18,m=>railcar(m,x,dir,id,false))
  district(x,868,2,m=>railcar(m,x,dir,id,true))
+ districts[districts.length-1].range=42
 }

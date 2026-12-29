@@ -14,7 +14,7 @@ def install(patch):
   if(row&&front)continue''')
     patch('if(!school&&i===1&&level===0&&j===0){','''if(front&&!level&&j===door&&!row){
     const foot=height(x+(u-x)*f,s+(v-s)*f)
-    const threshold=clamp(foot,base-.58,base+.43)
+    const threshold=clamp(foot,base-.75,base+.49)
     along(f,threshold+1.105,1.33,2.38,.16,0xe5ddd0)
     along(f,threshold+1.11,1.09,2.24,.21,[0x564738,0x41494b,0x5b3931,0x414e45][seed%4])
     along(f,threshold+1.56,seed%2?.33:.79,.8,.237,0x304453,2)
@@ -53,8 +53,8 @@ def install(patch):
     patch('const y=height(x,z)\n m.box(x,y+.22*h','h*=.91+.14*Math.sin(i*1.6+x*.43)\n const y=height(x,z)\n m.box(x,y+.22*h')
     patch('r,b+(t-.23)*r*1.98','r*(1+.14*Math.cos(k+j*2.0944)),b+(t-.23)*r*1.98+.09*r*Math.sin(k+j*2.0944)')
     patch('if(core(a,b))continue\n  m.quad(p(a,b)', '''if(core(a,b)){
-   if(Math.min(a-630,1054-a,b-734,1214-b)<4){
-    const q=(x,z)=>[x,earth(x,z,1009)-.095,z]
+   if(Math.min(a-630,1054-a,b-734,1214-b)<12){
+    const q=(x,z)=>[x,earth(x,z,1009)-.071*clamp(Math.min(x-630,1056-x,z-734,1216-z)*.5,0,1),z]
     m.quad(q(a,b),q(a,b+2),q(a+2,b+2),q(a+2,b),color,1)
    }
    continue
