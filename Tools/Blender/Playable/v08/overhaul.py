@@ -41,8 +41,11 @@ def upgrade(compose,spec,grid,root,here):
     patch('if(!drivingNow&&(a||b)){','animateLift(dt);if(!ride&&!drivingNow&&(a||b)){')
     patch('window.playStats={','window.playStats={lift:ride?.l.i??null,deck,')
     insert("places.forEach(([name,a,b],i)=>{","""for(const [i,[a,b,u,v,tx,tz,gx,gz]] of spec.lifts.entries()){
-      places.push(['Výtah '+(i+1)+' · dolní vstup',gx,gz,a,b,-.12])
-      places.push(['Výtah '+(i+1)+' · lávka',tx,tz,a,b,-.12,-7.55])
+      const step=i===0?1.38:.77
+      const low=clear(gx+u*step,gz+v*step)?step:0
+      const high=safe(tx+u*step,tz+v*step,-7.55)?step:0
+      places.push(['Výtah '+(i+1)+' · dolní vstup',gx+u*low,gz+v*low,a,b,-.14])
+      places.push(['Výtah '+(i+1)+' · lávka',tx+u*high,tz+v*high,a,b,-.14,-7.55])
     }""")
     patch('jump(places.length-1)','jump(17)')
     def section(a,b,code):

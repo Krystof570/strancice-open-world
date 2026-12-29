@@ -23,3 +23,14 @@ def expand(patch,insert,read,section):
     patch('window.playStats={','window.playStats={id,traffic:activeCars().map(t=>[t.x,t.s]),walkers:activeWalkers().map(t=>t.d),')
     insert('places.forEach(([name,a,b],i)=>{',read('places.js'))
     insert(' jump(0);quality(1);begin();',read('streets.js'))
+    patch('const ranges=[56,78,112,154],widths=[640,840,1152,1580]', 'const ranges=[50,70,112,154],widths=[576,752,1152,1580]')
+    patch('distance>[12,22,42,70]', 'distance>[7,15,42,70]')
+    patch('gl.disable(gl.DEPTH_TEST);gl.useProgram(sky);','gl.disableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.disable(gl.DEPTH_TEST);gl.useProgram(sky);')
+    patch('const wanted=[]','const wanted=[];frontToBack(x,s)')
+    insert('function stream(span){',"""let sortX=-Infinity,sortS=-Infinity
+function frontToBack(a,b){
+ if(Math.abs(a-sortX)+Math.abs(b-sortS)<5)return
+ sortX=a;sortS=b
+ const score=([u,,v])=>(a-u)**2+(b-v)**2
+ tiles.sort((p,q)=>score(p)-score(q))
+}""")

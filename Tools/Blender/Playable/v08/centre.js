@@ -87,13 +87,30 @@ district(932,975,36,({box},post,bench)=>{
   box(x,h+.033,z,.46,.046,.46,0x584f49,yaw)
   for(let j=0;j<6;j++)box(x+.056*(j-2.5),h+.06,z,.019,.021,.34,0x24292a)
  }
- for(const [a,b] of [[936.98,965.15],[930.49,956.28],[947.26,957.61]]){
-  const h=height(a,b)
-  for(const y of [3.15,6.16,9.17]){
-   for(let i=0;i<11;i++){
-    const t=.92+i*.135
-    box(a+1.22*Math.cos(t),h+y-.12,b+1.22*Math.sin(t),.17,.064,.11,0x8c8176,t+1.57)
-   }
+ // North arcade. Align mouldings with the existing three spans and slab levels.
+ const ledge=(t,d,y,w,h,depth,c)=>box(936.98-.5905*t-.807*d,y,965.15-.807*t+.5905*d,w,h,depth,c,-2.2025)
+ for(let i=0;i<3;i++){
+  const t=(i+.5)*3.664
+  for(let j=0;j<=30;j++){
+   const r=j/15-1
+   ledge(t+r*1.52,.092,-8.705-.48*r*r,.12,.068,.084,0xd3a59a)
+  }
+  for(const y of [-7.69,-5.30,-2.91]){
+   if(i===0)continue
+   ledge(t,.214,y,1.79,.075,.29,0xb4a896)
+   for(const a of [-.26,.26])ledge(t+a,.26,y+.626,.046,1.25,.069,0xe6e1d7)
+  }
+ }
+ for(const t of [0,3.664,7.328,10.992]){
+  ledge(t,.08,-11.09,.51,.28,.11,0x96857a)
+  ledge(t,.08,-9.19,.51,.075,.14,0xc79991)
+ }
+ for(let j=0;j<3;j++){
+  const y=-8.28+j*2.39
+  ledge(1.175,1.199,y,2.35,.105,.04,0xc7bdb1)
+  for(let i=0;i<16;i++){
+   const t=Math.PI*(i+.5)/32
+   box(936.98+1.2*(.5905*Math.sin(t)-.807*Math.cos(t)),y,965.15+1.2*(.807*Math.sin(t)+.5905*Math.cos(t)),.124,.105,.045,0xc7bdb1,.939-t)
   }
  }
 })
