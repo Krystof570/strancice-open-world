@@ -1,0 +1,52 @@
+const {chromium}=require('playwright-core'),path=require('node:path'),fs=require('node:fs')
+const {pathToFileURL}=require('node:url'),assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--enable-gpu']})
+ try{
+  const p=await b.newPage({viewport:{width:1080,height:680},offline:true})
+  const errors=[]
+  p.on('pageerror',e=>{if(errors.length<2)errors.push(e.message)})
+  p.setDefaultTimeout(45000)
+  const stats=()=>p.evaluate(()=>window.playStats)
+  await p.goto(pathToFileURL(path.resolve(process.argv[2]||'Saved/Review/Strancice_V081.html')).href)
+  await p.locator('#loader').waitFor({state:'hidden'})
+  await p.click('#resume')
+  const results=[]
+  for(const id of [27,28,29,30,31,34,35,36,37,8,26,32]){
+   await p.selectOption('#place',String(id))
+   await p.evaluate(()=>document.activeElement.blur())
+   await p.waitForFunction(k=>playStats.id===k&&playStats.pending===0,id)
+   const name=await p.locator('#place option:checked').innerText()
+   await p.keyboard.press('t')
+   await p.waitForFunction(()=>playStats.drivingNow)
+   const start=await stats()
+   await p.keyboard.down('w')
+   const run=await p.evaluate(async origin=>{
+    let d=0,v=0,i=0
+    const dist=()=>Math.hypot(playStats.position[0]-origin[0],playStats.position[1]-origin[1])
+    for(;i<360;i++){
+     await new Promise(r=>requestAnimationFrame(r))
+     d=dist();v=Math.max(v,playStats.speed)
+     if(d>13||v>1&&playStats.speed===0)break
+    }
+    return {d:+d.toFixed(2),speed:+(v*3.6).toFixed(1),frames:i}
+   },start.position)
+   await p.keyboard.up('w')
+   await p.keyboard.down('Space')
+   await p.waitForFunction(()=>playStats.speed<.1)
+   await p.keyboard.up('Space')
+   if(process.env.QA_OUTPUT&&[27,31,35,8].includes(id)){
+    fs.mkdirSync(process.env.QA_OUTPUT,{recursive:true})
+    await p.screenshot({path:path.join(process.env.QA_OUTPUT,'car'+id+'.jpg'),quality:90})
+   }
+   await p.keyboard.press('e')
+   await p.waitForFunction(()=>!playStats.drivingNow)
+   console.log(id,name,run.d,run.speed)
+   results.push({id,name,...run})
+  }
+  if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(results,null,2))
+  assert.equal(await p.evaluate(()=>document.querySelector('#scene').getContext('webgl2').getError()),0)
+  assert.deepEqual(errors,[])
+  assert(results.every(r=>r.d>=13))
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

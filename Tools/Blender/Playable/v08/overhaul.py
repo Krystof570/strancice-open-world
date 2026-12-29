@@ -2,10 +2,12 @@ from shafts import elevators
 from compact import compact
 from integrate import expand,pack
 
-def upgrade(compose,spec,grid,root,here):
+def upgrade(compose,spec,grid,root,here,profile=None):
     elevators(spec,grid)
-    compact(spec)
     spec['region']=pack(root/'Geo/Processed')
+    if profile is not None:
+        grid=profile(spec,grid,root)
+    compact(spec)
     def read(file):return (here/file).read_text('utf8')
     page=compose(spec,grid)
     def patch(a,b):

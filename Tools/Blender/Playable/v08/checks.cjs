@@ -1,9 +1,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const page=fs.readFileSync('Saved/Review/Strancice_V08.html','utf8')
+const page=fs.readFileSync(process.argv[2]||'Saved/Review/Strancice_V08.html','utf8')
 const spec=JSON.parse(page.split('const spec=')[1].split(';')[0])
 const bytes=require('node:zlib').gunzipSync(Buffer.from(page.split('const grid=await unzip("')[1].split('"')[0],'base64'))
 const dem=new Uint16Array(Uint8Array.from(require('node:zlib').gunzipSync(Buffer.from(spec.region.raw,'base64'))).buffer)
-const world=vm.createContext({grid:Uint8Array.from(bytes).buffer,spec,console,dem})
+const sections=spec.paving&&new Uint16Array(Uint8Array.from(require('node:zlib').gunzipSync(Buffer.from(spec.paving.raw,'base64'))).buffer)
+const world=vm.createContext({grid:Uint8Array.from(bytes).buffer,spec,console,dem,sections})
 function part(a,b){const i=page.indexOf(a),j=page.indexOf(b,i);assert(i>=0&&j>i,a);return page.slice(i,j)}
 const run=s=>vm.runInContext(s,world)
 run(`let x,s,yaw=0,pitch=0,flight=0,dirty=false,drivingNow=false
