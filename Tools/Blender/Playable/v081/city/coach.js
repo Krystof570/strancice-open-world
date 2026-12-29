@@ -50,6 +50,10 @@ function makeCoach(i){
   }
   // Common landing at the ends. One flight hugs each side of the corridor.
   floor(side*11.06,1.27,0,4.24,2.57)
+  box(side*8.15,.496,.78,1.72,.126,1.115,0x4c555b)
+  box(side*8.14,.86,.27,1.7,.75,.098,0x65727c)
+  box(side*10.94,3.98,0,4.42,.098,2.26,liner)
+  box(side*10.92,3.896,0,3.34,.043,.19,0xfff7ce,0,6)
   for(let j=-3;j<=3;j++){
    const a=j*1.923-.84
    for(const h of [1.672,3.456]){
@@ -76,8 +80,9 @@ function makeCoach(i){
    if(j%2===0)box(u,h+.41,.22,.034,.84,.034,metal)
   }
   for(const y of [2.343,4.247]){
-   box(5.39*side,y,0,.068,.176,1.12,0x131e26)
-   cabLabel(m,'S9  STRANČICE',5.35*side,y,0,side*Math.PI/2,1.068,.15)
+   box(6.32*side,y,0,.068,.176,1.12,0x131e26)
+   cabLabel(m,'S9  STRANČICE',6.28*side,y,0,side*Math.PI/2,1.068,.15)
+   cabLabel(m,'S9  STRANČICE',6.36*side,y,0,-side*Math.PI/2,1.068,.15)
   }
   const cab=i===0&&side===1||i===2&&side===-1
   if(cab){
@@ -99,6 +104,24 @@ function makeCoach(i){
   const h=l?2.54:.55,sign=u<0?-1:1
   for(const side of [-1,1]){
    const v=side*.82,blue=i===0&&l?0x773b40:0x1f517c
+   if(side===1&&Math.abs(u+2.42)<.06||side===-1&&Math.abs(u-1.45)<.06){
+    box(u,h+.811,v+.23*side,.271,.675,.336,i===1?0x993c25:0x525b50)
+    box(u-sign*.235,h+.482,v+.23*side,.24,.174,.35,0x2d3948)
+    for(const k of [-1,1]){
+     box(u-sign*.075,h+.845,v+.23*side+k*.189,.201,.305,.088,0x555451)
+     box(u-sign*.196,h+.715,v+.23*side+k*.17,.084,.093,.092,0xd1a385)
+    }
+    box(u,h+1.239,v+.23*side,.22,.257,.206,0xd1a385)
+    box(u,h+1.356,v+.23*side,.244,.092,.225,0x392a24)
+   }
+  }
+ }
+ return m.upload()
+}
+function makeRow(){
+ const m=builder(),{box}=m,u=0,h=0,sign=1,blue=0x1f517c
+ for(const side of [-1,1]){
+   const v=side*.82
    box(u,h+.23,v,.25,.46,.18,0x4f565a)
    box(u,h+.415,v,.49,.136,.948,blue)
    box(u+sign*.218,h+.805,v,.117,.83,.94,blue)
@@ -112,17 +135,6 @@ function makeCoach(i){
     box(u+sign*.145,h+1.197,z,.028,.147,.311,0xe3e5e3)
    }
    for(const d of [-.47,0,.47])box(u,h+.656,v+d,.39,.066,.049,0x7d8b99)
-   if(side===1&&Math.abs(u+2.42)<.06||side===-1&&Math.abs(u-1.45)<.06){
-    box(u,h+.811,v+.23*side,.271,.675,.336,i===1?0x993c25:0x525b50)
-    box(u-sign*.235,h+.482,v+.23*side,.24,.174,.35,0x2d3948)
-    for(const k of [-1,1]){
-     box(u-sign*.075,h+.845,v+.23*side+k*.189,.201,.305,.088,0x555451)
-     box(u-sign*.196,h+.715,v+.23*side+k*.17,.084,.093,.092,0xd1a385)
-    }
-    box(u,h+1.239,v+.23*side,.22,.257,.206,0xd1a385)
-    box(u,h+1.356,v+.23*side,.244,.092,.225,0x392a24)
-   }
-  }
  }
  return m.upload()
 }

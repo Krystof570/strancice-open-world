@@ -2,19 +2,30 @@ const gpu=gl.createBuffer()
 gl.bindBuffer(gl.ARRAY_BUFFER,gpu)
 gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(await unzip(unit.raw)),gl.STATIC_DRAW)
 const cars=[0,1,2].map(i=>({far:limited(i),badge:badges(i)}))
+let rowMesh
+const rowBuffers=seats.map((rows,i)=>{
+ const buffer=gl.createBuffer()
+ gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rows.flatMap(([u,l])=>[u,l?2.54:.55,Math.sign(u),i===0&&l?1:0])),gl.STATIC_DRAW)
+ return buffer
+})
 const shader=program(`
  layout(location=0) in vec3 point;
  layout(location=1) in vec4 tint;
  layout(location=2) in vec4 shift;
  layout(location=3) in vec4 move;
+ layout(location=4) in vec4 row;
  uniform vec3 eye,forward,right,up;
  uniform vec2 projection;
  uniform float scale;
  uniform float wheel;
+ uniform vec3 hinge;
+ uniform float skin;
  out vec3 rgb,world,local;
  flat out float kind;
  void main(){
   vec3 q=point*scale;
+  if(row.z!=0.)q.xy=vec2(q.x*row.z+row.x,q.y+row.y);
   if(tint.w==4.){
    vec2 offset=vec2(sign(q.x)*1.31,0.454);
    float w=wheel;
@@ -24,10 +35,12 @@ const shader=program(`
   local=q;
   float c=cos(shift.w),s=sin(shift.w);
   world=shift.xyz+vec3(c*q.x-s*q.z,q.y+move.x*q.x,s*q.x+c*q.z);
+  if(skin==2.)world+=hinge*clamp(q.x*2.5,-.5,.5);
   vec3 ray=world-eye;
   float d=dot(ray,forward);
   gl_Position=vec4(vec2(dot(ray,right),dot(ray,up))*projection,1.00066*d-.192,d);
   rgb=tint.rgb/255.;kind=tint.a;
+  if(row.w>.5&&tint.r==31.)rgb=vec3(.48,.22,.22);
  }`,`
  in vec3 rgb,world,local;
  flat in float kind;
@@ -93,7 +106,8 @@ function draw(eye,f,r,up,lx,ly,span){
  gl.uniform1f(loc('wheel'),t/.454)
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
  for(const a of [2,3])gl.disableVertexAttribArray(a)
- function issue(mesh,p,skin=0,dx=0,dz=0){
+ gl.vertexAttrib4f(4,0,0,0,0)
+ function issue(mesh,p,skin=0,dx=0,dz=0,seatCar=-1){
   const packed=typeof mesh==='string'
   const [offset,count]=packed?unit.ranges[mesh]:[0,mesh.count]
   gl.bindBuffer(gl.ARRAY_BUFFER,packed?gpu:mesh.obj)
@@ -104,7 +118,14 @@ function draw(eye,f,r,up,lx,ly,span){
   gl.vertexAttrib4f(3,p[4],dx,dz,0)
   gl.uniform1f(loc('skin'),skin)
   gl.uniform1f(loc('scale'),packed?.0005:1)
-  gl.drawArrays(gl.TRIANGLES,offset,count)
+  if(seatCar<0)gl.drawArrays(gl.TRIANGLES,offset,count)
+  else{
+   gl.bindBuffer(gl.ARRAY_BUFFER,rowBuffers[seatCar])
+   gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,4,gl.FLOAT,false,16,0)
+   gl.vertexAttribDivisor(4,1)
+   gl.drawArraysInstanced(gl.TRIANGLES,0,count,seats[seatCar].length)
+   gl.disableVertexAttribArray(4);gl.vertexAttribDivisor(4,0);gl.vertexAttrib4f(4,0,0,0,0)
+  }
  }
  for(let i=0;i<3;i++){
   const p=poses[i],d=Math.hypot(x-p[0],s-p[2])
@@ -115,9 +136,11 @@ function draw(eye,f,r,up,lx,ly,span){
   gl.uniform1f(loc('lit'),lit*dir)
   gl.uniform1f(loc('cab'),lit)
   gl.uniform2fv(loc('doors'),unit.doors[i])
-  if(d<27||rider){
+  if(d<30||rider&&d<42){
    if(!c.inner)c.inner=makeCoach(i)
    issue(c.inner,p)
+   if(!rowMesh)rowMesh=makeRow()
+   issue(rowMesh,p,0,0,0,i)
   }
   for(const j of [0,1]){
    const dist=[15.78,34.78,-9.5,9.5,-15.78,-34.78][i*2+j]
@@ -127,7 +150,11 @@ function draw(eye,f,r,up,lx,ly,span){
   issue(c.badge,p)
   for(const j of [1,2])issue('leaf'+i+j,p,0,(j===1?-1:1)*(i===2?-1:1)*open*.78,-open*.096)
  }
- for(let j=0;j<2;j++)issue('joint'+j,pose(t+(j?-13.2:13.2),1),2)
+ for(let j=0;j<2;j++){
+  const link=coupling(j)
+  gl.uniform3fv(loc('hinge'),link.delta)
+  issue('joint'+j,link.pose,2)
+ }
  gl.disable(gl.BLEND)
  gl.vertexAttrib4f(2,0,0,0,0);gl.vertexAttrib4f(3,0,0,0,0)
  gl.useProgram(view)

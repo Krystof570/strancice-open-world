@@ -18,7 +18,7 @@ function placeRider(){
   u=stair.side*(9.03-3.49*k)
   h=1.27+1.27*k;v=.69*Math.sin(Math.PI*k)
  }
- const [a,y,b]=local(p,u,v,h)
+ const [a,y,b]=cabinPoint(rider.i,u,v,h)
  x=a;s=b;eye=y+(seat?1.13:1.602)
  yaw+=p[3]-rider.angle
  rider.angle=p[3]
@@ -118,6 +118,9 @@ function stepTrain(dt,a,b,rate){
   }else if(close)actions=nearestDoor().d<2.65?'E  Nastoupit　·　N  Zvuk':'J  Nastavit nástup　·　N  Zvuk'
   else actions='Výstraha  ·  Železniční přejezd'
  }
+ // Reference departure, PID 221, Os 2525. The local demo returns before Mnichovice.
+ if(phase==='station'&&label)label+='　09:56'
+ if(phase==='out'&&rider)label='Os 2525  ·  směr Mnichovice'
  const txt=label?'<em>'+Math.round(speed*3.6)+' km/h</em><b>S9</b>'+label+'<small>'+actions+'</small>':''
  if(txt!==oldText){panel.innerHTML=txt;panel.hidden=!txt;oldText=txt}
  if(rider||close||Math.hypot(x-poses[1][0],s-poses[1][2])<220||Math.hypot(x-1273,s-881)<160)dirty=true

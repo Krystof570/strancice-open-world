@@ -34,6 +34,23 @@ function local(p,u,v,h=0){
  return [p[0]+u*c-v*k,p[1]+u*p[4]+h,p[2]+u*k+v*c]
 }
 const offsets=[26.4,0,-26.4]
+// Couple rigid car ends with a flexible bellows. Body, axles and wheels keep
+// their independent poses. Blend the gangway floor and the eye in the same frame.
+function coupling(j){
+ const a=poses[j+1],b=poses[j]
+ const p=local(a,13.2,0),q=local(b,-13.2,0)
+ const mid=p.map((v,k)=>(v+q[k])*.5)
+ const angle=(a[3]+b[3])*.5
+ return {pose:[...mid,angle,(a[4]+b[4])*.5],delta:q.map((v,k)=>v-p[k])}
+}
+function cabinPoint(i,u,v,h=0){
+ const p=local(poses[i],u,v,h)
+ if(Math.abs(u)<=12.6||i===0&&u>0||i===2&&u<0)return p
+ const j=u>0?i-1:i
+ const f=ease(clamp((Math.abs(u)-12.6)/.6,0,1))
+ const q=local(coupling(j).pose,u-Math.sign(u)*13.2,v,h)
+ return p.map((a,k)=>mix(a,q[k],f))
+}
 let poses,t=start,speed=0,dir=1,phase='station',hold=38,open=1,arms=0,elapsed=0,warning=false
 let rider=null
 function station(){
@@ -59,7 +76,7 @@ function advance(dt){
   }else t+=dir*dx
  }
  const front=dir*(crossing-t)
- warning=front>-45&&front<217&&phase!=='station'||phase==='turn'
+ warning=dir>0?t>=crossing-217:t>=crossing-45
  arms=clamp(arms+(warning?1:-1)*dt/4.2,0,1)
  poses=offsets.map(q=>pose(t+q))
 }

@@ -1,5 +1,12 @@
 # Změny
 
+## V0.8.1 · web
+
+- Oddělené vozovky, vyrovnání terénu, chodníky, obruby a zvýšené polštáře. Klávesa T pro jízdu po místních komunikacích.
+- Přidané detaily u nádraží, v parcích, u škol, v průmyslovém areálu, na návsi a na konkrétních domech. Dvacet dalších míst pro kontrolu vzhledu obce.
+- Odstranění původního statického vozu z obou úrovní detailu. CityElefant 471, 071 a 971 s dvoupodlažním interiérem, řízenými dveřmi, sezením, přechody mezi vozy a syntetickými zvuky. Další tři předvolby kamery S9.
+- Souvislá osa z původních geodat, pohyb šesti podvozků, pružné spojení průchodů a výstraha na přejezdu v Hrdinů. Nové automatické jízdní a vykreslovací testy.
+
 ## V0.8 · web · 29. 12. 2026
 
 - Čtyři výtahy s přivoláním, automatickým nástupem a dveřmi. Úpravy lávky, nástupišť, trolejí, vybavení stanice a podloubí na náměstí.

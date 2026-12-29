@@ -1,5 +1,11 @@
 # Stav projektu
 
+## V0.8.1 · web a S9
+
+Větev codex/v081-cityelefant vychází z codex/v081-world-detail (9456715) a zahrnuje i změny komunikací. [Návod, zdroje, ovládání a sestavení](Tools/Blender/Playable/v081/README.md) a [evidence všech úseků](Tools/Blender/Playable/v081/COVERAGE.md). Hratelná verze běží offline v Chromu. Původní mapový a UE projekt zůstává samostatný.
+
+Lokálně sestavené HTML načítá model tří vozů, dovoluje jízdu mezi stanicí a obratem a znovuobnovení nástupu klávesou J. Otevřené body zahrnují výkon centra, přesnou výšku kolejnic v obloucích, uspořádání interiéru a pohyb cestujících. Jízdní řád je předlohou scénáře. Okolní stanice mimo výřez nejsou modelovány.
+
 ## V0.8 · web · 29. 12. 2026
 
 [Sestavení a ovládání](Tools/Blender/Playable/v08/README.md) · [Stav 76 úseků](Tools/Blender/Playable/v08/COVERAGE.md)

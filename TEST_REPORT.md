@@ -1,5 +1,25 @@
 # Zpráva o testování
 
+## V0.8.1 · web
+
+V režimu Low na Intel HD Graphics 4600 v Chromu s ANGLE, okno 1366 × 768, interní obraz 752 × 423, bez automatického přepínání. Každý pohled po zahřátí 120 intervalů animace s otáčením kamerou. S9 měřeno před konečnou korekcí pružných přechodů. Stabilních 60 FPS nedosaženo.
+
+| FPS | V0.8 | V0.8.1 mapa | V0.8.1 S9 |
+|---|---:|---:|---:|
+| Náměstí |31,7|27,8|27,9|
+| Nástupiště |34,3|29,3|25,7|
+| MŠ |49,3|50,4|49,9|
+| Přejezd |50,4|53,3|52,2|
+| K Pískovně |58,1|49,0|50,2|
+| Průmyslová |58,1|52,9|54,8|
+
+- Test mapy před integrací vlaku zahrnul 3 522 kroků, čtyři schodiště, osm jízd výtahy, kontrolu myši, hladin detailu, rozsahu mapy a 62 herních kamer. Ve verzi S9 prošla chůze, pohyb NPC a auta, výběr cíle na mapě i výtah nahoru a dolů.
+- 20 automaticky řízených úseků na 18 ulicích, celkem 1 755 m. Všechny dojety v obou verzích. Průměr dvaceti RMS změn sklonu po přibližně 0,5 m klesl z 0,3607 na 0,0804 procentního bodu. V Chromu navíc 12 krátkých jízd se zastavením a výstupem. Zbývají nerovnosti mimo osy, například maximální příčný sklon v testu Březové byl 5,82 %.
+- S9 v Chromu absolvovala nástup a výstup, sezení, obě patra, chůzi všemi třemi vozy, zamítnutí výstupu v pohybu, obrat, návrat, výstup a samostatný průjezd kolem pozorovatele u závor. Kontrola JavaScriptu a WebGL bez chyb. Zapnutí a ztlumení zvukového systému ověřeno programově, bez poslechového srovnání.
+- Simulace 20, 30, 60 a proměnlivého počtu kroků za sekundu. 40 propojených hran, 455,59 m od zastavení k obratu, nulová mezera v předávacím bodě kamery, návrat na výchozí polohu. Test kontroluje také dveře a spuštěné závory. Neověřuje geodetickou přesnost kolejí.
+
+Příkazy jsou v [návodu V0.8.1](Tools/Blender/Playable/v081/README.md).
+
 ## V0.8 · web · 29. 12. 2026
 
 Výsledky patří k místnímu sestavení Strancice_V08.html. Spuštěno bez sítě přes file v Chromu. Větví je codex/v08-real-world-overhaul. Spouštěcí postup je v Tools/Blender/Playable/v08/README.md.
