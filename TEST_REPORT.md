@@ -1,5 +1,10 @@
 # Zpráva o testování
 
+## Samostatná větev auditu V0.8
+
+[Technická kontrola V0.8](docs/v081-audit/technika.md) porovnala herní HTML s moduly větve, 1 338 obrysy a 3 927 segmenty. Zpracováno 1 296 730 trojúhelníků jemné sítě a 19 651 vzorků os. Reprodukční skript otestován na původním ZIPu. V Chromiu zkontrolovány doplňkové pohledy WebGL a samostatný atlas v šířkách 1 400 a 390 px včetně filtru, hledání, galerie a srovnání. Bez ověření soukromých snímků, aktuálních panoramat, nového sestavení hry nebo Unreal Enginu.
+
+
 ## V0.8 · web · 29. 12. 2026
 
 Výsledky patří k místnímu sestavení Strancice_V08.html. Spuštěno bez sítě přes file v Chromu. Větví je codex/v08-real-world-overhaul. Spouštěcí postup je v Tools/Blender/Playable/v08/README.md.
