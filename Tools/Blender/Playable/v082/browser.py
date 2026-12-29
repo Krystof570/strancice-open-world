@@ -3,15 +3,20 @@ import sys,math
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-def test(filename):
+def test(filename,thin=False):
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path='/usr/bin/chromium',
             args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
         p=browser.new_page(offline=True,viewport={'width':960,'height':600})
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
-        p.set_default_timeout(215000)
-        p.route('http://localhost:3088/',lambda route:route.fulfill(content_type='text/html',body=filename.read_bytes()))
+        p.set_default_timeout(460000)
+        body=filename.read_bytes()
+        if thin:
+            # Keep all simulation ticks. Sample rendering during the 8.5 s lift animation on SwiftShader.
+            body=body.replace(b'if(dirty)draw();',b'if(dirty&&(!ride||ride.t<.09||Math.floor(ride.t*10)%13===0))draw();')
+            print('Software lift rendering sampled',flush=True)
+        p.route('http://localhost:3088/',lambda route:route.fulfill(content_type='text/html',body=body))
         p.goto('http://localhost:3088/')
         p.locator('#loader').wait_for(state='hidden')
         p.select_option('#preset','0')
@@ -74,4 +79,4 @@ def test(filename):
         assert p.evaluate('document.querySelector("#scene").getContext("webgl2").getError()')==0
         print('PASS offline, WebGL2 and JS')
         browser.close()
-if __name__=='__main__':test(Path(sys.argv[1]))
+if __name__=='__main__':test(Path(sys.argv[1]),'--sample-lift' in sys.argv)

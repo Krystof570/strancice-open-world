@@ -3,7 +3,10 @@ from pathlib import Path
 import base64,json,sys
 from capture import views
 
-notes="""jednotka|Čelo patrové jednotky|Nová kabina, čelní světla, červené dveře a dvě podlaží. Vlastní statická aproximace řady 471.
+notes="""most|Most v Rudé armády|Místo sjezdu do zářezu samostatná mostovka nad tratí, boční římsy a zábradlí.
+rez|Zářez západně od obce|Kolejnice zůstávají na terénu pod mostem. Tvar nosné konstrukce a barevnost jsou odhadnuté.
+revolucni|Revoluční k náměstí|Odstranění odstaveného vozidla z osy silnice. Směrem do náměstí je otevřený průjezd.
+jednotka|Čelo patrové jednotky|Nová kabina, čelní světla, červené dveře a dvě podlaží. Vlastní statická aproximace řady 471.
 souprava|Tři vozy u nástupiště|Sestava 471 + 071 + 971 v jedné ose. Původní krátký vůz se už pod ní nevykresluje.
 vlak|Z nástupiště|Bok jednotky, převýšené dveře a pruh pod okny. Vpravo je dobře vidět odstup od hrany.
 koleje|Krytá nástupiště|Souprava pod trolejí, štěrk a podélné žlaby. Stávající most a zastřešení zůstaly zachované.

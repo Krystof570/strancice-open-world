@@ -2,6 +2,7 @@
 // A car must advance from rest under throttle. No position overrides during a drive.
 const fs=require('node:fs'),vm=require('node:vm'),zlib=require('node:zlib')
 const routes=[
+ ['Rudé armády',173,555,175,644],['Revoluční',901,966,926,934],
  ['Průmyslová',573,542,633,605],['Úzká',676,475,705,565],
  ['Rudé armády',703,895,749,956],['Partyzánská',1068,1061,1175,1057],
  ['Revoluční',779,981,854,1014],['Revoluční',1295,1018,1379,1062],

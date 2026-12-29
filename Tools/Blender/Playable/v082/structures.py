@@ -16,6 +16,12 @@ def frontages(spec,buf):
     doors=spec['doors']={}
     annex=spec['annex']=[]
     mask=np.frombuffer(buf,np.uint8,offset=853*969*2).reshape(3873,3409)
+    # Single parked car baked into the centreline at Revoluční. Only its
+    # mapped obstacle pixels in this otherwise empty road corridor are removed.
+    window=np.s_[1717:1774,2228:2279]
+    Z,X=np.mgrid[window]
+    u,v=630+X/8-911.64,732+Z/8-950.1
+    mask[window][(abs(.625*u-.781*v)<2.78)&(abs(.781*u+.625*v)<1.43)]=0
     for (p,i,*_),lot in zip(r['homes'],lots):
         a,b,c,d=lot.bounds
         if int(i) in additions:
@@ -60,6 +66,10 @@ def remove_old(spec):
         remove=inside&(np.isin(col,[0x37383b,0x447380,0xdddcd0,0x2b3036,0x292a29,0x983331,0xc6a743,0x575b53,
                                      0xaba299,0xf0e8cd,0xd4dfde,0x56524c])|((y>-14.96)&np.isin(col,[0x76573f,0x9b9a98])))
         counts[lod]+=int(remove.sum())
+        vehicle=(x>909.56)&(x<913.75)&(z>947.8)&(z<952.4)&(y>-12.23)&(y< -10.48)
+        remove|=vehicle&np.isin(col,[0x292a29,0x2c2c2b,0x2b3031,0x983331,0xc17c37,0x37383b,0x3a3c3b,
+            0x9e3e3d,0x423f3d,0x56524c,0x545558,0x2d4b66,0x335969,0x76726c,0x998e79,0x989b9a,
+            0xaeafae,0xd6d1bd,0xf0e8cd,0xd4dfde,0xadbec1])
         # Duplicated half of the border house belongs to a clipped centre
         # tile. The complete generated footprint supersedes it.
         old=(x>719.37)&(x<729.76)&(z>730.2)&(z<739.25)&(y>-3.34)

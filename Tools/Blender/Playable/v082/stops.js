@@ -1,4 +1,5 @@
 extraStops.push(
+ ['Most nad tratí • západ',172.9,567,173,620,-.075],
  ['Západní křídlo stanice',851,906,859,890,.09],
  ['Čelo patrové jednotky',947,864.83,928,868,.075],
  ['Souprava z výšky',911,906,900,866,-.45,null,25],

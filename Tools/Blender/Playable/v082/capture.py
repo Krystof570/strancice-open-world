@@ -3,6 +3,9 @@ import base64,sys,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 views={
+ 'most':[172.9,567,173,620,-.075,0],
+ 'rez':[143,603,173,600,-.26,9],
+ 'revolucni':[904.9,958.55,917.91,942.27,-.048,0],
  'jednotka':[947,864.83,928,868,.075,0],
  'zapad':[851,906,859,890,.09,0],
  'sad':[903,1041,892,1020,-.34,10],
@@ -38,7 +41,7 @@ def run(file,out,names):
   b=pp.chromium.launch(executable_path='/usr/bin/chromium',args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
   p=b.new_page(offline=True,viewport={'width':1024,'height':604})
   p.on('pageerror',lambda e: print('error',e,flush=True))
-  p.set_default_timeout(120000)
+  p.set_default_timeout(300000)
   p.route('http://localhost:3088/',lambda route:route.fulfill(content_type='text/html',body=page))
   p.goto('http://localhost:3088/')
   p.locator('#loader').wait_for(state='hidden')

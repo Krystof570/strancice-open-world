@@ -53,5 +53,18 @@ for(const [a,b,c,d] of [[848.6,896.72,866.1,897.01],[619.1,596,622.11,599],[622.
  }
  console.log('Footpath',a,b,bad.length,bad[0],max,types)
  assert.equal(bad.length,0)
+ assert(Object.keys(types).every(k=>k==='5'||k==='7'))
  assert(max<.3)
 }
+const bridge=[]
+for(let j=0;j<=650;j++){
+ const z=564+j*.11,x=172.62+(z-571.38)*1.14/54.93
+ for(const u of [0,-3.85]){
+  assert(w.passable(x+u,z)&&!w.blocked(x+u,z))
+  if(572<z&&z<625)assert.equal(w.roadType(x+u,z),u?5:0)
+ }
+ bridge.push(w.height(x,z))
+}
+const grade=Math.max(...bridge.slice(1).map((y,i)=>Math.abs(y-bridge[i])/.11))
+assert(grade<.08)
+console.log('Bridge maximum longitudinal grade',grade,'vertical separation at track',w.deckLift(173.36,606.75))

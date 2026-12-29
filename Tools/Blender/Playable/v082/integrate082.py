@@ -61,4 +61,11 @@ def apply(page,here):
      }
      continue
     }''')
+    patch('function earth(x,z,rows=0)',read('bridge.js')+'\nfunction earth(x,z,rows=0)')
+    patch('const y=earth(x,z)\n if(kind<5)', 'const y=earth(x,z)+deckLift(x,z)\n if(kind<5)')
+    patch('const offset=kind===9?', 'const nominal=kind===9?')
+    patch('const nearRamp=walk', 'const offset=x>=128&&x<=192&&z>=512&&z<=640?(u,v)=>deckLift(u,v)+(typeof nominal==="number"?nominal:nominal(u,v)):nominal; const nearRamp=walk')
+    patch('[b[0],b[1]-.02,b[2]],[a[0],a[1]-.02,a[2]]', '[b[0],b[1]+edgeLift(b[0],b[2])-.02,b[2]],[a[0],a[1]+edgeLift(a[0],a[2])-.02,a[2]]')
+    patch('const t=2.75*j-1.375,h=base(t,0)', 'const t=2.75*j-1.375,h=base(t,0);if(overlapsPaving(...at(t,0),1,0,.26,.26))continue')
+    patch('const d=t+1.375,y=base(d,0)', 'const d=t+1.375,y=base(d,0);if(overlapsPaving(...at(d,0),Math.cos(1.9),Math.sin(1.9),1.48,.32))continue')
     return page
