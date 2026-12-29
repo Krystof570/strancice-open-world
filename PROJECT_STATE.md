@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.8.3 · web
+
+Pracovní větev codex/v083-realistic-world-railway. Výchozí d318261, model jednotky z f596a5b. Otevřené zůstávají ověření oplocení proti parcelám a snímkům, druhá jízdní vrstva D1, další individuální architektura a hardwarové testy. Jde o webovou větev, stav UE se nemění. [Výsledky, původ a omezení](docs/v083/README.md)
+
 ## V0.8.2 · webová hra
 
 Na samostatné větvi `codex/v082-realism-overhaul` je [aktuální stav](docs/v082/README.md) a [přehled 92 položek](docs/v082/stav.csv). Základ tvoří V0.8.1 `9456715` a audit `39e68e3`. Webové sestavení používá vydanou V0.8 jako zdroj indexované geometrie centra. K dispozici je 70 míst a 28 dvojic kontrolních pohledů. Hlavní větev ani samostatná větev V0.8.1 se nemění.

@@ -1,5 +1,9 @@
 # Změny
 
+## V0.8.3 · web
+
+Průběžný svršek, provoz CityElefantu v obou směrech, nástup do dvou pater, dynamický přejezd, profily cest, podjezdy, odhadované oplocení a místní architektura. Přibylo měření F3 a porovnání 28 dvojic záběrů. [Výsledky, původ a omezení](docs/v083/README.md)
+
 ## V0.8.2 · web
 
 - Samostatná mostovka Rudé armády nad tratí, opravené okraje K10 a K11, vyhlazení profilů, úpravy chodníků, odstranění kolizí s domy a ploty.

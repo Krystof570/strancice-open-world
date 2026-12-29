@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.8.3 · web
+
+22 simulovaných jízd auta, 31 020 bodů os, 28 596 řezů tratě, čtyři běhy vlakového řadiče a prohlížečové testy WebGL. Kontroly středů trojúhelníků mimo jádro nezachytí každou vizuální kolizi. Měření na SwiftShaderu neověřuje Intel HD 4600. [Výsledky, původ a omezení](docs/v083/README.md)
+
 ## V0.8.2 · web
 
 [Protokol a vymezení testů](docs/v082/README.md) · [Jízdy obou verzí](docs/v082/jizdy.json) · [Zbylé nerovnosti](docs/v082/profily.csv)

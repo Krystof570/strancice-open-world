@@ -1,0 +1,234 @@
+STRANČICE ONLINE • V0.8.3
+SHA-256 fa220a00fee1406b77243ef2193dfb2ab60116be799219e67a27eab26bbddf3d
+Strojové záznamy, jednotky m, s a procentní body. Přesná interpretace v README.md.
+Skript perf.py má samostatný protokol vykon.txt.
+
+
+--- build.py ---
+Underpass 266.4 26.4860877890625 26.392548505859374
+Underpass 1967 -29.74 -30.33
+Road tiles 13 triangles 229
+Local subgrade corrections 1544 0.37942230902778107
+Frontages 2090 {'dřevo': 258, 'pletivo': 236, 'kov': 322, 'beton': 171, 'gabion': 39, 'zídka': 194, 'živý plot': 338, 'vodorovné lamely': 234, 'svislé lamely': 214, 'kombinované': 84}
+Legacy geometry removed [81361, 34852]
+
+--- world.cjs ---
+Padded fence colliders 2090
+{
+  doors: 1175,
+  short: 145,
+  miss: [],
+  waterVertices: 168,
+  waterY: [ -22.89453125 ],
+  triangles: 13873
+}
+Edge 719.9 735.38 -2.6589839999999985 m, max delta in 5 cm 0.0016667968749985995
+Edge 859.2 1215.74 4.675840368183597 m, max delta in 5 cm 0.004677591498476019
+Footpath 848.6 896.72 0 undefined 0.0098337796790684 { '7': 121 }
+Footpath 619.1 596 0 undefined 0.0020329525716311636 { '5': 121 }
+Footpath 622.11 599 0 undefined 0.011351536527354433 { '5': 121 }
+Footpath 627.53 604 0 undefined 0.003124087096412431 { '5': 121 }
+Footpath 1269.57 874.4 0 undefined 0.0000049808302797771375 { '5': 121 }
+Footpath 1269.65 878.55 0 undefined 0.014099531486831296 { '5': 121 }
+Bridge maximum longitudinal grade 0.019831065231605424 vertical separation at track 6.59658799291992
+
+--- verify.py ---
+Listed buildings 9 positive areas 0 total m2 0.0
+All footprints 1338 positive areas 0 total m2 0.0
+Fences including 17 regression sites 2090 positive areas 0 total m2 0.0
+Checked 20387 facets including paint and pond rim
+Fence/building overlap count 0. Estimated street frontage, metres 4307.2
+Distinct streets 17
+Rail head 0 173.05 606.49 -18.48 DEM road delta -0.666
+Rail head 0 1273.06 883.57 -16.48 DEM road delta 0.008
+Rail head 0 1966.0 1260.75 -24.39 DEM road delta 5.483
+Rail head 1 172.95 600.47 -18.481 DEM road delta -0.026
+Rail head 1 1273.01 878.53 -16.48 DEM road delta 0.008
+Rail head 1 1966.09 1256.06 -24.391 DEM road delta 5.424
+Routes [[0, np.float64(2228.06), 8914, np.float64(11.445), np.float64(0.359), 6981, 0], [1, np.float64(2227.97), 8913, np.float64(11.497), np.float64(0.339), 6976, 0], [2, np.float64(814.85), 3261, np.float64(9.464), np.float64(0.265), 1540, 0], [3, np.float64(862.68), 3452, np.float64(9.726), np.float64(0.262), 1734, 0], [4, np.float64(96.02), 386, np.float64(8.693), np.float64(0.134), 386, 0], [5, np.float64(77.31), 311, np.float64(10.004), np.float64(0.151), 311, 0], [6, np.float64(98.77), 397, np.float64(6.74), np.float64(0.132), 397, 0], [7, np.float64(99.0), 398, np.float64(8.888), np.float64(0.151), 398, 0], [8, np.float64(142.22), 570, np.float64(6.776), np.float64(0.157), 534, 0], [9, np.float64(498.15), 1994, np.float64(39.272), np.float64(3.14), 1994, 0]]
+Total [4.50000e+01 7.14503e+03 2.85960e+04 1.22505e+02 5.09000e+00 2.12510e+04
+ 0.00000e+00]
+
+--- sweep.cjs ---
+{
+  total: 2206,
+  heads: 4412,
+  gaugeError: 2.8954616482224083e-13,
+  sleepers: 10879,
+  ballast: 6618,
+  wire: 8008,
+  bad: 0
+}
+{
+  tiles: 1559,
+  faces: 703851,
+  bad: 0,
+  asphalt: 477868,
+  low: 0,
+  median: 0.0003313294744834161,
+  p99: 0.008704032159234126,
+  max: 0.038818991960060695
+}
+[ 0.038818991960060695, 264.6666666666667, 1832.6666666666667 ] []
+
+--- profiles.cjs ---
+Samples 31020 with asphalt/sett/paving in both builds 30783
+V082 mean 0.10565256083445156 p50 p95 p99 max 0.03903303980710149 0.4244056865594814 0.9136717191211119 6.247003999494893 step above .18m 0 axis point blocked 0
+V083 mean 0.05722772965313038 p50 p95 p99 max 0.032871559838554276 0.19799688597714749 0.3975735682445247 1.6433070013292195 step above .18m 0 axis point blocked 0
+Outside paired sample { '-1 -> 2': 237 }
+New samples 237 max pp / step 0.4997746675279302 0.02750517290693999 blocked 0
+All paved samples 31020 max pp / step 1.6433070013292195 0.12067003981582403
+
+--- rides.cjs ---
+Rudé armády 69.9 0.052 0.051 0.37 OK OK
+Revoluční 37.3 0.04 0.035 0.71 OK OK
+Průmyslová 84.7 0.036 0.035 0.65 OK OK
+Úzká 94.6 0.046 0.044 0.04 OK OK
+Rudé armády 77 0.023 0.022 1.19 OK OK
+Partyzánská 107.7 0.06 0.056 4.05 OK OK
+Revoluční 80.6 0.032 0.026 2.7 OK OK
+Revoluční 94.5 0.069 0.067 4.07 OK OK
+Ke Školce 43.4 0.079 0.069 0.62 OK OK
+Na Vráž 129.8 0.063 0.057 4.7 OK OK
+Hrdinů 95.3 0.018 0.014 0.09 OK OK
+8. května 80.5 0.034 0.032 0.05 OK OK
+K Pískovně 94.9 0.031 0.024 1.08 OK OK
+U Parku 92.9 0.101 0.093 3.91 OK OK
+Spojovací 119.1 0.094 0.085 4.06 OK OK
+Sokolská 69.6 0.058 0.055 0.5 OK OK
+Březová 90.5 0.068 0.054 6.85 OK OK
+Pivovarská 70.3 0.072 0.065 1.97 OK OK
+Pražská 149 0.069 0.064 3.47 OK OK
+V Březince 102.3 0.062 0.056 5.07 OK OK
+Hrdinů 14.4 0.103 0.048 0.72 OK OK
+Družstevní 64.5 0.159 0.149 1.84 OK OK
+
+--- train.cjs ---
+{
+  fps: 20,
+  arcs: 2231.17127712639,
+  count: 9300,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411462623489249,
+  gap: 0,
+  maxAxle: 0.000022935594461870323,
+  acc: 0.7800000000000296,
+  brake: 0.8800000000310201,
+  eastbound: true,
+  westbound: true
+}
+{
+  fps: 30,
+  arcs: 2231.17127712639,
+  count: 13950,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411462471823529,
+  gap: 0,
+  maxAxle: 0.000022900442509410368,
+  acc: 0.7800000000000207,
+  brake: 0.8800000000556704,
+  eastbound: true,
+  westbound: true
+}
+{
+  fps: 60,
+  arcs: 2231.17127712639,
+  count: 27901,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411473912828584,
+  gap: 0,
+  maxAxle: 0.00002346310384027106,
+  acc: 0.7800000000001006,
+  brake: 0.880000000192735,
+  eastbound: true,
+  westbound: true
+}
+{
+  fps: 0,
+  arcs: 2231.17127712639,
+  count: 9740,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411358050045731,
+  gap: 0,
+  maxAxle: 0.000021692880842749673,
+  acc: 0.7800000000000388,
+  brake: 0.8800000000875798,
+  eastbound: true,
+  westbound: true
+}
+
+--- browser.py_vývojový_běh ---
+Software lift rendering sampled
+Start Strančice Online V0.8.3 17
+PASS walk [1396.3423484870418, 1017.1162496081786] [1397.8025848480552, 1017.456705376198]
+PASS camera 1.7998554642751416 2.1898554642751415
+PASS map and target
+PASS T C W Space E [601.4206336512651, 572.6149516896339] [605.2298130405302, 576.7761672869892] 6.97252337371849
+PASS lift up
+PASS lift down
+nastup station 0 None [943.96, 875.13]
+dole station 0 {'i': 1, 'u': -6.041, 'v': 0, 'seat': False, 'level': 0, 'angle': -0.005304350456952147} [943.9589878697004, 878.9494959806752]
+Exit OK
+sedadlo station 0 {'i': 1, 'u': -2.4225, 'v': -1.03, 'seat': True, 'level': 0, 'angle': -0.005304350456952147} [947.1332650675893, 878.9503247561978]
+patro station 0 {'i': 1, 'u': 5.54, 'v': 0, 'seat': False, 'level': 1, 'angle': -0.005304350456952147, 'stair': None} [955.6806036310876, 878.9742443993781]
+jizda out 1.3759200000000007 {'i': 0, 'u': -5.224859999999964, 'v': -3.0773929084235265e-16, 'seat': False, 'level': 0, 'angle': 0.007150428922615473, 'stair': None} [972.1858054863641, 878.8684050858426]
+PASS rail 0.3726893261777047 2683.1999999999534 1.199999999254942 2932
+PASS offline, WebGL2 and JS
+
+--- dynamic.py_časové_kroky ---
+cesta {'speed': 12.460500000000126, 'arms': 0.3273809523809523, 'phase': 'out', 'dir': 1, 'open': 0, 'rider': {'i': 1, 'u': -6.041, 'v': 0, 'seat': False, 'level': 0, 'angle': -0.05865695613482261}}
+PASS return & exit
+zavory {'speed': 17.5, 'arms': 1, 'phase': 'out', 'dir': 1, 'open': 0, 'rider': None}
+prujezd {'speed': 17.5, 'arms': 1, 'phase': 'out', 'dir': 1, 'open': 0, 'rider': None}
+
+--- capture.py ---
+celo 0
+vlak 0
+koleje 0
+prejezd 0
+radnice 0
+dalnice 0
+tunel 0
+sterk 0
+oblouk 0
+jazyk 0
+vyjezd 0
+sit 0
+zahrada 0
+vyhlidka 0
+domy 0
+sidle 0
+spodek 0
+podlipami 0
+prumyslova 0
+rev 0
+skolka 0
+most 0
+rez 0
+souprava 0
+jednotka 0
+sokol 0
+hala 0
+lavka 0
+
+--- capture.py_obnovené_záběry ---
+dalnice 0
+prejezd 0
+vyjezd 0
+
+--- mapa_a_galerie ---
+cards 92
+pair Zavřít
+←
+2 / 28
+→
+Nástup do S9
+V0.8.2
+V0.8.3
+
+Modrobílé vozy mají pohyblivé dveře. K
+images [752, 752]
