@@ -80,4 +80,7 @@ def finish(spec,grid,params):
     target=grid_at(new+.130*(1-ease((d-2.85)/3)),x,z)
     h[:]=np.rint(h*w+(1-w)*1000*target)
     assert h.min()>-30000
+    from structures import frontages,remove_old
+    frontages(spec,buf)
+    remove_old(spec)
     return encode(buf)

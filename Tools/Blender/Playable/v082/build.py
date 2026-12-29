@@ -64,7 +64,7 @@ def main():
             grid=profile(spec,grid,params)
             grid=terrain.finish(spec,grid,params)
         from geometry import refresh
-        refresh(spec)
+        if args.baseline:refresh(spec)
         page=parts[0]+json.dumps(spec,ensure_ascii=False,separators=(',',':'))+parts[1]+grid+parts[2]
         cache.write_text(page,'utf8')
     page=integrate081.apply(page,here.parent/'v081')

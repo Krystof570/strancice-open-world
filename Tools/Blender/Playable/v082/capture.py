@@ -3,6 +3,11 @@ import base64,sys,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 views={
+ 'jednotka':[947,864.83,928,868,.075,0],
+ 'zapad':[851,906,859,890,.09,0],
+ 'sad':[903,1041,892,1020,-.34,10],
+ 'valby':[914,943,948,968,-.485,30],
+ 'souprava':[911,906,900,866,-.45,25],
  'prejezd':[1270,863,1273,889,-.05,0],
  'prumyslova':[601.42,572.61,626,598,-.11,0],
  'rev':[1357.29,1051.45,1380,1063,-.06,0],

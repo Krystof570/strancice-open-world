@@ -4,6 +4,8 @@ def apply(page,here):
         if a not in page:raise ValueError(a)
         page=page.replace(a,b)
     def read(name):return (here/name).read_text('utf8')
+    from facade import install
+    install(patch)
     patch('V0.8.1','V0.8.2')
     patch('STRANČICE   /   0.8.1','STRANČICE   /   0.8.2')
     patch('0xe3e1d5]', '0xe3e1d5,0x897a59]')
@@ -36,5 +38,8 @@ def apply(page,here):
     patch('if(near){\n     for(const e of [t,(q+t)/2])','if(near&&!crossing){\n     for(const e of [t,(q+t)/2])')
     patch('const t=clamp(d/1.26','''if(Math.abs(z-620.56)<7&&Math.abs(x-1180.49)<8)d=Math.min(d,Math.abs(z-620.56)-2.9)
  const t=clamp(d/1.26''')
-    patch(' jump(0);quality(1);begin();',read('places.js')+'\n jump(0);quality(1);begin();')
+    patch(' jump(0);quality(1);begin();',read('places.js')+'\n'+read('unit.js')+'\n'+read('town.js')+'\n jump(0);quality(1);begin();')
+    i=page.index(' // The grass island')
+    page=page[:i]+page[page.index(' post(894.58',i):]
+    patch('0,1.46,y+2.82','0,1.64,y+2.82')
     return page
