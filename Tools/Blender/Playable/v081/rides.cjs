@@ -61,7 +61,7 @@ function drive({world:w,spec},args){
   total+=d
  }
  track.push(line.at(-1))
- const road=w.driving(track,w.passable,w.height),car=road.spawn()
+ const road=w.driving(track,w.passable,w.height,w.hitsWall),car=road.spawn()
  car.y=Math.atan2(track[1][0]-car.x,car.s-track[1][1])
  const heights=[],slopes=[],lateral=[]
  let dist=0,next=0,status='OK',stopped=0

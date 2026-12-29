@@ -3,7 +3,7 @@ from pathlib import Path
 import base64,gzip,sqlite3
 from collections import defaultdict
 import numpy as np
-from scipy.ndimage import gaussian_filter,map_coordinates,distance_transform_edt
+from scipy.ndimage import gaussian_filter,map_coordinates
 import shapely as sh
 from shapely.geometry import LineString,box
 from land import geometry
@@ -141,7 +141,11 @@ def prepare(spec,root):
     region=spec['region']
     raw=(np.frombuffer(gzip.decompress(base64.b64decode(region['raw'])),'<u2').reshape(1009,1009).astype(float)-32768)/512
     new,d=level(raw,ways)
-    region['raw']=encode(np.rint(new*512+32768).astype('<u2').tobytes())
+    # Plane two lifts the verge flush to within 16 mm of the wearing course.
+    # Fade out across the outer 3 m, without disturbing the road datum.
+    t=np.clip((d-2.85)/3,0,1)
+    verge=new+.130*(1-t*t*(3-2*t))
+    region['raw']=encode(np.rint(np.stack((new,verge))*512+32768).astype('<u2').tobytes())
     spec['paving']=triangulate(surfaces(ways,paths))
     return raw,new,d
 

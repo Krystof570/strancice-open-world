@@ -1,0 +1,22 @@
+extraStops.push(
+ ['Parčík mezi ulicemi',1248,821,1254,831,-.06],
+ ['Galerie v 8. května',1207,817.6,1213,824,.15],
+ ['Náves • kostky',881,1030,900,1047,-.14],
+ ['Přechod v Sokolské',784,959,768,975,-.08],
+ ['Vstup do parku',912,780,942,762,-.06],
+ ['Hala z Průmyslové',881,757,865,779,.065],
+ ['Přístup od Hrdinů',1054,851,998,850,-.04],
+ ['Východní přechod',1188,956,1176,950,-.06],
+ ['Řadové domy',1014,1573,1024,1557,.04],
+ ['Výjezd od Pivovarské',716,1098,704,1088,-.076],
+ ['Sokolská • stanice',882,903,903,903,-.06],
+ ['Rudé armády • přechod',750,956,764,977,-.05],
+ ['Okraj zahrad',1340,801,1378,789,-.06],
+ ['Průmyslová • sjezdy',620,593,592,562,-.1],
+ ['Školka • podél plotu',1392,1027,1405,1014,.01],
+ ['U Parku • odbočení',920,748,952,717,-.05],
+ ['Napojení Březové',1199,1192,1245,1187,-.03],
+ ['Zahrady nad tratí',1159,950,1176,979,-.04],
+ ['Nádraží • vstup',871,904,879,896,.075],
+ ['Cesta podél Dolejšáku',1351,805,1371,827,-.2,null,6]
+)

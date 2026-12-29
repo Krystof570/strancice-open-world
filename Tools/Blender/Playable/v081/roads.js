@@ -5,9 +5,9 @@ const paveColors=[0x555755,0x444849,0x9f9e96,0x908c85,0x94826c,0xbbb7ad,0xd4d0c6
 const materials=[22,22,23,25,26,23,27,23,0]
 const roadTop=.146
 const groundAt=(i,j)=>(dem[j*1009+i]-32768)/512
-function earth(x,z){
+function earth(x,z,rows=0){
  const a=clamp(x*.5,0,1007.999999),b=clamp(z*.5,0,1007.999999)
- const i=a|0,j=b|0,u=a-i,v=b-j
+ const i=a|0,j=(b|0)+rows,u=a-i,v=b-(b|0)
  const A=groundAt(i,j),C=groundAt(i+1,j+1)
  return u<v?A*(1-v)+groundAt(i,j+1)*(v-u)+C*u:A*(1-u)+groundAt(i+1,j)*(u-v)+C*v
 }
@@ -29,7 +29,8 @@ function roadType(x,z){
 function kerb(x,z){
  // Ease down at the marked crossing, gate and lowered aprons.
  let d=99
- if(x>1360&&x<1390)d=Math.abs((x-1374.04)*.932+(z-1059.84)*.36)-1.5
+ if(x>1360&&x<1390&&z>1048&&z<1073)d=Math.abs((x-1374.04)*.932+(z-1059.84)*.36)-1.5
+ if(Math.abs(x-1178.28)<9&&Math.abs(z-950.48)<9)d=Math.abs((x-1178.28)*.896+(z-950.48)*.444)-1.56
  if(x>542&&x<742&&z<740)d=Math.min(d,Math.abs((x+z+3)%38-19)*.707-1.42)
  if(x>1245&&x<1295&&z>857&&z<900)d=Math.min(d,Math.abs(z-881)-7)
  const t=clamp(d/1.26,0,1)
@@ -45,10 +46,10 @@ function cushion(x,z){
 }
 function height(x,z){
  const kind=roadType(x,z)
- if(kind<0)return core(x,z)?originalGround(x,z):earth(x,z)
+ if(kind<0)return core(x,z)?originalGround(x,z):earth(x,z,1009)
  const y=earth(x,z)
  if(kind<5)return y+roadTop+cushion(x,z)
- if(kind===7)return y+.088
+ if(kind===7)return y+.139
  return y+roadTop+kerb(x,z)
 }
 // Test curbside objects once per rigid body instead of for each terrain sample.
@@ -105,8 +106,8 @@ function pave(m,x,z){
  for(let j=g[0],end=j+7*g[1];j<end;j+=7){
   const kind=sections[j],tri=[xyz(j+1),xyz(j+3),xyz(j+5)]
   const walk=kind===5||kind===6
-  const offset=walk?(u,v)=>roadTop+kerb(u,v):kind===7?.088:kind===8?roadTop+.009:roadTop
-  const nearRamp=walk&&tri.some(([a,,b])=>kerb(a,b)<.123||a>540&&a<744&&b<740)
+  const offset=walk?(u,v)=>roadTop+kerb(u,v):kind===7?.139:kind===8?roadTop+.009:roadTop
+  const nearRamp=walk&&tri.some(([a,,b])=>kerb(a,b)<.123||a>540&&a<744&&b<740||Math.hypot(a-1178,b-950)<21||Math.hypot(a-1374,b-1060)<21)
   function patch(f,n){
    if(!n)return drape(m,f,offset,paveColors[kind],materials[kind])
    const [a,b,c]=f,mid=(p,q)=>[(p[0]+q[0])*.5,0,(p[2]+q[2])*.5]
