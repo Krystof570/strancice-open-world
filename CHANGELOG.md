@@ -1,5 +1,11 @@
 # Změny
 
+## V0.8.4 · grafika celé mapy
+
+- Samostatný offline export nad společným základem 4d96015. Pět profilů od Ultra Low po Ultra, denní cyklus, ovládání počasí a vlhkosti v menu a v uložené pozici.
+- Detailní povrchy, nové skupiny listů, lokální světla, denní obloha, odrazy, kontaktní zastínění a dvě měřítka stínů v horních profilech. Drobné úpravy tří fasád v centru. Původní polohy a kolizní data zůstávají zachované.
+- Srovnávací galerie se stejnými kamerami, [katalog materiálů](docs/v084/materialy.md) a [oddělené prototypy](docs/v084/renderer.md).
+
 ## V0.8.3 · sjednocená větev
 
 Sloučeny d67b812 a 1a80fa4. Jeden generátor webové hry kombinuje trať s instancovanými pražci, dopravní trasy a plynulé profily s geometrií nástupišť, obousměrným nástupem J/K, terénem pod mosty, opravou sloupků na náměstí a dvěma průčelími podle místních podkladů. Výchozí režim je Low. Předchozí zprávy popisují samostatné větve.

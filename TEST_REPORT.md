@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.8.4 · vizuální modernizace
+
+Kontrolní součty původních dat, srovnání 22 jízd autem a 4 časových režimů vlaku, zkouška ovládání v Chromium a průběh opravy historie RGB jsou v [protokolu](docs/v084/testy.md). Snímky pro porovnání pocházejí z vykreslování hry. Sondy Three.js a Babylon.js mají samostatnou složku. Výkon herní grafické karty se z těchto zkoušek nedá vyvodit.
+
 ## V0.8.3 · společná webová sestava
 
 Chrome s vypnutou sítí na Intel HD 4600. Ověřen nástup i výstup všemi šesti dveřmi, schody, sedadlo, přechod mezi vozy, výstraha a dva návraty do stanice. Test ride.cjs zrychluje časový průběh jízdy pomocí násobných kroků. Kontrola průjezdného obdélníku 4,46 × 2,08 m v audit.cjs našla v pásu dále než 4 m od hranice 16 nevyhovujících vzorků ve V082 a nulu po úpravě. Samostatně zůstává 126 okrajových vzorků. Výsledek platí pro statické kolize podél os bez ostatních vozidel.

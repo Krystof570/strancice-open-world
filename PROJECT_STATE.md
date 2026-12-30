@@ -1,5 +1,11 @@
 # Stav projektu
 
+## V0.8.4 · webová hra
+
+Vývoj probíhá ve větvi codex/v084-visual-overhaul. Druhý požadovaný název codex/v084-photorealistic-world ukazuje na stejné vydání. Pokračování vychází z codex/v083-world-accuracy, 4d96015. Zdrojové vrstvy mapy i projekt Unreal zůstaly beze změny. [Sestavení a ověření](Tools/Blender/Playable/v084/README.md) · [Ovládání a profily](docs/v084/README.md).
+
+Před rozšířením grafiky doporučujeme proměřit stíny a časovou reprojekci na samostatné GPU, ověřit snímky v dešti z interiéru a získat podklady pro fasády na okrajích. Testovací Cloud používá softwarovou rasterizaci. Soukromé podklady se do výstupů nedostávají.
+
 ## V0.8.3 · codex/v083-world-accuracy
 
 Aktuální HTML sestaví Tools/Blender/Playable/v083/build.py ze souboru V082 v Saved/Review. Čte projektová geodata a CC0 geometrii jednotky bez přístupu k soukromým záznamům. Vývojová verze má samostatná nástupiště. Herní osy X a Z jsou metry v lokální soustavě. Profil nástupiště, průběh plotů a výšky střech jsou aproximace. Historické snímky v docs/v083 patří k 1a80fa4.

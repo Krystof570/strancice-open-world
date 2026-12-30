@@ -1,0 +1,17 @@
+Software rendering sampled
+PASS save, restore {'hour': 16.5, 'weather': 'wet', 'cycle': False, 'wet': 1, 'hdr': False, 'lamps': 724, 'shadowSize': 768}
+Start Strančice Online V0.8.4 17
+PASS walk [1396.3423484870418, 1017.1162496081786] [1397.501349013714, 1017.3864718988833]
+PASS camera 1.7998554642751416 2.1898554642751415
+PASS map and target
+PASS T C W Space E [601.4206336512651, 572.6149516896339] [604.8498012508795, 576.3610356209059] 6.641478279495157
+PASS lift up
+PASS lift down
+nastup station 0 None [951.96, 875.55]
+dole station 0 {'i': 1, 'u': -6.041, 'v': 0, 'seat': False, 'level': 0, 'angle': -0.005761704352711434} [951.9591819752291, 878.9292035510503]
+Exit OK
+sedadlo station 0 {'i': 1, 'u': -2.4225, 'v': -1.03, 'seat': True, 'level': 0, 'angle': -0.005761704352711434} [955.5716873906458, 877.8783720357329]
+patro station 0 {'i': 1, 'u': 5.54, 'v': 0, 'seat': False, 'level': 1, 'angle': -0.005761704352711434, 'stair': None} [963.5399897471597, 878.862477622129]
+jizda out 1.44183 {'i': 0, 'u': -5.208955649999969, 'v': 1.2566394103378125e-15, 'seat': False, 'level': 0, 'angle': 0.008560512218752214, 'stair': None} [980.5474718978569, 878.9141732567684]
+PASS rail 0 16.699999999953434 2.699999999953434 1972
+PASS offline, WebGL2 and JS
