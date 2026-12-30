@@ -1,0 +1,15 @@
+spec 31808431 0d71975aa111b2733c2f9447ff0c5c89ea82c4384a3ef7e4c2bbb92f2f1d5a7f
+grid 1999432 d41dec2ab1e1d0c6eaaaddff9c99dfb34d35c9e8fc11318764d2afc467907557
+train 333717 44d83fa969b2a5ad52b032a8a23c8dd70ce1169dc2dec086b3fd1267d9e79871
+railways 10
+tiles 240
+lifts 4
+gardens 2056
+route 595
+pavement 96
+homes 1338
+ponds 8
+lines 3790
+cover 50
+rail centrelines (m) 7145.0
+PASS identical map, height/collision grid and train payloads

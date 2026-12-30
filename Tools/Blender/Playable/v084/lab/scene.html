@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>Strančice · test městské geometrie</title>
+<canvas width="640" height="360"></canvas>
+<script type="module">
+const canvas=document.querySelector('canvas'),v=new Float32Array(await (await fetch('/town')).arrayBuffer())
+const pos=new Float32Array(v.length/2),rgb=new Float32Array(v.length/2)
+for(let i=0;i<v.length;i+=6){
+ pos.set(v.subarray(i,i+3),i/2);rgb.set(v.subarray(i+3,i+6),i/2)
+}
+const eye=[-35,25,34],target=[1,-8,-3]
+let draw,gl
+if(location.search==='?three'){
+ const T=await import('./three.module.min.js')
+ const view=new T.WebGLRenderer({canvas,preserveDrawingBuffer:true})
+ const s=new T.Scene(),c=new T.PerspectiveCamera(54,640/360,.1,220)
+ c.position.set(...eye);c.lookAt(...target)
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.BufferAttribute(pos,3))
+ g.setAttribute('color',new T.BufferAttribute(rgb,3))
+ g.computeVertexNormals()
+ s.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})))
+ const sun=new T.DirectionalLight(0xffefd4,2.1)
+ sun.position.set(-5,9,3);s.add(sun,new T.HemisphereLight(0xe4f1ff,0xdedacc,1.2))
+ s.background=new T.Color(0xacc7ce)
+ draw=()=>view.render(s,c);gl=view.getContext()
+}else{
+ await new Promise((ok,fail)=>{const a=document.createElement('script');a.src='babylon.js';a.onload=ok;a.onerror=fail;document.head.append(a)})
+ const B=window.BABYLON,e=new B.Engine(canvas,false,{preserveDrawingBuffer:true})
+ const s=new B.Scene(e);s.useRightHandedSystem=true;s.clearColor=new B.Color4(.674,.78,.807,1)
+ const cam=new B.FreeCamera('main',new B.Vector3(...eye),s)
+ cam.fov=54*Math.PI/180;cam.minZ=.1;cam.maxZ=220;cam.setTarget(new B.Vector3(...target))
+ const g=new B.Mesh('town',s),n=new Float32Array(pos.length),idx=Uint32Array.from({length:pos.length/3},(_,i)=>i)
+ B.VertexData.ComputeNormals(pos,idx,n,{useRightHandedSystem:true})
+ g.setVerticesData('position',pos);g.setVerticesData('normal',n);g.setIndices(idx)
+ const color=new Float32Array(idx.length*4)
+ for(let i=0;i<idx.length;i++)color.set([rgb[3*i],rgb[3*i+1],rgb[3*i+2],1],4*i)
+ g.setVerticesData('color',color)
+ const mat=new B.PBRMaterial('sample',s);mat.metallic=0;mat.roughness=1;mat.backFaceCulling=false;mat.twoSidedLighting=true;g.material=mat
+ new B.HemisphericLight('fill',new B.Vector3(0,1,0),s).intensity=1.2
+ new B.DirectionalLight('sun',new B.Vector3(5,-9,-3),s).intensity=2.1
+ await s.whenReadyAsync()
+ draw=()=>s.render();gl=canvas.getContext('webgl2')
+}
+draw();gl.finish()
+const times=[]
+for(let j=0;j<5;j++){
+ const t=performance.now()
+ draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
+ times.push(performance.now()-t)
+}
+window.snapshot=canvas.toDataURL()
+let gpu='no API'
+try{if(navigator.gpu)gpu=(await navigator.gpu.requestAdapter())?'adapter':'no adapter'}catch(e){gpu=e.name}
+window.report={gpu,triangles:pos.length/9,times,err:gl.getError()}
+</script>

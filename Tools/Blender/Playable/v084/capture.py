@@ -60,7 +60,7 @@ def run(source,folder,keys):
         p=browser.new_page(offline=True,viewport={'width':int(os.getenv('WIDTH','1120')),'height':int(os.getenv('HEIGHT','650'))})
         p.on('pageerror',lambda e: print(e.stack,flush=True))
         p.on('console',lambda m: print(m.text[:900],flush=True) if m.type=='error' else None)
-        p.set_default_timeout(120000)
+        p.set_default_timeout(360000)
         p.route('http://localhost:3088/',lambda route:route.fulfill(content_type='text/html',body=page))
         p.goto('http://localhost:3088/')
         p.wait_for_function("document.querySelector('#loader').style.display==='none' || document.querySelector('#loader').textContent.includes('ERROR')")

@@ -1,0 +1,36 @@
+spoj|CityElefant a nástupiště|Sledujte odlesk na laku, pás oken a spáry mezi dlaždicemi. Hrany skříně vozu zůstávají z původního modelu.
+namesti|Přechod u náměstí|Porovnejte profil římsy nad podloubím, koruny a přechod světla do stínu pod stromy. Výlohy mají simulované pozadí.
+podloubi|Jižní fronta náměstí|Spáry, zábradlí a sklo lépe oddělují jednotlivá patra. Další krok je zaměřit průběh soklu a krytí balkonů.
+rybnik|Břeh rybníka|Voda tmavne s odstupem od břehu. Medium používá odraz prostředí, High a Ultra přidávají objekty viditelné kamerou. Hloubka je odhad.
+sterk|Svršek východně od přejezdu|Rozlište horní ocelovou plochu, rezavý bok, povrch pražců a kamenivo. Drobné kameny nemění výšku osy vlaku.
+domy|U Parku|Na příjezdové cestě porovnejte kresbu dřeva, rámy a odlesky. Část domů stále sdílí stejné rozdělení oken.
+radnice|Obecní úřad a okolí|Na střeše jsou vidět řady tašek a různá orientace ploch. Poloha a geometrie dřevěného zavětrování vycházejí ze staršího modelu.
+skola|Školní areál|Pohled shora odhalí stíny ve styku křídel i rozsah vegetace. Ploché střechy potřebují individuální technické vybavení.
+sokol|Sokolovna|Odlišný materiál valeb a omítky zvýrazňuje členění objemů. Před změnou hlavního průčelí je třeba ověřit schodiště na originálním snímku.
+skolka|Ke Školce|U vstupu zkontrolujte svislé hrany rámů, barevné členění a texturu omítky. Odhadované detaily mají stejnou polohu jako v podkladu.
+kostky|Dlažba návsi|Porovnejte průběh spár ve vějířích, odstíny a opotřebení. Vzor používá metrické souřadnice, místní ruční skladbu je nutné doměřit.
+prejezd|Hrdinů · přejezd|Odlesky, nové povrchy a stíny se potkávají v místě, kde zůstala původní logika závor. Výstražníky potřebují další kontrolu čitelnosti za tmy.
+asfalt|Revoluční|Na delším pohledu vyniknou změny hrubosti asfaltu a pruhy u chodníku. Jednotlivé záplaty nejsou zaměřené.
+ulice|8. května|Porovnejte rytmus oplocení, koruny a osvětlení podél vozovky. Odhad poloh doplňkových lamp vyžaduje místní kontrolu.
+zastavka|Stanice z nadhledu|Porovnejte překryvy lávky, nástupišť, drátů a kolejí. Na vzdálených vodičích může zůstávat aliasing.
+stanice|Výpravní budova|Pohled z ulice ukazuje omítku, ostění a barvu skel. Nápis a uspořádání otvorů jsou převzaté z dřívější sestavy.
+park|Lávka ze severní strany|Prosklení a ocelový skelet reagují na světlo. Děrování skla může v nízkém rozlišení vytvářet mřížku.
+zapad|Západní část stanice|Omítky, světlíky a stín pod římsou. U služebních objektů je stále patrný opakovaný rytmus oken.
+jazyk|Východní zhlaví|Sledujte rozdíl mezi hranou oceli a štěrkovým ložem u větvení. Výhybky si zachovávají geometrii V0.8.3.
+oblouk|Trať v oblouku|Nové materiály pokračují za stanicí v celé délce oblouku. Stromy na svahu mají doplněné listové skupiny.
+most|Most na východním okraji|Ve stínu nosníku lze porovnat jas vozovky a navazujícího svahu. Hrany a rozměry mostu zůstaly zachované.
+silnice|Rudé armády · most|Kontrolní pohled podél zábradlí a asfaltu mimo centrum. Sloupky a svodidla by si zasloužily další kovové spoje.
+dalnice|D1 · pod mostem|Pohled po jízdním pásu ukazuje tmavší asfalt v zákrytu. Konzoly a odvodnění nosníku jsou dosud zjednodušené.
+prumysl|Průmyslová|Kontrola povrchu v okolí zpomalovacích polštářů. Další práce vyžadují zejména stěny hal a vrata.
+obchod|Obchod v západní části|Podrobnější hrana přístřešku a patky sloupků. Přesná šířka lišt a krytiny je odhadnutá.
+stromy|Obytná ulice na severu|Nová struktura zeleně a přechod mezi omítkou a soklem. Řídká místa stále potřebují podklady k předzahrádkám.
+hrana|Jižní okraj středu obce|Přechod mezi centrem a průběžně načítanými domy. Posoudit zejména hustotu zeleně a návaznost fasád.
+sidle|Obytné bloky|Rozdíl osvětlení na severních a jižních stěnách, kresba plotu a krajnice. Část průčelí je stále schematická.
+sever|Severozápadní zástavba|Sledujte základovou část, ostění a členění oken. Hladké štíty potřebují přesnější popis skutečných povrchů.
+les|Les a okraj sídliště|Členitější koruny vrhají drobnější stíny. Druhy stromů nejsou inventarizované, přechod na vzdálený model zůstává patrný.
+vyhlidka|Jižní obytná ulice|Různé materiály střech a silnice v řídké zástavbě. Otevřený terén vyžaduje ověření plotů a výsadeb.
+pole|Jihozápadní pole|Nový zemědělský povrch používá hranice ploch z mapy. Směr řádků a plodina jsou výtvarný odhad.
+usporadani|Okraj polí na severozápadě|Kontrola míst, kde končí pole a začínají zahrady. V dálce je zřetelný limit dohledu profilu Medium.
+jih|Jižní zástavba z výšky|Barevné odlišení střech a přechod mezi polem a obcí. Stále jsou patrné podobné dvoupodlažní objemy.
+vychod|Východní okraj mapy|Pohled na cestu, několik staveb a volnou krajinu. Před doplněním hospodářských dvorů je třeba ověřit jejich využití.
+krajnice|Porost nad severovýchodním svahem|Pohled shora s hustou zelení. Pro blízké pohledy zůstává prioritou přirozenější větvení.

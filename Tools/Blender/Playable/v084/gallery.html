@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strančice Online · Obrazový audit 0.8.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111917;color:#ebede6;font:15px/1.48 system-ui,sans-serif}
+main{width:min(1480px,96%);margin:auto;padding:21px 8px}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #405049;padding-bottom:15px;font-weight:680;letter-spacing:1.75px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.12;letter-spacing:-.04em;margin:19px 0}
+h2{font-size:13px;font-weight:620;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 12px;color:#c5d0c7}
+button,select{background:#1b2926;border:1px solid #41524b;color:inherit;padding:9px 13px;border-radius:8px;font:inherit;cursor:pointer}
+button:hover,button.active{background:#d6ee84;color:#14352c}
+nav{display:flex;gap:5px}nav button{line-height:1.3}
+figure{margin:0;background:#182421;overflow:hidden;border-radius:10px;position:relative;aspect-ratio:1120/650}
+figure img,figure input{position:absolute;width:100%;height:100%;top:0;left:0;object-fit:contain;margin:0}
+input{opacity:0;cursor:ew-resize;touch-action:pan-y}figure:focus-within{outline:3px solid #d6ee84}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+i{position:absolute;background:white;height:100%;width:2px;left:var(--split);box-shadow:0 0 4px #0005}
+i:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);background:#fafbf4;border-radius:50%;padding:5px 9px;color:#19352b;font:21px system-ui}
+b{position:absolute;padding:5px 10px;border-radius:6px;top:12px;background:#102925dc;color:#fff;font-size:13px}
+#old{left:12px}#new{right:12px;background:#d6ee84;color:#102624}
+.tools{flex-wrap:wrap;margin:15px 0}select{max-width:100%;flex:1}
+p{margin:10px 0 6px;max-width:85ch}footer,small{color:#acbbb2;font-size:13px}footer{margin-top:24px;padding-top:12px;border-top:1px solid #35443f}
+section{display:grid;grid-template-columns: minmax(0,1fr) minmax(250px,25%);gap:22px}
+aside{background:#1c2825;padding:16px;border-radius:10px;align-self:start}canvas{width:100%;cursor:crosshair;margin-bottom:12px;border-radius:6px}
+#counter{color:#dbf18e}#still{width:100%;margin-top:12px;display:block;border-radius:10px}
+#fx{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}details{margin-top:24px}summary{cursor:pointer;color:#d6ee84;font-size:18px}
+@media(max-width:850px){section{display:block}aside{margin-top:18px}canvas{max-width:340px;display:block;margin:auto}header{font-size:10px}button{padding:8px;font-size:14px}.tools nav{width:100%}.tools button{flex:1;font-size:14px}select{flex-basis:100%}}
+</style>
+<main><header>Strančice Online <span>0.8.3　/　0.8.4</span><span id="counter"></span></header>
+<div class="row"><h1 id="title"></h1><nav><button id="prev" aria-label="Předchozí místo">←</button><button id="next" aria-label="Další místo">→</button></nav></div>
+<section><div>
+<figure style="--split:50%"><img id="after" alt="V0.8.4"><img id="before" alt="V0.8.3"><i></i><b id="old">0.8.3</b><b id="new">0.8.4</b><input type="range" min="0" max="100" value="50" aria-label="Podíl starší verze"></figure>
+<div class="tools"><nav><button data-s="100">Před</button><button data-s="50">Posuvník</button><button data-s="0">Po</button></nav><select aria-label="Místo"></select></div>
+<p id="note"></p><small id="pos"></small></div>
+<aside><h2>Kamery · 2 016 × 2 016 m</h2><canvas width="840" height="840"></canvas><small>Kliknutím v mapě vyberete nejbližší kameru. Sever je nahoře.</small><p>Oba snímky mají stejné souřadnice, orientaci, sklon, profil Medium a rozlišení 1120 × 650.</p><small>V0.8.4 · jasno · 15.36<br>V0.8.3 · původní pevné světlo</small></aside></section>
+<details open><summary>Další záběry ze hry</summary><div id="fx"></div><img id="still" alt="Vybraná ukázka ze hry"></details>
+<footer>Podklady © ČÚZK a Zeměměřický úřad · © přispěvatelé OpenStreetMap · Snímky z WebGL 2 po načtení scény · Ilustrativní osvětlení, vegetace a počasí</footer></main>
+<script>
+const rows=/*DATA*/,fx=/*FX*/,lines=/*LINES*/,q=s=>document.querySelector(s),range=q('input'),select=q('select')
+const canvas=q('canvas'),ctx=canvas.getContext('2d')
+let index=0
+function drawMap(){
+ ctx.setTransform(840/2016,0,0,840/2016,0,0)
+ ctx.fillStyle='#14201d';ctx.fillRect(0,0,2016,2016)
+ for(const [a,b,r] of lines){
+  ctx.strokeStyle=r?'#cb9e65':'#516a61';ctx.lineWidth=r?6:5
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()
+ }
+ for(let i=0;i<rows.length;i++){
+  const [x,z]=rows[i][3];ctx.fillStyle='#cbd8ce';ctx.beginPath();ctx.arc(x,z,14,0,7);ctx.fill()
+ }
+ const [x,z,u,v]=rows[index][3],a=Math.atan2(v-z,u-x)
+ ctx.fillStyle='#cce8767d';ctx.beginPath();ctx.moveTo(x,z);ctx.arc(x,z,255,a-.8,a+.8);ctx.fill()
+ ctx.fillStyle='#ddff77';ctx.beginPath();ctx.arc(x,z,26,0,7);ctx.fill();ctx.strokeStyle='#14201d';ctx.stroke()
+}
+canvas.onclick=e=>{
+ const x=e.offsetX*2016/canvas.clientWidth,z=e.offsetY*2016/canvas.clientHeight
+ let min=Infinity,next=index
+ rows.forEach((r,i)=>{const d=Math.hypot(r[3][0]-x,r[3][1]-z);if(d<min){min=d;next=i}})
+ show(next)
+}
+function split(v){
+ range.value=v
+ q('figure').style.setProperty('--split',v+'%')
+ q('i').hidden=v==0||v==100
+ q('#old').hidden=v<20
+ q('#new').hidden=v>80
+ document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('active',b.dataset.s==v))
+}
+function show(k){
+ index=(k+rows.length)%rows.length
+ const [id,title,note,p,a,b]=rows[index]
+ q('#title').textContent=title;q('#note').textContent=note
+ q('#pos').textContent='Kamera X '+p[0]+' m  ·  Z '+p[1]+' m  ·  směr k '+p[2]+' / '+p[3]+' m'
+ q('#before').src=a;q('#after').src=b;drawMap()
+ q('#counter').textContent=String(index+1).padStart(2,'0')+' / '+rows.length
+ select.value=index
+}
+rows.forEach((r,i)=>select.add(new Option(String(i+1).padStart(2,'0')+'   '+r[1],i)))
+select.onchange=()=>show(+select.value)
+q('#prev').onclick=()=>show(index-1);q('#next').onclick=()=>show(index+1)
+range.oninput=()=>split(+range.value)
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>split(+b.dataset.s))
+show(Math.max(0,rows.findIndex(r=>r[0]===location.hash.slice(1))));split(50)
+fx.forEach(([name,url],i)=>{
+ const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{
+  q('#still').src=url;q('#still').alt=name
+  for(const item of q('#fx').children)item.classList.toggle('active',item===btn)
+ }
+ q('#fx').append(btn);if(!i)btn.click()
+})
+</script></html>
