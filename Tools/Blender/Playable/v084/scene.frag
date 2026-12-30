@@ -238,10 +238,10 @@ void main(){
  color+=pools*(1.-day)+emit;
  float border=min(min(pos.x,2016.-pos.x),min(pos.z,2016.-pos.z));
  float mist=max(1.-smoothstep(4.,16.,border),smoothstep(.60*span,span,dist));
- float density=.00082+rain*.003+step(.95,climate.w)*.021;
+ float density=.00082+rain*.003+step(.95,climate.w)*.009;
  float h=(pos.y-eye.y)*.044;
  float depthFactor=abs(h)>.01?(1.-exp(-h))/h:1.;
- density*=mix(1.,clamp(depthFactor,.43,2.1),climate.w);
+ density*=mix(1.,clamp(depthFactor,.43,2.1),climate.w)*(1.-.39*step(.95,climate.w)*max(0.,v.y));
  mist=1.-(1.-mist)*exp(-density*dist);
  pixel=vec4(mix(color,horizon(),mist),mask);
 }

@@ -70,7 +70,7 @@ void main(){
    vec2 axis=vec2(cos(float(i)*2.4),sin(float(i)*2.4));
    occ+=contact(z,axis*lens*.5*r*t/z,r*t);
   }
-  c*=1.-min(.42,occ*1.84/float(steps));
+  c*=1.-min(.42,occ*1.84/float(steps))*exp(-z*.016*step(.95,climate.w));
   if(src.a<.73&&tier>=3)c=reflected(c,vec3(slope,1.)*z,src.a,moisture);
  }
  if(tier>=3){

@@ -42,3 +42,4 @@ Všechny nové povrchové mapy vznikají lokálně. Do hry ani do galerie nebyly
 * U průběžně generovaných domů se podle vzdálenosti doplňují lemy oken, parapety, úchyty okapů, sokly a stín pod střechou.
 
 Nové profily a detaily jsou modelářské odhady. Půdorysy, identifikátory a výškové základy se nezměnily. Budovy v celém regionu používají nové povrchy, individuální modelování se v této verzi soustředí na tři výše uvedené objekty.
+© ČÚZK a Zeměměřický úřad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). © přispěvatelé [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. Dřívější reference centra Palickapa, Wikimedia Commons, CC BY 4.0. Zpracování zahrnuje změnu souřadnic, generalizaci, odvozené profily a stylizaci.
