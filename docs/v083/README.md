@@ -1,5 +1,9 @@
 # Strančice Online V0.8.3
 
+**[Aktuální sjednocená verze s kontrolou nástupišť, průjezdnosti a výkonu](accuracy/README.md)**
+
+## Původní větev 1a80fa4
+
 Offline webová hra pro Chrome a Edge s WebGL 2. Mapa má 2 016 × 2 016 m. Větev `codex/v083-realistic-world-railway` navazuje na V0.8.2 z `d318261`, používá audit `39e68e3` a části projektu CityElefant z `f596a5b`. Kód sestavení je v `2192936`. Hlavní větev, zdrojové větve ostatních autorů a projekt Unreal zůstaly beze změny.
 
 [Postup sestavení](../../Tools/Blender/Playable/v083/README.md) · [92 karet](stav.csv) · [Tratě](koleje.csv) · [Jízdy autem](jizdy.json) · [Protokol](zkousky.txt) · [Výkon](vykon.txt)

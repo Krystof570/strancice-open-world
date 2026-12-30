@@ -1,0 +1,20 @@
+door 0 0 0 -5.6
+door 0 1 0 3.592
+door 1 0 1 -6.041
+door 1 1 1 6.132
+door 2 0 2 -3.956
+door 2 1 2 6.583
+dolni station 1 1 958.00 1 0
+sedadlo station 1 1 958.00 1 0
+schody station 1 1 958.00 1 0
+patro station 1 1 958.00 1 0
+motorovy out 1 0 959.83 0 0
+kabina out 1 0 994.94 0 0
+ridici out 1 2 1134.41 0 1
+jizda out 1 2 1184.25 0 1
+vychod turn 1 2 1976.51 0 0
+navrat-vychod station -1 undefined 958.00 1 0
+zapad turn -1 1 38.71 0 0
+navrat-zapad station 1 undefined 958.00 1 0
+prejezd out 1 undefined 1252.28 0 1
+PASS []

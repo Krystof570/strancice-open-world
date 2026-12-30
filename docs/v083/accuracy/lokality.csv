@@ -1,0 +1,77 @@
+﻿Úsek;Oblast;Jistota;Počet referencí;Stav při sloučení;Zbývá z katalogu
+1;Spojovací · okraj zahrad;střední;2;V okruhu 40 m je 65 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Rohové okno a proměnná výška gabionu
+2;Úzká · Topolová;vysoká;8;V okruhu 40 m je 68 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Ověřit jednotlivé vjezdy a příčný sklon
+3;Topolová · pole;střední;8;V okruhu 40 m je 24 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Vyměřit klín u pole a stromořadí
+4;Průmyslová · náběh;střední;9;V okruhu 40 m je 21 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Ověřit polohu polštářů a výšku náběhu
+5;Průmyslová · 283;vysoká;5;Místní model zachován z předchozí verze. Zachovány místní haly V0.8.1 a změněno generování okolních fasád.;Brána u konkrétního domu a poloha snížené obruby
+6;Průmyslová · vedlejší větev;střední;8;V okruhu 40 m je 61 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Určit boční větev, doplnit vpust a příčnou čáru
+7;Průmyslová · dvůr;vysoká;7;V okruhu 40 m je 1 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Přesné umístění vjezdu, dvora a směrovek
+8;Průmyslová · hala;střední;4;Místní model zachován z předchozí verze. Zachovány místní haly V0.8.1 a změněno generování okolních fasád.;Věžička a návaznost na plechovou halu
+9;Park · vstup;střední;4;Místní model zachován z předchozí verze. Převzaty místní zásahy V0.8.1 v širším okolí.;Prověřit větvení pěšiny a okraje trávníku
+10;Neurčená prodejna;nízká;1;Bez samostatného zásahu podle této karty.;Neidentifikovat podle interiéru
+11;Autobusy · sever;vysoká;7;Místní model zachován z předchozí verze. Kontrolní pohled a úpravy u kolejí v sousedství. Bez přestavby zastávek.;Přístřešek, nástupní hrana a přímé spojení na park
+12;Přístup k parku;střední;3;Místní model zachován z předchozí verze. Převzaty místní zásahy V0.8.1 v širším okolí.;Doložit polohu zeleného domu a hranici ulice
+13;U Parku · zeď;střední;8;Posun červené zdi podle směru hranice ČÚZK a průjezdu;Přeměřit rytmus pilířů
+14;U Parku · štíty;střední;4;V okruhu 40 m je 46 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Individuální balkony a nepravidelná krajnice
+15;Neurčené odbočky;nízká;5;Bez samostatného zásahu podle této karty.;Neodvozovat konkrétní větev od pauzy ve videu
+16;Pražská · příjezd;střední;8;V okruhu 40 m je 49 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Provázat protisměr podle zeleného domu
+17;Park · hřiště;vysoká;12;Místní model zachován z předchozí verze. Převzaty místní zásahy V0.8.1 v širším okolí.;Prověřit rozestupy a kolotoč
+18;Hrdlo k autobusům;střední;6;Místní model zachován z předchozí verze. Kontrolní pohled a úpravy u kolejí v sousedství. Bez přestavby zastávek.;Změřit zúžení a polohu přechodu
+19;Hrdinů · koridor;vysoká;6;Místní model zachován z předchozí verze. Přebírá obecná pravidla komunikací a zástavby. Bez samostatné rekonstrukce tohoto místa.;Doplnit zvlněné zábradlí a pokračování stěny
+20;Hrdinů · 8. května;vysoká;1;V okruhu 40 m je 18 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Poloměr a rozhraní chodníku
+21;Na Sídlišti · větev;střední;3;V okruhu 40 m je 45 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Neodvozovat trasu z pouhého natočení kamery
+22;8. května · zahrady;střední;7;Zelené galerie na delší stěně, živý plot naproti;Potvrdit půdorys a rastr jednotlivých oken
+23;8. května · Jižní;střední;9;V okruhu 40 m je 15 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Vymezit borovice a přesné konce zídky
+24;Pravděpodobný Dolejšák;střední;7;V okruhu 40 m je 1 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Vyřešit štěrk a stálou hladinu
+25;Obrat u vody;nízká;6;Bez samostatného zásahu podle této karty.;Nepřidávat průjezd
+26;Parčík u železnice;střední;12;Místní model zachován z předchozí verze. Převzaty místní zásahy V0.8.1 v širším okolí.;Přesná orientace plastiky a rozmístění laviček
+27;Hrdinů · přejezd;vysoká;6;Výstraha a pohyblivá ramena, kontrola průjezdu při jízdě vlakem;Ověřit délku ramen a výstražný předstih
+28;Hrdinů · stoupání;střední;9;Posun zábradlí mimo dlážděný pás;Přesné umístění směrovek a změna přednosti
+29;Zahrada · účel neověřen;střední;11;Bez samostatného zásahu podle této karty.;Potvrdit typ areálu a rozsah plotu
+30;Přístup k nádraží;vysoká;8;Napojení zpevněné plochy na severní výtah;Přesné odsazení zábradlí
+31;Krytá lávka;vysoká;7;Průchod 10 m po lávce v Chrome;Ověřit oblouk střechy, výšku a skutečné šrafování
+32;Výtah a koleje;vysoká;6;Čtyři výtahy nahoru i dolů;Ověřit skutečnou orientaci šachet a uvolnění podest
+33;Sestup · nástupiště;vysoká;6;Dvě nástupiště. Nástup a výstup šesti dveřmi u prvního.;Počet stupňů, označení a přesný tvar vazníků
+34;Výpravní budova;vysoká;8;Návaznost dlažby jižně od kolejí;Mříže, proporce a kiosek
+35;Sokolská · stanice;vysoká;4;Místní model zachován z předchozí verze. Doplněn OSM 367956645 s dvoubarevnou střechou, chodníkem a doplňky.;Ověřit průchod a výšku zázemí
+36;Stoupání od stanice;střední;6;Doplňková vrstva dlažby náměstí a jeho obslužných větví. Stávající tvar domů zachován.;Kontrola výšky a délky zdi
+37;Rudé armády · přechod;vysoká;2;Místní model zachován z předchozí verze. Dlažba navazuje na přechody V0.8.1. Doplněna zebra u Zahradní a hmatové pruhy.;Ostrůvek, směrové šipky a odstupy
+38;Rudé armády · značení;střední;2;Místní model zachován z předchozí verze. Dlažba navazuje na přechody V0.8.1. Doplněna zebra u Zahradní a hmatové pruhy.;Místa oprav a konce šraf
+39;Rudé armády · 85;vysoká;1;Místní model zachován z předchozí verze. Původní plochá horní hrana překryta valbami, světlé křídlo, střešní okna, římsy a přístřešek.;Zalomení nároží, nájezd a zebra
+40;Revoluční · zeď;střední;6;Místní model zachován z předchozí verze. Převzaty místní zásahy V0.8.1 v širším okolí.;Ověření žlabu a skutečného vjezdu
+41;Náves · zelený klín;střední;3;Místní model zachován z předchozí verze. Původní řada keřů odstraněna. Zelený klín se světlým pásem, různou výškou zeleně, lavičkou a lampou.;Zaměřit hranici zeleně a oranžovou fasádu
+42;Kostky · možná náves;nízká;2;Bez samostatného zásahu podle této karty.;K úpravám náměstí slouží starší fotografie
+43;Na Vráž · kostky;střední;4;Místní model zachován z předchozí verze. Přebírá obecná pravidla komunikací a zástavby. Bez samostatné rekonstrukce tohoto místa.;Přesné rozměry kamenů
+44;Partyzánská · ústí;střední;5;Místní model zachován z předchozí verze. Přebírá obecná pravidla komunikací a zástavby. Bez samostatné rekonstrukce tohoto místa.;Poloha přechodu kostek na asfalt
+45;Partyzánská · pásy;střední;6;V okruhu 40 m je 1 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Šířky travnatých pásů
+46;Partyzánská · Na Vráž;vysoká;4;Místní model zachován z předchozí verze. Přebírá obecná pravidla komunikací a zástavby. Bez samostatné rekonstrukce tohoto místa.;Potvrdit konkrétní půdorys obloukového štítu
+47;Na Vráž · Ke Skále;střední;7;Místní model zachován z předchozí verze. Přebírá obecná pravidla komunikací a zástavby. Bez samostatné rekonstrukce tohoto místa.;Odlišit vjezdy a přesahy střech
+48;Na Vráž · odbočky;střední;5;V okruhu 40 m je 25 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Dvě příčné čáry a přechod povrchu
+49;Na Vráž · pole;střední;10;V okruhu 40 m je 15 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Ověřit hranu pole a přesný konec obruby
+50;Na Vyhlídce;střední;5;Místní model zachován z předchozí verze. Doplněna návaznost názvu Na Vyhlídce, užší profil, oplocení a brány.;Rytmus desek a vodorovných lamel
+51;Na Výsluní;střední;2;V okruhu 40 m je 43 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Délka u rohu a vjezd
+52;K Pískovně · novostavby;střední;5;V okruhu 40 m je 22 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Barvy protějších bytovek a individuální vstupy
+53;K Pískovně · Polní;střední;4;V okruhu 40 m je 31 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Upravit rozhraní štěrku a umístění kontejnerů
+54;Novostavby · protisměr;střední;3;V okruhu 40 m je 30 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Boční zeď a stav výstavby
+55;Pod Horkou;střední;3;Místní model zachován z předchozí verze. Přebírá obecná pravidla komunikací a zástavby. Bez samostatné rekonstrukce tohoto místa.;Ověřit trasu a konkrétní vjezdy
+56;Březová · Na Vráž;střední;2;V okruhu 40 m je 57 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Příčná čára a lamelová vrata
+57;Možná spojka Březová – Družstevní;nízká;5;Bez samostatného zásahu podle této karty.;Potvrdit osu mezi stromy
+58;V Březince · garáže;střední;1;V okruhu 40 m je 12 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Garáže spárovat s protisměrem
+59;Příjezd k hlavní silnici;střední;2;V okruhu 40 m je 26 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Ověřit přesnou polohu STOP
+60;Lesní stezka;nízká;15;Bez samostatného zásahu podle této karty.;Chybí podklad pro průběh obratu
+61;Revoluční · přechod;vysoká;8;V okruhu 40 m je 25 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Odstup od zdi a oddělení zeleného pásu
+62;Družstevní;střední;4;V okruhu 40 m je 6 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Ověřit polohu garáží
+63;V Březince · návrat;střední;3;V okruhu 40 m je 9 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Rohová zeď, garáže a štěrk
+64;Revoluční · směr Ke Školce;vysoká;3;V okruhu 40 m je 23 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Ověřit, zda se jedná o totožný přechod jako u úseku 61
+65;Ke Školce · 235;vysoká;6;Zkrácena příjezdová stopa před uzavřeným koncem;Usazení herních prvků, materiál pilířů a členění dvora
+66;Ke Školce · sjezd;střední;6;V okruhu 40 m je 26 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Odvodnění a červený sjezd
+67;Přejezd · protisměr;vysoká;3;Druhý průjezd S9, opětovné otevření přejezdu;Doplnit průběžný chodník a ověřit kolize
+68;Hrdinů · stěna;vysoká;6;V okruhu 40 m je 4 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Ověřit rozsah a vynechat falešnou kopii areálu
+69;8. května · návrat;vysoká;5;Druhý pohled na galerie, totožnost domu je odhad;Potvrdit identitu domu z obou směrů
+70;Jižní · Příkrá;střední;3;V okruhu 40 m je 4 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Druhy stromů a místa přerušení
+71;Nad Dolejšákem;střední;4;V okruhu 40 m je 10 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Kamenné zdi, výška a průhledy
+72;V Zahradách;střední;9;V okruhu 40 m je 18 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Prověřit průběh, druh povrchu a pás stromů
+73;Borová · parcela;střední;8;Místní model zachován z předchozí verze. Nová volba vstupní hrany, okna a detaily blízké zástavby.;Potvrdit překřížení, dvě zrcadla a kontejnery
+74;Strančická · Hrdinů;střední;10;V okruhu 40 m je 1 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Žlab, hranice obcí a vodicí čára
+75;Spojovací · svah;střední;4;V okruhu 40 m je 8 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Snížená obruba a značení
+76;Spojovací · konec;střední;4;V okruhu 40 m je 80 odhadovaných polí oplocení. Poloha byla kontrolována proti půdorysům a zpevněným plochám.;Poklop a čáry, nevyvozovat totožnost startu a cíle

@@ -3,6 +3,7 @@
 ## V0.8.3 · sjednocená větev
 
 Sloučeny d67b812 a 1a80fa4. Jeden generátor webové hry kombinuje trať s instancovanými pražci, dopravní trasy a plynulé profily s geometrií nástupišť, obousměrným nástupem J/K, terénem pod mosty, opravou sloupků na náměstí a dvěma průčelími podle místních podkladů. Výchozí režim je Low. Předchozí zprávy popisují samostatné větve.
+Přidáno vyřazování celých skupin geometrie podle polohy kamery a úspornější dynamický detail interiéru. Kontrola obsahuje 29 srovnávacích dvojic, 64 výřezů mapy a zkoušku průjezdu přes obě koleje.
 
 ## V0.8.3 · web
 

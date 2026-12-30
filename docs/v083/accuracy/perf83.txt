@@ -1,0 +1,14 @@
+V082 ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000416) Direct3D11 vs_5_0 ps_5_0, D3D11)
+V082 0 {"draws":59,"profile":1,"width":752,"height":423,"hz":32.7,"p95ms":33.4,"rotation":0.3,"pending":0,"gl":0}
+V082 11 {"draws":67,"profile":1,"width":752,"height":423,"hz":25.2,"p95ms":50.1,"rotation":0.3,"pending":0,"gl":0}
+V082 26 {"draws":33,"profile":1,"width":752,"height":423,"hz":36.4,"p95ms":33.4,"rotation":0.3,"pending":0,"gl":0}
+V082 32 {"draws":36,"profile":1,"width":752,"height":423,"hz":36.9,"p95ms":33.4,"rotation":5.983,"pending":0,"gl":0}
+V082 35 {"draws":28,"profile":1,"width":752,"height":423,"hz":49.7,"p95ms":33.3,"rotation":0.3,"pending":0,"gl":0}
+V082 27 {"draws":30,"profile":1,"width":752,"height":423,"hz":42.9,"p95ms":33.4,"rotation":0.3,"pending":0,"gl":0}
+V083 ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000416) Direct3D11 vs_5_0 ps_5_0, D3D11)
+V083 0 {"draws":39,"profile":1,"width":752,"height":423,"hz":24.7,"p95ms":50.1,"rotation":0.3,"pending":0,"gl":0}
+V083 11 {"draws":71,"profile":1,"width":752,"height":423,"hz":23.5,"p95ms":66.6,"rotation":0.3,"pending":0,"gl":0}
+V083 26 {"draws":25,"profile":1,"width":752,"height":423,"hz":49.3,"p95ms":33.4,"rotation":0.3,"pending":0,"gl":0}
+V083 32 {"draws":28,"profile":1,"width":752,"height":423,"hz":43.6,"p95ms":33.4,"rotation":5.983,"pending":0,"gl":0}
+V083 35 {"draws":20,"profile":1,"width":752,"height":423,"hz":45,"p95ms":33.4,"rotation":0.3,"pending":0,"gl":0}
+V083 27 {"draws":29,"profile":1,"width":752,"height":423,"hz":44.2,"p95ms":33.4,"rotation":0.3,"pending":0,"gl":0}

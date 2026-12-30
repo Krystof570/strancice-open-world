@@ -47,3 +47,5 @@ node Tools/Blender/Playable/v081/perf.cjs V082 V083
 ```
 
 Spuštění J zvolí směr Mnichovice, K směr Světice. E slouží k nástupu a výstupu, G zkrátí čekání po nástupu. Zásahy works.py a integrate083.py zahrnují doplnění ploch podle úseků 30 až 34, posun osy v Uličce a změnu sloupků na náměstí. V oblastech 13 a 22/69 určují směr vybraných plotů hrany ČÚZK INSPIRE CP, polohu upravuje průjezdný prostor a délku odhad z referencí. Ostatní odhadované ploty filtruje fences.py. Data © ČÚZK a © OpenStreetMap contributors.
+
+Pro záběry z 64 polí použij `node Tools/Blender/Playable/v083/views.cjs V083 --zones`. Pro kontrolu obou úrovní detailu u nástupiště spusť `python Tools/Blender/Playable/v083/clearance.py`. Rozjezd u Hrdinů zkouší cross.cjs, průjezd s řízením through.cjs. Oba příkazy přijímají cestu k HTML a volitelnou cestu k výslednému JSON. Skript snapshot.py sestavuje archiv konkrétního měření z adresáře výstupu a adresáře místních protokolů. Při jiném měření je potřeba aktualizovat komentář a podklady. Protokoly k předchozí samostatné větvi zůstávají v docs/v083, sjednocená větev je v docs/v083/accuracy.

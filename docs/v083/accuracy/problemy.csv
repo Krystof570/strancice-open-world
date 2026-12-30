@@ -1,0 +1,316 @@
+﻿Pole;X_m;Z_m;Objekt;Priorita;Stav;Poznámka
+A1;0.41;227.6;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A1;1.22;228.09;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A1;2.04;228.59;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A1;126;126;vizuální kontrola pole;nižší;otevřené;A1 · Pravidelný vzor půdy je při pohledu shora příliš výrazný. Souřadnice značí střed pole, nikoli zaměřenou závadu.
+A3;0.37;588.64;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A3;0.42;553.33;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A3;1.12;589.2;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A3;1.26;553.77;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A3;1.86;589.76;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A3;2.1;554.21;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A3;2.61;590.31;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A3;176.01;572.75;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+A3;176.07;575.5;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+A3;187.69;579;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+A5;0.03;1227.64;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A5;0.47;1235.89;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A5;1.41;1235.76;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A5;2.36;1235.63;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A5;226.72;1088.64;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+A7;0.27;1744.38;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A7;0.44;1693.95;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A7;0.45;1677.45;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A7;1.33;1694.32;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A7;1.35;1677.83;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A7;2.21;1694.7;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A7;2.25;1678.22;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;0.48;1995.85;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;1.45;1995.87;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;2.41;1995.89;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;40.11;2015.52;Nad Koupalištěm;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;40.28;2014.56;Nad Koupalištěm;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;40.45;2013.6;Nad Koupalištěm;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;102.05;2015.57;Jasná;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;102.23;2014.7;Jasná;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;102.41;2013.83;Jasná;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;128.76;2014.17;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;129.72;2014.36;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;130.67;2014.56;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;131.63;2014.75;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;132.59;2014.94;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;133.54;2015.13;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;134.5;2015.33;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;135.46;2015.52;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;136.41;2015.71;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;137.37;2015.9;U Dálnice;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;211.76;2015.61;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;216.02;2015.52;Kunická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;216.26;2014.57;Kunická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+A8;216.5;2013.61;Kunická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+B8;263.34;1814.34;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;263.56;1813.39;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;263.77;1812.45;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;263.99;1811.5;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;269.42;1787.86;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;269.63;1786.92;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;269.85;1785.97;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;270.07;1785.02;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;270.28;1784.08;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;270.72;1782.18;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+B8;270.94;1781.23;podjezd;vysoká;opraveno;Oddělené výšky konstrukce a silnice
+C3;630;630;vizuální kontrola pole;nižší;otevřené;C3 · Vedlejší ulice má generické fasády a chybí podrobnosti vjezdů. Souřadnice značí střed pole, nikoli zaměřenou závadu.
+C4;595.5;772.32;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+C4;596.02;769.92;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.334 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+C4;596.51;769.06;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.448 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+C4;597;768.2;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.509 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+C4;597.5;767.34;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.495 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+C4;597.99;766.48;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.417 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+C4;598.48;765.62;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.3 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+C4;748.26;981.83;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+C8;530.42;2014.31;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;531.26;2014.79;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;532.09;2015.28;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;532.93;2015.76;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;537;2015.74;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;537.71;2015.21;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;538.41;2014.68;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;539.13;2014.15;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;618.86;2015.55;Zahradní;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;619.13;2014.64;Zahradní;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;619.41;2013.73;Zahradní;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+C8;755.84;2013.85;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D1;882;126;vizuální kontrola pole;nižší;otevřené;D1 · Ostré hranice materiálu mezi poli. Souřadnice značí střed pole, nikoli zaměřenou závadu.
+D4;850.1;897.66;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+D4;854.04;919.26;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;854.72;918.57;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;860.47;909.47;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.511 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;860.48;910.39;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.715 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;860.49;911.31;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.473 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;862.27;895.72;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+D4;867.82;897.9;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+D4;867.97;897.73;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;868.2;895.92;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+D4;869;895.92;pevný prvek;střední;otevřené;Obálka protíná zpevněnou vrstvu. Ověřit nároží, zábradlí a obslužné přístupy.
+D4;900.46;888.51;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;902.24;889.3;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;902.61;882;pěší cesta;k prověření;otevřené;Rozdíl výšek 0.334 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;902.88;889.37;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;903.9;886.66;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;905.5;882.5;pěší cesta;k prověření;otevřené;Rozdíl výšek 0.424 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;906.76;880.95;pěší cesta;k prověření;otevřené;Rozdíl výšek 0.612 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;907.71;927.66;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;908.25;928.43;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;908.47;874.85;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;908.48;872.31;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;908.5;873.13;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;908.5;873.98;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;908.79;929.21;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;908.93;873.54;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;909.33;929.98;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;909.77;873.55;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;909.87;930.75;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;909.9;877.07;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.718 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;910.41;931.52;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;910.94;932.29;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;911.48;933.06;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;912.02;933.84;Ulička;vysoká;průjezd ověřen;Upravená stopa mezi stěnami
+D4;914.78;870.79;pěší cesta;k prověření;otevřené;Rozdíl výšek 0.652 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;915.96;869.2;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;916.55;868.4;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;917.14;867.6;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;917.73;866.8;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;917.94;950.96;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;918.31;866.01;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;920.67;862.82;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.718 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;921.14;963.57;Náměstí Emila Kolbena;vysoká;průjezd ověřen;Posun sloupků i kolize
+D4;921.61;962.72;Náměstí Emila Kolbena;vysoká;průjezd ověřen;Posun sloupků i kolize
+D4;922.09;961.87;Náměstí Emila Kolbena;vysoká;průjezd ověřen;Posun sloupků i kolize
+D4;922.57;961.01;Náměstí Emila Kolbena;vysoká;průjezd ověřen;Posun sloupků i kolize
+D4;923.05;960.16;Náměstí Emila Kolbena;vysoká;průjezd ověřen;Posun sloupků i kolize
+D4;923.53;959.32;Náměstí Emila Kolbena;vysoká;průjezd ověřen;Posun sloupků i kolize
+D4;925.01;860.74;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;925.06;859.74;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;925.09;858.78;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;925.1;857.87;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;925.23;856.58;pěší cesta;k prověření;otevřené;Rozdíl výšek 0.722 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;927.39;847.86;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;927.41;853.54;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.309 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;927.5;848.51;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;928.02;847.09;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;928.34;849.02;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;929.03;849.49;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;929.04;851.27;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.378 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D4;945.27;903.93;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;950.92;835.74;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;957.14;991.21;Náměstí Emila Kolbena;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;957.93;991.76;Náměstí Emila Kolbena;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;958.72;992.3;Náměstí Emila Kolbena;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D4;967.89;985.74;Vrbová;k prověření;otevřené;Rozdíl výšek -0.405 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+D5;944.61;1082.18;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D5;946.72;1084.13;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D5;948.13;1085.44;pěší cesta;k prověření;otevřené;Bod pěší osy v masce. U stanice může jít o šachtu, podestu nebo trasu na jiné výškové úrovni.
+D8;756.76;2014.24;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;757.67;2014.63;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;758.58;2015.02;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;759.49;2015.41;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;760.4;2015.8;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;793.5;2013.94;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;794.37;2014.32;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;795.24;2014.69;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;796.11;2015.07;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;796.98;2015.44;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+D8;797.85;2015.81;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+E4;1015.1;847.38;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1017.3;847.41;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1019.5;847.44;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1021.7;847.47;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1023.9;847.5;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1026.1;847.53;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1028.3;847.56;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1030.5;847.59;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1032.7;847.62;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1034.9;847.65;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1042.9;847.85;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1044.7;847.89;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1046.5;847.94;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1048.3;847.98;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+E4;1050.1;848.02;Hrdinů;střední;přesunuto;Posun kovového zábradlí za kraj cesty
+F1;1370.52;2.36;Strančická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1370.65;1.42;Strančická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1370.78;0.47;Strančická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1400.01;0.46;Sluneční;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1400.36;1.37;Sluneční;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1400.7;2.28;Sluneční;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1503.63;2.53;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1504.03;1.81;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1504.41;1.08;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F1;1504.81;0.36;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+F4;1270;863;Hrdinů · přejezd;střední;otevřené;První rozjezd 4,53 m, samostatný pokus 13,09 m. Zatáčka vyžaduje řízení. Příčina prvního zastavení nezjištěna. S řízením projet celý úsek přes obě koleje (35,03 m).
+F4;1386;882;vizuální kontrola pole;nižší;otevřené;F4 · Ověřit napojení cesty na břeh rybníka. Souřadnice značí střed pole, nikoli zaměřenou závadu.
+F5;1292.07;1224.31;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.265 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+F5;1292.81;1224.97;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.315 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+F5;1293.55;1225.63;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.282 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+F5;1315.53;1244.6;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+F5;1376.52;1248.32;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+F5;1424.9;1023.26;místní komunikace;vysoká;průjezd ověřen;Konec osy u MŠ před kolizní maskou
+F5;1467.68;1088.64;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+F5;1473.94;1087.52;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+F6;1386;1386;vizuální kontrola pole;nižší;otevřené;F6 · Ostrý přechod lesa do pole. Souřadnice značí střed pole, nikoli zaměřenou závadu.
+F6;1470.4;1312.32;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G1;1690.48;0.39;Mnichovická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+G1;1691.05;1.18;Mnichovická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+G1;1691.62;1.97;Mnichovická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+G1;1692.19;2.76;Mnichovická;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+G4;1541.17;857.91;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.258 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+G5;1699.72;1118.72;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G5;1726.23;1056.12;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G5;1759.94;1089.12;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G6;1527.02;1457.61;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.252 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+G6;1538.59;1416.44;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G6;1540.42;1412.32;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G6;1541.31;1413.88;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G6;1563.81;1417.95;místní komunikace;k prověření;otevřené;Rozdíl výšek -0.285 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+G6;1566.93;1471.16;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G6;1600.47;1288.76;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+G7;1535.05;1697.4;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+H2;2013.48;337.79;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H2;2013.89;318.45;Hlavní;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H2;2014.2;338.42;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H2;2014.73;318.94;Hlavní;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H2;2014.92;339.04;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H2;2015.58;319.43;Hlavní;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H2;2015.64;339.67;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H3;1786.62;745.03;pěší cesta;k prověření;otevřené;Rozdíl výšek 0.411 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H3;1786.88;744.08;pěší cesta;k prověření;otevřené;Rozdíl výšek 0.359 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H3;1984.66;602.72;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+H3;2015.71;643.67;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H5;2013.2;1257.53;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H5;2013.9;1146.51;V Jedlovci;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H5;2014;1258.08;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H5;2014.74;1146.93;V Jedlovci;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H5;2014.8;1258.62;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H5;2015.58;1147.35;V Jedlovci;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H5;2015.6;1259.17;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H6;2013.56;1298.85;U trati;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H6;2013.65;1347.81;Na Vávrově II;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H6;2014.53;1298.99;U trati;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H6;2014.59;1347.64;Na Vávrově II;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H6;2015.51;1299.12;U trati;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H6;2015.53;1347.47;Na Vávrově II;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H7;1936.48;1664;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+H7;1953.71;1639.78;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.26 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1954.61;1699.0;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+H7;1954.78;1638.19;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.327 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1955.32;1637.4;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.347 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1955.86;1636.6;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.37 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1956.39;1635.81;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.421 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1956.93;1635.01;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.494 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1957.47;1634.22;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.547 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1958.01;1633.43;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.561 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1958.54;1632.63;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.522 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1959.08;1631.84;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.435 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1959.62;1631.04;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.337 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1960.16;1630.25;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.271 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1961.62;1628.74;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.394 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1961.87;1629.71;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.402 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1962.12;1630.68;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.411 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1962.37;1631.65;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.423 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1962.62;1632.61;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.433 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1962.87;1633.58;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.437 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1963.12;1634.55;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.415 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1963.37;1635.51;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.358 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1963.62;1636.48;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.285 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1964.87;1641.32;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.275 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1965.12;1642.28;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.291 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1965.37;1643.25;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.255 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1971.99;1609.08;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.25 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1972.46;1608.23;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.263 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1972.93;1607.38;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.286 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1973.39;1606.52;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.316 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1973.86;1605.67;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.35 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1974.33;1604.82;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.382 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1975.26;1603.11;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.391 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1975.73;1602.26;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.372 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1976.19;1601.41;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.348 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1976.66;1600.56;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.329 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1977.13;1599.71;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.319 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1977.59;1598.85;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.319 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1978.06;1598;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.319 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1978.52;1597.15;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.311 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1978.99;1596.3;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.29 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;1979.46;1595.44;pěší cesta;k prověření;otevřené;Rozdíl výšek -0.261 m na kroku do 1 m. Prověřit schody, hranu nebo skutečný svah.
+H7;2013.75;1663.58;U lesa;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H7;2014.65;1663.85;U lesa;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H7;2015.55;1664.11;U lesa;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H7;2015.66;1633.55;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H7;2015.76;1522.8;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H7;2015.76;1523.54;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H7;2015.84;1525.37;pěší cesta;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1793.46;2015.53;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1793.61;2014.59;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1793.76;2013.65;místní komunikace;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1824.42;1779.36;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+H8;1828.08;1787.84;kmen na zpevněné ploše;vysoká;odfiltrováno;Test před sestavením vegetace. Nevznikne překážka.
+H8;1900.19;2014.36;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1901.19;2014.45;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1902.18;2014.54;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1903.17;2014.63;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1904.16;2014.72;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1905.12;2014.84;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1906.03;2014.97;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1906.94;2015.11;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1907.86;2015.25;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1908.77;2015.38;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1909.68;2015.52;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1910.6;2015.66;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1911.51;2015.8;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;1912.42;2015.93;Na Vráž;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2013.73;1833.63;Anenská;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2013.93;1863.4;V Zákrutu;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2014.39;1864.21;V Zákrutu;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2014.64;1833.26;Anenská;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2014.85;1865.02;V Zákrutu;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2015.31;1865.83;V Zákrutu;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2015.55;1832.9;Anenská;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.
+H8;2015.77;1866.64;V Zákrutu;okraj;hranice výřezu;Do 4 m od konce mapy. Test zasahuje za hranici nebo do jejího ochranného pásma.

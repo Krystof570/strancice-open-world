@@ -130,13 +130,14 @@ function draw(eye,f,r,up,lx,ly,span){
  for(let i=0;i<3;i++){
   const p=poses[i],d=Math.hypot(x-p[0],s-p[2])
   if(d>span+16)continue
+  if((p[0]-eye[0])*f[0]+(p[1]+2.4-eye[1])*f[1]+(p[2]-eye[2])*f[2]<-14)continue
   const c=cars[i]
-  if(d>(profile<2?88:132)){issue(c.far,p);continue}
+  if(d>(profile<2?48:132)){issue(c.far,p);continue}
   const lit=1-i
   gl.uniform1f(loc('lit'),lit*dir)
   gl.uniform1f(loc('cab'),lit)
   gl.uniform2fv(loc('doors'),unit.doors[i])
-  if(d<30||rider&&d<42){
+  if(d<(profile<2?17:30)||rider&&d<42){
    if(!c.inner)c.inner=makeCoach(i)
    issue(c.inner,p)
    if(!rowMesh)rowMesh=makeRow()

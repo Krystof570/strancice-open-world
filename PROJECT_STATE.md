@@ -3,6 +3,7 @@
 ## V0.8.3 · codex/v083-world-accuracy
 
 Aktuální HTML sestaví Tools/Blender/Playable/v083/build.py ze souboru V082 v Saved/Review. Čte projektová geodata a CC0 geometrii jednotky bez přístupu k soukromým záznamům. Vývojová verze má samostatná nástupiště. Herní osy X a Z jsou metry v lokální soustavě. Profil nástupiště, průběh plotů a výšky střech jsou aproximace. Historické snímky v docs/v083 patří k 1a80fa4.
+[Aktuální přehled pro sjednocenou větev](docs/v083/accuracy/README.md) obsahuje mapu 64 polí a postup k ověření hry. Vydání zůstává samostatnou webovou verzí.
 
 ## V0.8.3 · web
 

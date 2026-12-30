@@ -3,6 +3,7 @@
 ## V0.8.3 · společná webová sestava
 
 Chrome s vypnutou sítí na Intel HD 4600. Ověřen nástup i výstup všemi šesti dveřmi, schody, sedadlo, přechod mezi vozy, výstraha a dva návraty do stanice. Test ride.cjs zrychluje časový průběh jízdy pomocí násobných kroků. Kontrola průjezdného obdélníku 4,46 × 2,08 m v audit.cjs našla v pásu dále než 4 m od hranice 16 nevyhovujících vzorků ve V082 a nulu po úpravě. Samostatně zůstává 126 okrajových vzorků. Výsledek platí pro statické kolize podél os bez ostatních vozidel.
+[Výsledky sjednocené sestavy](docs/v083/accuracy/README.md) zahrnují 22 tras ve fyzice hry a řízenou jízdu přes přejezd po nepovedeném rozjezdu. Low v šesti scénách dosáhlo průměrně 38,4 FPS při rozlišení 752 × 423. Zkouška všech čtyř výtahů a dvojího načtení 73 výchozích míst trvala 122 s.
 
 ## V0.8.3 · web
 

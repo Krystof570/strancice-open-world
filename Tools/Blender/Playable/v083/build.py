@@ -86,7 +86,7 @@ section('// Discrete gantries','// V0.8.2 details')
 section('function drawWays(','function roof(',local('rail.js')+'\n'+local('platforms.js')+'\n'+local('land.js'))
 replace('&&!spec.paving.tiles[i+128*j]', '&&!spec.paving.tiles[i+128*j]&&!buckets.get(k)?.rails')
 replace('function tree(m,x,z,h,i){','function tree(m,x,z,h,i){if(railAt(x,z)[0]<3.65||overlapsPaving(x,z,1,0,.24,.24))return;')
-replace('function builder(){',local('instances.js')+"""
+replace('function builder(){',local('culling.js')+local('instances.js')+"""
 function builder(){
  const mods=[]
  const module=(x,y,z,w,h,d,c,rot=0,slope=0,k=0)=>mods.push(x,y,z,rot,w,h,d,2,slope,c,k,0)
@@ -97,7 +97,20 @@ replace('return {obj,count:data.length/16,bytes:data.byteLength}',"""let modules
    gl.bindBuffer(gl.ARRAY_BUFFER,modules)
    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mods),gl.STATIC_DRAW)
   }
-  return {obj,modules,n:mods.length/12,count:data.length/16,bytes:data.byteLength+mods.length*4}""")
+  let bounds
+  if(!reuse){
+   let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity,n=Infinity,f=-Infinity
+   function point(x,y,z,dx=0,dy=0){
+    l=Math.min(l,x-dx);r=Math.max(r,x+dx)
+    b=Math.min(b,y-dy);t=Math.max(t,y+dy)
+    n=Math.min(n,z-dx);f=Math.max(f,z+dx)
+   }
+   for(let j=0;j<a.length;j+=7)point(a[j],a[j+1],a[j+2])
+   for(let j=0;j<mods.length;j+=12)point(mods[j],mods[j+1],mods[j+2],
+     Math.hypot(mods[j+4],mods[j+6])/2,(mods[j+5]+Math.abs(mods[j+8]*mods[j+4]))/2)
+   if(l<=r)bounds=[(l+r)/2,(b+t)/2,(n+f)/2,(r-l)/2,(t-b)/2,(f-n)/2]
+  }
+  return {obj,modules,bounds,n:mods.length/12,count:data.length/16,bytes:data.byteLength+mods.length*4}""")
 replace('return {box,beam,tri,quad,upload}', 'return {box,beam,tri,quad,upload,module}')
 replace('display(e.mesh)','display(e.mesh);displayModules(e.mesh)')
 for obj in ['v','old']:

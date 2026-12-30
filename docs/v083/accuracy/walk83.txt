@@ -1,0 +1,11 @@
+Lift 1 up/down OK
+Lift 2 up/down OK
+Lift 3 up/down OK
+Lift 4 up/down OK
+Walk 10 10 m OK
+Walk 27 3 m OK
+Walk 31 3 m OK
+Walk 26 3 m OK
+Round 1 73 loaded 8.72 MiB tracked
+Round 2 73 loaded 6.13 MiB tracked
+PASS 122 seconds

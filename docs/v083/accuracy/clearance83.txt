@@ -1,0 +1,2 @@
+LOD 0 station area facets 79728 possible intersections 0
+LOD 1 station area facets 38466 possible intersections 0
