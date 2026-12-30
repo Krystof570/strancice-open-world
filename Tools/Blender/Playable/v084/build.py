@@ -1,14 +1,21 @@
 """Compose the offline edition using V083 as the unchanged map and simulation."""
 from pathlib import Path
 from base64 import b64encode
+import argparse
 import subprocess,sys
 
 here=Path(__file__).resolve().parent
 def read(name):return (here/name).read_text()
 review=Path('Saved/Review')
-source=review/'Strancice_V083.html'
-if not source.exists():subprocess.run([sys.executable,here.parent/'v083/build.py'],check=True)
-raw=source.read_text()
+cli=argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--source',type=Path,default=review/'Strancice_V083.html')
+cli.add_argument('--output',type=Path,default=review/'Strancice_V084.html')
+cli.add_argument('--version',default='0.8.4')
+args=cli.parse_args()
+source=args.source
+if not source.exists() and source==review/'Strancice_V083.html':
+    subprocess.run([sys.executable,here.parent/'v083/build.py'],check=True)
+raw=source.read_text(encoding='utf8')
 before,rest=raw.split('const spec=',1)
 data,rest=rest.split(';',1)
 rest,tail=rest.split('const grid=await unzip("',1)
@@ -23,7 +30,7 @@ def section(a,b,text):
     start=html.index(a)
     html=html[:start]+text+html[html.index(b,start):]
 
-edit('0.8.3','0.8.4')
+html=html.replace('0.8.3',args.version)
 edit('value="1" selected>Low','value="1">Low')
 edit('value="2">Medium','value="2" selected>Medium')
 edit('value="3">High</option>','value="3">High</option><option value="4">Ultra</option>')
@@ -76,6 +83,20 @@ edit('gl.bindFramebuffer(gl.FRAMEBUFFER,target);\n   gl.viewport(0,0,shadowSize,
 edit("gl.useProgram(depth);gl.uniform3fv", "gl.useProgram(depth);gl.uniform3f(u(depth,'extent'),far?.38:1,far?.38:1,far?.55:1);gl.uniform3fv")
 edit('<132+radius)renderTile(start);','<(far?295:132)+radius)renderTile(start);')
 edit('renderLand(105);renderCentre(105);','renderLand(far?250:105);renderCentre(far?250:105);')
+# Both dynamic streams store the bounds of every vertex and instance.
+# Filter whole batches against the same orthographic clip volume as depth.
+edit('renderLand(far?250:105);renderCentre(far?250:105);', '''
+   const axes=[right,up,light], limits=far?[92/.38,92/.38,165/.55]:[92,92,165];
+   const shadowVisible=bounds=>{
+    if(!bounds)return true;
+    const [a,h,b,w,j,d]=bounds;
+    return axes.every(([u,v,k],i)=>{
+     const centre=(a-anchor[0])*u+(h-anchor[1])*v+(b-anchor[2])*k;
+     const radius=w*Math.abs(u)+j*Math.abs(v)+d*Math.abs(k);
+     return Math.abs(centre)<=limits[i]+radius+.1;
+    });
+   };
+   renderLand(far?250:105,null,shadowVisible);renderCentre(far?250:105,shadowVisible);''')
 edit('stream(span);streamLand(span)','environment.before();stream(span);streamLand(span)')
 edit('gl.viewport(0,0,w,h);gl.clear','environment.resize(w,h);gl.viewport(0,0,w,h);gl.clear')
 edit("gl.useProgram(sky);gl.uniform1f(u(sky,'tilt'),pitch);",'environment.background(w,h);')
@@ -129,6 +150,7 @@ if not all((folder/(k+'.jpg')).exists() for k in ['terrain','stone']):
 for k in ['terrain','stone']:edit('@'+k+'@',b64encode((folder/(k+'.jpg')).read_bytes()).decode())
 edit('@grid@',grid)
 edit('@spec@',data)
-output=review/'Strancice_V084.html'
-output.write_text(html)
+output=args.output
+output.parent.mkdir(exist_ok=True,parents=True)
+output.write_text(html,encoding='utf8')
 print(output,output.stat().st_size)

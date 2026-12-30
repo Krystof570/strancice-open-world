@@ -81,6 +81,9 @@ void main(){
  bool grass=kind==1.,leaves=kind==6.||kind==36.,glass=kind==2.||kind==7.,water=kind==3.;
  bool asphalt=kind==22.||kind==4.||kind==39.,paving=kind==23.||kind==5.||kind==25.;
  bool roof=kind==0.&&n.y>.47&&n.y<.985&&rgb.r>rgb.b*1.12;
+ bool plaster=kind==42.,tileRoof=kind==43.,sheetRoof=kind==44.;
+ bool brick=kind==45.,concrete=kind==46.,coated=kind==47.;
+ bool architecture=kind>=42.&&kind<=47.;
  bool metal=kind==32.||kind==30.;
  vec3 geo=texture(landMask,(pos.xz+.5)/2048.).rgb;
  vec2 wall=vec2(abs(n.z)>abs(n.x)?pos.x:pos.z,pos.y);
@@ -158,6 +161,46 @@ void main(){
   if(kind==35.)base*=1.-.18*step(.947,fract(pos.y*3.1));
   if(kind==33.)base*=.94+.34*patches;
   relief=.23*speck;
+ }else if(architecture){
+  // The world position is measured in metres. Derivatives fade patterns
+  // once the projected joint becomes too narrow to sample reliably.
+  vec2 fw=max(fwidth(uv),vec2(.0001));
+  float surface=texture(facets,uv*.42).r-.5;
+  float fine=texture(fields,uv*1.73).g-.5;
+  float wear=smoothstep(.02,.36,patches+.37*field.r);
+  if(plaster){
+   rough=.82;
+   base*=.98+.11*field.r+.13*surface-.065*wear;
+   relief=.15*surface+.078*fine;
+  }else if(tileRoof||brick){
+   vec2 tiles=uv*(tileRoof?vec2(4.05,3.55):vec2(4.,12.8));
+   tiles.x+=mod(floor(tiles.y),2.)*.5;
+   vec2 gap=abs(fract(tiles)-.5);
+   float aa=clamp(max(fwidth(tiles.x),fwidth(tiles.y))*.65,.014,.15);
+   float grid=smoothstep(.455-aa,.455+aa,max(gap.x,gap.y))*(1.-smoothstep(.15,.55,max(fwidth(tiles.x),fwidth(tiles.y))));
+   float variation=hash(floor(tiles))-.5;
+   base*=1.+.14*surface+.13*variation*near-(tileRoof?.28:.34)*grid*near;
+   relief=(tileRoof?.24:.12)*surface-.34*grid*near;
+   rough=tileRoof?.66:.83;
+  }else if(sheetRoof){
+   float repeat=fract((abs(n.z)>abs(n.x)?pos.x:pos.z)/.61);
+   float aa=clamp(max(fw.x,fw.y)*.65,.011,.14);
+   float seam=smoothstep(.016+aa,.026+aa,min(repeat,1.-repeat));
+   base*=.95+.075*surface+.13*near*seam;
+   relief=.065*surface-.14*seam*near;
+   rough=.43;
+  }else if(coated){
+   base*=.98+.069*surface+.044*grain;
+   relief=.03*surface;
+   rough=.47;
+  }else if(concrete){
+   base*=.91+.22*surface+.11*field.b+.12*grain;
+   relief=.21*surface+.091*fine;
+   rough=.79;
+  }
+  float exposure=smoothstep(.06,.68,n.y);
+  float sheeting=(sheetRoof||coated)?.5:.26;
+  wet=max(wet,moisture*(tileRoof||sheetRoof?.72:.38)*(exposure+sheeting*(1.-exposure))*(.62+.31*field.r));
  }else if(roof){
   float tile=texture(facets,vec2(wall.x*.33,-pos.y*.413)).g-.5;
   base*=.91+.88*tile+.18*field.r;

@@ -87,7 +87,7 @@ function drive({world:w,spec},args){
 }
 module.exports={load}
 if(require.main===module){
-const old=load('V083'),now=load('V084')
+const old=load(process.argv[3]||'V083'),now=load(process.argv[4]||'V084')
 const result=routes.map(args=>[drive(old,args),drive(now,args)])
 for(const [a,b] of result)console.log(a.street,b.metres,a.rms,b.rms,b.cross,a.status,b.status)
 if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(result,null,2))

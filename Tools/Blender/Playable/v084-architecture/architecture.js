@@ -11,6 +11,8 @@
   let group=id,center=[X,Z,42]
   if(key.startsWith('Prumyslova-')){
    group='Prumyslova';center=[602,580,26]
+  }else if(key.startsWith('Ke-Skolce-plot-')||[14546485,14546523,25532529].includes(id)){
+   group='Ke-Skolce';center=[1392,954,32]
   }else if(spec.arch84.row.includes(id)){
    group='K-Piskovne';center=[1013,1554,48]
   }else if(key.startsWith('14544679-')||id===-367956645){
@@ -33,7 +35,9 @@
    function face(slot,c,...p){
     const verts=p.map(a=>pt(...a))
     globalThis.capture84?.(String(id),component,slot,c,verts,[X,Y,Z])
-    for(let i=2;i<p.length;i++)m.tri(verts[0],verts[i-1],verts[i],c,slot==='glass'?2:0)
+    let material=spec.arch84.materials?.[slot]??(slot==='glass'?2:0)
+    if(material===44&&(c>>16)>1.24*(c&255))material=43
+    for(let i=2;i<p.length;i++)m.tri(verts[0],verts[i-1],verts[i],c,material)
    }
    function box(t,y,r,w,h,d,c,slot='render'){
     const a=t-w/2,b=t+w/2,l=y-h/2,k=y+h/2,f=r-d/2,g=r+d/2

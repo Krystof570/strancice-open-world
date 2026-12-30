@@ -1,0 +1,14 @@
+{
+ "bend": {"title":"Ke Školce · severní zatáčka","camera":[1410.35,974.31,1399,953,-0.01,0],"references":[359,360]},
+ "houses": {"title":"Ke Školce · dvojice domů","camera":[1402,961.02,1385,946,0.10,0],"references":[359,360,361]},
+ "balcony": {"title":"Ke Školce · strana u zatáčky","camera":[1410.52,979.1,1401.1,973.8,0.08,0],"references":[360]},
+ "school": {"title":"Průčelí mateřské školy","camera":[1396,1017,1411,1020,0.155,0],"references":[354,356]},
+ "estate": {"title":"K Pískovně · řadové domy","camera":[1014,1573,1024,1557,0.14,0],"references":[298,300]},
+ "station": {"title":"Nádraží · schodiště u kolejí","camera":[883.22,880.78,882.28,884.61,0.145,0],"references":[215,216]},
+ "passage": {"title":"Nádraží · ulička","camera":[867.34,895.24,867.43,885,0.17,0],"references":[219,220]},
+ "civic": {"title":"Sokolská · obecní dům","camera":[894,889,918,906,-0.25,12],"references":[209]},
+ "square": {"title":"Náměstí Emila Kolbena","camera":[921,968,934,960,0.163,0],"references":[]},
+ "industry": {"title":"Průmyslová · areál","camera":[905,767,868,816,0.09,0],"references":[47,48,50]},
+ "park": {"title":"U Parku · oplocení","camera":[947.1,716,953,699,-0.06,0],"references":[71,99]},
+ "lot": {"title":"Parkoviště u kolejí","camera":[1117,902,1067,891,-0.35,12],"references":[]}
+}

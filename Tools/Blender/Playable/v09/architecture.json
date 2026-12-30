@@ -1,0 +1,46 @@
+{
+ "custom": [
+  14546485,
+  14546523,
+  25532529
+ ],
+ "materials": {
+  "render": 42,
+  "roof": 44,
+  "soffit": 47,
+  "gutter": 47,
+  "flashing": 47,
+  "brick": 45,
+  "masonry": 46,
+  "mortar": 46,
+  "coping": 46,
+  "base": 46,
+  "steps": 46,
+  "nosing": 46,
+  "sill": 46,
+  "capitals": 46,
+  "cornice": 42,
+  "joinery": 47,
+  "door": 47,
+  "metal": 47,
+  "balustrade": 47,
+  "infill": 47,
+  "equipment": 47,
+  "reveal": 42,
+  "vent": 47,
+  "bargeboard": 47,
+  "mounts": 47,
+  "joint": 46,
+  "wood": 34,
+  "glass": 2
+ },
+ "fence": {
+  "street": "Ke Školce",
+  "bounds": [
+   1379,
+   949,
+   1392,
+   954
+  ]
+ }
+}

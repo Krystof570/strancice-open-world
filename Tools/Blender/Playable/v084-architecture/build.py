@@ -60,7 +60,7 @@ def terrain(region):
         np.rint(dem).astype("<u2").tobytes(), 6, mtime=0)).decode()
 
 
-def build(src, dest, stage=False):
+def build(src, dest, stage=False, *, edition=None):
     s = src.read_text("utf8")
     def swap(a, b, count=1):
         nonlocal s
@@ -78,6 +78,21 @@ def build(src, dest, stage=False):
     assert set(CUSTOM) <= {int(h[1]) for h in region["homes"]}
     data["arch84"] = dict(row=ROW, custom=CUSTOM)
     data["arch84"]["parking"] = json.loads((HERE/"parking.json").read_text("utf8"))
+    extra = ''
+    if edition:
+        options = json.loads((edition/'architecture.json').read_text('utf8'))
+        added = options['custom']
+        assert set(added) <= {int(h[1]) for h in region["homes"]}
+        data['arch84']['custom'] += added
+        data['arch84']['materials'] = options['materials']
+        fence = options['fence']
+        x1,z1,x2,z2 = fence['bounds']
+        def identified(row):
+            x,z,*_ = row
+            return row[-1]==fence['street'] and x1<x<x2 and z1<z<z2
+        data['arch84']['fence09'] = [p for p in data['gardens'] if identified(p)]
+        data['gardens'] = [p for p in data['gardens'] if not identified(p)]
+        extra = (edition/'buildings.js').read_text('utf8')
     terrain(region)
     # The terraced homes face an open forecourt. Drop procedural gates only
     # on this side of the street, keeping the opposite parcels.
@@ -115,7 +130,11 @@ def build(src, dest, stage=False):
     replace_section(' for(let j=-5;j<=6;j++){\n  const t=2.75*j', ' paint(0,-3.96', '')
     replace_section('district(918,904,35,m=>{', 'district(1966,1258', '')
     hook = 'const train=await (async function(unit,line){'
-    swap(hook, (HERE/'architecture.js').read_text('utf8')+'\n'+hook)
+    architecture = (HERE/'architecture.js').read_text('utf8')
+    insertion = ' for(const {center,draws} of batches.values())'
+    assert architecture.count(insertion)==1
+    architecture = architecture.replace(insertion,extra+'\n'+insertion)
+    swap(hook,architecture+'\n'+hook)
     dest.write_text(s,'utf8')
     print(dest, dest.stat().st_size)
 
