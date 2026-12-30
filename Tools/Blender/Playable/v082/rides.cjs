@@ -62,7 +62,7 @@ function drive({world:w,spec},args){
   total+=d
  }
  track.push(line.at(-1))
- const road=w.driving(track,w.passable,w.height,w.hitsWall),car=road.spawn()
+ const road=w.driving(track,w.passable,w.bodyHeight||w.height,w.hitsWall),car=road.spawn()
  car.y=Math.atan2(track[1][0]-car.x,car.s-track[1][1])
  const heights=[],slopes=[],lateral=[]
  let dist=0,next=0,status='OK',stopped=0
@@ -87,7 +87,7 @@ function drive({world:w,spec},args){
 }
 module.exports={load}
 if(require.main===module){
-const old=load('V081'),now=load('V082')
+const old=load(process.argv[3]||'V081'),now=load(process.argv[4]||'V082')
 const result=routes.map(args=>[drive(old,args),drive(now,args)])
 for(const [a,b] of result)console.log(a.street,b.metres,a.rms,b.rms,b.cross,a.status,b.status)
 if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(result,null,2))

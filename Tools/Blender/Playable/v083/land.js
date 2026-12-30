@@ -1,3 +1,4 @@
+let overD1=false
 const decks=[[268.055,1791.355,33.21],[264.875,1806.085,33.24]].map(([a,b,y])=>{
  const theta=Math.atan2(13.77,33.21)
  return {a,b,y,c:Math.cos(theta),d:Math.sin(theta)}
@@ -26,7 +27,7 @@ function bodyHeight(x,z,dir){
 function stepHeight(x,z){
  if(x>209&&x<325&&z>1760&&z<1836){
   const elevated=deckD1(x,z,Math.PI/2)
-  if(elevated!==null&&Math.abs((x-267)*.975+(z-1798)*.224)>10)return elevated
+  if(elevated!==null&&(overD1||Math.abs((x-267)*.975+(z-1798)*.224)>10))return elevated
  }
  return null
 }

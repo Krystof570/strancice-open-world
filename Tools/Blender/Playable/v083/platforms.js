@@ -95,6 +95,11 @@ function drawWays(m,tile,near){
     m.quad(pt(t,l,y),pt(t,r,w),pt(e,r,w),pt(e,l,y),c,k)
    }
    band(-1.32,1.32,-.207,-.207,0x776e62,30)
+   if(x>1958&&x<1973&&Math.abs(z-1258)<9){
+    band(-2.27,2.27,-.38,-.38,0x736d63,30)
+    band(-2.27,2.27,-.98,-.98,0x777775)
+    for(const i of [-2.27,2.27])band(i,i,-.98,-.38,0x88847e,27)
+   }
    for(const side of [-1,1]){
     band(side*1.32,side*1.88,-.207,-.47,0x746b5f,30)
     const d=side*.7175
@@ -117,7 +122,7 @@ function drawWays(m,tile,near){
     m.quad(pt(t-.11,-1.24,-.151),pt(t-.11,1.24,-.151),pt(t+.11,1.24,-.151),pt(t+.11,-1.24,-.151),0x897f73)
    }
   }
-  if(near){
+  if(near&&!(a[0]>858&&b[0]<969&&a[0]<969&&b[0]>858)){
    m.quad(pt(0,-.016,5.83),pt(0,.016,5.83),pt(L,.016,5.83),pt(L,-.016,5.83),0x333735)
   }
  }

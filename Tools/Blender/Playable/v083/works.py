@@ -59,12 +59,12 @@ def prepare(spec,grid,root):
     wt=np.zeros_like(xx,float);np.add.at(wt,(j,i),1)
     blur=lambda a:gaussian_filter(a,7,mode='constant')
     averaged=blur(dem[0]*wt)/np.maximum(blur(wt),1e-10)
-    rx=np.arange(1008,1303)
     crossY=float(sample(np.array([1272.64]),np.array([883.53]))[0]+.16)
     def levels(x,z):
         y=map_coordinates(averaged,[z/2,x/2],order=1,mode='nearest')+.158
         core=smooth((x-735)/76)*(1-smooth((x-1036)/64))
         y+=core*(rail_y(x)-y)
+        y+=smooth((x-1946)/10)*smooth((1987-x)/11)*(-24.24-.011*(x-1930)-y)
         return y+(crossY-.008*(x-1272.64)-y)*(1-smooth((abs(x-1273)-9)/32))
     cloud_y=levels(*cloud0.T)
     tree=cKDTree(cloud0)
@@ -79,6 +79,10 @@ def prepare(spec,grid,root):
     w=smooth((13-abs(xx-1272))/6)*smooth((14-abs(zz-881))/6)
     for j in (0,1):
         dem[j]+=w*(crossY-.008*(xx-1272.64)-.158+j*.13-dem[j])
+    # Where the short spur shares pavement, set the running surface flush.
+    w=smooth((22-abs(xx-1050))/10)*smooth((14-abs(zz-892))/8)
+    for j in (0,1):
+        dem[j]+=w*(-15.39-.001*(xx-1050)-.146+j*.13-dem[j])
     reg['raw']=encode(np.rint(dem*512+32768).astype('<u2').tobytes())
     hp=levels(*E.reshape(-1,2).T).reshape(-1,2)
     spec['rail83']={'profile':np.round(hp,4).tolist(),'line':route,'platform':platforms}
@@ -87,9 +91,12 @@ def prepare(spec,grid,root):
     mask=np.frombuffer(buf,'u1',offset=853*969*2).reshape(-1,3409)
     j,i=np.mgrid[1820:1900,2320:2400]
     x,z=630+i/8,732+j/8
-    take=(abs((x-923)*.77-(z-961.7)*.638)<.42)&(z>=961.25)&(z<967.9)&(mask[j,i]>0)
+    take=(abs((x-923)*.77-(z-961.7)*.638)<.56)&(z>=961.25)&(z<967.9)&(mask[j,i]>0)
     u,v=j[take],i[take]
-    old=mask[u,v].copy();mask[u,v]=0;mask[u,v+13]=old
+    old=mask[u,v].copy();mask[u,v]=0
+    # The third bollard sits on a foot route. Shift it along the row.
+    third=((u>=1848)&(u<=1853)&(v>=2353)&(v<=2357)).astype(int)
+    mask[u-2*third,v+13-2*third]=old
     # Match the route hint to the actual usable side of the narrow street.
     def adjust(p):
         a,b=p
@@ -112,10 +119,18 @@ def prepare(spec,grid,root):
             col=v[:,3:].copy().view('uint8').reshape(-1,4).copy().view('<u4').ravel()
             sel=np.isin(col,[0x2e2b2b,0x888884])&(abs((x-923)*.77-(z-961.7)*.638)<.26)&(z>961.48)&(z<967.66)&(y<-10.6)&(y>-11.95)
             v[sel,0]+=208
+            third=sel&(abs(z-963.34)<.08)
+            v[third,0]-=32
+            v[third,2]-=32
             d,k=tree.query(np.c_[x,z],distance_upper_bound=3.9)
             near=(d<3.9)&((col>>24)==1)
             g=cloud_y[k[near]]-.334
-            v[near,1]=np.rint(512*(45+np.minimum(y[near],g+smooth((d[near]-1.56)/2.3)*np.maximum(0,y[near]-g))))
+            v[near,1]=np.rint(512*(45+np.minimum(y[near],g+smooth((d[near]-2.76)/1.14)*np.maximum(0,y[near]-g))))
+            v[near,3:]=[0x6e76,0x1e63]
+            apron=(((x>913)&(x<984)&(z>843)&(z<852))|
+                   ((x>872)&(x<920)&(z>883)&(z<894))|
+                   ((x>897)&(x<913)&(z>890)&(z<901)))
+            v[apron&~near&((col>>24)==1),3:]=[0xa6ab,0x179e]
             pair[lod]=encode(data)
     removed=[0,0]
     def keep(p,c,lod):

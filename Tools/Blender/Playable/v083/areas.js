@@ -1,4 +1,23 @@
-// Platforms meet each of the existing lift landings. Split at 40 m boundaries.
+// The two stretches of hedge opposite the green galleries in views 22 and 69.
+// CP edges supply direction only. Keep the road shoulder and driveway clear.
+district(1198,818,40,m=>{
+ for(const [a,b] of [[[1170.14,822.58],[1196.8,817.18]],[[1201.5,816.22],[1223,811.75]]]){
+  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(len/1.45)
+  const u=(b[0]-a[0])/len,v=(b[1]-a[1])/len
+  const {at,box,wall,base}=frontage(m,...a,Math.atan2(v,u))
+  for(let i=0;i<n;i++){
+   const w=len/n,d=(i+.5)*w,r=-1.52
+   const [x,z]=at(d,r)
+   if(overlapsPaving(x,z,u,v,w/2+.16,.49))continue
+   if(![-.5,0,.5].every(k=>[-.41,.41].every(t=>passable(...at(d+w*k,r+t)))))continue
+   const y=base(d,r)
+   box(d,r,y+.15,w+.012,.42,.29,0x807469,28)
+   box(d,r,y+1.06,w+.025,1.74,.72,0x49543a,1)
+   box(d,r,y+1.94,w+.01,.17,.59,0x5b6342,1)
+   wall(d,r,w,.61)
+  }
+ }
+})
 district(922,867,126,m=>makePlatforms(m))
 district(920,854,123,m=>{
  const areas=[
@@ -12,12 +31,6 @@ district(920,854,123,m=>{
   [[875.2,902.2],[893,902.6],3.32,0x82817e,22]
  ]
  for(const [a,b,w,c,k] of areas)ribbon(m,a,b,w,c,k,.027)
- // Light dado and rusticated trim near the station entrance.
- const {box,base}=frontage(m,883.3,897.66,.018)
- for(const x of [-7,-2.36,2.38,6.94]){
-  const y=base(x,0)
-  for(let i=0;i<5;i++)box(x,.015,y+.31*i+.14,.29,.29,.29,0xa1917d)
- }
 })
 district(1010,848,60,m=>{
  ribbon(m,[994,845.2],[1054,846.68],1.43,0xaca89c,23)

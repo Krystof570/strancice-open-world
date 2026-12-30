@@ -12,14 +12,40 @@ def apply083(s,here,output):
     patch('V0.8.2','V0.8.3')
     patch('STRANČICE   /   0.8.2','STRANČICE   /   0.8.3')
     patch((here.parent/'v082/unit.js').read_text('utf8').strip(),'')
-    patch(s[s.index('function drawWays('):s.index('function roof(m,ring')],read('rail.js')+'\n'+read('land.js')+'\n')
+    patch(s[s.index('function drawWays('):s.index('function roof(m,ring')],read('platforms.js')+'\n'+read('land.js')+'\n')
     patch('&&!spec.paving.tiles[i+128*j]', '&&!railCells.has(i+128*j)&&!spec.paving.tiles[i+128*j]')
     patch('function height(x,z){','''function height(x,z){
  if(onPlatform(x,z))return platformY(x)
  const elevated=stepHeight(x,z)
  if(elevated!==null)return elevated
  const bed=railSample(x,z,1.67)
- if(bed&&!(Math.abs(z-881)<12&&Math.abs(x-1273)<7)&&!(Math.abs(x-173)<6&&Math.abs(z-602)<25))return bed[0]-.14''')
+ if(bed&&!(Math.abs(z-881)<12&&Math.abs(x-1273)<7)&&!(Math.abs(x-173)<6&&Math.abs(z-602)<25)&&!(x>1950&&x<1982&&z>1240&&z<1280)&&!(x>1030&&x<1072&&z>882&&z<902&&roadType(x,z)>=0))return bed[0]-.14''')
+    patch('const h=height(a,b);\n     if(deck!==null)', '''if(a>209&&a<325&&b>1760&&b<1836){
+       const top=deckD1(a,b,Math.PI/2)
+       if(top===null&&overD1&&Math.abs((a-267)*.975+(b-1798)*.224)<24)return false
+       if(top===null)overD1=false
+       else if(Math.abs((a-267)*.975+(b-1798)*.224)>21)overD1=true
+     }else overD1=false
+     const h=height(a,b);
+     if(deck!==null)''')
+    patch('id=(i+places.length)%places.length;', 'overD1=false;id=(i+places.length)%places.length;')
+    patch('915,866.4,14,.017','915,866.4,15.55,.017')
+    # CP frontage at U Parku is inside the road margin. Keep the piers set back.
+    patch('[950.78,720.12],[957.08,693.08]','[952.87,714.82],[955.02,693.08]')
+    patch('i<10;i++){\n  const x=950.78+i*.70,z=720.12-i*3','i<=8;i++){\n  const x=952.87+i*2.15/8,z=714.82-i*21.74/8')
+    patch('0xa54a3d,.22','0xa54a3d,.099')
+    patch('const [x,z]=point(L/2)','''const [x,z]=point(L/2)
+   if(name==='8. května'&&x>=1170&&x<=1227)continue''')
+    # The green gallery follows the actual long north face, not the diagonal to p[5].
+    patch('const {box}=front(p[5],p[1])','const {box}=front(p[4],p[1])')
+    patch('box(0,.69,eave-.07,14.18,.18,1.63,0x405441)','''box(0,.69,eave-.07,14.18,.18,1.63,0x405441)
+  for(const d of [-6.88,-2.62,2.52,6.88]){
+   box(d,1.38,(base+3.26+eave)/2,.115,eave-base-3.26,.105,0x394b3c)
+  }
+  for(const y of [base+3.26,base+6.2]){
+   box(0,1.49,y-.05,13.93,.128,.071,0x405842)
+   for(const d of [-4.78,0,4.7])box(d,.12,y+.83,2.93,.064,.24,0xd4d0c4)
+  }''')
     patch('height(x+a,s+b)-height(x-a,s-b)','height(x+a,s+b,y)-height(x-a,s-b,y)')
     patch('driving(spec.route,clear,height,hitsWall)','driving(spec.route,clear,bodyHeight,hitsWall)')
     patch('v.x,height(v.x,v.s)+.03','v.x,bodyHeight(v.x,v.s,v.y)+.03')
