@@ -4,7 +4,7 @@ const views={
  estate:[1014,1573,1024,1557,.14],row:[987,1553,1020,1554,.106],
  green:[1196,820,1210,825,.09],station:[898,878,887,886,-.14,6],
  alley:[867,899,867,884,.14],civic:[894,889,918,906,-.25,12],
- park:[947.1,716,953,699,-.06],square:[919,968,925,957,.06],
+ park:[947.1,716,953,699,-.06],square:[921,968,934,960,.163],south:[948,983,945,994,.48],parking:[722,1102,740,1119,-.17,3],wall:[812,991,834,999,.017],northgate:[1400,1005,1413,1010,-.045],passage:[867.34,895.24,867.43,885,.17],platform:[888.91,881.56,878.7,884,.038],steps:[883.22,880.78,882.28,884.61,.145],
  hall:[817,920,840,934,-.41,17],primary:[684,1084,726,1148,-.52,43],
  west:[173,569,173,610,-.095],birch:[1090,1248,1168,1207,-.09],
  industry:[602,574,628,600,-.09],village:[879,1024,894,1016,.04]
@@ -32,11 +32,12 @@ if(allZones){
  }
 }
 fs.mkdirSync(dest,{recursive:true})
-const page=fs.readFileSync(src,'utf8').replace(' jump(0);quality(1);begin();',`
+const start=ver==='V084_combined'?' jump(0);quality(2);begin();':' jump(0);quality(1);begin();'
+const page=fs.readFileSync(src,'utf8').replace(start,`
  window.observer=(a,b,c,d,tilt,h=0)=>{
   x=a;s=b;deck=null;flight=h;yaw=Math.atan2(c-a,b-d);pitch=tilt;dirty=true
  }
- jump(0);quality(1);begin();`)
+ ${start}`)
 const temp=src+'.view.html'
 fs.writeFileSync(temp,page)
 ;(async()=>{
@@ -54,7 +55,7 @@ fs.writeFileSync(temp,page)
  await p.click('#resume')
  await p.addStyleTag({content:'body>*:not(canvas){display:none!important}'})
  for(const k of allZones?Object.keys(zones):process.argv.length>3?process.argv.slice(3):Object.keys(views)){
-  if(ver==='V084A'&&['platform','approach','station','track'].includes(k))await p.keyboard.press('j')
+  
   await p.evaluate(q=>window.observer(...q),allZones?zones[k]:views[k])
   await p.evaluate(async()=>{for(let i=0,n=0;i<200&&n<6;i++){await new Promise(r=>requestAnimationFrame(r));n=playStats.pending===0?n+1:0}})
   if(errors.length)throw Error(errors[0])

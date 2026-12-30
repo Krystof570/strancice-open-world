@@ -72,7 +72,7 @@
    build({part,box,face,light,shell,gable,ground,solid,apron,at,ring,m})
   })
  }
- const base=id=>Math.min(...homes.get(id).map(q=>height(...q)))
+
 
  // K Pískovně, sections 52–53. Individual floor offsets follow the six plots.
  const ends=[-9.02,0,9.01,18,27.01,36,45.01]
@@ -80,14 +80,14 @@
   const t=ends[i],yaw=.6146
   const X=998.27+t*Math.cos(yaw),Z=1543.26+t*Math.sin(yaw)
   const Y=height(X+3.68,Z+2.6)
-  model(id,X,Z,yaw,Y,({part,box,face,light,shell,gable,apron})=>{
+  model(id,X,Z,yaw,Y,({part,box,face,light,shell,gable,apron,ground,solid})=>{
    const end=i===0||i===5
    shell(5.96,plaster,end)
    part('standing-seam')
    gable(0,9,-9.16,.12,5.97,2.77)
    // Daylight to the attic, framed in the plane of the street roof.
    const pitch=r=>6.042+(.12-r)*2.77/4.64
-   const dormer=i<3?2.36:6.64
+   const dormer=i<3?2.33:6.67
    const window=9-dormer
    for(const [w,k,c] of [[.68,0,frame],[.58,.025,glass]]){
     const p=(a,r)=>[window+a*w,pitch(r)+k,r]
@@ -123,8 +123,20 @@
     light(x,4.33,-13.53,2.12,1.57)
    }
    const length=13.45-.044*t
-   apron(4.5,length/2,8.97,length,0xb6aea1)
+   const a=gate-1.645,b=gate+1.645
+   apron(a/2,length/2,a,length,0xb6aea1)
+   apron((b+9)/2,length/2,9-b,length,0xb6aea1)
    apron(gate,length/2,3.29,length,0x938e86)
+   // Low boundary between forecourts. Stop well short of the through path.
+   if(i<5){
+    part('divider')
+    for(let j=0;j<4;j++){
+     const r=1.38+2.35*j
+     box(8.97,ground(8.97,r)+.121,r,.17,.46,2.35,stone,'base')
+     box(8.97,ground(8.97,r)+.37,r,.199,.067,2.35,slate,'coping')
+     solid(8.97,r,.19,2.35)
+    }
+   }
   })
  })
  // Ke Školce, section 65. The street bay is the first RÚIAN edge.
@@ -134,11 +146,11 @@
   box(4.14,8.68,1.79,9.12,.32,4.94,slate,'flashing')
   box(4.14,8.46,-.22,8.79,.16,.61,white)
   part('plinth')
-  box(4.14,1.11,0,8.29,2.63,.19,0x887f73,'base')
+  box(4.14,1.11,0,8.29,2.63,.16,0x887f73,'base')
   light(4.12,1.84,-.09,6.42,.88,6,-1,white,false)
   for(const [y,panels] of [[3.89,[0xba405c,0x809972]],[6.93,[0x769abc,0xdfc435]]]){
    part('ribbon-'+y)
-   box(4.14,y,-.066,8.55,1.78,.22,0x67696a,'reveal')
+   box(4.14,y,-.045,8.55,1.78,.175,0x67696a,'reveal')
    for(let j=0;j<8;j++){
     const t=.77+j*.963
     if(j===(y>5?0:2)||j===5){
@@ -149,8 +161,8 @@
      box(t,y+.31,-.26,.84,.042,.034,white,'joinery')
     }
    }
-   box(4.14,y-.91,-.12,8.62,.105,.44,white,'sill')
-   box(4.14,y-1.54,-.068,8.72,1.14,.36,plaster)
+   box(4.14,y-.907,-.128,8.62,.086,.39,white,'sill')
+   box(4.14,y-1.54,-.048,8.72,1.12,.158,plaster)
   }
   part('returns')
   for(const x of [-.04,8.32]){
@@ -206,9 +218,9 @@
   for(const x of [.19,14.41])box(x,3.51,-.66,.08,.91,1.32,0x275b4b,'balustrade')
  })
  // Ke Školce. Segment the wall at grade changes; open gate clear to the path.
- model('MS-parcela',1402.9,1019.35,1.9,0,({part,box,solid,ground,m})=>{
+ model('MS-parcela',1402.9,1019.35,1.9,0,({part,box,solid,ground,m,at})=>{
   part('piers')
-  for(let j=-5;j<=6;j++){
+  for(let j=-3;j<=6;j++){
    const t=2.75*j-1.375,h=ground(t,0)
    box(t,h+.86,0,.4,2.05,.42,stone,'masonry')
    for(let k=1;k<7;k++)box(t,h+.261*k,0,.425,.026,.441,0x716f68,'mortar')
@@ -220,6 +232,10 @@
    for(const k of [.31,1.47])box(c,y+k,0,2.41,.05,.058,frame,'metal')
    for(let k=-8;k<=8;k++)box(c+k*.135,y+.88,0,.014,1.14,.026,frame,'metal')
    solid(c,0,2.41,.29)
+  }
+  for(const [a,b] of [[-5.22,-2.14],[4.07,-2.52],[7.74,-3.14]]){
+   const [x,z]=at(a,b)
+   if(passable(x,z)&&!overlapsPaving(x,z,1,0,.41,.41))broadleaf(m,x,z,a>6?6.24:4.84,4)
   }
   part('gate')
   for(const t of [-1.23,1.23]){
@@ -253,10 +269,39 @@
   part('plinth')
   box(6.07,.3,-.155,12.19,1.56,.31,0xb0a2a3,'base')
   box(6.07,1.12,-.224,12.22,.16,.38,stone,'sill')
-  for(const t of [3.03,8.98]){
+  for(const t of [8.98]){
    light(t,2.48,-.16,1.07,2.03,2,-1,frame)
    for(let j=-3;j<=3;j++)box(t+.142*j,2.47,-.39,.024,2.02,.026,frame,'metal')
    for(let j=-2;j<=2;j++)box(t+j*.31,3.73-.023*j*j,-.215,.289,j?.29:.46,.238,stone,'masonry')
+  }
+ })
+ // Station door on the track side. Align the landing to the surveyed
+ // middle bay, not the track axis. A separate path remains beside the steps.
+ model('14544679-platform',879.72,884.64,.002,-13.93,({part,box,ground,solid,apron,face})=>{
+  part('platform')
+  apron(.78,-1.96,22.72,3.62,0xa69d91)
+  const door=2.58,foot=ground(door,-1.41)
+  for(let i=0;i<3;i++){
+   const h=.173*(i+1),d=1.64-.32*i
+   box(door,foot+h-.089,-d/2,1.76,.18,d,0x848382,'steps')
+   box(door,foot+h,-d,1.78,.036,.079,0xb8b3a5,'nosing')
+  }
+  solid(door,-.81,1.84,1.66)
+  part('handrails')
+  for(const x of [door-.852,door+.852]){
+   for(const [z,y] of [[-1.57,.14],[-.92,.52],[-.07,.52]])
+    box(x,foot+y+.425,z,.053,.91,.054,frame,'metal')
+   for(const h of [.46,.91]){
+    box(x,foot+h+.52,-.5,.049,.048,.91,frame,'metal')
+    const p=(s,d)=>[x+d,foot+h+.14+.38*s,-1.57+.65*s]
+    face('metal',frame,p(0,-.032),p(1,-.032),p(1,.032),p(0,.032))
+   }
+  }
+  part('window-heads')
+  for(const t of [-8.85,-6.28,8.24,10.82]){
+   for(let j=-2;j<=2;j++)box(t+j*.253,3.37-.023*j*j,-.196,.237,j?.247:.364,.095,stone,'masonry')
+   for(let j=-3;j<=3;j++)box(t+j*.13,1.89,-.206,.021,1.94,.027,frame,'metal')
+   for(const h of [1.47,2.24])box(t,h,-.208,1.01,.026,.036,frame,'metal')
   }
  })
  // Sokolská wing. Recessed windows, raised central bay, transverse gable.
@@ -286,6 +331,133 @@
   for(const t of [5.89,18.42]){
    box(t,9.88,4.24,.67,1.55,.61,0xa57158,'brick')
    box(t,10.69,4.24,.81,.149,.76,stone,'flashing')
+  }
+ })
+
+ // CP alignment at U Parku offset to the observed edge behind the verge.
+ model('U-Parku',952.87,714.82,-1.4722,0,({part,box,solid,ground,at})=>{
+  const L=38.7/14
+  for(let i=0;i<14;i++){
+   const t=i*L,c=t+L/2
+   const x=at(c,0)
+   if(overlapsPaving(...x,.09844,-.99514,L/2+.18,.26))continue
+   const y=ground(c,0)
+   part('brick')
+   box(c,y+.27,0,L,.84,.285,0xab554e,'masonry')
+   box(c,y+.708,0,L,.085,.34,0xb28c81,'coping')
+   box(t,ground(t,0)+.78,0,.382,1.98,.392,0xa54a43,'masonry')
+   box(t,ground(t,0)+1.78,0,.467,.096,.47,0x844743,'coping')
+   part('pickets')
+   for(let j=0;j<15;j++)box(t+.225+j*(L-.45)/14,y+1.17,0,.105,.92,.058,0x4a3731,'wood')
+   for(const h of [.84,1.48])box(c,y+h,.054,L,.067,.067,frame,'metal')
+   solid(c,0,L,.36)
+  }
+ })
+ // Preserve driveway clearances from the CP/road intersection step.
+ for(const [x,z,u,v,w,d,kind,gate] of spec.arch84.panels){
+  model('Prumyslova-'+x,x,z,Math.atan2(v,u),height(x,z),({part,box,solid,ground})=>{
+   const W=2*w-.232
+   part('plinth')
+   box(0,.039,0,W,.33,.23,stone,'base')
+   solid(0,0,W,.24)
+   part('steel')
+   for(const s of [-1,1]){
+    const t=W*s/2
+    box(t,.71+ground(t,0),0,gate===s?.165:.085,1.73,.14,0x838991,'metal')
+   }
+   for(const y of [.23,1.45])box(0,y,0,W,.083,.086,0x999d9e,'metal')
+   const n=kind===1?10:21
+   for(let i=0;i<n;i++)box(W*((i+.5)/n-.5),.85,0,kind===1?.021:.085,1.17,.029,0x484e52,'metal')
+  })
+ }
+ model('Revolucni-40',818,990.1,.489,0,({part,box,solid,ground})=>{
+  part('brick-wall')
+  for(let i=0;i<12;i++){
+   const t=(i+.5)*1.51,h=ground(t,0)
+   box(t,h+.78,0,1.515,1.93,.31,0xa25d45,'brick')
+   box(t,h+1.765,0,1.515,.113,.415,0x79594b,'coping')
+   box(t,h+.093,0,1.515,.25,.355,0x756d61,'base')
+   solid(t,0,1.51,.35)
+  }
+ })
+ // K1: tapered arch blocks follow the retained openings, with proper soffits.
+ model('27498506-arcade',936.98,965.15,-2.202,-9.18,({part,box,face})=>{
+  for(let i=0;i<=3;i++){
+   const t=3.664*i
+   part('pilasters')
+   box(t,-1.18,-.204,.295,2.38,.29,0xd1ae9b,'masonry')
+   box(t,-2.31,-.223,.43,.45,.37,stone,'base')
+   box(t,-.065,-.25,.48,.175,.44,0xe8cdb5,'capitals')
+   if(i===3)break
+   part('arch-'+i)
+   for(let j=0;j<13;j++){
+    const a=(j+.028)*Math.PI/13,b=(j+.972)*Math.PI/13
+    const l=j===6?1.47:1.55,h=j===6?1.98:1.774,d=j===6?-.485:-.39
+    const p=(u,r,z)=>[t+1.832+Math.cos(u)*r,.296*r*Math.sin(u),z]
+    const A=p(a,l,d),B=p(b,l,d),C=p(b,h,d),D=p(a,h,d)
+    const E=p(a,l,-.11),F=p(b,l,-.11),G=p(b,h,-.11),H=p(a,h,-.11)
+    const c=j===6?0xf8ead4:0xe9d2b9
+    for(const quad of [[A,B,C,D],[H,G,F,E],[A,E,F,B],[C,G,H,D],[A,D,H,E],[B,F,G,C]])
+     face('masonry',c,...quad)
+   }
+  }
+ })
+ model('26715031-gables',926.4,977.61,.643,1.63,({part,box,face})=>{
+  for(const t of [3.77,18.42,25.79,40.31]){
+   part('verge-'+t)
+   for(const a of [-1,1]){
+    const e=t+3.68*a
+    const f=[[t,1.73,-.37],[e,.035,-.37],[e,.21,-.37],[t,1.916,-.37]]
+    const g=[f[3],f[2],[e,.21,.17],[t,1.916,.17]]
+    face('bargeboard',plaster,...(a>0?f.reverse():f))
+    face('flashing',tile,...(a>0?g.reverse():g))
+   }
+   box(t,.38,-.29,1.42,.105,.32,plaster,'sill')
+   box(t,.714,-.361,.065,.515,.066,white,'joinery')
+  }
+ })
+ // K5–K7: retain V083 roof planes. Add physical end courses and panel supports.
+ model('14544661-hall',838.1,935.04,-.733,0,({part,box,face})=>{
+  for(const side of [-1,1]){
+   const t=side*15.46
+   part('end-bay')
+   for(const sign of [-1,1]){
+    const p=[[t,-.49,0],[t,-2.267,sign*7.61],[t,-2.46,sign*7.61],[t,-.68,0]]
+    face('flashing',stone,...(side*sign>0?p:p.reverse()))
+   }
+   box(t,-1.73,0,.175,.092,15.46,plaster,'cornice')
+   part('rainwater')
+   box(0,-2.23,7.66*side,31.12,.158,.183,0x5d686d,'gutter')
+   for(const x of [-14.45,14.45])for(let i=0;i<5;i++)
+    box(x,-2.61-1.64*i,7.52*side,.204,.063,.193,slate,'metal')
+  }
+ })
+ model('14545942-gym',695.4,1115.8,-.452,0,({part,box})=>{
+  for(const [x,z,w,d] of [[8.83,13.07,17.33,25.89],[28.09,43.32,7.87,19.65],
+      [19.34,37.31,7.77,10.48],[10.43,49.12,7.73,10.11]]){
+   part('solar-'+x)
+   for(const a of [-1,1]){
+    box(x,12.359,z+a*d/2,w,.26,.133,0xb7b8b2,'coping')
+    box(x+a*w*.31,12.324,z,.07,.07,d-1.61,frame,'mounts')
+    box(x+a*w*.5,12.52,z,.22,.077,d+.23,0xcacbc6,'flashing')
+   }
+  }
+  part('gym-front')
+  for(const x of [1.4,5.75,10,14.37]){
+   box(x,5.44,-.22,.31,.29,.26,stone,'base')
+   for(const y of [6.22,8.75,11.38])box(x,y,-.269,.235,.085,.114,slate,'metal')
+  }
+ })
+ district(742,1119,46,m=>{
+  const {at}=frontage(m,715.69,1097.92,.5745)
+  // Two groups of angled parking spaces separated by the visible entrance.
+  for(const [start,n] of [[5,5],[27.2,9]]){
+   const end=start+n*2.83
+   ribbon(m,at(start,6.35),at(end+1.13,6.35),5.02,0xa49d94,23,.045)
+   for(let j=0;j<=n;j++){
+    const t=start+j*2.83
+    ribbon(m,at(t,3.98),at(t+1.13,8.68),.092,0xe6e1d3,0,.068)
+   }
   }
  })
 })()
