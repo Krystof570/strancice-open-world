@@ -18,6 +18,7 @@ FINDINGS=[
     ('ZEB-05','Zahradní · druhý přechod u obchodu',731.65,1001.96,'P2','zahradni','Střed přesazen podle ortofota z 732,07 / 999,85 m a pruhy natočeny z −0,351 na +0,11 rad. Zrušeny původní červené destičky spjaté se starým umístěním.'),
     ('ZEB-06','Pivovarská · nástup do školního areálu',713.27,1095.87,'P2','skolni','Ve vyznačené červené ploše ortofoto nedokládá bílou zebru. Přidané bílé pásy byly odebrané. Západní zebra u 685,74 / 1109,07 byla samostatně zpřesněná.'),
     ('ZEB-07','Přednádraží · jižní spojka',894.48,903.83,'P2','stanice_zapad','Srovnaná orientace a rozteč zeber na zpevněném předpolí.'),
+    ('ZEB-08','Jižní spojka · nově doložená zebra',823.14,1273.65,'P2','jizni_spojka','Ortofoto a bod OSM 3727287337 potvrzují pruhy přes vozovku v dosavadní prázdné ploše.'),
     ('RAIL-01','Nástupiště · západní hrana',891.333,876.744,'P1','zapadni_hrana','Opakovaný zásah do obrysu soupravy. Západní přechod hrany navazuje na odstup 1,69 m od osy. Přístup k šesti dveřím zůstává na původním výškovém profilu.'),
     ('RAIL-02','Dvojkolejný most · vnitřní zábradlí',1965.42,1258.581,'P1','most_kolej','Původní zábradlí na obou stranách každé koleje zasahovalo do sousedního průjezdného obrysu. Zábradlí nyní sleduje obě vnější hrany.'),
     ('RAIL-03','CityElefant · průhlednost oken',958,877,'P2','spoj','Prosklení se vykreslí po neprůhledných dílech a nezapíše vlastní hloubku. Řazení probíhá po vozech.'),
@@ -39,7 +40,8 @@ TITLES={
  'skolni':'Vstup do školního areálu','lavka':'Lávka u nástupišť','stanice_zapad':'Západní přístup ke stanici',
  'spoj':'CityElefant u nástupiště','zastavka':'Celá stanice','most_vychod':'Rudé armády a napojená pěšina',
  'most_kolej':'Východní železniční most','podloubi':'Podloubí a dlažba','zapadni_hrana':'Západní hrana nástupiště',
- 'sokol':'Sokolovna a krytina'}
+ 'sokol':'Sokolovna a krytina','jizni_spojka':'Jižní spojka',
+ 'hrdinu_zebra':'Přechod východně od centra','skolka_zebra':'Přechod u odbočky Ke Školce'}
 def asset(path):
     return 'data:image/jpeg;base64,'+base64.b64encode(path.read_bytes()).decode()
 
@@ -63,11 +65,21 @@ def atlas(page,report,output,survey):
             items.append(dict(id=i,title=title,type=i.split('-')[0],x=x,z=z,severity=severity,
                               image=image,detail=detail,confidence='vysoká' if category=='opraveno' else 'střední',status=category))
     items+=f['findings']
+    inventory=DOCS/'prechody-osm.csv'
+    if inventory.exists():
+        with inventory.open() as handle:
+            for r in csv.DictReader(handle):
+                if r['match']:
+                    continue
+                status='ověřeno' if r['osm'] in {'11014597983','13902349882'} else 'k ověření'
+                detail='V ortofotu jsou čitelné zpevněné plochy bez jednoznačné bílé zebry.' if status=='ověřeno' else r['detail']
+                items.append(dict(id='OSM-'+r['osm'],title='OSM · '+r['type'],type='kontrolni_bod_osm',
+                    x=float(r['x']),z=float(r['z']),severity='P2',image='',detail=detail,confidence='střední',status=status))
     views={}
-    for folder,files in [('Nadhled','aerial'),('Pozemní pohled','ground')]:
+    for files in ['aerial','aerial-low','ground']:
         for path in sorted((survey/files).glob('*.jpg')):
             role,i,j=path.stem.split('-')
-            title='Nadhled' if role=='a' else 'Výška chodce' if role=='p' else 'Výška řidiče'
+            title=('Nadhled' if files=='aerial-low' else 'Vzdálený nadhled') if role=='a' else 'Výška chodce' if role=='p' else 'Výška řidiče'
             views[path.stem]=dict(title=title,src=asset(path))
     sectors=[]
     for i,sector in enumerate(f['sectors']):
@@ -100,7 +112,10 @@ def release(page,report,out,survey):
         archive=out/name
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
             z.write(target,target.name)
-            z.write(DOCS/'README.md','Cti_me.md')
+            readme=(DOCS/'README.md').read_text()
+            if name=='Strancice_V085_hra.zip':
+                readme=readme.split('## Kontrola změn')[0]+'\nPodrobný průběh je v souboru Testy.md. Porovnání snímků a mapa jsou v úplném balíčku.\n'
+            z.writestr('Cti_me.md',readme)
             z.write(DOCS/'testy.md','Testy.md')
             if name=='Strancice_V085.zip':
                 z.write(output,output.name)
@@ -108,7 +123,7 @@ def release(page,report,out,survey):
                     for p in sorted(root.rglob('*')):
                         if p.is_file() and '__pycache__' not in p.parts:
                             z.write(p,p)
-                for folder in ['ground','aerial']:
+                for folder in ['ground','aerial','aerial-low']:
                     for p in sorted((survey/folder).glob('*.jpg')):
                         z.write(p,Path('sektory')/folder/p.name)
         with zipfile.ZipFile(archive) as z:

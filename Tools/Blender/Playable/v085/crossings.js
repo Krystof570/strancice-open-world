@@ -23,7 +23,7 @@ function crossingPaint(m,x,z){
   const winding=Math.sign(det(...tri));
   if(!winding)continue;
   for(const c of marks){
-   if(k>=5&&k!==7&&c.mode!=='zpevneni')continue;
+   if(k>=5&&c.mode!=='zpevneni'&&(k!==7||c.id==='jizni-spojka'))continue;
 
    for(let j=0;j<c.count;j++){
     let patch=stripe85(c,j);

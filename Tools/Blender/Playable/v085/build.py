@@ -90,7 +90,9 @@ def build(source=PUBLISHED,dest=RESULT):
         start=html.index(a)
         html=html[:start]+body+html[html.index(b,start):]
     swaps=json.loads((HERE/'crossings.json').read_text())
-    for c in swaps[:-1]:
+    for c in swaps:
+        if 'old' not in c or c['id']=='ke-skolce-revolucni':
+            continue
         x,z,yaw,count=c['old']
         suffix=','+str(count) if count!=7 else ''
         angle=str(yaw).replace('-0.','-.').removeprefix('0')

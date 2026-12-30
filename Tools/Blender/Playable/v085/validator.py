@@ -182,7 +182,7 @@ def run(page, out, raw):
         edge['ok']==edge['visited'] for edge in data.get('walkEdges',[])),
         components=len({find(k) for k in parent}))
     for mark in data.get('markings',[]):
-        if mark.get('removed'):
+        if mark.get('removed') or mark.get('missing'):
             continue
         centers=sum(p['type']>=0 and p['clear'] for p in mark['points'])
         if centers<mark['marks']:

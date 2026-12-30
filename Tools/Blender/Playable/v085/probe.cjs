@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const zlib = require('node:zlib');
-const [file, output] = process.argv.slice(2);
+const [file, output, mode] = process.argv.slice(2);
 const page = fs.readFileSync(file, 'utf8');
 const spec = JSON.parse(page.split('const spec=')[1].split(';')[0]);
 const unzip = s => Uint8Array.from(zlib.gunzipSync(Buffer.from(s, 'base64'))).buffer;
@@ -13,7 +13,7 @@ const segment = (a,b) => page.slice(page.indexOf(a),page.indexOf(b,page.indexOf(
 const geometry = [];
 const crossings = JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'crossings.json')));
 const unit = JSON.parse(page.slice(page.lastIndexOf('})({"doors"')+3).split('},[[')[0]+'}');
-const context = vm.createContext({spec,grid,dem,sections,crossings, console,
+const context = vm.createContext({spec,grid,dem,sections,crossings, mode,console,
     record: (tag, values, modules) => {
         if (values.length || modules.length) geometry.push({tag, values, modules});
     }
@@ -26,7 +26,7 @@ const district = segment('const districts=[]','const lifts=spec.lifts').replace(
     ' const m=builder(),{box}=m\n function post',
     ' tag=["district",a,b]; recording=a>149&&a<1987&&railAt(a,b)[0]<r+8;\n const m=builder(),{box}=m\n function post'
 );
-const scopedBuilder = builder.replace('record(tag,[...a],[...mods])','if(recording)record(tag,a,mods)');
+const scopedBuilder = builder.replace('record(tag,[...a],[...mods])','if(recording&&mode!=="--markings-only")record(tag,a,mods)');
 vm.runInContext(
     `const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
       const lamps84=[],document={createElement:()=>({getContext:()=>({fillText:()=>{},getImageData:()=>({data:[]})})})};
@@ -40,6 +40,25 @@ const payload = vm.runInContext(`(()=>{
     const sector=(x,z)=>sectors[Math.min(20,Math.max(0,Math.floor(x/100)))+
         size*Math.min(20,Math.max(0,Math.floor(z/100)))];
     const warnings=[], railSamples=[], crossingSamples=[], markings=[], walkEdges=[];
+    for(const c of crossings){
+        const changed=typeof crossings85!=='undefined';
+        if(!changed&&!c.old){markings.push({id:c.id,missing:true});continue}
+        const [x,z,yaw,n]=changed?[c.x,c.z,c.yaw,c.count]:c.old;
+        if(!n){markings.push({id:c.id,removed:true});continue}
+        const u=Math.cos(yaw),v=Math.sin(yaw);
+        const points=[...Array(n)].map((_,j)=>{
+            const d=(j-(n-1)/2)*(changed?c.spacing:.815);
+            const p=[x-d*v,z+d*u];
+            return {p,type:roadType(...p),clear:passable(...p)&&!blocked(...p)};
+        });
+        const side=sign=>Array.from({length:11},(_,i)=>{
+            const d=sign*((n-1)*(changed?c.spacing:.815)/2+i*.27);
+            const a=x-d*v,b=z+d*u;
+            return [a,b,roadType(a,b),passable(a,b)&&!blocked(a,b),height(a,b)];
+        });
+        markings.push({id:c.id,x,z,yaw,marks:n,points,ends:[side(-1),side(1)]});
+    }
+    if(mode==='--markings-only')return {markings};
     const contacts=[];
     const trunkColors=new Set([0x635043,0x584838]);
     const noop=()=>{};
@@ -88,23 +107,6 @@ const payload = vm.runInContext(`(()=>{
         if(gap>.12||gap<-.75)report('kontakt_kmene','strom-'+i,x,z,{gap});
         sector(x,z).assets++;
     }
-    for(const c of crossings){
-        const changed=typeof crossings85!=='undefined';
-        const [x,z,yaw,n]=changed?[c.x,c.z,c.yaw,c.count]:c.old;
-        if(!n){markings.push({id:c.id,removed:true});continue}
-        const u=Math.cos(yaw),v=Math.sin(yaw);
-        const points=[...Array(n)].map((_,j)=>{
-            const d=(j-(n-1)/2)*(changed?c.spacing:.815);
-            const p=[x-d*v,z+d*u];
-            return {p,type:roadType(...p),clear:passable(...p)&&!blocked(...p)};
-        });
-        const side=sign=>Array.from({length:11},(_,i)=>{
-            const d=sign*((n-1)*(changed?c.spacing:.815)/2+i*.27);
-            const a=x-d*v,b=z+d*u;
-            return [a,b,roadType(a,b),passable(a,b)&&!blocked(a,b),height(a,b)];
-        });
-        markings.push({id:c.id,x,z,yaw,marks:n,points,ends:[side(-1),side(1)]});
-    }
     for(let z=1;z<2016;z+=4)for(let x=1;x<2016;x+=4){
         sector(x,z).heights++;
         if(!Number.isFinite(height(x,z)))report('neplatna_vyska','DEM-'+x+'-'+z,x,z,{});
@@ -142,4 +144,5 @@ const payload = vm.runInContext(`(()=>{
     return {sectors,warnings,gaps,railSamples,platforms:crossingSamples,lamps:lamps84,markings,walkEdges};
 })()`,Object.assign(context,{line:spec.rail83.line,doors:unit.doors}));
 fs.writeFileSync(output,JSON.stringify({...payload,geometry}));
+if(mode==='--markings-only'){ console.log(payload.markings.length,'crossings');process.exit(0) }
 console.log(file, payload.warnings.length, 'sample alerts',geometry.length,'mesh groups',payload.railSamples.length,'train frames');

@@ -27,6 +27,9 @@ VIEWS = {
  'zahradni':[731,1003,732,1001,-1.2,13],
  'skolni':[713,1105,713,1095,-1.15,14],
  'sokol':[812,923,839,936,-.51,25],
+ 'jizni_spojka':[821,1277,823,1274,-1.05,9],
+ 'hrdinu_zebra':[1173,952,1178,950,-1.08,11],
+ 'skolka_zebra':[1371,1062,1374,1059,-1.06,11],
 }
 def prepare(page):
     page=page.replace('todo.slice(0,3)','todo.slice(0,999)').replace('4-pending','400-pending')
@@ -72,14 +75,14 @@ def run(source,folder,views,width,height):
         browser.close()
 
 def sector_views(spec):
-    """Cover 4 × 4 km grid strips via 202 m spacing at nadir."""
+    """Cover the 2 km map with cameras at 202 m spacing."""
     views = {}
     # 100 m sectors are grouped in overlapping footage. Raster covers the
     # square map, with per-camera footprint approximate on sloping terrain.
     for j in range(10):
         for i in range(10):
             x,z=100.8+201.6*i,100.8+201.6*j
-            views[f'a-{i:02d}-{j:02d}']=([x,z,x,z-1,-math.pi/2,179],[3,15.6,'clear'])
+            views[f'a-{i:02d}-{j:02d}']=([x,z,x,z-1,-math.pi/2,123],[3,15.6,'clear'])
     lines={}
     for idx,(a,b,street,kind,*_) in enumerate(spec['region']['lines']):
         length=math.dist(a,b)

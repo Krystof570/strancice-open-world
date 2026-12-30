@@ -85,7 +85,7 @@ let pointer=null;
 function norm(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function filterList(){
  const q=norm($('query').value),state=$('state').value;
- filter=all.filter(f=>(!state||f.status===state)&&norm(f.id+' '+f.type+' '+f.detail).includes(q));
+ filter=all.filter(f=>(!state||f.status===state)&&norm(f.id+' '+(f.title||'')+' '+f.type+' '+f.detail).includes(q));
  const list=$('result');list.replaceChildren();
  for(const f of filter){
   const li=document.createElement('li'),b=document.createElement('button');

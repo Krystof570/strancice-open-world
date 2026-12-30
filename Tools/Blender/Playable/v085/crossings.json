@@ -9,5 +9,6 @@
   {"id":"obchod-vychod","old":[771.55,971.02,-0.807,5],"count":0,"source":"ČÚZK, v tomto rameni nejsou čitelné pruhy"},
   {"id":"skolni-rampa","old":[713.27,1095.87,0.68,5],"count":0,"source":"ČÚZK, červená plocha bez doložených bílých pásů"},
   {"id":"revolucni-vychod","old":[1178.28,950.48,0.46,7],"x":1178.28,"z":950.48,"yaw":0.46,"count":7,"spacing":0.815,"length":2.86,"width":0.424,"mode":"vozovka","source":"V0.8.4 + orientace z osy vozovky, mimo ortofoto"},
-  {"id":"ke-skolce-revolucni","old":[1374.04,1059.84,0.357,7],"x":1374.04,"z":1059.84,"yaw":0.357,"count":7,"spacing":0.83,"length":3.1,"width":0.425,"mode":"vozovka","source":"V0.8.4 + orientace z osy vozovky, mimo ortofoto"}
+  {"id":"ke-skolce-revolucni","old":[1374.04,1059.84,0.357,7],"x":1374.04,"z":1059.84,"yaw":0.357,"count":7,"spacing":0.83,"length":3.1,"width":0.425,"mode":"vozovka","source":"V0.8.4 + orientace z osy vozovky, mimo ortofoto"},
+  {"id":"jizni-spojka","x":823.14,"z":1273.65,"yaw":-1.11,"count":7,"spacing":1.02,"length":3.55,"width":0.48,"mode":"vozovka","source":"ČÚZK a OSM 3727287337, sedm pásů"}
 ]
