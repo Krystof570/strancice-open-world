@@ -42,12 +42,16 @@ float streak(vec2 st,float scale,float speed){
  return step(.76,hash(floor(st)))*(1.-smoothstep(.0,.081,f.x))*(1.-smoothstep(.05,.46,f.y));
 }
 uniform float moisture;
+uniform sampler2D history;
+uniform bool hasPrev;
+uniform vec3 oldF,oldU,oldR,deltaEye,dirF,dirR,dirU;
+uniform vec2 jitter,prevShift;
 void main(){
  vec2 px=1./vec2(textureSize(picture,0));
  vec4 src=texture(picture,uv);
  vec3 c=src.rgb;
  float z=linearZ(uv);
- vec2 slope=(uv*2.-1.)/lens;
+ vec2 slope=(uv*2.-1.-jitter)/lens;
  if(tier>=1){
   vec3 a=texture(picture,uv+vec2(px.x,0)).rgb,b=texture(picture,uv-vec2(px.x,0)).rgb;
   vec3 d=texture(picture,uv+vec2(0,px.y)).rgb,e=texture(picture,uv-vec2(0,px.y)).rgb;
@@ -92,5 +96,15 @@ void main(){
   c+=vec3(.67,.81,1.)*rain*(.12+.13*climate.x)*smoothstep(.7,4.,z);
  }
  c*=1.-.139*dot(uv-.5,uv-.5);
+ if(hasPrev){
+  vec3 q=deltaEye+z*(dirF+slope.x*dirR+slope.y*dirU);
+  vec2 p=.5+.5*(prevShift+lens*vec2(dot(q,oldR),dot(q,oldU))/max(dot(q,oldF),.05));
+  if(all(lessThan(abs(p-.5),vec2(.497)))){
+   vec3 prev=texture(history,p).rgb;
+   float error=length(c-prev);
+   float blend=.69*(1.-smoothstep(.067,.37,error))*(1.-.78*climate.z);
+   c=mix(c,clamp(prev,c-.119,c+.119),blend);
+  }
+ }
  pixel=vec4(c,1.);
 }

@@ -13,6 +13,6 @@
   if(kind==2.)col=lit>0.?vec3(2.,1.95,1.46):vec3(.21,.23,.22);
   if(kind==3.)col=lit<0.?vec3(1.7,.08,.025):vec3(.26,.06,.04);
   if(glass)col=mix(vec3(.087,.174,.21),reflected,.35+.55*gloss);
-  float fog=1.-(1.-smoothstep(.66*span,span+8.,d))*exp(-d*(.00082+.003*climate.z+.021*max(0.,climate.w-.68*climate.z)));
+  float fog=1.-(1.-smoothstep(.66*span,span+8.,d))*exp(-d*(.00082+.003*climate.z+.021*step(.95,climate.w)));
   pixel=vec4(mix(col,horizon(),fog),glass?.42:1.);
  }

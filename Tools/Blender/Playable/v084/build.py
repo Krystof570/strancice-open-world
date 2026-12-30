@@ -39,6 +39,8 @@ edit('saved.profile>3','saved.profile>4')
 edit('{version:1,car','{version:1,sky84:environment.state(),car')
 edit('quality(saved.profile)','''quality(saved.profile)
        if(saved.sky84){const o=saved.sky84;environment.set(o.hour,o.weather,o.cycle,o.wet)}''')
+edit("uniform vec2 projection;","uniform vec2 projection,jitter;")
+edit("1.00066*d-.192,d);","1.00066*d-.192,d);gl_Position.xy+=jitter*d;")
 edit('const light=unit','let light=unit')
 edit('vec3 p=world(),dir=p-eye;', '''vec3 p=world();
      if(tint.a==6.&&motion.w<.5)p.xz+=vec2(.064,.037)*sin(breeze*1.61+p.x*.72+p.y*1.7+p.z*.55);
@@ -51,7 +53,7 @@ screen="""const screenVS=`out vec2 uv;
 """
 def shader(name):return read('climate.glsl')+read(name+'.frag')
 section('   in vec3 pos,rgb,sm;', ' const target=gl.createFramebuffer()',shader('scene')+'`);\n'+screen+
-        'const sky=program(screenVS,`'+shader('sky')+'`);\nconst post=program(screenVS,`'+shader('post')+'`);\n')
+        'const probePass=program(screenVS,`'+shader('probe')+'`);const sky=program(screenVS,`'+shader('sky')+'`);\nconst post=program(screenVS,`'+shader('post')+'`);\n')
 edit('let eco=false,shadowSize;','''let eco=false,shadowSize,shadowMode;
  const farTarget=gl.createFramebuffer(),farMap=gl.createTexture();
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,farMap);
@@ -78,7 +80,7 @@ edit('stream(span);streamLand(span)','environment.before();stream(span);streamLa
 edit('gl.viewport(0,0,w,h);gl.clear','environment.resize(w,h);gl.viewport(0,0,w,h);gl.clear')
 edit("gl.useProgram(sky);gl.uniform1f(u(sky,'tilt'),pitch);",'environment.background(w,h);')
 edit("gl.uniform1i(u(view,'eco'),Number(eco));",'environment.surface(w,h,ex,es);')
-edit(';showGate(ex',';environment.finish(f,r,vUp,lensX,lens);showGate(ex')
+edit(';showGate(ex',';environment.finish(f,r,vUp,lensX,lens,[ex,ey,es]);showGate(ex')
 edit('return}monitor(now);','return}environment.tick(dt);monitor(now);')
 edit('window.playStats={id,','window.playStats={id,environment:environment.state(),')
 edit('0xffe6aa)','0xffe6aa,0,31);lamps84.push([a,y+2.74,z])')
@@ -90,6 +92,37 @@ edit(' in vec3 rgb,world,local;',read('climate.glsl')+'\n in vec3 rgb,world,loca
 section('  float light=.76+.29*','let gateMesh',read('train.frag')+chr(96)+')\n')
 edit('gl.useProgram(shader)\n const loc=', 'environment.uniforms(shader,canvas.width,canvas.height)\n const loc=')
 folder=review/'materials84'
+edit('function tree(m,x,z,h,i){',read('foliage.js')+'\nfunction tree(m,x,z,h,i){')
+edit('m.box(x,y+h*.23,z,.24,h*.5,.24,0x584838)','m.box(x,y+h*.23,z,.24,h*.5,.24,0x584838,0,34);shoots84(m,x,z,h,i)')
+edit('0x635043)','0x635043,0,34);shoots84(m,x,z,h,i)')
+edit('if(tint.a==6.&&motion.w<.5)', 'if((tint.a==6.||tint.a==36.)&&motion.w<.5)')
+edit('kind=tint.a;\n     if(motion.w>1.5)', '''kind=tint.a;
+     if(motion.w==1.&&kind==0.){
+       if(tint.r==211.||tint.r==239.)kind=37.;
+       if(tint.r==151.)kind=38.;
+     }
+     if(motion.w>1.5)''')
+edit('along(.5,base+.145,d,.52,.11,0x92867c)', '''along(.5,base+.145,d,.52,.11,0x92867c,35)
+  along(.5,base+.412,d,.048,.155,0xaea697)
+  along(.5,eave-.238,d,.059,.237,0xbab4a5)
+  for(let j=.76;j<d;j+=2.31)along(j/d,eave-.156,.059,.183,.344,0x505150,32)''')
+edit('along(f,h-.76,w+.22,.079,.32,0xc2bcb2)', '''along(f,h-.76,w+.22,.079,.32,0xc2bcb2)
+   along(f,h-.715,w+.25,.027,.384,0x898c8b,32)
+   for(const side of [-1,1])along(f+side*(w*.5-.026)/d,h,.045,1.39,.191,modern?0x515557:0xe8e5dc)''')
+edit('0x414e45][seed%4])','0x414e45][seed%4],34)')
+edit('.071,color)', '.071,color,kind===2?32:34)')
+edit('.12,color)', '.12,color,kind===7?32:35)')
+edit('kind===4?29:kind===1?7:24','kind===4?29:kind===1?7:kind===5?35:24')
+edit('0x676768,yaw)','0x676768,yaw,32)')
+edit('0x696768)','0x696768,32)')
+edit('0x98633e,yaw)','0x98633e,yaw,34)')
+edit('0x976440,yaw)','0x976440,yaw,34)')
+edit('col===0xc0c0ba?32:0','col===0xc0c0ba||col===0x373a38?32:0')
+edit('const materials=[22,22,23,25,26,23,27,23,0,26]','const materials=[22,39,40,25,26,23,27,23,0,41]')
+from world import world
+mask,crowns=world(data)
+edit('@crowns@',crowns)
+edit('@mask@',mask)
 if not all((folder/(k+'.jpg')).exists() for k in ['terrain','stone']):
     from materials import generate
     generate(folder)
