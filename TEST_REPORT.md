@@ -414,3 +414,7 @@ Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal En
 - V čistém Blenderu 4.3.2 proběhl reimport 20 FBX a 7 GLB. Souhlasí počty trojúhelníků a meshů. Ověřena přítomnost materiálových slotů a UV. Výpis obsahuje `Geo/RealisticWorld/public_roundtrip.json`.
 - Pozemní mobiliář byl odfiltrován proti existujícím zpevněným silnicím, kolejišti a u větších prvků také proti chodníkům. Poklopy jsou samostatná povrchová grafika na stávajícím asfaltu bez kolize.
 - Blenderová vizualizace nenahrazuje test průjezdnosti v UE. Původní trasy a geodata zůstaly v tomto milníku beze změny.
+
+## V0.8.4A · Samostatná architektura
+
+V offline hře prošlo 22 simulovaných jízd, čtyři výtahy oběma směry, přejezd Hrdinů a obraty vlaku na obou koncích mapy. Ze 67 výškových upozornění zbývá 53, z toho čtyři vyžadují bližší kontrolu v centru. [Podrobné výsledky a limity](docs/v084-architecture/README.md)

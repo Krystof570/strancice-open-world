@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strančice Online · Architektura</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131d22;color:#eaf2ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1540px,96%);margin:2rem auto}h1{font-size:clamp(1.7rem,3vw,3rem);margin:.35em 0;letter-spacing:-.04em}
+small{font-weight:bold;letter-spacing:.13em;color:#a6d9ba}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0}
+button,select{cursor:pointer;background:#24363d;padding:.72em;border:1px solid #446367;border-radius:6px;color:inherit;font:inherit}
+button:hover,button[aria-pressed=true]{color:#10262d;background:#a6d9ba}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:1em}
+figure{margin:0}img{width:100%;display:block;border-radius:5px;background:#1f3033;aspect-ratio:1140/694;object-fit:contain}
+figcaption{margin-bottom:.55em;font-weight:600}
+p,footer{max-width:90ch;color:#b9c9c7}footer{margin-top:2rem;font-size:.84em}a{color:#b0d7b6}
+</style>
+<main>
+<small>STRANČICE ONLINE &nbsp; / &nbsp; V0.8.4</small>
+<h1>Architektura v ulicích</h1>
+<nav><button id="prev" aria-label="Předchozí pohled">←</button><select id="place" aria-label="Pohled"></select><button id="next" aria-label="Další pohled">→</button>
+<button id="pair">Před a po</button><button id="combined">S grafikou</button><button id="local">Místní fotografie</button></nav>
+<section id="panels"></section>
+<p id="note"></p>
+<nav id="more"></nav>
+<footer>Šipkami měníš pohled, kliknutím na snímek ho otevřeš v plném rozlišení. Srovnání obou herních verzí používá totožné kamery. Geometrie vychází z dat © ČÚZK a © OpenStreetMap contributors. Výšky a členění jsou modelové odhady.</footer>
+</main>
+<script>
+const data=[{"title": "Ke Školce · mateřská škola", "note": "Pásová okna a barevné vložky na čele, římsa a otevřená branka. Boční křídla zůstávají zjednodušená.", "before": "V083/school.jpg", "after": "V084A/school.jpg", "combined": "V084_combined/school.jpg"}, {"title": "K Pískovně · průčelí", "note": "Šest navazujících půdorysů. Rozteč vikýřů a přiřazení garáží jsou odhadem.", "before": "V083/estate.jpg", "after": "V084A/estate.jpg", "combined": "V084_combined/estate.jpg"}, {"title": "K Pískovně · pohled podél řady", "note": "Rozdíly výšek mezi jednotlivými domy, rozdělené vjezdy a samostatné předzahrádky. Hranice dlažby jsou přibližné.", "before": "V083/row.jpg", "after": "V084A/row.jpg"}, {"title": "Nádraží · vstup", "note": "Tři stupně s madly, podesta a sokl na straně kolejí. Přesná výška nebyla změřena.", "before": "V083/steps.jpg", "after": "V084A/steps.jpg", "combined": "V084_combined/steps.jpg"}, {"title": "Nádraží · podél kolejí", "note": "Dlážděná hrana, mříže a detaily nad okny. Pohled ze strany kolejí.", "before": "V083/platform.jpg", "after": "V084A/platform.jpg"}, {"title": "Nádraží · ulička", "note": "Upravená stěna přístavku s větráním a jednotkou na konzole. Poloha mříží je přibližná.", "before": "V083/passage.jpg", "after": "V084A/passage.jpg", "combined": "V084_combined/passage.jpg"}, {"title": "Sokolská · přístup", "note": "Zachovaný koridor mezi budovami. Výdejní skříňky zůstávají v popředí.", "before": "V083/alley.jpg", "after": "V084A/alley.jpg"}, {"title": "Stanice · nadhled", "note": "Geometrii boční stěny doplňuje sokl. Tvar přístavku odvozený z ortofota zůstává.", "before": "V083/station.jpg", "after": "V084A/station.jpg"}, {"title": "Sokolská · obecní dům", "note": "Přední křídlo s vystupujícím štítem, střechou a okrovými rámy. Dvorní část čeká na podrobnější zaměření.", "before": "V083/civic.jpg", "after": "V084A/civic.jpg", "combined": "V084_combined/civic.jpg"}, {"title": "Ke Školce · dílna", "note": "Dvoudílná vrata a nízká střecha. Pohled na příjezd je odvozený z polohy komunikace.", "before": "V083/garage.jpg", "after": "V084A/garage.jpg"}, {"title": "Ke Školce · boční vjezd", "note": "Přerušené oplocení u obslužné komunikace. Záběr slouží ke kontrole průjezdnosti.", "before": "V083/northgate.jpg", "after": "V084A/northgate.jpg"}, {"title": "8. května · dům s pavlačí", "note": "Jedna zelená pavlač místo dvou. Přiřazení k tomuto půdorysu a řešení zahradní strany jsou nejisté.", "before": "V083/green.jpg", "after": "V084A/green.jpg", "combined": "V084_combined/green.jpg"}, {"title": "U Parku · červená zeď", "note": "Členění podle snímků, směr podle parcely. Poloha pokračování směrem k rohu je odhad.", "before": "V083/park.jpg", "after": "V084A/park.jpg", "combined": "V084_combined/park.jpg"}, {"title": "Průmyslová · oplocení", "note": "Moduly mezi průjezdy. Materiál vychází ze série záběrů, přesná poloha jednotlivých polí není doložena.", "before": "V083/industry.jpg", "after": "V084A/industry.jpg", "combined": "V084_combined/industry.jpg"}, {"title": "Revoluční · zeď", "note": "Stupňování zdi a oddělené krycí desky. Obdobné úseky mohou být zaměněny.", "before": "V083/wall.jpg", "after": "V084A/wall.jpg"}, {"title": "Kolbenovo náměstí · sever", "note": "Tři pole podloubí, klenáky a patky podle předchozího auditu. Úsek 42 polohu nepotvrzuje.", "before": "V083/square.jpg", "after": "V084A/square.jpg", "combined": "V084_combined/square.jpg"}, {"title": "Kolbenovo náměstí · jih", "note": "Samostatné závětrné lišty a parapety čtyř štítů. Záběr z úrovně chodce.", "before": "V083/south.jpg", "after": "V084A/south.jpg"}, {"title": "Sokolovna", "note": "Lemování a odvodnění podél stávajících střešních rovin. Konstrukční detaily jsou odhad.", "before": "V083/hall.jpg", "after": "V084A/hall.jpg"}, {"title": "Základní škola", "note": "Doplněné obruby a podpěry střešních polí. Podkladem je ortofoto a původní model.", "before": "V083/primary.jpg", "after": "V084A/primary.jpg"}, {"title": "Pivovarská · nástup ke škole", "note": "Dvě skupiny šikmých stání přerušené před vjezdem. Počet a velikosti odhadnuty z ortofota.", "before": "V083/parking.jpg", "after": "V084A/parking.jpg"}, {"title": "Rudé armády · most", "note": "Otevřený náběh pěší větve. Ověřeno samostatným průchodem po deseti centimetrech.", "before": "V083/west.jpg", "after": "V084A/west.jpg"}, {"title": "Březová", "note": "Zachované podélné klesání. Změnu příčného profilu dokládá měření při jízdě.", "before": "V083/birch.jpg", "after": "V084A/birch.jpg"}, {"title": "Náves", "note": "Kontrolní pohled. Klín zeleně zůstává z V0.8.3, nový zásah zde není doložen.", "before": "V083/village.jpg", "after": "V084A/village.jpg"}, {"title": "Severní parkoviště u trati", "note": "Severní plocha podle ortofota. Okraj u domů je ponechaný zelený.", "before": "V083/lotN.jpg", "after": "V084A/lotN.jpg"}, {"title": "Jižní parkoviště u trati", "note": "Asfalt u železnice s vynechanou řadou zeleně u silnice.", "before": "V083/lotS.jpg", "after": "V084A/lotS.jpg"}], $=s=>document.getElementById(s)
+const select=$('place')
+data.forEach(({title},i)=>select.add(new Option(String(i+1).padStart(2,'0')+'   '+title,i)))
+let mode='pair',ref=0
+$('local').hidden=!data.some(q=>q.photos)
+function show(){
+ const q=data[+select.value]
+ $('panels').replaceChildren()
+ $('more').replaceChildren()
+ for(const k of ['local','combined','pair'])$(k).setAttribute('aria-pressed',mode===k)
+ function view(label,path){
+  const fig=document.createElement('figure'),a=document.createElement('a'),caption=document.createElement('figcaption'),img=new Image()
+  caption.textContent=label
+  img.alt=label+' · '+q.title
+  a.target='_blank';a.rel='noopener';a.href=img.src=path
+  a.append(img);fig.append(caption,a);$('panels').append(fig)
+ }
+ const local=mode==='local'&&q.photos
+ if(local){
+  view('Reference · úsek '+q.photos[ref][0],q.photos[ref][1])
+  q.photos.forEach(([n],i)=>{
+   const b=document.createElement('button')
+   b.textContent='Úsek '+n+' · snímek '+(i+1)
+   b.onclick=()=>{ref=i;show()}
+   b.setAttribute('aria-pressed',ref===i)
+   $('more').append(b)
+  })
+ }else if(mode!=='combined'||!q.combined)view('V0.8.3',q.before)
+ view('V0.8.4A · architektura',q.after)
+ if(mode!=='pair'&&q.combined)view('V0.8.4 · zkušební spojení',q.combined)
+ $('note').textContent=q.note+(mode==='local'?(local?' Fotografie zachycuje odpovídající prvek. Poloha kamery je přibližná.':' Přímá fotografie chybí nebo je její poloha nejistá.'):'')+(mode==='combined'&&!q.combined?' Pro tento pohled je dostupné jen základní srovnání.':'')
+}
+function go(d){select.value=(+select.value+d+data.length)%data.length;ref=0;show()}
+select.onchange=()=>go(0)
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1)
+for(const k of ['local','combined','pair'])$(k).onclick=()=>{mode=k;show()}
+document.onkeydown=e=>{if(e.target!==select&&['ArrowRight','ArrowLeft'].includes(e.key))go(e.key==='ArrowRight'?1:-1)}
+show()
+</script>
+</html>

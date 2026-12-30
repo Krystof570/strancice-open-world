@@ -119,3 +119,7 @@ Přidán [atlas V0.8 a zadání pro modelování](docs/v081-audit/README.md) pro
 - Přidán přenositelný simulační model pěších tras a automobilového okruhu, zdrojový import do hry a diagnostika.
 - Přidána reprodukovatelná GIS data a kontroly navigace, parkování, překážek a deterministického přehrání.
 - Kompilace v UE a praktická hratelnost čekají na Windows.
+
+## V0.8.4A · Samostatná architektura
+
+Nová vrstva mění devět regionálních budov, detailem doplňuje nádraží, obecní dům, náměstí, školu a Sokolovnu. Upravuje příčný profil Březové, oplocení a plochy parkovišť. [Změny a omezení](docs/v084-architecture/README.md)

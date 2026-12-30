@@ -132,3 +132,7 @@ Zůstávají dvě samostatné detailní mapy. Příprava vizuální mapy nyní �
 ## V0.5 · pilot živého světa
 
 Integrace na větvi `codex/v05-living-world` staví na commitu `11d8ab3`. Přidává pěší trasy v centru a základ silničního provozu na stávajícím okruhu 493,65 m. Ověřen byl GIS a přenositelná C++ simulace. Spuštění v UE 5.9.0 zůstává otevřené. Lehká mapa aktivuje režim na požádání. Veřejná doprava, počasí a denní osvětlení jsou odložené. [Pilot](LIVING_WORLD.md) · [Testy](TEST_REPORT.md)
+
+## V0.8.4A · Samostatná architektura
+
+Architektura ve větvi codex/v084-real-architecture vychází z 4d96015. Generátor pracuje samostatně nebo připraví vstup pro grafiku 4f0e24b. Sloučení větví ještě neproběhlo. [Postup sestavení](Tools/Blender/Playable/v084-architecture/README.md)

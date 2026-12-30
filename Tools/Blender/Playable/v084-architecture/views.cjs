@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright-core'),{pathToFileURL}=require('url')
 const views={
- school:[1396,1017,1411,1020,.155],garage:[1396,1021,1388,1018,.04],
+ lotN:[1097,844,1062,836,-.32,8],lotS:[1117,902,1067,891,-.35,12],school:[1396,1017,1411,1020,.155],garage:[1396,1021,1388,1018,.04],
  estate:[1014,1573,1024,1557,.14],row:[987,1553,1020,1554,.106],
  green:[1196,820,1210,825,.09],station:[898,878,887,886,-.14,6],
  alley:[867,899,867,884,.14],civic:[894,889,918,906,-.25,12],
@@ -55,7 +55,7 @@ fs.writeFileSync(temp,page)
  await p.click('#resume')
  await p.addStyleTag({content:'body>*:not(canvas){display:none!important}'})
  for(const k of allZones?Object.keys(zones):process.argv.length>3?process.argv.slice(3):Object.keys(views)){
-  
+
   await p.evaluate(q=>window.observer(...q),allZones?zones[k]:views[k])
   await p.evaluate(async()=>{for(let i=0,n=0;i<200&&n<6;i++){await new Promise(r=>requestAnimationFrame(r));n=playStats.pending===0?n+1:0}})
   if(errors.length)throw Error(errors[0])

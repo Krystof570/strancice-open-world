@@ -77,6 +77,7 @@ def build(src, dest, stage=False):
     region = data["region"]
     assert set(CUSTOM) <= {int(h[1]) for h in region["homes"]}
     data["arch84"] = dict(row=ROW, custom=CUSTOM)
+    data["arch84"]["parking"] = json.loads((HERE/"parking.json").read_text("utf8"))
     terrain(region)
     # The terraced homes face an open forecourt. Drop procedural gates only
     # on this side of the street, keeping the opposite parcels.

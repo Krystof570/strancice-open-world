@@ -2,7 +2,6 @@
 from pathlib import Path
 import csv
 import json
-import shutil
 import struct
 import numpy as np
 
@@ -49,7 +48,8 @@ def check_glb():
                 triangles=total,slots=len(g['materials']))
 
 def tests():
-    a,b=load('auditV083core.json'),load('auditV084A.json')
+    base='auditV083.json' if (out/'auditV083.json').exists() else 'auditV083core.json'
+    a,b=load(base),load('auditV084A.json')
     assert not b['trees'] and not b['collisions'] and all(not row[2] for row in b['checks'])
     assert sorted(b['boundsOnly'])==sorted(row[:4] for row in a['bad'] if row[3]!='paths')
     table('okraj.csv','X;Z;Ulice;Třída;Výsledek',(

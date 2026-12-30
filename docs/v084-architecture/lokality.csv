@@ -1,0 +1,77 @@
+﻿Úsek;Oblast;Jistota;Počet referencí;Zásah 084A;Dřívější požadavek ke kontrole
+1;Spojovací · okraj zahrad;střední;2;Ponecháno z V083;Rohové okno a proměnná výška gabionu
+2;Úzká · Topolová;vysoká;8;Ponecháno z V083;Ověřit jednotlivé vjezdy a příčný sklon
+3;Topolová · pole;střední;8;Ponecháno z V083;Vyměřit klín u pole a stromořadí
+4;Průmyslová · náběh;střední;9;Pole mezi otvory v oplocení;Ověřit polohu polštářů a výšku náběhu
+5;Průmyslová · 283;vysoká;5;Kovové výplně a zděné patky;Brána u konkrétního domu a poloha snížené obruby
+6;Průmyslová · vedlejší větev;střední;8;Ponecháno z V083;Určit boční větev, doplnit vpust a příčnou čáru
+7;Průmyslová · dvůr;vysoká;7;Ponecháno z V083;Přesné umístění vjezdu, dvora a směrovek
+8;Průmyslová · hala;střední;4;Ponecháno z V083;Věžička a návaznost na plechovou halu
+9;Park · vstup;střední;4;Ponecháno z V083;Prověřit větvení pěšiny a okraje trávníku
+10;Neurčená prodejna;nízká;1;Nejisté, bez přiřazení;Neidentifikovat podle interiéru
+11;Autobusy · sever;vysoká;7;Ponecháno z V083;Přístřešek, nástupní hrana a přímé spojení na park
+12;Přístup k parku;střední;3;Ponecháno z V083;Doložit polohu zeleného domu a hranici ulice
+13;U Parku · zeď;střední;8;Zeď, sloupky a dřevěné výplně;Přeměřit rytmus pilířů
+14;U Parku · štíty;střední;4;Ponecháno z V083;Individuální balkony a nepravidelná krajnice
+15;Neurčené odbočky;nízká;5;Nejisté, bez přiřazení;Neodvozovat konkrétní větev od pauzy ve videu
+16;Pražská · příjezd;střední;8;Ponecháno z V083;Provázat protisměr podle zeleného domu
+17;Park · hřiště;vysoká;12;Pokračování zdi v pohledu od parku;Prověřit rozestupy a kolotoč
+18;Hrdlo k autobusům;střední;6;Ponecháno z V083;Změřit zúžení a polohu přechodu
+19;Hrdinů · koridor;vysoká;6;Ponecháno z V083;Doplnit zvlněné zábradlí a pokračování stěny
+20;Hrdinů · 8. května;vysoká;1;Ponecháno z V083;Poloměr a rozhraní chodníku
+21;Na Sídlišti · větev;střední;3;Ponecháno z V083;Neodvozovat trasu z pouhého natočení kamery
+22;8. května · zahrady;střední;7;Galerie, podezdívka a střecha;Potvrdit půdorys a rastr jednotlivých oken
+23;8. května · Jižní;střední;9;Ponecháno z V083;Vymezit borovice a přesné konce zídky
+24;Pravděpodobný Dolejšák;střední;7;Ponecháno z V083;Vyřešit štěrk a stálou hladinu
+25;Obrat u vody;nízká;6;Nejisté, bez přiřazení;Nepřidávat průjezd
+26;Parčík u železnice;střední;12;Ponecháno z V083;Přesná orientace plastiky a rozmístění laviček
+27;Hrdinů · přejezd;vysoká;6;Ponecháno z V083;Ověřit délku ramen a výstražný předstih
+28;Hrdinů · stoupání;střední;9;Ponecháno z V083;Přesné umístění směrovek a změna přednosti
+29;Zahrada · účel neověřen;střední;11;Ponecháno z V083;Potvrdit typ areálu a rozsah plotu
+30;Přístup k nádraží;vysoká;8;Ponecháno z V083;Přesné odsazení zábradlí
+31;Krytá lávka;vysoká;7;Ponecháno z V083;Ověřit oblouk střechy, výšku a skutečné šrafování
+32;Výtah a koleje;vysoká;6;Ponecháno z V083;Ověřit skutečnou orientaci šachet a uvolnění podest
+33;Sestup · nástupiště;vysoká;6;Průčelí obecního domu a schody;Počet stupňů, označení a přesný tvar vazníků
+34;Výpravní budova;vysoká;8;Ulička, mříže, nástupní schody;Mříže, proporce a kiosek
+35;Sokolská · stanice;vysoká;4;Východní stěna přístavku, stojany, lampy;Ověřit průchod a výšku zázemí
+36;Stoupání od stanice;střední;6;Ponecháno z V083;Kontrola výšky a délky zdi
+37;Rudé armády · přechod;vysoká;2;Ponecháno z V083;Ostrůvek, směrové šipky a odstupy
+38;Rudé armády · značení;střední;2;Ponecháno z V083;Místa oprav a konce šraf
+39;Rudé armády · 85;vysoká;1;Odsazení obchodu;Zalomení nároží, nájezd a zebra
+40;Revoluční · zeď;střední;6;Stupňovaná zeď;Ověření žlabu a skutečného vjezdu
+41;Náves · zelený klín;střední;3;Ponecháno z V083;Zaměřit hranici zeleně a oranžovou fasádu
+42;Kostky · možná náves;nízká;2;Nejisté, bez přiřazení;K úpravám náměstí slouží starší fotografie
+43;Na Vráž · kostky;střední;4;Ponecháno z V083;Přesné rozměry kamenů
+44;Partyzánská · ústí;střední;5;Ponecháno z V083;Poloha přechodu kostek na asfalt
+45;Partyzánská · pásy;střední;6;Ponecháno z V083;Šířky travnatých pásů
+46;Partyzánská · Na Vráž;vysoká;4;Ponecháno z V083;Potvrdit konkrétní půdorys obloukového štítu
+47;Na Vráž · Ke Skále;střední;7;Ponecháno z V083;Odlišit vjezdy a přesahy střech
+48;Na Vráž · odbočky;střední;5;Ponecháno z V083;Dvě příčné čáry a přechod povrchu
+49;Na Vráž · pole;střední;10;Ponecháno z V083;Ověřit hranu pole a přesný konec obruby
+50;Na Vyhlídce;střední;5;Ponecháno z V083;Rytmus desek a vodorovných lamel
+51;Na Výsluní;střední;2;Ponecháno z V083;Délka u rohu a vjezd
+52;K Pískovně · novostavby;střední;5;Řadové domy a předprostor;Barvy protějších bytovek a individuální vstupy
+53;K Pískovně · Polní;střední;4;Štíty a napojení řady;Upravit rozhraní štěrku a umístění kontejnerů
+54;Novostavby · protisměr;střední;3;Ponecháno z V083;Boční zeď a stav výstavby
+55;Pod Horkou;střední;3;Ponecháno z V083;Ověřit trasu a konkrétní vjezdy
+56;Březová · Na Vráž;střední;2;Ponecháno z V083;Příčná čára a lamelová vrata
+57;Možná spojka Březová – Družstevní;nízká;5;Nejisté, bez přiřazení;Potvrdit osu mezi stromy
+58;V Březince · garáže;střední;1;Ponecháno z V083;Garáže spárovat s protisměrem
+59;Příjezd k hlavní silnici;střední;2;Ponecháno z V083;Ověřit přesnou polohu STOP
+60;Lesní stezka;nízká;15;Nejisté, bez přiřazení;Chybí podklad pro průběh obratu
+61;Revoluční · přechod;vysoká;8;Ponecháno z V083;Odstup od zdi a oddělení zeleného pásu
+62;Družstevní;střední;4;Ponecháno z V083;Ověřit polohu garáží
+63;V Březince · návrat;střední;3;Ponecháno z V083;Rohová zeď, garáže a štěrk
+64;Revoluční · směr Ke Školce;vysoká;3;Ponecháno z V083;Ověřit, zda se jedná o totožný přechod jako u úseku 61
+65;Ke Školce · 235;vysoká;6;Školka, branka, dílna a příjezd;Usazení herních prvků, materiál pilířů a členění dvora
+66;Ke Školce · sjezd;střední;6;Ponecháno z V083;Odvodnění a červený sjezd
+67;Přejezd · protisměr;vysoká;3;Ponecháno z V083;Doplnit průběžný chodník a ověřit kolize
+68;Hrdinů · stěna;vysoká;6;Ponecháno z V083;Ověřit rozsah a vynechat falešnou kopii areálu
+69;8. května · návrat;vysoká;5;Tentýž dům v pohledu zpět;Potvrdit identitu domu z obou směrů
+70;Jižní · Příkrá;střední;3;Ponecháno z V083;Druhy stromů a místa přerušení
+71;Nad Dolejšákem;střední;4;Ponecháno z V083;Kamenné zdi, výška a průhledy
+72;V Zahradách;střední;9;Ponecháno z V083;Prověřit průběh, druh povrchu a pás stromů
+73;Borová · parcela;střední;8;Ponecháno z V083;Potvrdit překřížení, dvě zrcadla a kontejnery
+74;Strančická · Hrdinů;střední;10;Ponecháno z V083;Žlab, hranice obcí a vodicí čára
+75;Spojovací · svah;střední;4;Ponecháno z V083;Snížená obruba a značení
+76;Spojovací · konec;střední;4;Ponecháno z V083;Poklop a čáry, nevyvozovat totožnost startu a cíle

@@ -1,0 +1,68 @@
+﻿X;Z;Ulice;Typ;Původní rozdíl [m];Zbývá nad 0,25 m [m];Kategorie
+1563.81;1417.95;;track;-0.285;;Pod prahem po úpravě povrchu
+967.89;985.74;Vrbová;paths;-0.405;-0.405;Vrbová, přechod u hrany zpevněné plochy, ověřit
+929.04;851.27;;paths;-0.378;-0.378;Lávka či schodiště, audit odečítá zem pod konstrukcí
+927.41;853.54;;paths;-0.309;-0.309;Lávka či schodiště, audit odečítá zem pod konstrukcí
+925.23;856.58;;paths;0.722;0.722;Lávka či schodiště, audit odečítá zem pod konstrukcí
+920.67;862.82;;paths;-0.718;-0.718;Lávka či schodiště, audit odečítá zem pod konstrukcí
+914.78;870.79;;paths;0.652;0.652;Lávka či schodiště, audit odečítá zem pod konstrukcí
+909.9;877.07;;paths;-0.718;-0.718;Lávka či schodiště, audit odečítá zem pod konstrukcí
+906.76;880.95;;paths;0.612;0.612;Lávka či schodiště, audit odečítá zem pod konstrukcí
+905.5;882.5;;paths;0.424;0.424;Lávka či schodiště, audit odečítá zem pod konstrukcí
+902.61;882;;paths;0.334;0.334;Lávka či schodiště, audit odečítá zem pod konstrukcí
+1541.17;857.91;;paths;-0.258;;Pod prahem po úpravě povrchu
+1527.02;1457.61;;paths;-0.252;;Pod prahem po úpravě povrchu
+1953.71;1639.78;;paths;-0.26;-0.26;Lesní pěšina, sklon nutno ověřit v terénu
+1954.78;1638.19;;paths;-0.327;-0.327;Lesní pěšina, sklon nutno ověřit v terénu
+1955.32;1637.4;;paths;-0.347;-0.347;Lesní pěšina, sklon nutno ověřit v terénu
+1955.86;1636.6;;paths;-0.37;-0.37;Lesní pěšina, sklon nutno ověřit v terénu
+1956.39;1635.81;;paths;-0.421;-0.421;Lesní pěšina, sklon nutno ověřit v terénu
+1956.93;1635.01;;paths;-0.494;-0.494;Lesní pěšina, sklon nutno ověřit v terénu
+1957.47;1634.22;;paths;-0.547;-0.547;Lesní pěšina, sklon nutno ověřit v terénu
+1958.01;1633.43;;paths;-0.561;-0.561;Lesní pěšina, sklon nutno ověřit v terénu
+1958.54;1632.63;;paths;-0.522;-0.522;Lesní pěšina, sklon nutno ověřit v terénu
+1959.08;1631.84;;paths;-0.435;-0.435;Lesní pěšina, sklon nutno ověřit v terénu
+1959.62;1631.04;;paths;-0.337;-0.337;Lesní pěšina, sklon nutno ověřit v terénu
+1960.16;1630.25;;paths;-0.271;-0.271;Lesní pěšina, sklon nutno ověřit v terénu
+1965.37;1643.25;;paths;-0.255;-0.255;Lesní pěšina, sklon nutno ověřit v terénu
+1965.12;1642.28;;paths;-0.291;-0.291;Lesní pěšina, sklon nutno ověřit v terénu
+1964.87;1641.32;;paths;-0.275;-0.275;Lesní pěšina, sklon nutno ověřit v terénu
+1963.62;1636.48;;paths;-0.285;-0.285;Lesní pěšina, sklon nutno ověřit v terénu
+1963.37;1635.51;;paths;-0.358;-0.358;Lesní pěšina, sklon nutno ověřit v terénu
+1963.12;1634.55;;paths;-0.415;-0.415;Lesní pěšina, sklon nutno ověřit v terénu
+1962.87;1633.58;;paths;-0.437;-0.437;Lesní pěšina, sklon nutno ověřit v terénu
+1962.62;1632.61;;paths;-0.433;-0.433;Lesní pěšina, sklon nutno ověřit v terénu
+1962.37;1631.65;;paths;-0.423;-0.423;Lesní pěšina, sklon nutno ověřit v terénu
+1962.12;1630.68;;paths;-0.411;-0.411;Lesní pěšina, sklon nutno ověřit v terénu
+1961.87;1629.71;;paths;-0.402;-0.402;Lesní pěšina, sklon nutno ověřit v terénu
+1961.62;1628.74;;paths;-0.394;-0.394;Lesní pěšina, sklon nutno ověřit v terénu
+1971.99;1609.08;;paths;-0.25;-0.25;Lesní pěšina, sklon nutno ověřit v terénu
+1972.46;1608.23;;paths;-0.263;-0.263;Lesní pěšina, sklon nutno ověřit v terénu
+1972.93;1607.38;;paths;-0.286;-0.286;Lesní pěšina, sklon nutno ověřit v terénu
+1973.39;1606.52;;paths;-0.316;-0.316;Lesní pěšina, sklon nutno ověřit v terénu
+1973.86;1605.67;;paths;-0.35;-0.35;Lesní pěšina, sklon nutno ověřit v terénu
+1974.33;1604.82;;paths;-0.382;-0.382;Lesní pěšina, sklon nutno ověřit v terénu
+1975.26;1603.11;;paths;-0.391;-0.391;Lesní pěšina, sklon nutno ověřit v terénu
+1975.73;1602.26;;paths;-0.372;-0.372;Lesní pěšina, sklon nutno ověřit v terénu
+1976.19;1601.41;;paths;-0.348;-0.348;Lesní pěšina, sklon nutno ověřit v terénu
+1976.66;1600.56;;paths;-0.329;-0.329;Lesní pěšina, sklon nutno ověřit v terénu
+1977.13;1599.71;;paths;-0.319;-0.319;Lesní pěšina, sklon nutno ověřit v terénu
+1977.59;1598.85;;paths;-0.319;-0.319;Lesní pěšina, sklon nutno ověřit v terénu
+1978.06;1598;;paths;-0.319;-0.319;Lesní pěšina, sklon nutno ověřit v terénu
+1978.52;1597.15;;paths;-0.311;-0.311;Lesní pěšina, sklon nutno ověřit v terénu
+1978.99;1596.3;;paths;-0.29;-0.29;Lesní pěšina, sklon nutno ověřit v terénu
+1979.46;1595.44;;paths;-0.261;-0.261;Lesní pěšina, sklon nutno ověřit v terénu
+1293.55;1225.63;;paths;-0.282;;Pod prahem po úpravě povrchu
+1292.81;1224.97;;paths;-0.315;;Pod prahem po úpravě povrchu
+1292.07;1224.31;;paths;-0.265;;Pod prahem po úpravě povrchu
+860.49;911.31;;paths;-0.473;-0.473;Sokolská, prudký přístup k navazujícím schodům, ověřit
+860.48;910.39;;paths;-0.715;-0.715;Sokolská, prudký přístup k navazujícím schodům, ověřit
+860.47;909.47;;paths;-0.511;-0.511;Sokolská, prudký přístup k navazujícím schodům, ověřit
+1786.62;745.03;;paths;0.411;;Pod prahem po úpravě povrchu
+1786.88;744.08;;paths;0.359;;Pod prahem po úpravě povrchu
+596.02;769.92;;paths;-0.334;;Pod prahem po úpravě povrchu
+596.51;769.06;;paths;-0.448;;Pod prahem po úpravě povrchu
+597;768.2;;paths;-0.509;;Pod prahem po úpravě povrchu
+597.5;767.34;;paths;-0.495;;Pod prahem po úpravě povrchu
+597.99;766.48;;paths;-0.417;;Pod prahem po úpravě povrchu
+598.48;765.62;;paths;-0.3;;Pod prahem po úpravě povrchu

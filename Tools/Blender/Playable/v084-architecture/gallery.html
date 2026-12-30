@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strančice Online · Architektura</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131d22;color:#eaf2ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1540px,96%);margin:2rem auto}h1{font-size:clamp(1.7rem,3vw,3rem);margin:.35em 0;letter-spacing:-.04em}
+small{font-weight:bold;letter-spacing:.13em;color:#a6d9ba}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0}
+button,select{cursor:pointer;background:#24363d;padding:.72em;border:1px solid #446367;border-radius:6px;color:inherit;font:inherit}
+button:hover,button[aria-pressed=true]{color:#10262d;background:#a6d9ba}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:1em}
+figure{margin:0}img{width:100%;display:block;border-radius:5px;background:#1f3033;aspect-ratio:1140/694;object-fit:contain}
+figcaption{margin-bottom:.55em;font-weight:600}
+p,footer{max-width:90ch;color:#b9c9c7}footer{margin-top:2rem;font-size:.84em}a{color:#b0d7b6}
+</style>
+<main>
+<small>STRANČICE ONLINE &nbsp; / &nbsp; V0.8.4</small>
+<h1>Architektura v ulicích</h1>
+<nav><button id="prev" aria-label="Předchozí pohled">←</button><select id="place" aria-label="Pohled"></select><button id="next" aria-label="Další pohled">→</button>
+<button id="pair">Před a po</button><button id="combined">S grafikou</button><button id="local">Místní fotografie</button></nav>
+<section id="panels"></section>
+<p id="note"></p>
+<nav id="more"></nav>
+<footer>Šipkami měníš pohled, kliknutím na snímek ho otevřeš v plném rozlišení. Srovnání obou herních verzí používá totožné kamery. Geometrie vychází z dat © ČÚZK a © OpenStreetMap contributors. Výšky a členění jsou modelové odhady.</footer>
+</main>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s)
+const select=$('place')
+data.forEach(({title},i)=>select.add(new Option(String(i+1).padStart(2,'0')+'   '+title,i)))
+let mode='pair',ref=0
+$('local').hidden=!data.some(q=>q.photos)
+function show(){
+ const q=data[+select.value]
+ $('panels').replaceChildren()
+ $('more').replaceChildren()
+ for(const k of ['local','combined','pair'])$(k).setAttribute('aria-pressed',mode===k)
+ function view(label,path){
+  const fig=document.createElement('figure'),a=document.createElement('a'),caption=document.createElement('figcaption'),img=new Image()
+  caption.textContent=label
+  img.alt=label+' · '+q.title
+  a.target='_blank';a.rel='noopener';a.href=img.src=path
+  a.append(img);fig.append(caption,a);$('panels').append(fig)
+ }
+ const local=mode==='local'&&q.photos
+ if(local){
+  view('Reference · úsek '+q.photos[ref][0],q.photos[ref][1])
+  q.photos.forEach(([n],i)=>{
+   const b=document.createElement('button')
+   b.textContent='Úsek '+n+' · snímek '+(i+1)
+   b.onclick=()=>{ref=i;show()}
+   b.setAttribute('aria-pressed',ref===i)
+   $('more').append(b)
+  })
+ }else if(mode!=='combined'||!q.combined)view('V0.8.3',q.before)
+ view('V0.8.4A · architektura',q.after)
+ if(mode!=='pair'&&q.combined)view('V0.8.4 · zkušební spojení',q.combined)
+ $('note').textContent=q.note+(mode==='local'?(local?' Fotografie zachycuje odpovídající prvek. Poloha kamery je přibližná.':' Přímá fotografie chybí nebo je její poloha nejistá.'):'')+(mode==='combined'&&!q.combined?' Pro tento pohled je dostupné jen základní srovnání.':'')
+}
+function go(d){select.value=(+select.value+d+data.length)%data.length;ref=0;show()}
+select.onchange=()=>go(0)
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1)
+for(const k of ['local','combined','pair'])$(k).onclick=()=>{mode=k;show()}
+document.onkeydown=e=>{if(e.target!==select&&['ArrowRight','ArrowLeft'].includes(e.key))go(e.key==='ArrowRight'?1:-1)}
+show()
+</script>
+</html>

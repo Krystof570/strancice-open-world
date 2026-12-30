@@ -3,13 +3,31 @@
  const homes=new Map(geoData.homes.map(([p,id])=>[+id,p]))
  const plaster=0xe6e3da, stone=0x938e85, slate=0x43484f, brass=0x99754c
  const glass=0x354858, frame=0x38393a, white=0xf5f3ed, tile=0xa55239
+ // Keep export components independent. The game uploads adjacent models
+ // together, with one conservative radius per continuous frontage.
+ const batches=new Map()
+ function place(id,X,Z,draw){
+  const key=String(id)
+  let group=id,center=[X,Z,42]
+  if(key.startsWith('Prumyslova-')){
+   group='Prumyslova';center=[602,580,26]
+  }else if(spec.arch84.row.includes(id)){
+   group='K-Piskovne';center=[1013,1554,48]
+  }else if(key.startsWith('14544679-')||id===-367956645){
+   group='station';center=[876,890,35]
+  }else if(id===14546574||id==='MS-parcela'){
+   group='MS';center=[1439,1027,61]
+  }else if(id==='14545942-gym')center=[725,1134,45]
+  if(!batches.has(group))batches.set(group,{center,draws:[]})
+  batches.get(group).draws.push(draw)
+ }
  function model(id,X,Z,yaw,Y,build){
   const u=Math.cos(yaw),v=Math.sin(yaw)
   const pt=(t,h,r)=>[X+t*u-r*v,Y+h,Z+t*v+r*u]
   const at=(t,r)=>[X+t*u-r*v,Z+t*v+r*u]
   const local=([a,b])=>[(a-X)*u+(b-Z)*v,(b-Z)*u-(a-X)*v]
   const ring=homes.get(id)?.map(local)
-  district(X,Z,56,m=>{
+  place(id,X,Z,m=>{
    let component='shell'
    const part=name=>{component=name}
    function face(slot,c,...p){
@@ -459,5 +477,20 @@
     ribbon(m,at(t,3.98),at(t+1.13,8.68),.092,0xe6e1d3,0,.068)
    }
   }
+ })
+ // Two paved forecourts traced from ČÚZK orthophoto. The western part
+ // already exists in the baked core. Sample both triangles of each terrain
+ // cell so walking height and drive lanes remain unchanged.
+ for(const {ring,surface} of spec.arch84.parking){
+  const [a,b,c,d]=bounds(ring)
+  district((a+c)/2,(b+d)/2,Math.hypot(c-a,d-b)/2,m=>{
+   const paved=surface==='paved'
+   roof({tri:(p,q,r)=>drape(m,[p,q,r],
+    (x,z)=>height(x,z)-earth(x,z)+.018,
+    paved?0x9d9890:0x787777,paved?23:22)},ring,0,0)
+  })
+ }
+ for(const {center,draws} of batches.values())district(...center,m=>{
+  for(const draw of draws)draw(m)
  })
 })()
