@@ -1,0 +1,13 @@
+<div id="skysettings">
+<label>Čas <output id="clock"></output><input id="hour" type="range" min="0" max="23.99" step=".01"></label>
+<label>Počasí<select id="weather"><option value="clear">Jasno</option><option value="cloud">Zataženo</option><option value="rain">Déšť</option><option value="wet">Po dešti</option><option value="fog">Mlha</option></select></label>
+<label>Střídání dne a noci · 24 min<input type="checkbox" id="cycle" checked></label>
+</div>
+<style>
+#skysettings{background:#193735;border:1px solid #45625a;border-radius:12px;padding:4px 14px;margin:12px 0}
+#clock{font-variant-numeric:tabular-nums;color:#daf48c}
+#start #hour{width:53%;accent-color:#d6ff87}
+#start #weather{min-width:132px}
+#start label{min-height:32px}
+#start input{accent-color:#d6ff87}
+</style>
