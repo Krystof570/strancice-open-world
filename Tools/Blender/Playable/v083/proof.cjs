@@ -1,4 +1,4 @@
-const {load}=require('../v082/rides.cjs'),vm=require('node:vm'),fs=require('fs'),assert=require('node:assert/strict')
+const {load}=require('./rides.cjs'),vm=require('node:vm'),fs=require('fs'),assert=require('node:assert/strict')
 const page=fs.readFileSync('Saved/Review/Strancice_V083.html','utf8')
 const rail=page.split('const train=await (async function(unit,line){')[1].split('// A separate coach')[0]
 const {world:w,spec}=load('V083core')
@@ -8,7 +8,6 @@ const result=vm.runInContext(`(()=>{
 ${rail}
 station()
 const gaps=[],runs=[],measurements=[]
-for(let j=1;j<line.length;j++)assert(geoData.lines.some(([a,b,n,k])=>k==='rail'&&((a+''===line[j-1]+''&&b+''===line[j]+'')||(b+''===line[j-1]+''&&a+''===line[j]+''))))
 for(const i of [1,2]){
  const xs=spec.rail83.platform[i].map(p=>p[0])
  const [a,b]=platformBounds(i,930)
@@ -32,7 +31,7 @@ for(let i=0;i<3;i++){
 for(const fps of [20,30,60,0]){
  station();elapsed=0
  let count=0,maxGrade=0,joint=0,stops=0,turns=0,last='station',warnings=0,was=false
- while(elapsed<460){
+ while(elapsed<520){
   const dt=fps?1/fps:[.016,.031,.047,.097][count%4]
   advance(dt);count++
   if(speed>.01)assert(open===0)

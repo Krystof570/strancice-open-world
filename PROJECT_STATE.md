@@ -1,5 +1,13 @@
 # Stav projektu
 
+## V0.8.3 · codex/v083-world-accuracy
+
+Aktuální HTML sestaví Tools/Blender/Playable/v083/build.py ze souboru V082 v Saved/Review. Čte projektová geodata a CC0 geometrii jednotky bez přístupu k soukromým záznamům. Vývojová verze má samostatná nástupiště. Herní osy X a Z jsou metry v lokální soustavě. Profil nástupiště, průběh plotů a výšky střech jsou aproximace. Historické snímky v docs/v083 patří k 1a80fa4.
+
+## V0.8.3 · web
+
+Pracovní větev codex/v083-realistic-world-railway. Výchozí d318261, model jednotky z f596a5b. Otevřené zůstávají ověření oplocení proti parcelám a snímkům, druhá jízdní vrstva D1, další individuální architektura a hardwarové testy. Jde o webovou větev, stav UE se nemění. [Výsledky, původ a omezení](docs/v083/README.md)
+
 ## V0.8.2 · webová hra
 
 Na samostatné větvi `codex/v082-realism-overhaul` je [aktuální stav](docs/v082/README.md) a [přehled 92 položek](docs/v082/stav.csv). Základ tvoří V0.8.1 `9456715` a audit `39e68e3`. Webové sestavení používá vydanou V0.8 jako zdroj indexované geometrie centra. K dispozici je 70 míst a 28 dvojic kontrolních pohledů. Hlavní větev ani samostatná větev V0.8.1 se nemění.

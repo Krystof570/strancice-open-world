@@ -24,7 +24,7 @@ function load(version){
  vm.runInContext('const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));'+segment('const W=853','function program(')+segment('function driving(','if(typeof module'),world)
  if(spec.paving)vm.runInContext(`
  const noop=()=>{},document={createElement:()=>({getContext:()=>({fillText:noop,getImageData:()=>({data:[]})})})}
- const builder=()=>({box:noop,tri:noop,quad:noop,beam:noop,upload:noop})
+ const builder=()=>({module:noop,box:noop,tri:noop,quad:noop,beam:noop,upload:noop})
  for(const tile of buckets.values())verges(builder(),tile,true)
  `+segment('const districts=[]','const lifts=spec.lifts')+
  segment('// Local details in the original metric frame.',' jump(0);quality(1);begin();'),world)

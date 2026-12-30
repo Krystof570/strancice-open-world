@@ -12,7 +12,8 @@ const views={
  bore:[1975,1246,1961,1268,.04],spur:[1039,893,1055,890,-.15],
  industry:[602,574,628,600,-.09],estate:[1014,1573,1024,1557,.04],
  north:[950,575,939,660,-.27,18],wood:[1502,1120,1467,1088,-.55,32],
- trackWest:[712,875,748,856,-.36,20],pond:[1355,805,1362,828,-.27,9]
+ trackWest:[712,875,748,856,-.36,20],pond:[1355,805,1362,828,-.27,9],
+ civic:[894,889,918,906,-.25,12],hall:[817,920,840,934,-.41,17],primary:[684,1084,726,1148,-.52,43]
 }
 const ver=process.argv[2]||'V083',src=path.resolve('Saved/Review/Strancice_'+ver+'.html')
 const dest=process.env.QA_OUTPUT||'Saved/Review/qa83/'+ver

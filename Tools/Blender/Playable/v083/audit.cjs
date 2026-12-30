@@ -1,5 +1,5 @@
 // Run actual walk / full car collision code at <= 1 m spacing in both builds.
-const {load}=require('../v082/rides.cjs'),vm=require('node:vm'),fs=require('node:fs')
+const {load}=require('./rides.cjs'),vm=require('node:vm'),fs=require('node:fs')
 const version=process.argv[2]||'V083core'
 const {world:w,spec}=load(version)
 const report=vm.runInContext(`(()=>{
