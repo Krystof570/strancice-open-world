@@ -21,8 +21,8 @@ Sestavení vyžaduje Python 3, NumPy a Shapely 2.1 s GEOS 3.10+ pro triangulaci.
 ```sh
 python "$D/capture.py" "$OLD" docs/v085/pred
 python "$D/capture.py" "$NEW" docs/v085/po
-python "$D/capture.py" "$NEW" Saved/Review/coverage/aerial --sector aerial --width 288 --height 258
-python "$D/capture.py" "$NEW" Saved/Review/coverage/ground --sector ground --width 348 --height 215
+python "$D/capture.py" "$NEW" Saved/Review/coverage/aerial-low --sector aerial --width 217 --height 217
+python "$D/capture.py" "$NEW" Saved/Review/coverage/ground --sector ground --all-ground --width 214 --height 140
 python "$D/handoff.py" "$NEW" Saved/Review/integrity-after.json Saved/Review/coverage --out Saved/Review
 ```
 
@@ -31,6 +31,6 @@ python "$D/handoff.py" "$NEW" Saved/Review/integrity-after.json Saved/Review/cov
 - `probe.cjs` provádí vzorkování terénu po 4 m a vzorkování mapovaných os s roztečí nejvýše 0,9 m. Používá herní průchodnost, kolizní obdélníky, pokrytí povrchu, typ chodníku, výšku i ovladač auta.
 - `validator.py` prochází geometrii obou LOD, hledá nulové plochy a shodné trojúhelníky. STRtree omezuje průsečíky půdorysů a plotů. Železniční test kontroluje 3D políčka kolem dráhy a používá test oddělujících os v lokálním souřadném systému každého vozu.
 - `envelope.py` ze stejných dat soupravy a trati odvozuje nejmenší boční odstup hrany nástupiště. Pozice vozů vycházejí z jejich osazení mezi podvozky. Rezerva 37 mm je rezerva pro diskrétní vzorkování modelu a zvolený odstup herních ploch.
-- `handoff.py` ze skutečně dostupných snímků vytvoří mapu, CSV a ZIP. Snímky pro porovnání ponechává v původní velikosti. Pozemní výběr pokrývá vybrané sektory od severu k jihu po 300m blocích. Zachycuje statickou kameru v přibližné výšce chodce nebo řidiče. Praktické jízdy jsou evidované zvlášť.
+- `handoff.py` ze skutečně dostupných snímků vytvoří mapu, CSV a ZIP. Snímky pro porovnání ponechává v původní velikosti. Volba --all-ground vytváří jeden pěší záběr pro každý sektor a záběr ve výšce řidiče v sektorech s mapovanou cestou. Výchozí režim ground používá vzorek po 300 m. Zachycuje statickou kameru v přibližné výšce chodce nebo řidiče. Praktické jízdy jsou evidované zvlášť.
 
 Geometrická shoda dvou trojúhelníků je důkaz duplicity. Překryv půdorysů, výškový skok na mapované ose a zásah konzervativního obrysu jsou kandidáti ke kontrole. Mosty, lávky, stromy v podrostu a navazující stavební sokly mohou mít legitimní prostorový překryv. Výsledky proto obsahují stav, jistotu, závažnost a podle dostupnosti herní snímek.

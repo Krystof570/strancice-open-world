@@ -1,0 +1,1 @@
+PASS {'aerial': 100, 'foot': 441, 'road': 289} pairs 18 low contrast 0

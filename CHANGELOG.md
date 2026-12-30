@@ -1,5 +1,9 @@
 # Změny
 
+## V0.8.5 · kontrola světa
+
+Přestavěné zebry a nástupy, přemístěné překážky, upravený průjezdný obrys u nástupiště a východního mostu. Opravené překryvy a pořadí vrstvy skel CityElefantu. Součástí vydání je opakovatelný validator a offline atlas.
+
 ## V0.8.4 · grafika celé mapy
 
 - Samostatný offline export nad společným základem 4d96015. Pět profilů od Ultra Low po Ultra, denní cyklus, ovládání počasí a vlhkosti v menu a v uložené pozici.

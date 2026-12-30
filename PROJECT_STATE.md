@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.8.5 · codex/v085-world-integrity
+
+Webová verze vychází z grafické V0.8.4. Při kontrole zůstaly zdrojové vrstvy RÚIAN, OSM, trasa S9 a model soupravy shodné. Přehled přístupu ke zdrojům, pokrytí i zbývající nálezy obsahuje [přejímka V0.8.5](docs/v085/testy.md).
+
 ## V0.8.4 · webová hra
 
 Vývoj probíhá ve větvi codex/v084-visual-overhaul. Druhý požadovaný název codex/v084-photorealistic-world ukazuje na stejné vydání. Pokračování vychází z codex/v083-world-accuracy, 4d96015. Zdrojové vrstvy mapy i projekt Unreal zůstaly beze změny. [Sestavení a ověření](Tools/Blender/Playable/v084/README.md) · [Ovládání a profily](docs/v084/README.md).

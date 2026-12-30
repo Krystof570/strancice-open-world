@@ -117,7 +117,8 @@ function cover(){
  textLine(el,'Sektor '+c.id,'h2');
  textLine(el,c.heights+' výškové vzorky · '+c.roads+' na silnici · '+c.walks+' na pěšině · '+c.rails+' na železnici');
  textLine(el,c.assets+' evidovaných objektů · '+c.steps+' podezřelých skoků','small');
- const views=[c.aerial,c.foot,c.road].filter(Boolean).map(k=>data.coverage.views[k]).filter(Boolean);
+ const key=chosen&&Math.floor(chosen.x/100)===x&&Math.floor(chosen.z/100)===z?chosen.context:'';
+ const views=[key,c.aerial,c.foot,c.road].filter(Boolean).map(k=>data.coverage.views[k]).filter(Boolean);
  if(!views.length){textLine(el,'Tento sektor má automatickou kontrolu.','small');return}
  const row=document.createElement('div');row.className='toolbar';
  for(const item of views){

@@ -1,0 +1,4 @@
+PASS unchanged terrain, collision grid, source cadastral/OSM layers, original railway and train payload
+Updated mesh keys ['chunks', 'batches', 'paving']
+PASS sectors, 8 parking stripes on paved walkable surface and six doors
+PASS both tested body envelopes and geometry LODs

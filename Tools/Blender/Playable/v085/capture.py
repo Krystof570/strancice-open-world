@@ -40,7 +40,9 @@ def prepare(page):
       x=a;s=b;deck=null;flight=H;yaw=Math.atan2(c-a,b-d);pitch=tilt;window.auditJpg=null;window.auditTaking=true;
       if(level!==profile)quality(level);
       train.auditPosition(t);
-      environment.set(time,weather,false);anchor=[-500,0,-500];dirty=true;
+      const key=time+'/'+weather;
+      if(window.auditWeather!==key){environment.set(time,weather,false);window.auditWeather=key}
+      dirty=true;
     };function jump(i){""")
     page=page.replace('return {station,block,key,use,draw,step:stepTrain,',
       '''return {auditPosition(value){
@@ -74,7 +76,7 @@ def run(source,folder,views,width,height):
             print(key,'OK',flush=True)
         browser.close()
 
-def sector_views(spec):
+def sector_views(spec,aerial_level=2,full_ground=False):
     """Cover the 2 km map with cameras at 202 m spacing."""
     views = {}
     # 100 m sectors are grouped in overlapping footage. Raster covers the
@@ -82,29 +84,68 @@ def sector_views(spec):
     for j in range(10):
         for i in range(10):
             x,z=100.8+201.6*i,100.8+201.6*j
-            views[f'a-{i:02d}-{j:02d}']=([x,z,x,z-1,-math.pi/2,123],[3,15.6,'clear'])
+            height=123 if aerial_level>=3 else 110
+            views[f'a-{i:02d}-{j:02d}']=([x,z,x,z-1,-math.pi/2,height],[aerial_level,15.6,'clear'])
     lines={}
-    for idx,(a,b,street,kind,*_) in enumerate(spec['region']['lines']):
+    for a,b,street,kind,*_ in spec['region']['lines']:
         length=math.dist(a,b)
-        if length<2 or kind=='rail':
+        if length<.01 or kind=='rail':
             continue
-        x,z=[(p+q)/2 for p,q in zip(a,b)]
-        element=(int(x//100),int(z//100),kind=='paths')
-        if not (12<x<2004 and 12<z<2004):
-            continue
-        points=[x,z,*b,-.08,0]
-        if element not in lines or lines[element][0]<length:
-            lines[element]=(length,points,street)
-    # Choose one ground camera per spatial stratum plus the manually checked areas.
-    sampled={}
-    for (i,j,foot),row in lines.items():
-        region=(i//3,j//3,foot)
-        if region not in sampled or sampled[region][0]<row[0]:
-            sampled[region]=[*row,i,j]
-    for (_,_,foot),(_,points,street,i,j) in sampled.items():
-        x,z=points[:2]
-        if not foot:points[5]=.70
-        views[f'{"p" if foot else "r"}-{i:02d}-{j:02d}']=(points,[1,15.6,'clear'])
+        if not full_ground:
+            if length<2:
+                continue
+            t_values=[.5]
+        else:
+            # Divide the line at every 100 m sector boundary. Even short
+            # portions near an edge can be associated with an eye-level camera.
+            t_values=[0,1]
+            for u,v in zip(a,b):
+                if u==v:
+                    continue
+                for n in range(math.floor(min(u,v)/100)+1, math.ceil(max(u,v)/100)):
+                    t_values.append((100*n-u)/(v-u))
+            boundaries=sorted(t_values)
+            t_values=[(u+v)/2 for u,v in zip(boundaries,boundaries[1:]) if v-u>1e-8]
+        for t in t_values:
+            x,z=[p+(q-p)*t for p,q in zip(a,b)]
+            if full_ground:
+                inside=.4<x<2015.6 and .4<z<2015.6
+            else:
+                inside=12<x<2004 and 12<z<2004
+            if not inside:
+                continue
+            element=(int(x//100),int(z//100),kind=='paths')
+            points=[x,z,*b,-.08,0]
+            if element not in lines or lines[element][0]<length:
+                lines[element]=(length,points,street)
+    if full_ground:
+        for j in range(21):
+            order=range(21) if j%2==0 else range(20,-1,-1)
+            for i in order:
+                road=lines.get((i,j,False))
+                foot=lines.get((i,j,True))
+                if road:
+                    views[f'r-{i:02d}-{j:02d}']=(road[1][:5]+[-.44],[0,15.6,'clear'])
+                if foot:
+                    cam=foot[1]
+                elif road:
+                    X,Z,a,b,*_=road[1]
+                    dx,dz=a-X,b-Z
+                    length=math.hypot(dx,dz)
+                    cam=[X-2.7*dz/length,Z+2.7*dx/length,a,b,-.08,0] if length else road[1]
+                else:
+                    X,Z=min(2012,i*100+50),min(2012,j*100+50)
+                    cam=[X,Z,X+(-12 if X>1980 else 12),Z+1,-.14,0]
+                views[f'p-{i:02d}-{j:02d}']=(cam,[0,15.6,'clear'])
+    else:
+        sampled={}
+        for (i,j,foot),row in lines.items():
+            region=(i//3,j//3,foot)
+            if region not in sampled or sampled[region][0]<row[0]:
+                sampled[region]=[*row,i,j]
+        for (_,_,foot),(_,points,street,i,j) in sampled.items():
+            if not foot:points[5]=.70
+            views[f'{"p" if foot else "r"}-{i:02d}-{j:02d}']=(points,[1,15.6,'clear'])
     return views
 
 if __name__=='__main__':
@@ -113,12 +154,32 @@ if __name__=='__main__':
     p.add_argument('folder',type=Path)
     p.add_argument('views',nargs='*')
     p.add_argument('--sector',choices=['aerial','ground'])
+    p.add_argument('--profiles',action='store_true')
+    p.add_argument('--findings',type=Path)
+    p.add_argument('--all-ground',action='store_true')
+    p.add_argument('--aerial-level',type=int,choices=[2,3,4],default=2)
     p.add_argument('--width',type=int,default=880)
     p.add_argument('--height',type=int,default=510)
     a=p.parse_args()
-    if a.sector:
+    if a.findings:
+        findings=json.loads(a.findings.read_text())['findings']
+        views={}
+        for f in findings:
+            if f['type'] not in {'pesina_kolize','skok_vysky'}:
+                continue
+            x,z=f['x'],f['z']
+            dx=-4 if x>1994 else 4
+            dz=-5 if z>1994 else 5
+            key=f['type']+'-'+f['id']
+            views[key]=([x+dx,z+dz,x,z,-.48,3.8],[1,15.6,'clear'])
+    elif a.profiles:
+        views={name:(VIEWS['zebra_park'],[i,t,w]) for i,(name,t,w) in enumerate(
+            [('ultra-low',15.6,'clear'),('low',14,'cloud'),('medium',8,'fog'),
+             ('high',16,'wet'),('ultra',18,'rain')])}
+        views['noc']=(VIEWS['zebra_horni'],[3,22,'clear'])
+    elif a.sector:
         data=json.JSONDecoder().raw_decode(a.source.read_text().split('const spec=',1)[1])[0]
-        views={k:v for k,v in sector_views(data).items() if k.startswith('a-')==(a.sector=='aerial')}
+        views={k:v for k,v in sector_views(data,a.aerial_level,a.all_ground).items() if k.startswith('a-')==(a.sector=='aerial')}
     else:
         views={k:(VIEWS[k],[2,15.6,'clear']) for k in a.views or VIEWS}
     run(a.source,a.folder,views,a.width,a.height)

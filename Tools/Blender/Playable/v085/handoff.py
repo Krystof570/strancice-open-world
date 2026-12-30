@@ -49,7 +49,7 @@ def rows(path):
     return json.JSONDecoder().raw_decode(path.read_text().split('const spec=',1)[1])[0]
 
 def atlas(page,report,output,survey):
-    f=json.loads(report.read_text())
+    report_data=json.loads(report.read_text())
     spec=rows(page)
     linework=[[a,b,k] for a,b,n,k,*_ in spec['region']['lines']]
     pairs=[]
@@ -64,7 +64,7 @@ def atlas(page,report,output,survey):
         for i,title,x,z,severity,image,detail in findings:
             items.append(dict(id=i,title=title,type=i.split('-')[0],x=x,z=z,severity=severity,
                               image=image,detail=detail,confidence='vysoká' if category=='opraveno' else 'střední',status=category))
-    items+=f['findings']
+    items+=report_data['findings']
     inventory=DOCS/'prechody-osm.csv'
     if inventory.exists():
         with inventory.open() as handle:
@@ -81,8 +81,14 @@ def atlas(page,report,output,survey):
             role,i,j=path.stem.split('-')
             title=('Nadhled' if files=='aerial-low' else 'Vzdálený nadhled') if role=='a' else 'Výška chodce' if role=='p' else 'Výška řidiče'
             views[path.stem]=dict(title=title,src=asset(path))
+    for f in items:
+        key=f['type']+'-'+f['id']
+        path=DOCS/'k-overeni'/(key+'.jpg')
+        if path.exists():
+            f['context']=key
+            views[key]=dict(title='Snímek oblasti nálezu',src=asset(path))
     sectors=[]
-    for i,sector in enumerate(f['sectors']):
+    for i,sector in enumerate(report_data['sectors']):
         x,z=i%21,i//21
         cx,cz=min(2015,x*100+50),min(2015,z*100+50)
         overhead=f'a-{int(cx/201.6):02d}-{int(cz/201.6):02d}'
@@ -115,6 +121,10 @@ def release(page,report,out,survey):
             readme=(DOCS/'README.md').read_text()
             if name=='Strancice_V085_hra.zip':
                 readme=readme.split('## Kontrola změn')[0]+'\nPodrobný průběh je v souboru Testy.md. Porovnání snímků a mapa jsou v úplném balíčku.\n'
+            else:
+                for name_doc in ['testy.md','sektory.csv','nalez-a-stav.csv']:
+                    readme=readme.replace('('+name_doc+')','(docs/v085/'+name_doc+')')
+                readme=readme.replace('../../Tools/','Tools/')
             z.writestr('Cti_me.md',readme)
             z.write(DOCS/'testy.md','Testy.md')
             if name=='Strancice_V085.zip':
@@ -123,7 +133,7 @@ def release(page,report,out,survey):
                     for p in sorted(root.rglob('*')):
                         if p.is_file() and '__pycache__' not in p.parts:
                             z.write(p,p)
-                for folder in ['ground','aerial','aerial-low']:
+                for folder in ['ground','aerial-low']:
                     for p in sorted((survey/folder).glob('*.jpg')):
                         z.write(p,Path('sektory')/folder/p.name)
         with zipfile.ZipFile(archive) as z:
