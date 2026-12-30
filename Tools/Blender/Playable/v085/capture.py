@@ -26,6 +26,7 @@ VIEWS = {
  'zapadni_hrana':[891,874.65,896,878,-.07,0,972],
  'zahradni':[731,1003,732,1001,-1.2,13],
  'skolni':[713,1105,713,1095,-1.15,14],
+ 'sokol':[812,923,839,936,-.51,25],
 }
 def prepare(page):
     page=page.replace('todo.slice(0,3)','todo.slice(0,999)').replace('4-pending','400-pending')

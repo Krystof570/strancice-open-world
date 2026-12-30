@@ -4,7 +4,8 @@ from base64 import b64decode,b64encode
 from pathlib import Path
 import gzip
 import json
-import re
+from aprons import fill_approaches
+from envelope import platform_limit,stock_size
 import numpy as np
 
 HERE = Path(__file__).parent
@@ -21,7 +22,9 @@ def clean_baked(spec):
     tile_map = {str(t[4]):t for t in spec['tiles']}
     # Paint colors in the V084 baked mesh. Region limits exclude lane lines and curbs.
     regions = [
-        (924.8,952.1,7.1,0xebe8d9),
+        (918.8,955.9,8.9,0xebe8d9),
+        (925.9,953.5,5.9,0xe0decd),
+        (917.4,942.36,5.15,0xe0decd),
         (731.7,1001.2,6.6,0xdfdacd),
         (761.3,972.4,6.25,0xdfdacd),
         (771.1,971.0,4.0,0xdfdacd),
@@ -36,7 +39,7 @@ def clean_baked(spec):
             raw=gzip.decompress(b64decode(encoded))
             vertices=np.frombuffer(raw[:offset//10*10],'<u2').reshape(-1,5)
             idx=np.frombuffer(raw,dtype='<u'+str(stride),count=count,offset=offset).reshape(-1,3)
-            xyz=vertices[:,:3].astype(np.int32)[idx]
+            xyz=vertices[:,:3].astype(np.int64)[idx]
             area=np.cross(xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0])
             degenerate=~np.any(area,axis=1)
             attributes=vertices[idx]
@@ -129,9 +132,14 @@ def build(source=PUBLISHED,dest=RESULT):
     swap('   if(bridge){\n    bar(sign*2.49','   if(bridge&&outsideBridgeGuard(id,sign)){\n    bar(sign*2.49')
     swap('if(bridge)for(const side of [-1,1])m.module',
          'if(bridge)for(const side of [-1,1])if(outsideBridgeGuard(id,side))m.module')
-    # In the west taper, continue the surveyed edge datum without changing
-    # the six boarding locations. The same edge feeds the walkable surface.
-    swap('  hi+=(z-1.566-hi)*blend','  hi+=(z-1.566-hi)*blend\n  const west=clamp((910-x)/9,0,1);\n  hi=Math.min(hi,z-(1.566+.124*west*west*(3-2*west)));')
+    # Sample the unchanged stock over the unchanged line. The clipped edge
+    # feeds both the platform mesh and the walking/boarding height sampler.
+    unit=json.JSONDecoder().raw_decode(text[text.rindex('})({"doors"')+3:])[0]
+    limit=platform_limit(spec['rail83']['line'],*stock_size(unit))
+    swap('function platformBounds(i,x){',
+         'const platformReach85='+json.dumps(limit,separators=(',',':'))+';\nfunction platformBounds(i,x){')
+    swap('  hi+=(z-1.566-hi)*blend\n }\n return [lo,hi]',
+         '  hi+=(z-1.566-hi)*blend\n }\n if(i===1&&x>=808&&x<1036){\n  const p=(x-808)*2,j=Math.floor(p),t=p-j;\n  hi=Math.min(hi,platformReach85[j]*(1-t)+platformReach85[j+1]*t);\n }\n return [lo,hi]')
     # Train glazing used to write depth before the moving doors and the
     # remainder of the train. Draw opaque, then composite transparent surfaces.
     swap(' uniform vec2 doors;\n out vec4 pixel;', ' uniform vec2 doors;\n uniform bool glassPass;\n out vec4 pixel;')
@@ -146,10 +154,27 @@ def build(source=PUBLISHED,dest=RESULT):
          'function broadleaf(m,x,z,h,i){\n if(!passable(x,z)||overlapsPaving(x,z,1,0,.18,.18)||railAt(x,z)[0]<3.10)return;')
     swap('if(railAt(x,z)[0]<3.65||overlapsPaving(x,z,1,0,.24,.24))return;',
          'if(!passable(x,z)||railAt(x,z)[0]<3.65||overlapsPaving(x,z,1,0,.24,.24))return;')
+    # Use one roof surface with painted standing seams. The old strip and
+    # pitched facet shared the same plane and fought for the depth buffer.
+    swap('m.quad(P(-15.42,0),P(15.42,0),P(15.42,v),P(-15.42,v),0x6a6b6c)',
+         'm.quad(P(-15.42,0),P(15.42,0),P(15.42,v),P(-15.42,v),0x6a6b6c,42)')
+    section('  for(let i=-14;i<=14;i+=2){\n   m.quad(P(i,0)', '  const a=15.42*side')
+    swap(' if(grass){\n  base=mix(base,vec3(.345', ' if(kind==42.){\n  float u=dot(pos.xz-vec2(838.1,935.04),vec2(.743,.669*-1.));\n  float k=abs(fract(.5*u+.5)-.5);\n  float seam=1.-smoothstep(.012,.029,k);\n  base=mix(base,vec3(.25,.285,.32),seam*.55*near);\n  rough=.42;relief=grain*.13+seam*.06;\n }else if(grass){\n  base=mix(base,vec3(.345')
+    # One continuous shell instead of nine overlapping coplanar prisms.
+    swap(' function box(x,y,z,w,h,d,c,rot=0,k=0){\n  const co=Math.cos(rot),si=Math.sin(rot),pt=(i,j,l)=>[x+i*w*co/2-l*d*si/2,y+j*h/2',
+         ' function box(x,y,z,w,h,d,c,rot=0,k=0,grade=0){\n  const co=Math.cos(rot),si=Math.sin(rot),pt=(i,j,l)=>[x+i*w*co/2-l*d*si/2,y+j*h/2+i*w*.5*grade')
+    section(' const m=builder(),{box}=frontage(m,r.x,r.s,r.y-Math.PI/2)',
+            ' for(const i of [-2.84,2.84])', ' const m=builder(),yaw=r.y-Math.PI/2,y=height(r.x,r.s),grade=road.slope(r);\n const {at}=frontage(m,r.x,r.s,yaw);\n const part=(u,f,h,w,H,d,c,k=0)=>{\n  const [a,b]=at(u,f);\n  m.box(a,y+h+u*grade,b,w,H,d,c,yaw,k,grade);\n };\n part(0,0,1.055,9.014,1.38,2.40,0xe7e6db);\n part(0,0,2.225,9.014,.96,2.39,0x243b4c,2);\n part(0,0,2.90,9.014,.39,2.43,0xe9ebe8);\n part(0,0,.81,9.014,.36,2.43,0xb7352b);\n for(let i=-4;i<=3;i++)part(i+.5,0,2.225,.084,.962,2.42,0x171f29);\n')
+    swap('float decals(vec2 xy){',(HERE/'decal.glsl').read_text()+'\nfloat decals(vec2 xy){')
+    swap(' rough=clamp(rough+.142*grain,.097,.96);',
+         ' base=mix(base,vec3(.917,.905,.86),squareParkingStripe(pos,n,kind));\n rough=clamp(rough+.142*grain,.097,.96);')
+    print('Approach infill m²',fill_approaches(spec['paving'],swaps))
     html=html.replace('0.8.4','0.8.5')
     stats=clean_baked(spec)
     print('Removed [degenerate, exact duplicates, superseded paint] by LOD',stats)
-    dest.write_text(html.replace('@spec@',json.dumps(spec,ensure_ascii=False,separators=(',',':'))))
+    temp=dest.with_suffix('.partial')
+    temp.write_text(html.replace('@spec@',json.dumps(spec,ensure_ascii=False,separators=(',',':'))))
+    temp.replace(dest)
     print(dest,dest.stat().st_size)
 
 if __name__=='__main__':

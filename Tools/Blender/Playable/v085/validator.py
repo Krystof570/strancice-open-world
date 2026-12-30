@@ -52,7 +52,7 @@ def overlap_tri_box(tri, half):
     ext = np.abs(axes)@half
     return ~np.any((projection.min(axis=2)>ext)|(projection.max(axis=2)<-ext),axis=1)
 
-def train_sweep(meshes, frames):
+def train_sweep(meshes, frames, envelopes):
     # Filter by the continuous alignment, then use 16 m index cells.
     corridor = LineString([(frame[2][0],frame[2][2]) for frame in frames]).buffer(26)
     segments = defaultdict(list)
@@ -64,6 +64,10 @@ def train_sweep(meshes, frames):
         low, high = tri.min(axis=1),tri.max(axis=1)
         x0,z0,x1,z1 = corridor.bounds
         keep = (high[:,0]>x0)&(low[:,0]<x1)&(high[:,2]>z0)&(low[:,2]<z1)
+        # Reject faces well outside the swept corridor, accounting for long edges.
+        ax=np.array([(f[2][0],f[2][2]) for f in frames])
+        reach=(high[:,2]-low[:,2])/2+19
+        keep &= np.abs(avg[:,2]-np.interp(avg[:,0],ax[:,0],ax[:,1]))<reach
         if not np.any(keep):
             continue
         arrays.append(tri[keep])
@@ -81,10 +85,9 @@ def train_sweep(meshes, frames):
     tested = 0
     # Guard volume above the bogies, rail wheels and couplers. Dimensions
     # encompass the model body, excluding the moving pantograph head.
-    half = np.array([13.20,2.095,1.468])
     for frame in frames:
         stationing,*poses=frame
-        for x,y,z,yaw,grade in poses:
+        for (x,y,z,yaw,grade),(min_y,max_y,half) in zip(poses,envelopes):
             cu, su = np.cos(yaw),np.sin(yaw)
             dx = abs(cu)*half[0]+abs(su)*half[2]
             dz = abs(su)*half[0]+abs(cu)*half[2]
@@ -94,14 +97,14 @@ def train_sweep(meshes, frames):
                 continue
             idx = np.unique(np.concatenate(parts))
             margin = abs(grade)*half[0]
-            idx = idx[np.all(hi[idx] > [x-dx,y+.5-margin,z-dz],axis=1)&
-                      np.all(lo[idx] < [x+dx,y+4.69+margin,z+dz],axis=1)]
+            idx = idx[np.all(hi[idx] > [x-dx,y+min_y-margin,z-dz],axis=1)&
+                      np.all(lo[idx] < [x+dx,y+max_y+margin,z+dz],axis=1)]
             if not len(idx):
                 continue
             tri = verts[idx]-[x,y,z]
             local_x = cu*tri[:,:,0]+su*tri[:,:,2]
             local_z = -su*tri[:,:,0]+cu*tri[:,:,2]
-            local = np.stack((local_x,tri[:,:,1]-local_x*grade-2.595,local_z),axis=-1)
+            local = np.stack((local_x,tri[:,:,1]-local_x*grade-(min_y+max_y)/2,local_z),axis=-1)
             tested += len(idx)
             for i in idx[overlap_tri_box(local,half)]:
                 label = labels[i]
@@ -112,7 +115,17 @@ def train_sweep(meshes, frames):
     return hits,witnesses,tested
 
 def run(page, out, raw):
-    spec = specification(page.read_text())
+    html=page.read_text()
+    spec = specification(html)
+    controller = json.JSONDecoder().raw_decode(html[html.rindex('})({"doors"')+3:])[0]
+    unit = np.frombuffer(gzip.decompress(base64.b64decode(controller['raw'])),'<i2').reshape(-1,5)
+    envelopes = []
+    for i in range(3):
+        start,count = controller['ranges']['body'+str(i)]
+        points = unit[start:start+count,:3]*.0005
+        deck = points[points[:,1]<4.72]
+        low,high=deck[:,1].min(),deck[:,1].max()
+        envelopes.append((low,high,np.array([max(abs(deck[:,0])),(high-low)/2,max(abs(deck[:,2]))])))
     if not raw.exists():
         subprocess.run(['node',str(HERE/'probe.cjs'),str(page),str(raw)],check=True)
     data = json.loads(raw.read_text())
@@ -145,6 +158,36 @@ def run(page, out, raw):
             if joint.area>1:
                 c=joint.centroid
                 add(f'ruian-{names[i]}-{names[j]}','prekryv_pudorysu',c.x,c.y,f'{joint.area:.2f} m² v půdorysu')
+    for index,(x,z,u,v,w,d,*_) in enumerate(spec['gardens']):
+        f=Polygon([(x+a*u-b*v,z+a*v+b*u) for a,b in
+                   [(-w,-d),(w,-d),(w,d),(-w,d)]])
+        for j in tree.query(f,predicate='intersects'):
+            area=f.intersection(polys[j]).area
+            if area>.06:
+                add(f'plot-{index}', 'plot_u_budovy',x,z,f'OBB plotu a půdorys {names[j]}, překryv {area:.3f} m²')
+    # Path components use 0.25 m snapped endpoints. Edges with blocked
+    # interior samples go into the comparison, not into the connected set.
+    parent={}
+    def find(k):
+        parent.setdefault(k,k)
+        while parent[k]!=k:
+            parent[k]=parent[parent[k]]
+            k=parent[k]
+        return k
+    for edge in data.get('walkEdges',[]):
+        if edge['ok']==edge['visited']:
+            a,b=(tuple(round(value*4) for value in p) for p in (edge['a'],edge['b']))
+            parent[find(a)]=find(b)
+    walkers=dict(segments=len(data.get('walkEdges',[])),open=sum(
+        edge['ok']==edge['visited'] for edge in data.get('walkEdges',[])),
+        components=len({find(k) for k in parent}))
+    for mark in data.get('markings',[]):
+        if mark.get('removed'):
+            continue
+        centers=sum(p['type']>=0 and p['clear'] for p in mark['points'])
+        if centers<mark['marks']:
+            add(mark['id'],'navaznost_znaceni',mark['x'],mark['z'],
+                f"{centers}/{mark['marks']} středů na průchozím zpevnění, před interpretací vrstev")
     dynamic=[]
     for group in data['geometry']:
         kind,x,z=group['tag']
@@ -169,14 +212,17 @@ def run(page, out, raw):
                 add(f'dlazdice-{key}-LOD{lod}','duplicitni_trojuhelniky',c[0],c[2],f'{duplicates} stejných ploch','vysoká','P2')
             dups+=duplicates
             packed.append((f'baked-{key}',tri[area>=1e-8]))
-        hits,witnesses,tested=train_sweep(dynamic+packed,data['railSamples'])
+        hits,witnesses,tested=train_sweep(dynamic+packed,data['railSamples'],envelopes)
         summary[str(lod)] = dict(triangles=count,degenerate=deg,duplicates=dups,
                                  train_candidate_tests=tested,train_clusters=len(hits))
         for (src,x,z),amount in hits.items():
             a,h,b,s=witnesses[src,x,z]
             add(f'{src}-{x}-{z}-L{lod}','obal_vlaku',a,b,f'Y {h:.3f}, staničení {s:.2f}, {amount} zásahů; konzervativní obal',severity='P1')
     report=dict(summary=summary,findings=findings,sectors=data['sectors'],
-                doors=data['gaps'],stationing_frames=len(data['railSamples']))
+                doors=data['gaps'],stationing_frames=len(data['railSamples']),walk_graph=walkers,
+                markings=data.get('markings',[]),lamps=len(data['lamps']),
+                train_dimensions=[dict(width=round(2*h[2],4),height=round(hi,4),length=round(2*h[0],4))
+                                  for lo,hi,h in envelopes])
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
     csvpath=out.with_suffix('.csv')
     with csvpath.open('w',newline='') as f:
@@ -186,6 +232,7 @@ def run(page, out, raw):
     print(summary,'findings',len(findings))
     print('types',Counter(f['type'] for f in findings))
     print('doors',data['gaps'])
+    print('walk graph',walkers)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('html',type=Path)

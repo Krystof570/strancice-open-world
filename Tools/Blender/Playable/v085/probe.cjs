@@ -40,22 +40,19 @@ const payload = vm.runInContext(`(()=>{
     const sector=(x,z)=>sectors[Math.min(20,Math.max(0,Math.floor(x/100)))+
         size*Math.min(20,Math.max(0,Math.floor(z/100)))];
     const warnings=[], railSamples=[], crossingSamples=[], markings=[], walkEdges=[];
-    const trackedTrees=[];
-    const originalTree=tree,originalBroadleaf=broadleaf;
-    tree=function(m,x,z,h,i){
-        if(!passable(x,z)&&!overlapsPaving(x,z,1,0,.24,.24)&&railAt(x,z)[0]>3.65){
-            trackedTrees.push([x,z,'tree']);
-        }
-    };
-    broadleaf=function(m,x,z,h,i){trackedTrees.push([x,z,'broadleaf'])};
+    const contacts=[];
+    const trunkColors=new Set([0x635043,0x584838]);
+    const noop=()=>{};
+    const recorder={quad:noop,tri:noop,module:noop,beam:noop,box(x,y,z,w,h,d,c){
+        if(trunkColors.has(c))contacts.push([x,z,y-h/2,w,d]);
+    }};
+    const funcs=[terrainTile,pave,drawWays,house];
+    terrainTile=noop;pave=noop;drawWays=noop;house=noop;
     for(const [key,tile] of buckets){
         if(!(tile.cover.length||tile.panels?.length))continue;
-        const x=key%128*32,z=(key>>7)*32;
-        recording=false;
-        tileObjects(builder(),tile,x,z,true);
+        tileObjects(recorder,tile,key%128*32,(key>>7)*32,true);
     }
-    tree=originalTree;broadleaf=originalBroadleaf;
-    const contacts=trackedTrees;
+    [terrainTile,pave,drawWays,house]=funcs;
     const report=(type,id,x,z,value)=>warnings.push({type,id,x,z,value});
     const car=driving(spec.route,passable,height,hitsWall);
     for(let i=0;i<geoData.lines.length;i++){
@@ -84,8 +81,12 @@ const payload = vm.runInContext(`(()=>{
         }
         if(kind==='paths'&&visited)walkEdges.push({id:i,a,b,visited,ok});
     }
-    for(const [i,[x,z,group]] of contacts.entries()){
-        if(!passable(x,z))report('strom_v_pevne_plose','strom-'+i,x,z,{group});
+    for(const [i,[x,z,base,w,d]] of contacts.entries()){
+        if(!passable(x,z)||overlapsPaving(x,z,1,0,w/2,d/2))
+            report('strom_v_pevne_plose','strom-'+i,x,z,{});
+        const gap=base-height(x,z);
+        if(gap>.12||gap<-.75)report('kontakt_kmene','strom-'+i,x,z,{gap});
+        sector(x,z).assets++;
     }
     for(const c of crossings){
         const changed=typeof crossings85!=='undefined';

@@ -12,7 +12,7 @@ function stripe85(c,i){
 function crossingPaint(m,x,z){
  const cell=layers[tileId(x,z)];
  if(!cell)return;
- const marks=crossings85.filter(c=>c.count&&c.x>=x-7&&c.x<=x+39&&c.z>=z-7&&c.z<=z+39);
+ const marks=crossings85.filter(c=>c.count&&c.id!=='namesti-parkovani'&&c.x>=x-7&&c.x<=x+39&&c.z>=z-7&&c.z<=z+39);
  if(!marks.length)return;
  const at=i=>[x+sections[i]/500,0,z+sections[i+1]/500];
  for(let i=cell[0];i<cell[0]+7*cell[1];i+=7){
@@ -23,9 +23,8 @@ function crossingPaint(m,x,z){
   const winding=Math.sign(det(...tri));
   if(!winding)continue;
   for(const c of marks){
-   if(k>=5&&c.mode!=='zpevneni')continue;
-   if(tri.some(a=>Math.abs(a[0]-c.x)>15||Math.abs(a[2]-c.z)>15)&&
-      !tri.some(a=>Math.hypot(a[0]-c.x,a[2]-c.z)<10))continue;
+   if(k>=5&&k!==7&&c.mode!=='zpevneni')continue;
+
    for(let j=0;j<c.count;j++){
     let patch=stripe85(c,j);
     for(let edge=0;edge<3&&patch.length>=3;edge++){
