@@ -66,7 +66,7 @@ const environment=await (async()=>{
   tex(7,history);
   previous=null;shift=[0,0];
   param(gl.TEXTURE_MIN_FILTER,gl.LINEAR);param(gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,mode>=3?w:1,mode>=3?h:1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,mode>=3?w:1,mode>=3?h:1,0,gl.RGB,gl.UNSIGNED_BYTE,null);
   screen(4,depthMap,gl.DEPTH_COMPONENT24,gl.UNSIGNED_INT,gl.NEAREST);
   if(hdr){
    screen(3,color,gl.RGBA16F,gl.HALF_FLOAT,gl.LINEAR);

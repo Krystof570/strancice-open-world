@@ -1,0 +1,2 @@
+[.WebGL-0x3d24001ec800] GL_INVALID_OPERATION: glCopyTexSubImage2D: Invalid copy texture format combination.
+[[False, True, 1282], [False, False, 0], [True, True, 0], [True, False, 0]]
