@@ -429,4 +429,4 @@ V offline hře prošlo 22 simulovaných jízd, čtyři výtahy oběma směry, p�
 
 ## V0.9 RC · Sjednocený svět
 
-Regrese webové V0.9 RC potvrdila 22 jízd, čtyři výtahy, pěší pohyb, mapu, pět profilů a železniční provoz v obou směrech. Další audit světa a měření na výkonnější kartě zůstávají otevřené. [Předání V0.9 RC](docs/v09/README.md)
+Regrese webové V0.9 RC potvrdila 22 jízd, čtyři výtahy, pěší pohyb, mapu, pět profilů a železniční provoz v obou směrech. Po sloučení V0.8.5 prošla znovu regrese. Kontrola průjezdného obrysu ve dvou LOD nenašla žádný průnik skříní. Terénní ověření 29 nálezů a měření na výkonnější kartě zůstávají otevřené. [Předání V0.9 RC](docs/v09/README.md)

@@ -7,19 +7,19 @@ Walk 10 10 m OK
 Walk 27 3 m OK
 Walk 31 3 m OK
 Walk 26 3 m OK
-Round 1 73 loaded 3.35 MiB tracked
-Round 2 73 loaded 4.06 MiB tracked
-PASS 123 seconds
+Round 1 73 loaded 5.4 MiB tracked
+Round 2 73 loaded 6.01 MiB tracked
+PASS 243 seconds
 through
 Start 32
-Car [ 1269.9698676621601, 863.0167251403291 ] 2.634875828568263 gate false 0 NPC [ [ 1260.801221554525, 853.5749467640163, 5.95 ] ]
-Car [ 1268.7805032464385, 898.0833803394031 ] 3.5521992656813506 gate false 0 NPC []
+Car [ 1269.9698676621601, 863.0167251403291 ] 2.634875828568263 gate false 0 NPC [ [ 1260.5198045340492, 853.4473669292671, 5.95 ] ]
+Car [ 1268.84229134032, 898.1640090979488 ] 3.5223566733778933 gate false 0 NPC []
 32 Hrdinů • přejezd {
-  d: 35.09,
-  speed: 20.4,
-  frames: 254,
-  offset: 0.43,
-  z: 898.0833803394031
+  d: 35.17,
+  speed: 19.9,
+  frames: 266,
+  offset: 0.46,
+  z: 898.1640090979488
 }
 ride
 door 0 0 0 -5.6
@@ -32,16 +32,16 @@ dolni station 1 1 958.00 1 0
 sedadlo station 1 1 958.00 1 0
 schody station 1 1 958.00 1 0
 patro station 1 1 958.00 1 0
-motorovy out 1 0 959.81 0 0
-kabina out 1 0 994.47 0 0
-ridici out 1 2 1133.93 0 1
-jizda out 1 2 1182.40 0 1
+motorovy out 1 0 959.86 0 0
+kabina out 1 0 996.47 0 0
+ridici out 1 2 1148.78 0 1
+jizda out 1 2 1207.75 0 1
 vychod turn 1 2 1976.51 0 0
 navrat-vychod station -1 undefined 958.00 1 0
 zapad turn -1 1 38.71 0 0
 navrat-zapad station 1 undefined 958.00 1 0
-prejezd out 1 undefined 1250.19 0 1
+prejezd out 1 undefined 1251.10 0 1
 PASS []
 clearance
-LOD 0 station area facets 79728 possible intersections 0
-LOD 1 station area facets 38466 possible intersections 0
+LOD 0 station area facets 78357 possible intersections 0
+LOD 1 station area facets 37618 possible intersections 0
