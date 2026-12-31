@@ -13,7 +13,7 @@ def check(file: Path, shot: Path | None):
         page.goto(file.resolve().as_uri())
         page.wait_for_function('document.querySelector("#before").naturalWidth===960 && document.querySelector("#after").naturalWidth===960')
         assert page.locator('#shot option').count()>=30
-        assert page.locator('#legend input').count()==18
+        assert page.locator('#legend input').count()==page.evaluate('Object.keys(data.model.layers).length')
         assert page.evaluate('data.audit.sectors.length')==441
         assert page.evaluate('photo.naturalWidth')==2000
         page.locator('button[data-region="Nádraží"]').click()
@@ -52,7 +52,7 @@ def check(file: Path, shot: Path | None):
         page.set_viewport_size({'width':410,'height':760})
         page.wait_for_function('document.documentElement.scrollWidth <= innerWidth+1')
         assert not errors,errors
-        print('PASS 441 sectors, 18 types, ortho, confidence, findings, comparison split, desktop/mobile, offline')
+        print('PASS 441 sectors, material toggles, ortho, confidence, findings, comparison split, desktop/mobile, offline')
         browser.close()
 
 

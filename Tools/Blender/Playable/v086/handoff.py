@@ -1,5 +1,6 @@
 """Package the playable game, embedded audit atlas, original screen pairs and source."""
 import argparse
+import csv
 from base64 import b64encode
 from hashlib import sha256
 from io import BytesIO
@@ -45,6 +46,15 @@ def prepare_atlas(work, out):
                        ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     atlas=out/'Mapa_povrchu_V086.html'
     atlas.write_text((HERE/'atlas.html').read_text().replace('@DATA@',payload))
+    datum=json.loads((work/'camera-datum.json').read_text())
+    coordinate_file=DOCS/'testy/srovnani.csv'
+    with coordinate_file.open('w',newline='') as f:
+        writer=csv.writer(f,lineterminator='\n')
+        writer.writerow(['id','popis','oblast','pohled','x','z','cil_x','cil_z','sklon_rad','oko_y','profil','hodina','pocasi'])
+        for key,label,area,mode,x,z,look_x,look_z,tilt,_ in views:
+            token=f'{x:g},{z:g}'
+            eye=datum[token]
+            writer.writerow([key,label,area,mode,x,z,look_x,look_z,tilt,round(eye,6),'Medium',15.6,'clear'])
     return atlas,assets,model
 
 
@@ -60,7 +70,11 @@ def publish(game, work, out):
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
         z.write(browser,browser.name)
         z.write(atlas,atlas.name)
-        z.write(DOCS/'README.md','Precti_me.md')
+        readme=(DOCS/'README.md').read_text()
+        readme=readme.replace('../../Tools/Blender/Playable/v086/README.md','Zdroj_V086/README.md')
+        for filename in ('testy.md','reference.md','testy/sektory.csv','testy/kontrola-31.csv'):
+            readme=readme.replace(f']({filename})',f'](Dokumentace/{filename})')
+        z.writestr('Precti_me.md',readme)
         for path in sorted(DOCS.rglob('*')):
             if path.is_file() and 'dukazy' not in path.relative_to(DOCS).parts:
                 z.write(path,'Dokumentace/'+path.relative_to(DOCS).as_posix())
@@ -73,6 +87,7 @@ def publish(game, work, out):
             if path.is_file():
                 z.write(path,'Zdroj_V086/'+path.name)
         z.writestr('Data/mapa-povrchu.json',json.dumps(model,ensure_ascii=False,separators=(',',':')))
+        z.write(work/'camera-datum.json','Data/camera-datum.json')
         z.write(GEO/'geodata_manifest.json','Data/geodata_manifest.json')
         z.write(ROOT/'DATA_SOURCES.md','Data/DATA_SOURCES.md')
     with zipfile.ZipFile(archive) as verify:

@@ -62,7 +62,7 @@ const photo=new Image();
 const layers=Object.entries(data.model.layers);
 const features=data.model.features;
 const checked=id=>el(id).checked;
-const choices=new Set(Object.keys(data.model.types));
+const choices=new Set(layers.map(row=>row[0]));
 let current=null,shot=0,sector=null,drag=null,region='';
 const bounds=geometry=>{
  const r=[Infinity,Infinity,-Infinity,-Infinity];
@@ -180,7 +180,8 @@ function refresh(){
  }
  draw();
 }
-for(const [k,[label,col]] of Object.entries(data.model.types)){
+for(const [k] of layers){
+ const [label,col]=data.model.types[k];
  const l=text(el('legend'),'label',''),input=document.createElement('input');
  input.type='checkbox';input.checked=true;l.append(input);
  const dot=text(l,'i','');dot.style.background=col;text(l,'span',label);

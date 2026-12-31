@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -61,13 +62,17 @@ def audit(before,after,work,out):
     before_shapes,dup0,bad0,loss0=plans(old)
     after_shapes,dup1,bad1,loss1=plans(new)
     raw = work/'runtime.json'
-    if not raw.exists():
+    surface_raw=raw.with_name('runtime-surface.json')
+    stamp=work/'validated-game.sha256'
+    checksum=sha256(after.read_bytes()).hexdigest()
+    if not (raw.exists() and surface_raw.exists() and stamp.exists() and stamp.read_text()==checksum):
         subprocess.run(['node',str(HERE/'probe.cjs'),str(after),str(raw)],check=True)
+        stamp.write_text(checksum)
     full=out/'kontrola-trasy.json'
     legacy_validate(after,full,raw)
     prev=json.loads(Path('docs/v085/testy/validator-po.json').read_text())
     current=json.loads(full.read_text())
-    mesh=json.loads(raw.with_name('runtime-surface.json').read_text())
+    mesh=json.loads(surface_raw.read_text())
     overlap0=sum(area for _,area in loss0)
     overlap1=sum(area for _,area in loss1)
     summary={'before_m2':sum(g.area for g in before_shapes.values()),'after_m2':sum(g.area for g in after_shapes.values()),

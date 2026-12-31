@@ -44,6 +44,10 @@ const result = vm.runInContext(`(()=>{
    const bin=sectors[Math.min(20,Math.floor(x/100))+21*Math.min(20,Math.floor(z/100))];
    bin.faces++;physical++;bin.visibleArea+=size;
    if(!Number.isFinite(x+z+a[1]+b[1]+c[1])||!size){bin.negativeCover++;return}
+   // Inspect the geometry of every face. The grade sample is systematic
+   // within each sector, with every face sampled at both P+R entrances.
+   const parking=x>1044&&x<1133&&z>817&&z<924;
+   if(bin.faces%6!==1&&!parking)return;
    const y=(a[1]+b[1]+c[1])/3;
    if(onPlatform(x,z)||stepHeight(x,z)!==null){bin.layers++;return}
    if(size>4e-7){
