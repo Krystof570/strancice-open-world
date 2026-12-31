@@ -129,3 +129,7 @@ Přidán [atlas V0.8 a zadání pro modelování](docs/v081-audit/README.md) pro
 ## V0.8.4A · Samostatná architektura
 
 Nová vrstva mění devět regionálních budov, detailem doplňuje nádraží, obecní dům, náměstí, školu a Sokolovnu. Upravuje příčný profil Březové, oplocení a plochy parkovišť. [Změny a omezení](docs/v084-architecture/README.md)
+
+## V0.9 RC · Sjednocený svět
+
+V0.9 RC slučuje architekturu a grafiku V0.8.4. Přidává tři stavby Ke Školce, výplně plotu, příjezdovou dlažbu a materiálové vlastnosti pro individuální modely. [Předání V0.9 RC](docs/v09/README.md)

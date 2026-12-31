@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strančice Online V0.9 RC · Porovnání světa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#eaf1ed;background:#172522;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1480px,94%);margin:2rem auto 3rem}
+h1{font-size:clamp(1.7rem,3vw,2.7rem);margin:.1em 0;letter-spacing:-.033em}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1.4rem 0}
+button,select{font:inherit;color:inherit;background:#203d36;border:1px solid #608479;padding:.6rem .9rem;border-radius:.35rem}
+button{cursor:pointer}
+button[aria-pressed=true],button:hover{background:#a7d2b7;color:#123426}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:1.1rem}
+figure{margin:0}
+figcaption{padding:0 0 .45rem;font-weight:600}
+img{display:block;width:100%;aspect-ratio:1140/694;object-fit:contain;background:#10201c;border-radius:.35rem}
+p{color:#bfd0c5;max-width:83ch}
+</style>
+<main>
+<h1>Strančice Online V0.9 RC</h1>
+<nav aria-label="Pohledy">
+<button id="back" aria-label="Předchozí pohled">←</button>
+<select id="view" aria-label="Lokalita a počasí"></select>
+<button id="next" aria-label="Další pohled">→</button>
+<button id="game">Před a po</button>
+<button id="photo">Místní fotografie</button>
+</nav>
+<div class="grid" id="pictures"></div>
+<nav id="refs" aria-label="Referenční snímky"></nav>
+<p id="info"></p>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id)
+const select=el('view')
+for(const [i,entry] of data.entries())select.add(new Option(entry.title,i))
+el('photo').hidden=!data.some(entry=>entry.refs?.length)
+let photos=false,reference=0
+function render(){
+ const entry=data[Number(select.value)],frames=el('pictures'),nav=el('refs')
+ nav.replaceChildren();frames.replaceChildren()
+ el('game').setAttribute('aria-pressed',!photos)
+ el('photo').setAttribute('aria-pressed',photos)
+ const active=photos&&entry.refs?.length
+ function show(label,path){
+  const fig=document.createElement('figure'),caption=document.createElement('figcaption')
+  const a=document.createElement('a'),img=document.createElement('img')
+  caption.textContent=label
+  img.alt=label+' · '+entry.title
+  a.href=img.src=path;a.target='_blank';a.rel='noopener'
+  a.append(img);fig.append(caption,a);frames.append(fig)
+ }
+ if(active){
+  const [section,path]=entry.refs[reference]
+  show('Fotografie · úsek '+section,path)
+  for(const [i,[section]] of entry.refs.entries()){
+   const button=document.createElement('button')
+   button.textContent='Úsek '+section+' · snímek '+(i+1)
+   button.setAttribute('aria-pressed',i===reference)
+   button.onclick=()=>{reference=i;render()}
+   nav.append(button)
+  }
+ }else show('V0.8.4 · spojená verze',entry.prior)
+ show('V0.9 RC',entry.rc)
+ el('info').textContent=active
+  ? 'Fotografie a hra ukazují stejný prvek či úsek ulice. Odpovídající poloha kamery ve hře je přibližná. Výšky a zakryté části jsou modelové odhady.'
+  : 'Herní záběry mají stejné souřadnice, orientaci kamery, počasí a grafický profil.'+(photos?' Pro tento pohled není přiřazena fotografie.':'')
+}
+function move(step){
+ select.value=(Number(select.value)+step+data.length)%data.length;reference=0;render()
+}
+select.onchange=()=>move(0)
+el('game').onclick=()=>{photos=false;render()}
+el('photo').onclick=()=>{photos=true;render()}
+el('back').onclick=()=>move(-1)
+el('next').onclick=()=>move(1)
+document.addEventListener('keydown',e=>{
+ if(e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)
+})
+render()
+</script>
+</html>

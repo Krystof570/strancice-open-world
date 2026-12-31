@@ -4,7 +4,7 @@
  {
   const x=1403.22,z=953.58,y=height(x,z)-.13
   model(14546485,x,z,.279,y,({shell,part,gable,face,box,light})=>{
-   const wall=0xc8c5b7, red=0x9b3735
+   const wall=0xc8c5b7, red=0x934740
    shell(3.43,wall,true)
    part('main-roof')
    gable(-12.64,.24,-6.42,.25,3.54,2.77,red,wall)
@@ -69,7 +69,7 @@
  }
  {
   const x=1401.98,z=973.34,y=height(x,z)-.27
-  model(25532529,x,z,.292,y,({shell,gable,box,part,light})=>{
+  model(25532529,x,z,.292,y,({shell,gable,box,part,light,face})=>{
    const wall=0xe0ded2
    shell(4.67,wall)
    part('roof')
@@ -80,11 +80,20 @@
     box(.16,h,r,.052,H,w,glass,'glass')
     box(.194,h,r,.033,H,.057,frame,'joinery')
    }
-   part('balcony')
+   part('glazed-veranda')
    box(.51,3.69,4.03,1.24,.17,4.14,0xbab4a7,'base')
-   for(const r of [2.05,3.38,4.72,6.02])box(1.11,4.24,r,.095,1.04,.09,frame,'metal')
-   for(const h of [3.89,4.69])box(1.11,h,4.04,.082,.062,4.07,0x705343,'wood')
-   for(let j=0;j<20;j++)box(1.114,4.29,2.16+j*.196,.039,.76,.116,0x695747,'wood')
+   box(1.11,4.18,4.03,.095,.85,4.04,0x645649,'wood')
+   box(1.153,4.795,4.03,.058,.438,3.91,glass,'glass')
+   for(const r of [2.05,2.7,3.37,4.03,4.69,5.35,6.02])
+    box(1.18,4.46,r,.099,1.536,.093,0x5b5146,'wood')
+   for(const h of [4.57,5.15])box(1.183,h,4.04,.121,.065,4.098,0x584a40,'wood')
+   for(const r of [2.045,6.026]){
+    box(.559,4.3,r,1.16,1.18,.107,0x62574b,'wood')
+    box(.573,4.88,r,1.05,.378,.122,glass,'glass')
+    box(.572,4.91,r,.071,.503,.154,0x5b5146,'wood')
+   }
+   face('roof',0x53504a,[.02,5.62,1.843],[.02,5.62,6.213],[1.359,5.21,6.213],[1.359,5.21,1.843])
+   box(1.342,5.18,4.03,.155,.145,4.39,slate,'gutter')
    part('garden-side')
    for(const t of [-12.11,-7.3,-2.62])light(t,3.57,-.104,1.32,1.31,2,-1,0xa7a299,false)
    box(-9.01,6.25,4.23,.54,1.69,.55,stone,'masonry')

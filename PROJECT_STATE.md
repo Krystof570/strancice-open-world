@@ -142,3 +142,7 @@ Integrace na větvi `codex/v05-living-world` staví na commitu `11d8ab3`. Přid�
 ## V0.8.4A · Samostatná architektura
 
 Architektura ve větvi codex/v084-real-architecture vychází z 4d96015. Generátor pracuje samostatně nebo připraví vstup pro grafiku 4f0e24b. Sloučení větví ještě neproběhlo. [Postup sestavení](Tools/Blender/Playable/v084-architecture/README.md)
+
+## V0.9 RC · Sjednocený svět
+
+Větev codex/v09-unified-world obsahuje společné offline sestavení. Geometrie, počasí, pět grafických profilů a provoz jsou dostupné v jednom souboru. [Předání V0.9 RC](docs/v09/README.md)

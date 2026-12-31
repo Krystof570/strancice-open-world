@@ -422,3 +422,7 @@ Import do Blenderu je ověřen přes `bpy` (glTF importér), import do Unreal En
 ## V0.8.4A · Samostatná architektura
 
 V offline hře prošlo 22 simulovaných jízd, čtyři výtahy oběma směry, přejezd Hrdinů a obraty vlaku na obou koncích mapy. Ze 67 výškových upozornění zbývá 53, z toho čtyři vyžadují bližší kontrolu v centru. [Podrobné výsledky a limity](docs/v084-architecture/README.md)
+
+## V0.9 RC · Sjednocený svět
+
+Regrese webové V0.9 RC potvrdila 22 jízd, čtyři výtahy, pěší pohyb, mapu, pět profilů a železniční provoz v obou směrech. Další audit světa a měření na výkonnější kartě zůstávají otevřené. [Předání V0.9 RC](docs/v09/README.md)
