@@ -13,13 +13,11 @@ import capture
 def driver_cameras(prepare):
     def instrument(page):
         page = prepare(page)
-        page = page.replace('streamLand(span);if(window.auditTaking', 'streamLand(span);if(window.auditTaking')
         page = page.replace('train.auditPosition(t);', '''
           train.auditPosition(Number.isFinite(t)?t:null);
           drivingNow=t==='driver';
           if(drivingNow){camera=1;car.x=a;car.s=b;car.y=yaw;}
         ''')
-        page = page.replace('deck=null;flight=H;', "deck=null;flight=H;")
         # Hide camera controls through canvas-only capture. Keep native cockpit
         # position and vehicle grade rather than imitating a lower walk camera.
         return page

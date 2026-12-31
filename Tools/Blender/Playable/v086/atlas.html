@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strančice Online V0.8.6 · Kontrola povrchů</title>
+<style>
+:root{color-scheme:dark;--bg:#141b1d;--panel:#1b2527;--line:#364749;--ink:#f2eee3;--dim:#b1bfba;--amber:#f1c47d;--mint:#9ed4b1;font-family:system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,select,input{font:inherit}button,select{border:1px solid var(--line);border-radius:.5rem;background:#253333;color:var(--ink);padding:.53rem .75rem}button{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px}input{accent-color:var(--amber);min-width:0}a{color:var(--mint)}header{display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:1.55rem clamp(1rem,3vw,3rem) 1.15rem;border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,3vw,2.65rem);letter-spacing:-.05em;line-height:1.03}header p{margin-top:.55rem;color:var(--dim)}.build{color:var(--amber);font-size:.87rem;white-space:nowrap}main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:1rem;padding:1rem clamp(.75rem,2.5vw,2.5rem);max-width:1800px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;min-width:0}.toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding:.65rem}.toolbar button[aria-pressed=true]{background:#39433a;color:#fff4d5;border-color:#819675}.map{position:relative;background:#263137;border-block:1px solid var(--line)}canvas{display:block;width:100%;height:min(68vh,750px);min-height:320px;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.scale,.coords{position:absolute;background:#131b1cdd;border:1px solid #546664;pointer-events:none;padding:.35rem .55rem;border-radius:.3rem;font-size:.78rem}.scale{bottom:.6rem;left:.6rem}.coords{bottom:.6rem;right:.6rem}.north{position:absolute;top:.7rem;right:.85rem;color:white;text-shadow:0 1px 3px #000;pointer-events:none}.leg{display:flex;flex-wrap:wrap;gap:.36rem .9rem;padding:.65rem .8rem;font-size:.79rem;color:var(--dim)}.leg label{display:flex;align-items:center;gap:.29rem}.leg i{width:.68rem;height:.68rem;border-radius:.12rem}.layers{display:flex;flex-wrap:wrap;gap:.42rem .9rem;padding:.7rem .8rem;border-bottom:1px solid var(--line);font-size:.88rem}.layers label{display:flex;align-items:center;gap:.25rem}.further{padding:.75rem .85rem;color:var(--dim);font-size:.87rem}.side{display:flex;flex-direction:column;gap:1rem}.pad{padding:.9rem}.side h2{font-size:1.18rem;letter-spacing:-.026em}.side p{line-height:1.5}.fig{margin:.65rem 0 0}.compare{display:block;position:relative;overflow:hidden;background:#293434;border-radius:.35rem;aspect-ratio:960/544;--cut:50%}.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.compare img:last-of-type{clip-path:inset(0 0 0 var(--cut))}.compare::after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid #fff4d4;filter:drop-shadow(0 0 2px #151515)}.compare span{position:absolute;top:.4rem;padding:.27rem .5rem;background:#111b20e9;border-radius:.24rem;color:#fff7e6;font-size:.76rem}.compare span:first-of-type{left:.4rem}.compare span:last-of-type{right:.4rem}#split{width:100%;margin:.65rem 0}.shot-nav{display:flex;gap:.35rem;margin-top:.6rem}.shot-nav select{flex:1;min-width:0}.quiet{color:var(--dim);font-size:.84rem;margin-top:.38rem}.points{list-style:none;padding:0;margin:.6rem 0 0;max-height:21rem;overflow:auto;display:grid;gap:.4rem}.points button{width:100%;text-align:left}.points small{display:block;color:var(--dim);margin-top:.17rem}.selected{color:var(--amber);font-weight:650}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:.75rem 0 0}.stats div{padding:.55rem .65rem;background:#233132;border-radius:.4rem}.stats strong{display:block;font-variant-numeric:tabular-nums}.stats span{color:var(--dim);font-size:.77rem}footer{max-width:1800px;margin:0 auto;padding:0 clamp(1rem,3vw,3rem) 1.6rem;color:var(--dim);font-size:.82rem;line-height:1.55}
+@media(max-width:900px){main{grid-template-columns:1fr}canvas{height:56vh;min-height:300px}header{align-items:start}.side{display:grid;grid-template-columns:1fr 1fr}.side section:first-child{grid-row:span 2}}@media(max-width:640px){.side{display:flex}header{display:block}.build{display:block;margin-top:.55rem}canvas{height:51vh}button,select{padding:.46rem .6rem}}
+</style>
+</head>
+<body>
+<header><div><h1>Kontrola povrchů Strančic</h1><p>Polygonální povrchy, podklady a párové záběry z hry</p></div><span class="build">Strančice Online V0.8.6</span></header>
+<main>
+<section class="panel" aria-label="Interaktivní mapa">
+ <div class="toolbar">
+ <button id="world" aria-pressed="false">Celá mapa</button>
+ <button data-region="Nádraží">Nádraží</button><button data-region="Centrum">Centrum</button><button data-region="Škola">Základní škola</button>
+ <button data-zoom="1.45" aria-label="Přiblížit">+</button><button data-zoom=".69" aria-label="Oddálit">−</button>
+ </div>
+ <div class="layers">
+ <label><input id="ortho-on" type="checkbox" checked>Ortofoto</label>
+ <label><input id="fill-on" type="checkbox" checked>Výplň povrchů</label>
+ <label><input id="edges-on" type="checkbox" checked>Hranice</label>
+ <label><input id="grid-on" type="checkbox">Sektory</label>
+ <label><input id="repairs-on" type="checkbox" checked>Opravené plochy</label>
+ <label><input id="open-on" type="checkbox">Zbývající nálezy</label>
+ <label><input id="camera-on" type="checkbox">Kamery</label>
+ <select id="certainty" aria-label="Jistota úprav"><option value="">Všechny zdroje a odhady</option><option value="ortofoto">Čitelné z ortofota</option><option value="GIS">Podklad GIS</option><option value="odhad">Odhad podle podkladu</option></select>
+ </div>
+ <div class="map"><canvas id="map" tabindex="0" aria-label="Mapa povrchů. Šipky posouvají mapu, plus a minus mění měřítko."></canvas><span class="north" aria-hidden="true">↑ S</span><span id="scale" class="scale"></span><span id="coords" class="coords"></span></div>
+ <div class="leg" id="legend" aria-label="Typy povrchů"></div>
+ <p class="further">Tažením posuň mapu, kolečkem ji přibliž. Výběr polygonu, nálezu nebo kamery aktualizuje panel vpravo. Polohy používají místní metrickou síť, výškové vrstvy nástupišť mají vlastní geometrii.</p>
+</section>
+<div class="side">
+ <section class="panel pad">
+  <h2>Stejný pohled před a po</h2>
+  <div class="shot-nav"><button id="prev" aria-label="Předchozí kamera">←</button><select id="shot" aria-label="Kamera"></select><button id="next" aria-label="Další kamera">→</button></div>
+  <figure class="fig">
+  <div id="compare" class="compare"><img id="before" alt="Herní snímek V0.8.5"><img id="after" alt="Herní snímek V0.8.6"><span>V0.8.5</span><span>V0.8.6</span></div>
+  <input id="split" type="range" min="0" max="100" value="50" aria-label="Dělicí čára mezi záběry">
+  <figcaption class="quiet" id="caption"></figcaption>
+  </figure>
+ </section>
+ <section class="panel pad"><h2 id="detail-title">Vlastnosti plochy</h2><p id="detail" class="quiet">Vyber plochu, nález nebo sektor na mapě.</p><div class="stats" id="stats"></div></section>
+ <section class="panel pad"><h2 id="list-title">Opravené plochy</h2><p class="quiet" id="list-info"></p><ul class="points" id="features"></ul></section>
+</div>
+</main>
+<footer>Ortofoto a terén © ČÚZK a Zeměměřický úřad, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Výřez, komprese a kartografické překreslení. GIS © <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Datum zpracování podkladu není datem pořízení snímku. Párová fotografie je z WebGL, časy a polohy si odpovídají.</footer>
+<script id="data" type="application/json">@DATA@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:2});
+const n=(x)=>fmt.format(x);
+const can=el('map'),ctx=can.getContext('2d');
+const view={x:923,z:924,extent:430,w:1,h:1,scale:1};
+const regions={'Nádraží':[971,871,365],'Centrum':[907,956,284],'Škola':[718,1118,150]};
+const photo=new Image();
+const layers=Object.entries(data.model.layers);
+const features=data.model.features;
+const checked=id=>el(id).checked;
+const choices=new Set(Object.keys(data.model.types));
+let current=null,shot=0,sector=null,drag=null,region='';
+const bounds=geometry=>{
+ const r=[Infinity,Infinity,-Infinity,-Infinity];
+ const rings=geometry.type==='Polygon'?geometry.coordinates:geometry.coordinates.flat();
+ for(const ring of rings)for(const [x,z] of ring){r[0]=Math.min(r[0],x);r[1]=Math.min(r[1],z);r[2]=Math.max(r[2],x);r[3]=Math.max(r[3],z)}
+ return r;
+};
+const path=geometry=>{
+ const p=new Path2D();
+ const rings=geometry.type==='Polygon'?geometry.coordinates:geometry.coordinates.flat();
+ for(const ring of rings){p.moveTo(...ring[0]);for(const pt of ring.slice(1))p.lineTo(...pt);p.closePath()}
+ return p;
+};
+for(const layer of layers)layer.push(path(layer[1]));
+for(const f of features){f.path=path(f.geometry);const [a,b,c,d]=bounds(f.geometry);f.center=[(a+c)/2,(b+d)/2];f.span=Math.max(c-a,d-b)}
+const world=(a,b)=>[view.x+(a-view.w/2)/view.scale,view.z+(b-view.h/2)/view.scale];
+const onscreen=(x,z)=>[(x-view.x)*view.scale+view.w/2,(z-view.z)*view.scale+view.h/2];
+const filtered=()=>features.filter(f=>(!el('certainty').value||el('certainty').value===f.properties.confidence)
+  &&(!region||f.properties.area===region)&&choices.has(String(f.properties.kind)));
+function draw(){
+ const r=can.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);
+ view.w=r.width;view.h=r.height;view.scale=Math.min(view.h,view.w)/view.extent;
+ if(can.width!==Math.round(r.width*d)||can.height!==Math.round(r.height*d)){can.width=Math.round(r.width*d);can.height=Math.round(r.height*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#283638';ctx.fillRect(0,0,r.width,r.height);
+ ctx.translate(r.width/2,r.height/2);ctx.scale(view.scale,view.scale);ctx.translate(-view.x,-view.z);
+ ctx.fillStyle='#34463f';ctx.fillRect(0,0,2016,2016);
+ ctx.strokeStyle='#7d9d90';ctx.lineWidth=1/view.scale;ctx.strokeRect(0,0,2016,2016);
+ if(checked('ortho-on')&&photo.complete&&photo.naturalWidth)ctx.drawImage(photo,653,793,500,500);
+ if(checked('grid-on')){
+  ctx.strokeStyle='#9bb4a488';ctx.lineWidth=.65/view.scale;ctx.beginPath();
+  for(let m=100;m<2016;m+=100){ctx.moveTo(m,0);ctx.lineTo(m,2016);ctx.moveTo(0,m);ctx.lineTo(2016,m)}
+  ctx.stroke();
+ }
+ if(sector){ctx.lineWidth=2/view.scale;ctx.strokeStyle='#e9cf87';ctx.strokeRect(sector.x,sector.z,Math.min(100,2016-sector.x),Math.min(100,2016-sector.z))}
+ for(const [k,,p] of layers){
+  if(!choices.has(k))continue;
+  const color=data.model.types[k][1];
+  if(checked('fill-on')){ctx.fillStyle=color+(checked('ortho-on')?'a6':'ee');ctx.fill(p,'evenodd')}
+  if(checked('edges-on')){ctx.strokeStyle=color;ctx.lineWidth=.73/view.scale;ctx.stroke(p)}
+ }
+ if(checked('repairs-on')){
+  for(const f of filtered()){
+   const p=f.properties;
+   ctx.lineWidth=(f===current?2.3:1.2)/view.scale;
+   ctx.strokeStyle=f===current?'#fff5b4':({ortofoto:'#e3c179',GIS:'#a9e3ca',odhad:'#f6aa94'})[p.confidence];
+   ctx.setLineDash(p.confidence==='ortofoto'?[]:[4/view.scale,3/view.scale]);ctx.stroke(f.path);
+  }
+  ctx.setLineDash([]);
+ }
+ const circle=(x,z,color,r)=>{
+  ctx.beginPath();ctx.arc(x,z,r/view.scale,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#101e22';ctx.lineWidth=1.4/view.scale;ctx.stroke();
+ };
+ if(checked('open-on'))for(const v of data.audit.runtime_findings)circle(v.x,v.z,v.severity==='P1'?'#ff8b76':'#f6c880',4.6);
+ if(checked('camera-on'))for(const [i,[,,,m,x,z]] of data.views.entries())circle(x,z,i===shot?'#fdf7d4':m==='chodec'?'#91ddc1':m==='řidič'?'#b8c6ff':'#ffd89c',i===shot?7:4);
+ const metres=view.extent>850?200:view.extent>400?100:view.extent>180?50:view.extent>70?20:5;
+ el('scale').textContent='├─ '+metres+' m ─┤';el('scale').style.minWidth=Math.min(170,metres*view.scale)+'px';
+}
+function focus(x,z,extent){
+ view.x=x;view.z=z;view.extent=extent;draw();
+}
+function text(parent,tag,value,cls){
+ const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;parent.append(node);return node;
+}
+function stats(rows){
+ const target=el('stats');target.replaceChildren();
+ for(const [k,v] of rows){const d=document.createElement('div');text(d,'strong',v);text(d,'span',k);target.append(d)}
+}
+function describe(f,move=false){
+ current=f;sector=null;
+ const p=f.properties;
+ el('detail-title').textContent=p.label;
+ const cert={ortofoto:'Půdorys čitelný z ortofota',GIS:'GIS · skutečný okraj k ověření',odhad:'Odhad · vyžaduje místní podklad'};
+ el('detail').textContent=p.note;
+ stats([['Typ',data.model.types[p.kind][0]],['Jistota',cert[p.confidence]],['Nově pokryto v polygonu',n(p.newArea)+' m²'],['Střed X / Z',f.center.map(n).join(' / ')]]);
+ const candidates=data.views.map((v,i)=>[i,Math.hypot(v[4]-f.center[0],v[5]-f.center[1])]).sort((a,b)=>a[1]-b[1]);
+ if(candidates[0][1]<Math.max(95,f.span*2))showShot(candidates[0][0]);
+ if(move)focus(...f.center,Math.max(75,2.4*f.span));else draw();
+}
+function showFinding(f,move=false){
+ current=null;sector=null;el('detail-title').textContent=f.type.replaceAll('_',' ');
+ el('detail').textContent=f.detail;
+ stats([['Závažnost',f.severity],['Jistota',f.confidence],['Stav',f.status],['X / Z',n(f.x)+' / '+n(f.z)]]);
+ if(move)focus(f.x,f.z,85);else draw();
+}
+function showSector(x,z){
+ if(x<0||z<0||x>=2016||z>=2016)return;
+ current=null;sector=data.audit.sectors[Math.floor(z/100)*21+Math.floor(x/100)];
+ el('detail-title').textContent='Sektor '+sector.sector;
+ el('detail').textContent='Změna plochy zachycuje plány z obou sestavení. Kontroly tras používají vzorky mapovaných os.';
+ stats([['Zpevnění V0.8.5',n(sector.paved_before)+' m²'],['Zpevnění V0.8.6',n(sector.paved_after)+' m²'],['Silnice / pěšiny',sector.roads+' / '+sector.paths],['Výškové sondy',sector.terrain]]);
+ draw();
+}
+function showShot(i){
+ shot=(i+data.views.length)%data.views.length;
+ const [key,title,area,mode]=data.views[shot];
+ el('shot').value=String(shot);
+ el('before').src=data.images[key][0];el('after').src=data.images[key][1];
+ el('before').alt=title+' ve V0.8.5';el('after').alt=title+' ve V0.8.6';
+ el('caption').textContent=area+' · '+mode+' · '+(shot+1)+' z '+data.views.length;
+ draw();
+}
+function refresh(){
+ const list=el('features');list.replaceChildren();
+ const open=checked('open-on');
+ let rows=open?data.audit.runtime_findings:filtered();
+ el('list-title').textContent=open?'Zbývající nálezy':'Opravené plochy a podklady';
+ el('list-info').textContent=rows.length+' položek · vyber pro zobrazení na mapě';
+ for(const f of rows){
+  const li=text(list,'li','');
+  const label=open?f.type.replaceAll('_',' '):f.properties.label;
+  const btn=text(li,'button',label);
+  const description=open?f.severity+' · '+n(f.x)+' / '+n(f.z):f.properties.confidence+' · +'+n(f.properties.newArea)+' m²';
+  text(btn,'small',description);
+  btn.onclick=()=>open?showFinding(f,true):describe(f,true);
+ }
+ draw();
+}
+for(const [k,[label,col]] of Object.entries(data.model.types)){
+ const l=text(el('legend'),'label',''),input=document.createElement('input');
+ input.type='checkbox';input.checked=true;l.append(input);
+ const dot=text(l,'i','');dot.style.background=col;text(l,'span',label);
+ input.onchange=()=>{if(input.checked)choices.add(k);else choices.delete(k);refresh()};
+}
+for(const [i,[,label,area]] of data.views.entries()){
+ const o=text(el('shot'),'option',area+' · '+label);o.value=String(i);
+}
+el('shot').onchange=e=>showShot(+e.target.value);
+el('prev').onclick=()=>showShot(shot-1);el('next').onclick=()=>showShot(shot+1);
+el('split').oninput=e=>el('compare').style.setProperty('--cut',e.target.value+'%');
+const zoom=(amount,sx=view.w/2,sz=view.h/2)=>{
+ const [x,z]=world(sx,sz);view.extent=Math.min(2300,Math.max(26,view.extent/amount));draw();
+ const [a,b]=world(sx,sz);view.x+=x-a;view.z+=z-b;draw();
+};
+el('world').onclick=()=>{region='';focus(1008,1008,2075);refresh()};
+document.querySelectorAll('[data-region]').forEach(btn=>btn.onclick=()=>{region=btn.dataset.region;focus(...regions[region]);refresh()});
+document.querySelectorAll('[data-zoom]').forEach(btn=>btn.onclick=()=>zoom(Number(btn.dataset.zoom)));
+document.querySelectorAll('.layers input,.layers select').forEach(button=>button.onchange=refresh);
+can.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.18:1/1.18,e.offsetX,e.offsetY)};
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:view.x,b:view.z,moved:false}};
+can.onpointermove=e=>{
+ const [x,z]=world(e.offsetX,e.offsetY);el('coords').textContent='X '+n(x)+' m · Z '+n(z)+' m';
+ if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved||=Math.hypot(dx,dy)>4;
+ if(drag.moved){view.x=drag.a-dx/view.scale;view.z=drag.b-dy/view.scale;draw()}
+};
+can.onpointercancel=()=>{drag=null};
+can.onpointerup=e=>{
+ if(!drag)return;
+ const moved=drag.moved;drag=null;if(moved)return;
+ const [x,z]=world(e.offsetX,e.offsetY),near=(a,b)=>Math.hypot(x-a,z-b)*view.scale<11;
+ if(checked('open-on')){const f=data.audit.runtime_findings.find(v=>near(v.x,v.z));if(f){showFinding(f);return}}
+ if(checked('camera-on')){const index=data.views.findIndex(v=>near(v[4],v[5]));if(index>=0){showShot(index);return}}
+ if(checked('repairs-on')){
+  ctx.save();ctx.resetTransform();
+  const f=filtered().reverse().find(g=>ctx.isPointInPath(g.path,x,z,'evenodd'));ctx.restore();
+  if(f){describe(f);return}
+ }
+ showSector(x,z);
+};
+can.onkeydown=e=>{
+ const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(dirs[e.key]){
+  e.preventDefault();const [a,b]=dirs[e.key];view.x+=a*55/view.scale;view.z+=b*55/view.scale;draw();
+ }else if(e.key==='+'||e.key==='=')zoom(1.38);else if(e.key==='-')zoom(1/1.38);
+};
+new ResizeObserver(draw).observe(can);
+photo.onload=draw;photo.src=data.ortho;
+showShot(0);refresh();
+</script>
+</body>
+</html>
