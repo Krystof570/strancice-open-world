@@ -34,7 +34,9 @@ def prepare_atlas(work, out):
         old=work/'pred-retake'/f'{key}.jpg'
         if not old.exists():
             old=work/'pred'/f'{key}.jpg'
-        newer=work/'po'/f'{key}.jpg'
+        newer=work/'po-retake'/f'{key}.jpg'
+        if not newer.exists():
+            newer=work/'po'/f'{key}.jpg'
         raw=[p.read_bytes() for p in (old,newer)]
         frame=[Image.open(path) for path in (old,newer)]
         assert all(im.size==(960,544) for im in frame),(key,[im.size for im in frame])

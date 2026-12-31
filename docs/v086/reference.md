@@ -12,6 +12,7 @@ Poloha X a Z je v lokálních metrech. P0 značí ověření důležité pro př
 | P0 | Vrbová a průchod u náměstí, 968 / 986 | Výšková sonda na mapované ose a záběr z ortofota. | Souvislý záběr z horního a dolního konce. Zjistit, zda změna výšky odpovídá obrubě, schodišti nebo chybě podkladové osy. |
 | P0 | ZŠ, spoj 685 / 1109 až 719 / 1101 | Chodník je viditelný vedle skutečného travnatého pásu. | Nafotit snížené obruby u přechodu a šířku západního vstupu. Doplnit výšku prahů a příčný sklon. |
 | P0 | ZŠ, stání a dvory 728 / 1109, 751 / 1118, 756 / 1140 | Obvod světlé plochy a parkování. Část dvora mezi křídly je zastíněná. | Pohled od Pivovarské a do dvora z povoleného veřejného místa. Ověřit povrch, vjezdy, odvodnění, pozici plotu a oprávnění průjezdu. |
+| P1 | Sever náměstí, 923 / 942 až 930 / 952 | Pohled z úrovně vozovky ukazuje zbytky jemných čar u staršího stání. | Fotografie skutečného značení ve směru jízdy a z protisměru. Umožní oddělit zbytky původní vrstvy od platných hran stání. |
 | P1 | Sokolská a sokolovna, 797 / 936, 823 / 925 | Pás stání a rozšíření u sousedního objektu. | Zachytit čáry, skutečnou hranici chodníku a případné sloupky. |
 | P1 | Revoluční u obchodu, 762 / 979 | Lze určit spoj k přechodu a okraje části vozovky. | Průchozí šířka a prahy vjezdu, počty a rozestupy sloupků. |
 | P1 | Východní svažité pěšiny, 1955 / 1638 a 1964 / 1635 | OSM osy a DMR ukazují strmý svah. | Podélný záběr skutečné pěšiny se značkou měřítka. Teprve podle něj určit schody nebo úpravu sklonu. |

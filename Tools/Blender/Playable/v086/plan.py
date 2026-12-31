@@ -273,6 +273,24 @@ def compile_plan(spec):
     return plans, references, improvements, dict(mismatches)
 
 
+def clear_public_entrances(spec, records):
+    """Retire only inferred panels that intrude into surveyed paved lots."""
+    public = union(shape for row,shape in records if row.get('replaceRoad'))
+    if public.is_empty:
+        return []
+    kept, removed = [], []
+    for i,panel in enumerate(spec['gardens']):
+        x,z,u,v,w,d,*_ = panel
+        plan = sh.Polygon([(x+a*u-b*v,z+a*v+b*u)
+                           for a,b in [(-w,-d),(w,-d),(w,d),(-w,d)]])
+        if public.intersection(plan).area > .14:
+            removed.append(dict(index=i,x=x,z=z))
+        else:
+            kept.append(panel)
+    spec['gardens'] = kept
+    return removed
+
+
 def coverage(plans):
     return {key:union(g for k,g in values.items() if material(k))
             for key,values in plans.items() if any(material(k) for k in values)}

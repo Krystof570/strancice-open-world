@@ -15,7 +15,7 @@ def check(game, evidence):
         '   if(dirty&&(landRevision||pending||revision!==shadowRev||Math.floor(now/94)%4===0))draw();')
     # SwiftShader can run below the animation's 98 ms step cap. Advance
     # several ordinary substeps per painted frame while a real trip runs.
-    text=text.replace('animateLift(dt);train.step', 
+    text=text.replace('animateLift(dt);train.step',
         'for(let i=0;i<8&&ride;i++)animateLift(dt);train.step')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path='/usr/bin/chromium',

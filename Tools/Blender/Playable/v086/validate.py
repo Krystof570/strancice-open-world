@@ -94,7 +94,11 @@ def audit(before,after,work,out):
     assert overlap1<.0005 and summary['mesh_area_error']<.0005, summary
     assert summary['mesh_misses']==0 and summary['max_mesh_delta']<.012, summary
     assert old['railways']==new['railways'] and old['rail83']==new['rail83'] and old['lifts']==new['lifts']
-    assert all(old[k]==new[k] for k in ('route','gardens','footprints'))
+    assert all(old[k]==new[k] for k in ('route','footprints'))
+    removed=new['surface86'].get('removedPanels',[])
+    omitted={row['index'] for row in removed}
+    assert [row for i,row in enumerate(old['gardens']) if i not in omitted]==new['gardens']
+    summary['cleared_entrance_panels']=len(omitted)
     rows=[]
     for sector_idx,(s,r) in enumerate(zip(mesh['sectors'],current['sectors'])):
         i,j=sector_idx%21,sector_idx//21

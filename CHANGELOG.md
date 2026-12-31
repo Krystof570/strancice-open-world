@@ -1,5 +1,11 @@
 # Změny
 
+## V0.8.6 · povrchy a chodníky
+
+- Společné polygonální pokrytí vozovek, chodníků a prostranství. Viditelná plocha, vrstva značení a kolizní kontakt používají společnou výškovou síť.
+- Odměřené obrysy u nádraží, na obou P+R, na náměstí a u ZŠ. Odlišené materiály asfaltu, betonu, dlažby a štěrku. Místní ostrůvky zachované podle viditelného obrysu.
+- [Offline atlas, 39 dvojic záběrů a kontrola 441 sektorů](docs/v086/README.md).
+
 ## V0.8.5 · kontrola světa
 
 Přestavěné zebry a nástupy, přemístěné překážky, upravený průjezdný obrys u nástupiště a východního mostu. Opravené překryvy a pořadí vrstvy skel CityElefantu. Součástí vydání je opakovatelný validator a offline atlas.

@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.8.6 · codex/v086-surface-accuracy
+
+Samostatný webový build navazuje na V0.8.5 `3c64bb3`. Geografický souřadnicový rámec, obrysy staveb, koleje, vozidla, výtahy a pět grafických profilů jsou dostupné v nové verzi. Samostatná větev architektury dodala podklad pro obvody P+R. Přehled ověření, otevřených míst a sestavení obsahuje [předání V0.8.6](docs/v086/README.md).
+
 ## V0.8.5 · codex/v085-world-integrity
 
 Webová verze vychází z grafické V0.8.4. Při kontrole zůstaly zdrojové vrstvy RÚIAN, OSM, trasa S9 a model soupravy shodné. Přehled přístupu ke zdrojům, pokrytí i zbývající nálezy obsahuje [přejímka V0.8.5](docs/v085/testy.md).

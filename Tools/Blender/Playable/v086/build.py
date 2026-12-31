@@ -10,7 +10,7 @@ import shapely as sh
 from scipy.ndimage import map_coordinates
 
 from baked import sample_dem, trim
-from plan import HERE, TYPES, compile_plan, coverage, encode, subgrade_cells, union
+from plan import HERE, TYPES, clear_public_entrances, compile_plan, coverage, encode, subgrade_cells, union
 
 DEFAULT_SOURCE = Path('Saved/Review/Strancice_V085.html')
 DEFAULT_GAME = DEFAULT_SOURCE.with_name('Strancice_V086.html')
@@ -120,13 +120,14 @@ def build(inp,out,model):
     spec,page = read_game(inp)
     anchors = grade_anchors(spec,page)
     plans,records,gains,stats = compile_plan(spec)
+    stats['cleared_entrance_panels'] = clear_public_entrances(spec,records)
     cover = coverage(plans)
     cells = subgrade_cells(cover)
     stats['ground_cells'] = int(cells.sum())
     print('Plan',stats,flush=True)
     stats['baked'] = trim(spec,cover)
     print('Baked',stats['baked'],flush=True)
-    spec['surface86'] = {'cells':encode(cells.tobytes())}
+    spec['surface86'] = {'cells':encode(cells.tobytes()),'removedPanels':stats['cleared_entrance_panels']}
     page = apply(page,anchors)
     model.parent.mkdir(parents=True,exist_ok=True)
     model.write_text(json.dumps({**vector_map(spec,plans,records,gains),'stats':stats},ensure_ascii=False,separators=(',',':')))

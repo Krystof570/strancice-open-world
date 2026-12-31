@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.8.6 · povrchy a průchodnost
+
+Celomapová kontrola rozlišuje přesnost polygonů, shodu výšky s rendererem, výškové vrstvy a pozorování z párových záběrů. Zkoušky vozidel, vlaků a výtahů jsou v [protokolu V0.8.6](docs/v086/testy.md). Snímky a automatizace prohlížeče používají softwarový SwiftShader. Výkon na fyzických grafických kartách zůstává k ověření.
+
 ## V0.8.5 · model a hratelnost
 
 Automat prověřil 441 sektorů. Prošlo 22 zkušebních jízd autem, čtyři simulace vlakového jízdního řádu, šest dveří v praktickém průchodu a obě směrové jízdy s výstupem po návratu. V testovaném 3D obrysu skříní po opravách 0 zásahů v obou LOD. [Zkoušky a limity](docs/v085/testy.md).
