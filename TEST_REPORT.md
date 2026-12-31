@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.8.5 · model a hratelnost
+
+Automat prověřil 441 sektorů. Prošlo 22 zkušebních jízd autem, čtyři simulace vlakového jízdního řádu, šest dveří v praktickém průchodu a obě směrové jízdy s výstupem po návratu. V testovaném 3D obrysu skříní po opravách 0 zásahů v obou LOD. [Zkoušky a limity](docs/v085/testy.md).
+
 ## V0.8.4 · vizuální modernizace
 
 Kontrolní součty původních dat, srovnání 22 jízd autem a 4 časových režimů vlaku, zkouška ovládání v Chromium a průběh opravy historie RGB jsou v [protokolu](docs/v084/testy.md). Snímky pro porovnání pocházejí z vykreslování hry. Sondy Three.js a Babylon.js mají samostatnou složku. Výkon herní grafické karty se z těchto zkoušek nedá vyvodit.

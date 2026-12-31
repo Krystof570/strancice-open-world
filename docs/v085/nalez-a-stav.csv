@@ -1,0 +1,67 @@
+id,title,type,x,z,severity,image,detail,confidence,status,context
+ZEB-01,Náměstí · severní zebra,ZEB,917.44,942.36,P1,zebra_horni,Starší značení bylo přítomné zároveň v dlaždicích i ve výkrese. Nové vychází ze sedmi pásů v ortofotu a zpevněných nástupů.,vysoká,opraveno,
+ZEB-02,Náměstí · příjezd k parkování,ZEB,925.69,953.25,P1,zebra_park,"Střed upraven na 925,69 / 953,25 m. Osa bílých pásů −0,76 rad místo −1,052 rad. Odstraněné oba staré výkresy. Zpevněný nástup sdílí výšku s fyzikou a barva je součástí povrchu.",vysoká,opraveno,
+ZEB-03,Náměstí · jižní zebra,ZEB,893.6,987.96,P1,zebra_jih,Upravené pruhy a lokální rozhraní vozovky a chodníku podle ortofota. Obruba se v místě přechodu snižuje.,vysoká,opraveno,
+ZEB-04,Rudé armády · přechod u obchodu,ZEB,760.79,972.3,P2,zebra_obchod,"Opravené založení pruhů na zpevnění. Druhé bílé značení na rameni kolem 771,55 / 971,02 v dostupném ortofotu není patrné.",vysoká,opraveno,
+ZEB-05,Zahradní · druhý přechod u obchodu,ZEB,731.65,1001.96,P2,zahradni,"Střed přesazen podle ortofota z 732,07 / 999,85 m a pruhy natočeny z −0,351 na +0,11 rad. Zrušeny původní červené destičky spjaté se starým umístěním.",vysoká,opraveno,
+ZEB-06,Pivovarská · nástup do školního areálu,ZEB,713.27,1095.87,P2,skolni,"Ve vyznačené červené ploše ortofoto nedokládá bílou zebru. Přidané bílé pásy byly odebrané. Západní zebra u 685,74 / 1109,07 byla samostatně zpřesněná.",vysoká,opraveno,
+ZEB-07,Přednádraží · jižní spojka,ZEB,894.48,903.83,P2,stanice_zapad,Srovnaná orientace a rozteč zeber na zpevněném předpolí.,vysoká,opraveno,
+ZEB-08,Jižní spojka · nově doložená zebra,ZEB,823.14,1273.65,P2,jizni_spojka,Ortofoto a bod OSM 3727287337 potvrzují pruhy přes vozovku v dosavadní prázdné ploše.,vysoká,opraveno,
+RAIL-01,Nástupiště · západní hrana,RAIL,891.333,876.744,P1,zapadni_hrana,"Opakovaný zásah do obrysu soupravy. Západní přechod hrany navazuje na odstup 1,69 m od osy. Přístup k šesti dveřím zůstává na původním výškovém profilu.",vysoká,opraveno,
+RAIL-02,Dvojkolejný most · vnitřní zábradlí,RAIL,1965.42,1258.581,P1,most_kolej,Původní zábradlí na obou stranách každé koleje zasahovalo do sousedního průjezdného obrysu. Zábradlí nyní sleduje obě vnější hrany.,vysoká,opraveno,
+RAIL-03,CityElefant · průhlednost oken,RAIL,958,877,P2,spoj,Prosklení se vykreslí po neprůhledných dílech a nezapíše vlastní hloubku. Řazení probíhá po vozech.,vysoká,opraveno,
+WALK-01,Rudé armády · vstup z východu,WALK,176,573.22,P2,most_vychod,Zábradlí i kolizní obdélník začínají za připojením pěšiny. Výšková konstrukce mostu zůstává podepřená.,vysoká,opraveno,
+WALK-02,Západní přístup ke stanici,WALK,866.7,895.925,P2,stanice_zapad,Stojany přesunuté mimo sporný průchod do západní řady. Viditelná a kolizní poloha vycházejí ze stejných souřadnic.,vysoká,opraveno,
+GEO-01,Sokolovna · plechová krytina,GEO,838.1,935.04,P2,sokol,Pásy falců byly koplanární s rovinou střechy. Kresba spoje se počítá přímo na krytině.,vysoká,opraveno,
+GEO-02,Autobus · plášť,GEO,931,844,P2,,"Plochy devíti protínajících se segmentů nahradily průběžné části pláště ve sklonu vozidla. Marker ukazuje oblast stanice, autobus je pohyblivý.",vysoká,opraveno,
+GEO-03,Dlaždice středu · indexy a degenerace,GEO,940,985,P2,podloubi,Odstraněny přesně stejné trojúhelníky se stejnými materiálovými atributy a nulové plochy. Souhrnný bod zastupuje více dlaždic.,vysoká,opraveno,
+VEG-01,Region · generované kmeny,VEG,1312,1077,P2,,"Výsadba kontroluje půdorys kmene, povrch a odstup od koleje u přímého i regionálního umístění. Souhrnný bod zastupuje celý region.",vysoká,opraveno,
+ZEB-10,Revoluční · východní přechod,ZEB,1178.28,950.48,P2,,Prověřeny podpůrné plochy a poloha v modelu. Bez ortofota pro daný výřez a bez nezávislé vizuální předlohy uličního značení.,střední,k ověření,
+ZEB-11,Revoluční · Ke Školce,ZEB,1374.04,1059.84,P2,,Prověřena geometrie herní zebry a obruby. Dnešní vzhled obou nástupů je třeba ověřit na místě.,střední,k ověření,
+RAIL-04,"Lávka, trakce a podvozky",RAIL,920,868,P2,lavka,"Průjezd horního obrysu skříně byl vzorkovaný. Obálka sběrače, přesná dynamická vůle podvozků a normové posouzení vedení vyžadují podrobnější profil.",střední,k ověření,
+osa-2536,,skok_vysky,968.203,985.966,P2,,"2 vzorků, {'name': 'Vrbová', 'kind': 'paths', 'delta': -0.3027357421487302}",střední,k ověření,skok_vysky-osa-2536
+osa-2619,,skok_vysky,929.357,850.83,P2,,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3075868923077216}",střední,k ověření,skok_vysky-osa-2619
+osa-2620,,skok_vysky,920.67,862.817,P2,,"2 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7183965381612474}",střední,k ověření,skok_vysky-osa-2620
+osa-2620,,pesina_kolize,918.02,866.405,P2,,"5 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2620
+osa-2621,,skok_vysky,909.931,877.027,P2,,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7182795424488866}",střední,k ověření,skok_vysky-osa-2621
+osa-2625,,pesina_kolize,902.59,889.4,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2625
+osa-2626,,pesina_kolize,902.59,889.4,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2626
+osa-2627,,pesina_kolize,900.695,888.675,P2,,"2 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2627
+osa-2628,,pesina_kolize,900.22,888.34,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2628
+osa-2681,,pesina_kolize,853.7,919.61,P2,,"3 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2681
+osa-2690,,pesina_kolize,956.895,991.044,P2,,"3 vzorků, {'name': 'Náměstí Emila Kolbena'}",střední,k ověření,pesina_kolize-osa-2690
+osa-2698,,pesina_kolize,928.76,849.28,P2,,"4 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2698
+osa-2699,,pesina_kolize,927.08,848.25,P2,,"3 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-2699
+osa-2714,,skok_vysky,1954.978,1637.902,P2,,"10 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3129881994844901}",střední,k ověření,skok_vysky-osa-2714
+osa-2717,,skok_vysky,1963.296,1635.224,P2,,"9 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.34318425879321524}",střední,k ověření,skok_vysky-osa-2717
+osa-2719,,skok_vysky,1973.744,1605.885,P2,,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3004296925589003}",střední,k ověření,skok_vysky-osa-2719
+osa-2720,,skok_vysky,1974.968,1603.647,P2,,"4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3473584843558051}",střední,k ověření,skok_vysky-osa-2720
+osa-2797,,skok_vysky,860.498,911.84,P2,,"4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3041258666666984}",střední,k ověření,skok_vysky-osa-2797
+osa-2804,,skok_vysky,1786.47,745.596,P2,,"2 vzorků, {'name': '', 'kind': 'paths', 'delta': 0.3489290813542516}",střední,k ověření,skok_vysky-osa-2804
+osa-2930,,skok_vysky,596.11,769.763,P2,,"6 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.32528296802473333}",střední,k ověření,skok_vysky-osa-2930
+osa-3066,,pesina_kolize,945.15,904.065,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3066
+osa-3140,,pesina_kolize,917.866,951.072,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3140
+osa-3156,,pesina_kolize,943.945,1081.559,P2,,"4 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3156
+osa-3157,,pesina_kolize,947.697,1085.037,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3157
+osa-3310,,pesina_kolize,925.095,857.87,P2,,"3 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3310
+osa-3311,,pesina_kolize,925.09,859.24,P2,,"3 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3311
+osa-3312,,pesina_kolize,925.09,859.24,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3312
+osa-3313,,pesina_kolize,928.76,849.28,P2,,"1 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3313
+osa-3314,,pesina_kolize,908.487,872.72,P2,,"2 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3314
+osa-3315,,pesina_kolize,908.51,873.54,P2,,"2 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3315
+osa-3316,,pesina_kolize,908.51,873.54,P2,,"2 vzorků, {'name': ''}",střední,k ověření,pesina_kolize-osa-3316
+OSM-248546650,OSM · přejezd,kontrolni_bod_osm,198.303,675.826,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-1760424139,OSM · přejezd,kontrolni_bod_osm,194.72,671.663,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-1760424143,OSM · přejezd,kontrolni_bod_osm,137.75,665.351,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-1760424144,OSM · přejezd,kontrolni_bod_osm,121.842,661.133,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-2069879060,OSM · přejezd,kontrolni_bod_osm,99.628,718.272,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-2864161631,OSM · přejezd,kontrolni_bod_osm,48.143,617.809,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-6643855711,OSM · přejezd,kontrolni_bod_osm,1122.474,908.107,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-6643855712,OSM · přejezd,kontrolni_bod_osm,1046.037,889.969,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-11014597983,OSM · přechod,kontrolni_bod_osm,935.605,927.833,P2,,V ortofotu jsou čitelné zpevněné plochy bez jednoznačné bílé zebry.,střední,ověřeno,
+OSM-13446882125,OSM · přechod,kontrolni_bod_osm,353.415,1182.094,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-13902332775,OSM · přechod,kontrolni_bod_osm,19.811,1220.53,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-13902332779,OSM · přechod,kontrolni_bod_osm,499.034,1175.517,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-13902349868,OSM · přechod,kontrolni_bod_osm,627.692,1142.39,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,
+OSM-13902349882,OSM · přechod,kontrolni_bod_osm,900.077,997.927,P2,,V ortofotu jsou čitelné zpevněné plochy bez jednoznačné bílé zebry.,střední,ověřeno,
+OSM-14078012763,OSM · přechod,kontrolni_bod_osm,877.403,1446.795,P2,,"Bod OSM, druh značení a výšková vazba k ověření",střední,k ověření,

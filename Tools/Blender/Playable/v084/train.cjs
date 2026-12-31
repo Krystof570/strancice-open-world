@@ -1,6 +1,6 @@
 // Test the assembled controller and the polyline shared with rendered rail heads.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const page=fs.readFileSync('Saved/Review/Strancice_V084.html','utf8')
+const page=fs.readFileSync(process.argv[2]||'Saved/Review/Strancice_V084.html','utf8')
 const rail=page.split('const train=await (async function(unit,line){')[1].split(' jump(0);quality(2);begin();')[0]
 const line=JSON.parse(rail.slice(rail.lastIndexOf('},[[')+2,rail.lastIndexOf(')')))
 const spec=JSON.parse(page.split('const spec=')[1].split(';')[0])

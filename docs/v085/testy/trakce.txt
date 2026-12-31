@@ -1,0 +1,3 @@
+samples 2858 pantograph half-width (m) 0.6
+wire horizontal p95 / max (m) 0.008131500000000002 0.01335
+wire vertical p95 / max absolute (m) 0.0003815000000000009 0.00145

@@ -1,0 +1,7806 @@
+{
+  "summary": {
+    "0": {
+      "triangles": 1141025,
+      "degenerate": 1507,
+      "duplicates": 1738,
+      "train_candidate_tests": 1053448,
+      "train_clusters": 36
+    },
+    "1": {
+      "triangles": 877414,
+      "degenerate": 0,
+      "duplicates": 1060,
+      "train_candidate_tests": 1053448,
+      "train_clusters": 36
+    }
+  },
+  "findings": [
+    {
+      "id": "osa-2536",
+      "type": "skok_vysky",
+      "x": 968.203,
+      "z": 985.966,
+      "detail": "2 vzorků, {'name': 'Vrbová', 'kind': 'paths', 'delta': -0.3027357421487302}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2619",
+      "type": "skok_vysky",
+      "x": 929.357,
+      "z": 850.83,
+      "detail": "3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3075868923077216}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2620",
+      "type": "skok_vysky",
+      "x": 920.67,
+      "z": 862.817,
+      "detail": "2 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7183965381612474}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2620",
+      "type": "pesina_kolize",
+      "x": 918.02,
+      "z": 866.405,
+      "detail": "5 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2621",
+      "type": "skok_vysky",
+      "x": 909.373,
+      "z": 877.717,
+      "detail": "3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7183008062956393}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2625",
+      "type": "pesina_kolize",
+      "x": 902.59,
+      "z": 889.4,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2626",
+      "type": "pesina_kolize",
+      "x": 902.59,
+      "z": 889.4,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2627",
+      "type": "pesina_kolize",
+      "x": 900.695,
+      "z": 888.675,
+      "detail": "2 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2628",
+      "type": "pesina_kolize",
+      "x": 900.22,
+      "z": 888.34,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2681",
+      "type": "pesina_kolize",
+      "x": 853.7,
+      "z": 919.61,
+      "detail": "3 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2690",
+      "type": "pesina_kolize",
+      "x": 956.895,
+      "z": 991.044,
+      "detail": "3 vzorků, {'name': 'Náměstí Emila Kolbena'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2698",
+      "type": "pesina_kolize",
+      "x": 928.76,
+      "z": 849.28,
+      "detail": "4 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2699",
+      "type": "pesina_kolize",
+      "x": 927.08,
+      "z": 848.25,
+      "detail": "3 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2714",
+      "type": "skok_vysky",
+      "x": 1954.978,
+      "z": 1637.902,
+      "detail": "10 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3129881994844901}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2717",
+      "type": "skok_vysky",
+      "x": 1963.296,
+      "z": 1635.224,
+      "detail": "9 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.34318425879321524}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2719",
+      "type": "skok_vysky",
+      "x": 1973.744,
+      "z": 1605.885,
+      "detail": "3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3004296925589003}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2720",
+      "type": "skok_vysky",
+      "x": 1974.968,
+      "z": 1603.647,
+      "detail": "4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3473584843558051}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2797",
+      "type": "skok_vysky",
+      "x": 860.498,
+      "z": 911.84,
+      "detail": "4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3041258666666984}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2804",
+      "type": "skok_vysky",
+      "x": 1786.47,
+      "z": 745.596,
+      "detail": "2 vzorků, {'name': '', 'kind': 'paths', 'delta': 0.3489290813542516}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-2930",
+      "type": "skok_vysky",
+      "x": 596.11,
+      "z": 769.763,
+      "detail": "6 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.32528296802473333}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3066",
+      "type": "pesina_kolize",
+      "x": 945.15,
+      "z": 904.065,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3140",
+      "type": "pesina_kolize",
+      "x": 917.866,
+      "z": 951.072,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3156",
+      "type": "pesina_kolize",
+      "x": 943.945,
+      "z": 1081.559,
+      "detail": "4 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3157",
+      "type": "pesina_kolize",
+      "x": 947.697,
+      "z": 1085.037,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3310",
+      "type": "pesina_kolize",
+      "x": 925.095,
+      "z": 857.87,
+      "detail": "3 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3311",
+      "type": "pesina_kolize",
+      "x": 925.09,
+      "z": 859.24,
+      "detail": "3 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3312",
+      "type": "pesina_kolize",
+      "x": 925.09,
+      "z": 859.24,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3313",
+      "type": "pesina_kolize",
+      "x": 928.76,
+      "z": 849.28,
+      "detail": "1 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3314",
+      "type": "pesina_kolize",
+      "x": 908.487,
+      "z": 872.72,
+      "detail": "2 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3315",
+      "type": "pesina_kolize",
+      "x": 908.51,
+      "z": 873.54,
+      "detail": "2 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "osa-3316",
+      "type": "pesina_kolize",
+      "x": 908.51,
+      "z": 873.54,
+      "detail": "2 vzorků, {'name': ''}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-0",
+      "type": "strom_v_pevne_plose",
+      "x": 1465.85,
+      "z": 1153.72,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-1",
+      "type": "strom_v_pevne_plose",
+      "x": 1467.68,
+      "z": 1159.68,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-2",
+      "type": "strom_v_pevne_plose",
+      "x": 1469.51,
+      "z": 1163.96,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-3",
+      "type": "strom_v_pevne_plose",
+      "x": 1471.34,
+      "z": 1166.56,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-4",
+      "type": "strom_v_pevne_plose",
+      "x": 1477.6,
+      "z": 1159.68,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-5",
+      "type": "strom_v_pevne_plose",
+      "x": 1479.43,
+      "z": 1163.96,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-6",
+      "type": "strom_v_pevne_plose",
+      "x": 1261.86,
+      "z": 628.64,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-7",
+      "type": "strom_v_pevne_plose",
+      "x": 1267.35,
+      "z": 622.84,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-8",
+      "type": "strom_v_pevne_plose",
+      "x": 1271.01,
+      "z": 621.24,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-9",
+      "type": "strom_v_pevne_plose",
+      "x": 1274.67,
+      "z": 612.92,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-10",
+      "type": "strom_v_pevne_plose",
+      "x": 1260.97,
+      "z": 630.52,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-11",
+      "type": "strom_v_pevne_plose",
+      "x": 1292.8,
+      "z": 607.36,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-12",
+      "type": "strom_v_pevne_plose",
+      "x": 1296.46,
+      "z": 604.0,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-13",
+      "type": "strom_v_pevne_plose",
+      "x": 1298.29,
+      "z": 599.8,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-14",
+      "type": "strom_v_pevne_plose",
+      "x": 1300.12,
+      "z": 593.92,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-15",
+      "type": "strom_v_pevne_plose",
+      "x": 1301.95,
+      "z": 586.36,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-16",
+      "type": "strom_v_pevne_plose",
+      "x": 1307.44,
+      "z": 585.6,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-17",
+      "type": "strom_v_pevne_plose",
+      "x": 1280.93,
+      "z": 601.72,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-18",
+      "type": "strom_v_pevne_plose",
+      "x": 1286.42,
+      "z": 602.72,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-19",
+      "type": "strom_v_pevne_plose",
+      "x": 1293.74,
+      "z": 591.2,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-20",
+      "type": "strom_v_pevne_plose",
+      "x": 1295.57,
+      "z": 592.12,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-21",
+      "type": "strom_v_pevne_plose",
+      "x": 1297.4,
+      "z": 591.36,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-22",
+      "type": "strom_v_pevne_plose",
+      "x": 1299.23,
+      "z": 588.92,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-23",
+      "type": "strom_v_pevne_plose",
+      "x": 1301.06,
+      "z": 584.8,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-24",
+      "type": "strom_v_pevne_plose",
+      "x": 1284.59,
+      "z": 612.92,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-25",
+      "type": "strom_v_pevne_plose",
+      "x": 1291.91,
+      "z": 608.12,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-26",
+      "type": "strom_v_pevne_plose",
+      "x": 1317.36,
+      "z": 566.08,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-27",
+      "type": "strom_v_pevne_plose",
+      "x": 1321.02,
+      "z": 567.84,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-28",
+      "type": "strom_v_pevne_plose",
+      "x": 1313.7,
+      "z": 577.12,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-29",
+      "type": "strom_v_pevne_plose",
+      "x": 1312.81,
+      "z": 579.0,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-30",
+      "type": "strom_v_pevne_plose",
+      "x": 1541.31,
+      "z": 1555.96,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-31",
+      "type": "strom_v_pevne_plose",
+      "x": 1546.8,
+      "z": 1555.2,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-32",
+      "type": "strom_v_pevne_plose",
+      "x": 1538.59,
+      "z": 1558.52,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "strom-33",
+      "type": "strom_v_pevne_plose",
+      "x": 1540.42,
+      "z": 1554.4,
+      "detail": "1 vzorků, {'group': 'tree'}",
+      "confidence": "střední",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-173331-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 686.29,
+      "z": 1115.233,
+      "detail": "2 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-403668-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 711.11,
+      "z": 1112.199,
+      "detail": "4 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-1264647-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 805.769,
+      "z": 1173.237,
+      "detail": "2 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2015814-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 911.776,
+      "z": 865.714,
+      "detail": "452 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2120445-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 901.139,
+      "z": 890.494,
+      "detail": "452 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2192004-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 904.563,
+      "z": 924.395,
+      "detail": "64 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2532033-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 936.979,
+      "z": 837.28,
+      "detail": "132 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2545647-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 928.146,
+      "z": 861.974,
+      "detail": "372 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2691771-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 931.128,
+      "z": 925.735,
+      "detail": "96 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2717481-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 936.404,
+      "z": 963.286,
+      "detail": "26 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2871894-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 937.726,
+      "z": 986.152,
+      "detail": "71 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-3085833-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 935.434,
+      "z": 1117.784,
+      "detail": "2 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-3123213-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 972.458,
+      "z": 769.15,
+      "detail": "16 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-3289638-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 962.654,
+      "z": 993.504,
+      "detail": "45 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-3644946-LOD0",
+      "type": "duplicitni_trojuhelniky",
+      "x": 1000.525,
+      "z": 1049.398,
+      "detail": "2 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-888-876-L0",
+      "type": "obal_vlaku",
+      "x": 891.667,
+      "z": 876.755,
+      "detail": "Y -14.718, staničení 1009.25, 685 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-884-876-L0",
+      "type": "obal_vlaku",
+      "x": 887.667,
+      "z": 876.542,
+      "detail": "Y -14.706, staničení 1001.75, 134 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-892-876-L0",
+      "type": "obal_vlaku",
+      "x": 895.667,
+      "z": 876.866,
+      "detail": "Y -14.730, staničení 1013.00, 728 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-896-876-L0",
+      "type": "obal_vlaku",
+      "x": 899.667,
+      "z": 876.941,
+      "detail": "Y -14.742, staničení 1015.25, 676 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-900-876-L0",
+      "type": "obal_vlaku",
+      "x": 903.333,
+      "z": 876.985,
+      "detail": "Y -15.127, staničení 1015.25, 539 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-904-876-L0",
+      "type": "obal_vlaku",
+      "x": 904.333,
+      "z": 876.995,
+      "detail": "Y -15.130, staničení 1015.25, 274 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-928-876-L0",
+      "type": "obal_vlaku",
+      "x": 931.667,
+      "z": 877.334,
+      "detail": "Y -14.838, staničení 1048.25, 378 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-924-876-L0",
+      "type": "obal_vlaku",
+      "x": 927.667,
+      "z": 877.282,
+      "detail": "Y -14.826, staničení 1043.00, 41 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-932-876-L0",
+      "type": "obal_vlaku",
+      "x": 935.667,
+      "z": 877.374,
+      "detail": "Y -14.850, staničení 1052.75, 775 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-936-876-L0",
+      "type": "obal_vlaku",
+      "x": 939.667,
+      "z": 877.399,
+      "detail": "Y -14.862, staničení 1056.50, 599 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-940-876-L0",
+      "type": "obal_vlaku",
+      "x": 943.333,
+      "z": 877.403,
+      "detail": "Y -15.247, staničení 1058.75, 594 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-944-876-L0",
+      "type": "obal_vlaku",
+      "x": 947.333,
+      "z": 877.39,
+      "detail": "Y -15.259, staničení 1060.25, 507 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-948-876-L0",
+      "type": "obal_vlaku",
+      "x": 951.667,
+      "z": 877.361,
+      "detail": "Y -14.898, staničení 1074.50, 299 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-952-876-L0",
+      "type": "obal_vlaku",
+      "x": 955.333,
+      "z": 877.332,
+      "detail": "Y -15.283, staničení 1078.25, 57 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-968-876-L0",
+      "type": "obal_vlaku",
+      "x": 971.667,
+      "z": 877.284,
+      "detail": "Y -14.958, staničení 1069.25, 73 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-972-876-L0",
+      "type": "obal_vlaku",
+      "x": 975.667,
+      "z": 877.307,
+      "detail": "Y -14.970, staničení 1073.75, 83 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-976-876-L0",
+      "type": "obal_vlaku",
+      "x": 979.667,
+      "z": 877.339,
+      "detail": "Y -14.982, staničení 1077.50, 79 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-980-876-L0",
+      "type": "obal_vlaku",
+      "x": 983.667,
+      "z": 877.375,
+      "detail": "Y -14.994, staničení 1080.50, 53 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-956-876-L0",
+      "type": "obal_vlaku",
+      "x": 959.667,
+      "z": 877.3,
+      "detail": "Y -14.922, staničení 1082.75, 78 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-984-876-L0",
+      "type": "obal_vlaku",
+      "x": 984.667,
+      "z": 877.385,
+      "detail": "Y -14.997, staničení 1081.25, 11 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-960-876-L0",
+      "type": "obal_vlaku",
+      "x": 963.667,
+      "z": 877.279,
+      "detail": "Y -14.934, staničení 1086.50, 82 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-964-876-L0",
+      "type": "obal_vlaku",
+      "x": 967.333,
+      "z": 877.274,
+      "detail": "Y -15.319, staničení 1090.25, 53 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-992-876-L0",
+      "type": "obal_vlaku",
+      "x": 995.667,
+      "z": 877.477,
+      "detail": "Y -15.030, staničení 1112.00, 343 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-996-876-L0",
+      "type": "obal_vlaku",
+      "x": 999.667,
+      "z": 877.495,
+      "detail": "Y -15.042, staničení 1117.25, 510 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-988-876-L0",
+      "type": "obal_vlaku",
+      "x": 991.667,
+      "z": 877.448,
+      "detail": "Y -15.018, staničení 1106.00, 21 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-1000-876-L0",
+      "type": "obal_vlaku",
+      "x": 1003.667,
+      "z": 877.499,
+      "detail": "Y -15.054, staničení 1121.00, 604 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-1004-876-L0",
+      "type": "obal_vlaku",
+      "x": 1005.333,
+      "z": 877.478,
+      "detail": "Y -15.433, staničení 1122.50, 277 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1956-1252-L0",
+      "type": "obal_vlaku",
+      "x": 1959.046,
+      "z": 1254.629,
+      "detail": "Y -23.627, staničení 2147.00, 523 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1952-1252-L0",
+      "type": "obal_vlaku",
+      "x": 1955.883,
+      "z": 1252.604,
+      "detail": "Y -23.591, staničení 2141.75, 27 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1960-1252-L0",
+      "type": "obal_vlaku",
+      "x": 1961.18,
+      "z": 1255.977,
+      "detail": "Y -23.961, staničení 2147.00, 322 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1960-1256-L0",
+      "type": "obal_vlaku",
+      "x": 1962.233,
+      "z": 1256.627,
+      "detail": "Y -23.662, staničení 2171.00, 966 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1964-1256-L0",
+      "type": "obal_vlaku",
+      "x": 1967.366,
+      "z": 1259.756,
+      "detail": "Y -24.030, staničení 2180.00, 2306 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1968-1260-L0",
+      "type": "obal_vlaku",
+      "x": 1971.535,
+      "z": 1262.205,
+      "detail": "Y -24.077, staničení 2186.75, 4110 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1964-1260-L0",
+      "type": "obal_vlaku",
+      "x": 1967.886,
+      "z": 1260.065,
+      "detail": "Y -24.036, staničení 2180.75, 392 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1972-1260-L0",
+      "type": "obal_vlaku",
+      "x": 1974.694,
+      "z": 1263.986,
+      "detail": "Y -24.492, staničení 2186.75, 3554 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1972-1264-L0",
+      "type": "obal_vlaku",
+      "x": 1974.682,
+      "z": 1264.008,
+      "detail": "Y -24.112, staničení 2186.75, 390 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2015814-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 910.222,
+      "z": 865.252,
+      "detail": "302 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2120445-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 902.01,
+      "z": 893.054,
+      "detail": "298 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2192004-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 904.902,
+      "z": 924.482,
+      "detail": "40 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2532033-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 937.566,
+      "z": 833.93,
+      "detail": "88 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2545647-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 929.179,
+      "z": 862.527,
+      "detail": "248 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-2691771-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 930.902,
+      "z": 925.184,
+      "detail": "64 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-3085833-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 935.651,
+      "z": 1117.869,
+      "detail": "2 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-3123213-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 971.625,
+      "z": 769.052,
+      "detail": "16 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "dlazdice-3644946-LOD1",
+      "type": "duplicitni_trojuhelniky",
+      "x": 1000.466,
+      "z": 1049.395,
+      "detail": "2 stejných ploch",
+      "confidence": "vysoká",
+      "severity": "P2",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-888-876-L1",
+      "type": "obal_vlaku",
+      "x": 891.667,
+      "z": 876.755,
+      "detail": "Y -14.718, staničení 1009.25, 685 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-884-876-L1",
+      "type": "obal_vlaku",
+      "x": 887.667,
+      "z": 876.542,
+      "detail": "Y -14.706, staničení 1001.75, 134 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-892-876-L1",
+      "type": "obal_vlaku",
+      "x": 895.667,
+      "z": 876.866,
+      "detail": "Y -14.730, staničení 1013.00, 728 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-896-876-L1",
+      "type": "obal_vlaku",
+      "x": 899.667,
+      "z": 876.941,
+      "detail": "Y -14.742, staničení 1015.25, 676 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-900-876-L1",
+      "type": "obal_vlaku",
+      "x": 903.333,
+      "z": 876.985,
+      "detail": "Y -15.127, staničení 1015.25, 539 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-904-876-L1",
+      "type": "obal_vlaku",
+      "x": 904.333,
+      "z": 876.995,
+      "detail": "Y -15.130, staničení 1015.25, 274 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-928-876-L1",
+      "type": "obal_vlaku",
+      "x": 931.667,
+      "z": 877.334,
+      "detail": "Y -14.838, staničení 1048.25, 378 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-924-876-L1",
+      "type": "obal_vlaku",
+      "x": 927.667,
+      "z": 877.282,
+      "detail": "Y -14.826, staničení 1043.00, 41 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-932-876-L1",
+      "type": "obal_vlaku",
+      "x": 935.667,
+      "z": 877.374,
+      "detail": "Y -14.850, staničení 1052.75, 775 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-936-876-L1",
+      "type": "obal_vlaku",
+      "x": 939.667,
+      "z": 877.399,
+      "detail": "Y -14.862, staničení 1056.50, 599 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-940-876-L1",
+      "type": "obal_vlaku",
+      "x": 943.333,
+      "z": 877.403,
+      "detail": "Y -15.247, staničení 1058.75, 594 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-944-876-L1",
+      "type": "obal_vlaku",
+      "x": 947.333,
+      "z": 877.39,
+      "detail": "Y -15.259, staničení 1060.25, 507 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-948-876-L1",
+      "type": "obal_vlaku",
+      "x": 951.667,
+      "z": 877.361,
+      "detail": "Y -14.898, staničení 1074.50, 299 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-952-876-L1",
+      "type": "obal_vlaku",
+      "x": 955.333,
+      "z": 877.332,
+      "detail": "Y -15.283, staničení 1078.25, 57 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-968-876-L1",
+      "type": "obal_vlaku",
+      "x": 971.667,
+      "z": 877.284,
+      "detail": "Y -14.958, staničení 1069.25, 73 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-972-876-L1",
+      "type": "obal_vlaku",
+      "x": 975.667,
+      "z": 877.307,
+      "detail": "Y -14.970, staničení 1073.75, 83 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-976-876-L1",
+      "type": "obal_vlaku",
+      "x": 979.667,
+      "z": 877.339,
+      "detail": "Y -14.982, staničení 1077.50, 79 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-980-876-L1",
+      "type": "obal_vlaku",
+      "x": 983.667,
+      "z": 877.375,
+      "detail": "Y -14.994, staničení 1080.50, 53 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-956-876-L1",
+      "type": "obal_vlaku",
+      "x": 959.667,
+      "z": 877.3,
+      "detail": "Y -14.922, staničení 1082.75, 78 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-984-876-L1",
+      "type": "obal_vlaku",
+      "x": 984.667,
+      "z": 877.385,
+      "detail": "Y -14.997, staničení 1081.25, 11 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-960-876-L1",
+      "type": "obal_vlaku",
+      "x": 963.667,
+      "z": 877.279,
+      "detail": "Y -14.934, staničení 1086.50, 82 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-964-876-L1",
+      "type": "obal_vlaku",
+      "x": 967.333,
+      "z": 877.274,
+      "detail": "Y -15.319, staničení 1090.25, 53 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-992-876-L1",
+      "type": "obal_vlaku",
+      "x": 995.667,
+      "z": 877.477,
+      "detail": "Y -15.030, staničení 1112.00, 343 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-996-876-L1",
+      "type": "obal_vlaku",
+      "x": 999.667,
+      "z": 877.495,
+      "detail": "Y -15.042, staničení 1117.25, 510 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-988-876-L1",
+      "type": "obal_vlaku",
+      "x": 991.667,
+      "z": 877.448,
+      "detail": "Y -15.018, staničení 1106.00, 21 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-1000-876-L1",
+      "type": "obal_vlaku",
+      "x": 1003.667,
+      "z": 877.499,
+      "detail": "Y -15.054, staničení 1121.00, 604 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "district-922-867-1004-876-L1",
+      "type": "obal_vlaku",
+      "x": 1005.333,
+      "z": 877.478,
+      "detail": "Y -15.433, staničení 1122.50, 277 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1956-1252-L1",
+      "type": "obal_vlaku",
+      "x": 1959.046,
+      "z": 1254.629,
+      "detail": "Y -23.627, staničení 2147.00, 523 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1952-1252-L1",
+      "type": "obal_vlaku",
+      "x": 1955.883,
+      "z": 1252.604,
+      "detail": "Y -23.591, staničení 2141.75, 27 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1960-1252-L1",
+      "type": "obal_vlaku",
+      "x": 1961.18,
+      "z": 1255.977,
+      "detail": "Y -23.961, staničení 2147.00, 322 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1960-1256-L1",
+      "type": "obal_vlaku",
+      "x": 1962.233,
+      "z": 1256.627,
+      "detail": "Y -23.662, staničení 2171.00, 966 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1964-1256-L1",
+      "type": "obal_vlaku",
+      "x": 1967.366,
+      "z": 1259.756,
+      "detail": "Y -24.030, staničení 2180.00, 2306 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1968-1260-L1",
+      "type": "obal_vlaku",
+      "x": 1971.535,
+      "z": 1262.205,
+      "detail": "Y -24.077, staničení 2186.75, 4110 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1964-1260-L1",
+      "type": "obal_vlaku",
+      "x": 1967.886,
+      "z": 1260.065,
+      "detail": "Y -24.036, staničení 2180.75, 392 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1972-1260-L1",
+      "type": "obal_vlaku",
+      "x": 1974.694,
+      "z": 1263.986,
+      "detail": "Y -24.492, staničení 2186.75, 3554 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    },
+    {
+      "id": "rail-tile-1952-1248-1972-1264-L1",
+      "type": "obal_vlaku",
+      "x": 1974.682,
+      "z": 1264.008,
+      "detail": "Y -24.112, staničení 2186.75, 390 zásahů; konzervativní obal",
+      "confidence": "střední",
+      "severity": "P1",
+      "status": "k ověření",
+      "image": ""
+    }
+  ],
+  "sectors": [
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 55,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 225,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 16,
+      "steps": 0
+    },
+    {
+      "roads": 171,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 11,
+      "steps": 0
+    },
+    {
+      "roads": 101,
+      "walks": 63,
+      "rails": 0,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 21,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 200,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 63,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 111,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 293,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 52,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 119,
+      "walks": 96,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 78,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 99,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 129,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 104,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 129,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 338,
+      "walks": 6,
+      "rails": 0,
+      "heights": 625,
+      "assets": 19,
+      "steps": 0
+    },
+    {
+      "roads": 199,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 16,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 54,
+      "walks": 136,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 3,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 60,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 215,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 185,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 170,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 82,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 15,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 9,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 8,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 64,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 120,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 227,
+      "walks": 90,
+      "rails": 0,
+      "heights": 625,
+      "assets": 25,
+      "steps": 0
+    },
+    {
+      "roads": 221,
+      "walks": 26,
+      "rails": 0,
+      "heights": 625,
+      "assets": 15,
+      "steps": 0
+    },
+    {
+      "roads": 191,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 110,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 161,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 70,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 49,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 54,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 240,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 48,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 137,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 115,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 137,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 26,
+      "steps": 0
+    },
+    {
+      "roads": 245,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 97,
+      "steps": 0
+    },
+    {
+      "roads": 93,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 24,
+      "steps": 0
+    },
+    {
+      "roads": 110,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 11,
+      "steps": 0
+    },
+    {
+      "roads": 250,
+      "walks": 28,
+      "rails": 0,
+      "heights": 625,
+      "assets": 47,
+      "steps": 0
+    },
+    {
+      "roads": 85,
+      "walks": 53,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 156,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 17,
+      "steps": 0
+    },
+    {
+      "roads": 58,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 19,
+      "steps": 0
+    },
+    {
+      "roads": 290,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 235,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 12,
+      "steps": 0
+    },
+    {
+      "roads": 71,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 20,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 151,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 139,
+      "walks": 0,
+      "rails": 275,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 126,
+      "walks": 37,
+      "rails": 182,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 35,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 47,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 166,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 35,
+      "steps": 0
+    },
+    {
+      "roads": 122,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 51,
+      "steps": 0
+    },
+    {
+      "roads": 266,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 89,
+      "steps": 0
+    },
+    {
+      "roads": 238,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 62,
+      "steps": 0
+    },
+    {
+      "roads": 360,
+      "walks": 28,
+      "rails": 0,
+      "heights": 625,
+      "assets": 159,
+      "steps": 0
+    },
+    {
+      "roads": 194,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 48,
+      "steps": 0
+    },
+    {
+      "roads": 150,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 22,
+      "steps": 0
+    },
+    {
+      "roads": 286,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 12,
+      "steps": 0
+    },
+    {
+      "roads": 68,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 130,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 267,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 14,
+      "steps": 0
+    },
+    {
+      "roads": 215,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 14,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 150,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 134,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 368,
+      "walks": 0,
+      "rails": 188,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 60,
+      "walks": 99,
+      "rails": 518,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 132,
+      "rails": 230,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 62,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 105,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 297,
+      "walks": 2,
+      "rails": 0,
+      "heights": 625,
+      "assets": 92,
+      "steps": 0
+    },
+    {
+      "roads": 103,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 73,
+      "steps": 0
+    },
+    {
+      "roads": 116,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 17,
+      "steps": 0
+    },
+    {
+      "roads": 295,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 98,
+      "steps": 0
+    },
+    {
+      "roads": 77,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 28,
+      "steps": 0
+    },
+    {
+      "roads": 284,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 39,
+      "steps": 0
+    },
+    {
+      "roads": 28,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 53,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 286,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 17,
+      "steps": 0
+    },
+    {
+      "roads": 97,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 110,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 35,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 32,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 105,
+      "walks": 0,
+      "rails": 153,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 137,
+      "walks": 83,
+      "rails": 37,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 239,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 9,
+      "steps": 0
+    },
+    {
+      "roads": 200,
+      "walks": 0,
+      "rails": 358,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 16,
+      "walks": 70,
+      "rails": 592,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 141,
+      "rails": 258,
+      "heights": 625,
+      "assets": 0,
+      "steps": 6
+    },
+    {
+      "roads": 19,
+      "walks": 86,
+      "rails": 0,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 37,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 186,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 21,
+      "steps": 0
+    },
+    {
+      "roads": 214,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 27,
+      "steps": 0
+    },
+    {
+      "roads": 218,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 201,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 21,
+      "steps": 0
+    },
+    {
+      "roads": 97,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 12,
+      "steps": 0
+    },
+    {
+      "roads": 274,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 31,
+      "steps": 0
+    },
+    {
+      "roads": 196,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 29,
+      "steps": 0
+    },
+    {
+      "roads": 284,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 24,
+      "steps": 0
+    },
+    {
+      "roads": 234,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 20,
+      "steps": 0
+    },
+    {
+      "roads": 69,
+      "walks": 111,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 2
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 183,
+      "walks": 0,
+      "rails": 10,
+      "heights": 625,
+      "assets": 11,
+      "steps": 0
+    },
+    {
+      "roads": 205,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 15,
+      "steps": 0
+    },
+    {
+      "roads": 188,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 16,
+      "steps": 0
+    },
+    {
+      "roads": 172,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 22,
+      "steps": 0
+    },
+    {
+      "roads": 247,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 17,
+      "steps": 0
+    },
+    {
+      "roads": 184,
+      "walks": 0,
+      "rails": 261,
+      "heights": 625,
+      "assets": 10,
+      "steps": 0
+    },
+    {
+      "roads": 127,
+      "walks": 0,
+      "rails": 494,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 17,
+      "walks": 0,
+      "rails": 484,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 120,
+      "rails": 488,
+      "heights": 625,
+      "assets": 18,
+      "steps": 0
+    },
+    {
+      "roads": 285,
+      "walks": 382,
+      "rails": 484,
+      "heights": 625,
+      "assets": 16,
+      "steps": 8
+    },
+    {
+      "roads": 526,
+      "walks": 45,
+      "rails": 549,
+      "heights": 625,
+      "assets": 25,
+      "steps": 0
+    },
+    {
+      "roads": 337,
+      "walks": 0,
+      "rails": 577,
+      "heights": 625,
+      "assets": 58,
+      "steps": 0
+    },
+    {
+      "roads": 351,
+      "walks": 0,
+      "rails": 347,
+      "heights": 625,
+      "assets": 17,
+      "steps": 0
+    },
+    {
+      "roads": 184,
+      "walks": 29,
+      "rails": 351,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 119,
+      "walks": 176,
+      "rails": 51,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 252,
+      "walks": 139,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 159,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 126,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 7,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 130,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 37,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 169,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 200,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 15,
+      "steps": 0
+    },
+    {
+      "roads": 257,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 15,
+      "steps": 0
+    },
+    {
+      "roads": 119,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 22,
+      "steps": 0
+    },
+    {
+      "roads": 294,
+      "walks": 257,
+      "rails": 0,
+      "heights": 625,
+      "assets": 17,
+      "steps": 0
+    },
+    {
+      "roads": 262,
+      "walks": 307,
+      "rails": 0,
+      "heights": 625,
+      "assets": 15,
+      "steps": 4
+    },
+    {
+      "roads": 397,
+      "walks": 429,
+      "rails": 0,
+      "heights": 625,
+      "assets": 16,
+      "steps": 2
+    },
+    {
+      "roads": 159,
+      "walks": 95,
+      "rails": 0,
+      "heights": 625,
+      "assets": 22,
+      "steps": 0
+    },
+    {
+      "roads": 234,
+      "walks": 131,
+      "rails": 0,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 328,
+      "walks": 79,
+      "rails": 0,
+      "heights": 625,
+      "assets": 80,
+      "steps": 0
+    },
+    {
+      "roads": 126,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 58,
+      "steps": 0
+    },
+    {
+      "roads": 59,
+      "walks": 0,
+      "rails": 198,
+      "heights": 625,
+      "assets": 31,
+      "steps": 0
+    },
+    {
+      "roads": 14,
+      "walks": 47,
+      "rails": 256,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 208,
+      "walks": 31,
+      "rails": 252,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 72,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 18,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 122,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 122,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 211,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 325,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 24,
+      "steps": 0
+    },
+    {
+      "roads": 259,
+      "walks": 17,
+      "rails": 0,
+      "heights": 625,
+      "assets": 22,
+      "steps": 0
+    },
+    {
+      "roads": 199,
+      "walks": 268,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 206,
+      "walks": 147,
+      "rails": 0,
+      "heights": 625,
+      "assets": 12,
+      "steps": 0
+    },
+    {
+      "roads": 263,
+      "walks": 182,
+      "rails": 0,
+      "heights": 625,
+      "assets": 18,
+      "steps": 0
+    },
+    {
+      "roads": 265,
+      "walks": 35,
+      "rails": 0,
+      "heights": 625,
+      "assets": 32,
+      "steps": 0
+    },
+    {
+      "roads": 120,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 53,
+      "steps": 0
+    },
+    {
+      "roads": 284,
+      "walks": 58,
+      "rails": 0,
+      "heights": 625,
+      "assets": 70,
+      "steps": 0
+    },
+    {
+      "roads": 275,
+      "walks": 138,
+      "rails": 0,
+      "heights": 625,
+      "assets": 54,
+      "steps": 0
+    },
+    {
+      "roads": 201,
+      "walks": 49,
+      "rails": 0,
+      "heights": 625,
+      "assets": 24,
+      "steps": 0
+    },
+    {
+      "roads": 44,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 100,
+      "walks": 0,
+      "rails": 38,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 216,
+      "walks": 0,
+      "rails": 332,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 203,
+      "walks": 0,
+      "rails": 3,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 120,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 5,
+      "walks": 23,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 283,
+      "walks": 123,
+      "rails": 0,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 243,
+      "walks": 149,
+      "rails": 0,
+      "heights": 625,
+      "assets": 7,
+      "steps": 0
+    },
+    {
+      "roads": 349,
+      "walks": 159,
+      "rails": 0,
+      "heights": 625,
+      "assets": 21,
+      "steps": 0
+    },
+    {
+      "roads": 156,
+      "walks": 257,
+      "rails": 0,
+      "heights": 625,
+      "assets": 19,
+      "steps": 0
+    },
+    {
+      "roads": 207,
+      "walks": 269,
+      "rails": 0,
+      "heights": 625,
+      "assets": 16,
+      "steps": 0
+    },
+    {
+      "roads": 133,
+      "walks": 14,
+      "rails": 0,
+      "heights": 625,
+      "assets": 10,
+      "steps": 0
+    },
+    {
+      "roads": 247,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 12,
+      "steps": 0
+    },
+    {
+      "roads": 69,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 11,
+      "steps": 0
+    },
+    {
+      "roads": 236,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 146,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 24,
+      "steps": 0
+    },
+    {
+      "roads": 261,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 59,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 81,
+      "walks": 42,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 158,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 121,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 178,
+      "walks": 0,
+      "rails": 6,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 318,
+      "walks": 0,
+      "rails": 324,
+      "heights": 625,
+      "assets": 5,
+      "steps": 0
+    },
+    {
+      "roads": 151,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 8,
+      "steps": 0
+    },
+    {
+      "roads": 24,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 248,
+      "walks": 148,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 120,
+      "walks": 101,
+      "rails": 0,
+      "heights": 625,
+      "assets": 18,
+      "steps": 0
+    },
+    {
+      "roads": 228,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 14,
+      "steps": 0
+    },
+    {
+      "roads": 314,
+      "walks": 109,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 295,
+      "walks": 1,
+      "rails": 0,
+      "heights": 625,
+      "assets": 14,
+      "steps": 0
+    },
+    {
+      "roads": 178,
+      "walks": 7,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 3,
+      "walks": 134,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 228,
+      "walks": 51,
+      "rails": 0,
+      "heights": 625,
+      "assets": 16,
+      "steps": 0
+    },
+    {
+      "roads": 48,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 10,
+      "steps": 0
+    },
+    {
+      "roads": 222,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 57,
+      "steps": 0
+    },
+    {
+      "roads": 143,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 64,
+      "steps": 0
+    },
+    {
+      "roads": 90,
+      "walks": 20,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 40,
+      "walks": 137,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 122,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 136,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 83,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 251,
+      "walks": 0,
+      "rails": 31,
+      "heights": 625,
+      "assets": 9,
+      "steps": 0
+    },
+    {
+      "roads": 275,
+      "walks": 0,
+      "rails": 295,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 45,
+      "walks": 0,
+      "rails": 43,
+      "heights": 100,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 122,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 121,
+      "walks": 122,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 73,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 17,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 274,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 12,
+      "steps": 0
+    },
+    {
+      "roads": 166,
+      "walks": 329,
+      "rails": 0,
+      "heights": 625,
+      "assets": 31,
+      "steps": 0
+    },
+    {
+      "roads": 215,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 17,
+      "steps": 0
+    },
+    {
+      "roads": 54,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 9,
+      "steps": 0
+    },
+    {
+      "roads": 225,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 46,
+      "steps": 0
+    },
+    {
+      "roads": 77,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 106,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 136,
+      "walks": 24,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 135,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 232,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 11,
+      "steps": 0
+    },
+    {
+      "roads": 236,
+      "walks": 22,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 393,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 14,
+      "steps": 0
+    },
+    {
+      "roads": 20,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 119,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 195,
+      "walks": 124,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 123,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 122,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 124,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 170,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 35,
+      "steps": 0
+    },
+    {
+      "roads": 210,
+      "walks": 294,
+      "rails": 0,
+      "heights": 625,
+      "assets": 36,
+      "steps": 0
+    },
+    {
+      "roads": 72,
+      "walks": 40,
+      "rails": 0,
+      "heights": 625,
+      "assets": 10,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 21,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 12,
+      "steps": 0
+    },
+    {
+      "roads": 125,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 10,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 220,
+      "walks": 110,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 93,
+      "walks": 97,
+      "rails": 0,
+      "heights": 625,
+      "assets": 6,
+      "steps": 0
+    },
+    {
+      "roads": 232,
+      "walks": 82,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 190,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 13,
+      "steps": 0
+    },
+    {
+      "roads": 17,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 124,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 123,
+      "walks": 124,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 92,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 33,
+      "steps": 0
+    },
+    {
+      "roads": 193,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 57,
+      "steps": 0
+    },
+    {
+      "roads": 236,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 73,
+      "steps": 0
+    },
+    {
+      "roads": 184,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 36,
+      "steps": 0
+    },
+    {
+      "roads": 120,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 10,
+      "steps": 0
+    },
+    {
+      "roads": 212,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 34,
+      "steps": 0
+    },
+    {
+      "roads": 17,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 81,
+      "walks": 112,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 96,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 162,
+      "walks": 127,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 186,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 73,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 220,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 57,
+      "walks": 80,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 158,
+      "walks": 44,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 87,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 31,
+      "steps": 0
+    },
+    {
+      "roads": 137,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 85,
+      "steps": 0
+    },
+    {
+      "roads": 242,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 75,
+      "steps": 0
+    },
+    {
+      "roads": 127,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 64,
+      "steps": 0
+    },
+    {
+      "roads": 307,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 83,
+      "steps": 0
+    },
+    {
+      "roads": 177,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 27,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 156,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 140,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 146,
+      "walks": 103,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 4,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 72,
+      "walks": 217,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 26
+    },
+    {
+      "roads": 21,
+      "walks": 48,
+      "rails": 0,
+      "heights": 100,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 171,
+      "walks": 129,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 258,
+      "walks": 64,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 302,
+      "walks": 124,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 132,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 40,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 25,
+      "steps": 0
+    },
+    {
+      "roads": 119,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 61,
+      "steps": 0
+    },
+    {
+      "roads": 15,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 9,
+      "steps": 0
+    },
+    {
+      "roads": 135,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 9,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 84,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 229,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 142,
+      "walks": 59,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 67,
+      "walks": 122,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 14,
+      "walks": 180,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 72,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 285,
+      "walks": 208,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 328,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 364,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 160,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 1,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 78,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 293,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 217,
+      "walks": 133,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 2,
+      "walks": 46,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 125,
+      "walks": 52,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 21,
+      "walks": 233,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 61,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 77,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 124,
+      "walks": 124,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 17,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 225,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 409,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 239,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 124,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 121,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 120,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 121,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 123,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 57,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 31,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 311,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 81,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 124,
+      "walks": 0,
+      "rails": 0,
+      "heights": 625,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 123,
+      "rails": 0,
+      "heights": 625,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 69,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 4,
+      "steps": 0
+    },
+    {
+      "roads": 56,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 21,
+      "walks": 21,
+      "rails": 0,
+      "heights": 100,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 67,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 35,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 98,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 0,
+      "steps": 0
+    },
+    {
+      "roads": 180,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 2,
+      "steps": 0
+    },
+    {
+      "roads": 135,
+      "walks": 0,
+      "rails": 0,
+      "heights": 100,
+      "assets": 3,
+      "steps": 0
+    },
+    {
+      "roads": 17,
+      "walks": 22,
+      "rails": 0,
+      "heights": 100,
+      "assets": 1,
+      "steps": 0
+    },
+    {
+      "roads": 0,
+      "walks": 0,
+      "rails": 0,
+      "heights": 16,
+      "assets": 0,
+      "steps": 0
+    }
+  ],
+  "doors": [
+    {
+      "i": 0,
+      "u": -5.6,
+      "x": 978.8119864427259,
+      "z": 877.47619820574,
+      "gap": 0.14474407120758315,
+      "vertical": 3.4460662485358284e-05,
+      "walkable": true
+    },
+    {
+      "i": 0,
+      "u": 3.592,
+      "x": 988.0036435783562,
+      "z": 877.5555902772285,
+      "gap": 0.13932911408971904,
+      "vertical": 3.624550758374312e-05,
+      "walkable": true
+    },
+    {
+      "i": 1,
+      "u": -6.041,
+      "x": 951.9509715919536,
+      "z": 877.5042272040162,
+      "gap": 0.14515112245987893,
+      "vertical": -2.4826985804082824e-05,
+      "walkable": true
+    },
+    {
+      "i": 1,
+      "u": 6.132,
+      "x": 964.1237695375293,
+      "z": 877.4340903649903,
+      "gap": 0.1570429821953212,
+      "vertical": -2.5186850818315065e-05,
+      "walkable": true
+    },
+    {
+      "i": 2,
+      "u": -3.956,
+      "x": 927.6603099219766,
+      "z": 877.4012769776386,
+      "gap": 0.1189447430498376,
+      "vertical": 4.5223383091652636e-05,
+      "walkable": true
+    },
+    {
+      "i": 2,
+      "u": 6.583,
+      "x": 938.198713646923,
+      "z": 877.5133837572473,
+      "gap": 0.12205888908465568,
+      "vertical": 4.5312815146303365e-05,
+      "walkable": true
+    }
+  ],
+  "stationing_frames": 2858,
+  "walk_graph": {
+    "segments": 787,
+    "open": 755,
+    "components": 28
+  },
+  "markings": [
+    {
+      "id": "namesti-horni",
+      "x": 917.91,
+      "z": 942.27,
+      "yaw": -0.88,
+      "marks": 7,
+      "points": [
+        {
+          "p": [
+            916.0255434410919,
+            940.7121654524344
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            916.6536956273947,
+            941.2314436349563
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            917.2818478136973,
+            941.7507218174782
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            917.91,
+            942.27
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            918.5381521863027,
+            942.7892781825218
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            919.1663043726053,
+            943.3085563650436
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            919.794456558908,
+            943.8278345475655
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            916.0255434410919,
+            940.7121654524344,
+            0,
+            true,
+            -12.303525125242345
+          ],
+          [
+            915.8174439437893,
+            940.5401346435009,
+            0,
+            true,
+            -12.303757560864476
+          ],
+          [
+            915.6093444464865,
+            940.3681038345673,
+            0,
+            true,
+            -12.30390671345275
+          ],
+          [
+            915.4012449491838,
+            940.1960730256336,
+            0,
+            true,
+            -12.303975467026712
+          ],
+          [
+            915.1931454518812,
+            940.0240422167,
+            0,
+            true,
+            -12.303969406515083
+          ],
+          [
+            914.9850459545784,
+            939.8520114077663,
+            0,
+            true,
+            -12.3038969832079
+          ],
+          [
+            914.7769464572757,
+            939.6799805988328,
+            0,
+            true,
+            -12.30376899407544
+          ],
+          [
+            914.5688469599729,
+            939.5079497898992,
+            0,
+            true,
+            -12.303597470155307
+          ],
+          [
+            914.3607474626702,
+            939.3359189809655,
+            0,
+            true,
+            -12.303394900717867
+          ],
+          [
+            914.1526479653675,
+            939.1638881720319,
+            0,
+            true,
+            -12.303173655546221
+          ],
+          [
+            913.9445484680648,
+            938.9918573630982,
+            0,
+            true,
+            -12.3029455337968
+          ]
+        ],
+        [
+          [
+            919.794456558908,
+            943.8278345475655,
+            0,
+            true,
+            -12.280119176070968
+          ],
+          [
+            920.0025560562107,
+            943.9998653564991,
+            0,
+            true,
+            -12.277413540235896
+          ],
+          [
+            920.2106555535134,
+            944.1718961654327,
+            0,
+            true,
+            -12.274527750699814
+          ],
+          [
+            920.4187550508161,
+            944.3439269743664,
+            -1,
+            true,
+            -12.36394137634974
+          ],
+          [
+            920.6268545481188,
+            944.5159577833,
+            -1,
+            true,
+            -12.412424004786097
+          ],
+          [
+            920.8349540454216,
+            944.6879885922336,
+            -1,
+            true,
+            -12.3579353568202
+          ],
+          [
+            921.0430535427242,
+            944.8600194011672,
+            -1,
+            true,
+            -12.251481632527485
+          ],
+          [
+            921.251153040027,
+            945.0320502101008,
+            -1,
+            true,
+            -12.194983617596991
+          ],
+          [
+            921.4592525373297,
+            945.2040810190344,
+            -1,
+            true,
+            -12.191143427689536
+          ],
+          [
+            921.6673520346325,
+            945.3761118279681,
+            -1,
+            true,
+            -12.187220306031458
+          ],
+          [
+            921.8754515319351,
+            945.5481426369017,
+            -1,
+            true,
+            -12.183559333148429
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "namesti-parkovani",
+      "x": 926.19,
+      "z": 953.53,
+      "yaw": -1.052,
+      "marks": 5,
+      "points": [
+        {
+          "p": [
+            924.7744808895459,
+            952.7217886118477
+          ],
+          "type": 2,
+          "clear": true
+        },
+        {
+          "p": [
+            925.482240444773,
+            953.1258943059239
+          ],
+          "type": 2,
+          "clear": true
+        },
+        {
+          "p": [
+            926.19,
+            953.53
+          ],
+          "type": 2,
+          "clear": true
+        },
+        {
+          "p": [
+            926.8977595552271,
+            953.934105694076
+          ],
+          "type": 2,
+          "clear": true
+        },
+        {
+          "p": [
+            927.6055191104542,
+            954.3382113881522
+          ],
+          "type": 2,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            924.7744808895459,
+            952.7217886118477,
+            2,
+            true,
+            -12.009932551816947
+          ],
+          [
+            924.5400083988571,
+            952.5879131058348,
+            2,
+            true,
+            -12.013745024778492
+          ],
+          [
+            924.3055359081684,
+            952.4540375998218,
+            -1,
+            true,
+            -12.031675066915497
+          ],
+          [
+            924.0710634174796,
+            952.3201620938089,
+            -1,
+            true,
+            -12.036216727980147
+          ],
+          [
+            923.8365909267909,
+            952.186286587796,
+            -1,
+            true,
+            -12.038705347136426
+          ],
+          [
+            923.6021184361022,
+            952.052411081783,
+            -1,
+            true,
+            -12.040443444452604
+          ],
+          [
+            923.3676459454134,
+            951.9185355757701,
+            -1,
+            true,
+            -12.041735883810805
+          ],
+          [
+            923.1331734547247,
+            951.7846600697571,
+            -1,
+            true,
+            -12.042943569114179
+          ],
+          [
+            922.8987009640359,
+            951.6507845637442,
+            -1,
+            true,
+            -12.046084257303457
+          ],
+          [
+            922.6642284733472,
+            951.5169090577313,
+            -1,
+            true,
+            -12.05150735742798
+          ],
+          [
+            922.4297559826584,
+            951.3830335517183,
+            -1,
+            true,
+            -12.059895308259268
+          ]
+        ],
+        [
+          [
+            927.6055191104542,
+            954.3382113881522,
+            2,
+            true,
+            -11.962838254461392
+          ],
+          [
+            927.839991601143,
+            954.4720868941652,
+            2,
+            true,
+            -11.958113771007156
+          ],
+          [
+            928.0744640918317,
+            954.6059624001781,
+            2,
+            true,
+            -11.953147177327118
+          ],
+          [
+            928.3089365825205,
+            954.739837906191,
+            2,
+            true,
+            -11.947912651726998
+          ],
+          [
+            928.5434090732092,
+            954.873713412204,
+            2,
+            true,
+            -11.942388091204723
+          ],
+          [
+            928.777881563898,
+            955.0075889182169,
+            2,
+            true,
+            -11.936556355568621
+          ],
+          [
+            929.0123540545867,
+            955.1414644242299,
+            -1,
+            true,
+            -11.858284603363451
+          ],
+          [
+            929.2468265452754,
+            955.2753399302428,
+            -1,
+            true,
+            -11.856556719390213
+          ],
+          [
+            929.4812990359642,
+            955.4092154362557,
+            -1,
+            true,
+            -11.854075472456884
+          ],
+          [
+            929.7157715266529,
+            955.5430909422687,
+            -1,
+            true,
+            -11.85271464048014
+          ],
+          [
+            929.9502440173417,
+            955.6769664482816,
+            -1,
+            true,
+            -11.849691327074938
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "namesti-jih",
+      "x": 893.36,
+      "z": 988.04,
+      "yaw": -1.318,
+      "marks": 7,
+      "points": [
+        {
+          "p": [
+            890.9927098943756,
+            987.428475220606
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            891.7818065962505,
+            987.6323168137372
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            892.5709032981252,
+            987.8361584068687
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            893.36,
+            988.04
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            894.1490967018748,
+            988.2438415931313
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            894.9381934037496,
+            988.4476831862627
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            895.7272901056244,
+            988.651524779394
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            890.9927098943756,
+            987.428475220606,
+            0,
+            true,
+            -10.859856512547971
+          ],
+          [
+            890.7312913551042,
+            987.3609448768691,
+            0,
+            true,
+            -10.857805229082626
+          ],
+          [
+            890.4698728158328,
+            987.2934145331324,
+            0,
+            true,
+            -10.855370485060504
+          ],
+          [
+            890.2084542765614,
+            987.2258841893956,
+            -1,
+            true,
+            -10.816757940717455
+          ],
+          [
+            889.94703573729,
+            987.1583538456588,
+            -1,
+            true,
+            -10.781925237779804
+          ],
+          [
+            889.6856171980186,
+            987.090823501922,
+            -1,
+            true,
+            -10.780398222882683
+          ],
+          [
+            889.4241986587472,
+            987.0232931581853,
+            -1,
+            true,
+            -10.77857087181436
+          ],
+          [
+            889.1627801194758,
+            986.9557628144486,
+            -1,
+            true,
+            -10.777249610103944
+          ],
+          [
+            888.9013615802044,
+            986.8882324707117,
+            -1,
+            true,
+            -10.81327758168503
+          ],
+          [
+            888.6399430409331,
+            986.820702126975,
+            -1,
+            true,
+            -10.911943257504067
+          ],
+          [
+            888.3785245016617,
+            986.7531717832383,
+            -1,
+            true,
+            -10.964424409140987
+          ]
+        ],
+        [
+          [
+            895.7272901056244,
+            988.651524779394,
+            0,
+            true,
+            -10.852936746855221
+          ],
+          [
+            895.9887086448958,
+            988.7190551231308,
+            0,
+            true,
+            -10.85106150914599
+          ],
+          [
+            896.2501271841672,
+            988.7865854668676,
+            0,
+            true,
+            -10.849061791643825
+          ],
+          [
+            896.5115457234386,
+            988.8541158106043,
+            -1,
+            true,
+            -10.801296817403776
+          ],
+          [
+            896.77296426271,
+            988.9216461543411,
+            -1,
+            true,
+            -10.80647813250597
+          ],
+          [
+            897.0343828019815,
+            988.9891764980779,
+            -1,
+            true,
+            -10.809787936929494
+          ],
+          [
+            897.2958013412529,
+            989.0567068418146,
+            -1,
+            true,
+            -10.802520715868491
+          ],
+          [
+            897.5572198805243,
+            989.1242371855514,
+            -1,
+            true,
+            -10.794733700989681
+          ],
+          [
+            897.8186384197957,
+            989.1917675292882,
+            -1,
+            true,
+            -10.785279794152775
+          ],
+          [
+            898.080056959067,
+            989.2592978730249,
+            -1,
+            true,
+            -10.776268460175066
+          ],
+          [
+            898.3414754983384,
+            989.3268282167617,
+            -1,
+            true,
+            -10.767902308298824
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "zahradni",
+      "x": 732.07,
+      "z": 999.85,
+      "yaw": -0.351,
+      "marks": 6,
+      "points": [
+        {
+          "p": [
+            731.3694320950533,
+            997.9367277087256
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            731.649659257032,
+            998.7020366252353
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            731.9298864190107,
+            999.4673455417451
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            732.2101135809894,
+            1000.232654458255
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            732.4903407429681,
+            1000.9979633747647
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            732.7705679049468,
+            1001.7632722912745
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            731.3694320950533,
+            997.9367277087256,
+            0,
+            true,
+            -1.2069062910862052
+          ],
+          [
+            731.2765961027413,
+            997.6831897854647,
+            0,
+            true,
+            -1.2113870599955416
+          ],
+          [
+            731.1837601104293,
+            997.4296518622039,
+            -1,
+            true,
+            -1.2502194421718316
+          ],
+          [
+            731.0909241181173,
+            997.1761139389429,
+            -1,
+            true,
+            -1.3183376911910496
+          ],
+          [
+            730.9980881258053,
+            996.922576015682,
+            -1,
+            true,
+            -1.3679354614225332
+          ],
+          [
+            730.9052521334934,
+            996.669038092421,
+            -1,
+            true,
+            -1.376912985078893
+          ],
+          [
+            730.8124161411814,
+            996.4155001691602,
+            -1,
+            true,
+            -1.382950517834122
+          ],
+          [
+            730.7195801488695,
+            996.1619622458993,
+            -1,
+            true,
+            -1.3828554895596412
+          ],
+          [
+            730.6267441565575,
+            995.9084243226383,
+            -1,
+            true,
+            -1.3861216125637288
+          ],
+          [
+            730.5339081642455,
+            995.6548863993775,
+            -1,
+            true,
+            -1.3942573532191933
+          ],
+          [
+            730.4410721719336,
+            995.4013484761166,
+            -1,
+            true,
+            -1.402039748039695
+          ]
+        ],
+        [
+          [
+            732.7705679049468,
+            1001.7632722912745,
+            0,
+            true,
+            -1.1360093091656704
+          ],
+          [
+            732.8634038972588,
+            1002.0168102145353,
+            0,
+            true,
+            -1.1300482804722745
+          ],
+          [
+            732.9562398895708,
+            1002.2703481377962,
+            -1,
+            true,
+            -1.2098199465227917
+          ],
+          [
+            733.0490758818828,
+            1002.5238860610572,
+            -1,
+            true,
+            -1.2645168340141972
+          ],
+          [
+            733.1419118741948,
+            1002.777423984318,
+            -1,
+            true,
+            -1.2571603968531215
+          ],
+          [
+            733.2347478665067,
+            1003.030961907579,
+            -1,
+            true,
+            -1.2498039596920412
+          ],
+          [
+            733.3275838588187,
+            1003.2844998308399,
+            -1,
+            true,
+            -1.2424475225309655
+          ],
+          [
+            733.4204198511306,
+            1003.5380377541007,
+            -1,
+            true,
+            -1.2351792690786272
+          ],
+          [
+            733.5132558434426,
+            1003.7915756773617,
+            -1,
+            true,
+            -1.228328850924295
+          ],
+          [
+            733.6060918357546,
+            1004.0451136006226,
+            -1,
+            true,
+            -1.221140322428753
+          ],
+          [
+            733.6989278280665,
+            1004.2986515238834,
+            -1,
+            true,
+            -1.2121142466031853
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pivovarska-zapad",
+      "x": 685.76,
+      "z": 1109.23,
+      "yaw": -0.529,
+      "marks": 7,
+      "points": [
+        {
+          "p": [
+            684.5260811617044,
+            1107.1192017385597
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            684.9373874411363,
+            1107.8228011590397
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            685.3486937205681,
+            1108.52640057952
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            685.76,
+            1109.23
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            686.1713062794319,
+            1109.93359942048
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            686.5826125588637,
+            1110.6371988409603
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            686.9939188382956,
+            1111.3407982614403
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            684.5260811617044,
+            1107.1192017385597,
+            0,
+            true,
+            6.079988245629739
+          ],
+          [
+            684.3898201856963,
+            1106.8861074520203,
+            0,
+            true,
+            6.083540037108482
+          ],
+          [
+            684.2535592096882,
+            1106.6530131654808,
+            0,
+            true,
+            6.087495050177726
+          ],
+          [
+            684.1172982336801,
+            1106.4199188789414,
+            -1,
+            true,
+            6.138619954418467
+          ],
+          [
+            683.981037257672,
+            1106.186824592402,
+            -1,
+            true,
+            6.1586337553431205
+          ],
+          [
+            683.8447762816639,
+            1105.9537303058626,
+            -1,
+            true,
+            6.1643126627387455
+          ],
+          [
+            683.7085153056559,
+            1105.7206360193231,
+            -1,
+            true,
+            6.172362623728271
+          ],
+          [
+            683.5722543296478,
+            1105.4875417327837,
+            -1,
+            true,
+            6.181830564759877
+          ],
+          [
+            683.4359933536396,
+            1105.2544474462445,
+            -1,
+            true,
+            6.190073199974744
+          ],
+          [
+            683.2997323776315,
+            1105.021353159705,
+            -1,
+            true,
+            6.198538605005771
+          ],
+          [
+            683.1634714016234,
+            1104.7882588731657,
+            -1,
+            true,
+            6.206942140959512
+          ]
+        ],
+        [
+          [
+            686.9939188382956,
+            1111.3407982614403,
+            0,
+            true,
+            6.059904403263478
+          ],
+          [
+            687.1301798143037,
+            1111.5738925479798,
+            0,
+            true,
+            6.060399252890937
+          ],
+          [
+            687.2664407903118,
+            1111.8069868345192,
+            0,
+            true,
+            6.06099892072396
+          ],
+          [
+            687.4027017663199,
+            1112.0400811210586,
+            -1,
+            true,
+            6.113392650105885
+          ],
+          [
+            687.538962742328,
+            1112.273175407598,
+            -1,
+            true,
+            6.127119072648562
+          ],
+          [
+            687.675223718336,
+            1112.5062696941375,
+            -1,
+            true,
+            6.126439444295596
+          ],
+          [
+            687.8114846943441,
+            1112.739363980677,
+            -1,
+            true,
+            6.127085412664454
+          ],
+          [
+            687.9477456703522,
+            1112.9724582672163,
+            -1,
+            true,
+            6.127731381033311
+          ],
+          [
+            688.0840066463604,
+            1113.2055525537555,
+            -1,
+            true,
+            6.129721455743922
+          ],
+          [
+            688.2202676223685,
+            1113.438646840295,
+            -1,
+            true,
+            6.132547599728909
+          ],
+          [
+            688.3565285983766,
+            1113.6717411268344,
+            -1,
+            true,
+            6.135815785728298
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stanice-jih",
+      "x": 894.43,
+      "z": 903.32,
+      "yaw": 0.08,
+      "marks": 5,
+      "points": [
+        {
+          "p": [
+            894.5602609511697,
+            901.6952132187267
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            894.4951304755848,
+            902.5076066093634
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            894.43,
+            903.32
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            894.3648695244151,
+            904.1323933906367
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            894.2997390488302,
+            904.9447867812734
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            894.5602609511697,
+            901.6952132187267,
+            0,
+            true,
+            -13.635092223695889
+          ],
+          [
+            894.5818379185414,
+            901.426076758025,
+            0,
+            true,
+            -13.643094587491506
+          ],
+          [
+            894.603414885913,
+            901.1569402973233,
+            0,
+            true,
+            -13.65081947512978
+          ],
+          [
+            894.6249918532848,
+            900.8878038366216,
+            0,
+            true,
+            -13.658276362482235
+          ],
+          [
+            894.6465688206564,
+            900.6186673759199,
+            -1,
+            true,
+            -13.660999237732156
+          ],
+          [
+            894.6681457880281,
+            900.3495309152182,
+            -1,
+            true,
+            -13.676324817249752
+          ],
+          [
+            894.6897227553998,
+            900.0803944545165,
+            -1,
+            true,
+            -13.691934188708188
+          ],
+          [
+            894.7112997227714,
+            899.8112579938148,
+            -1,
+            true,
+            -13.708664034449074
+          ],
+          [
+            894.7328766901431,
+            899.5421215331131,
+            -1,
+            true,
+            -13.725976850834657
+          ],
+          [
+            894.7544536575148,
+            899.2729850724114,
+            -1,
+            true,
+            -13.742504802329176
+          ],
+          [
+            894.7760306248865,
+            899.0038486117097,
+            -1,
+            true,
+            -13.758829350663246
+          ]
+        ],
+        [
+          [
+            894.2997390488302,
+            904.9447867812734,
+            0,
+            true,
+            -13.511330479496051
+          ],
+          [
+            894.2781620814585,
+            905.2139232419751,
+            0,
+            true,
+            -13.498368258718967
+          ],
+          [
+            894.2565851140869,
+            905.4830597026768,
+            0,
+            true,
+            -13.484946467082429
+          ],
+          [
+            894.2350081467151,
+            905.7521961633785,
+            0,
+            true,
+            -13.471058389478953
+          ],
+          [
+            894.2134311793435,
+            906.0213326240802,
+            0,
+            true,
+            -13.456696911752395
+          ],
+          [
+            894.1918542119718,
+            906.2904690847819,
+            0,
+            true,
+            -13.44185584731878
+          ],
+          [
+            894.1702772446001,
+            906.5596055454836,
+            0,
+            true,
+            -13.426532798260242
+          ],
+          [
+            894.1487002772285,
+            906.8287420061853,
+            0,
+            true,
+            -13.4107257411439
+          ],
+          [
+            894.1271233098568,
+            907.097878466887,
+            0,
+            true,
+            -13.394432193204986
+          ],
+          [
+            894.1055463424851,
+            907.3670149275887,
+            0,
+            true,
+            -13.37764921219034
+          ],
+          [
+            894.0839693751134,
+            907.6361513882904,
+            0,
+            true,
+            -13.360373396082384
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "obchod-sever",
+      "x": 761.04,
+      "z": 972.87,
+      "yaw": 0.97,
+      "marks": 7,
+      "points": [
+        {
+          "p": [
+            763.0568455691125,
+            971.487842646313
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            762.3845637127416,
+            971.9485617642086
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            761.7122818563709,
+            972.4092808821043
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            761.04,
+            972.87
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            760.3677181436291,
+            973.3307191178957
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            759.6954362872583,
+            973.7914382357914
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            759.0231544308874,
+            974.252157353687
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            763.0568455691125,
+            971.487842646313,
+            0,
+            true,
+            -3.8950232409653047
+          ],
+          [
+            763.2795647117139,
+            971.3352117728997,
+            0,
+            true,
+            -3.907027182741335
+          ],
+          [
+            763.5022838543152,
+            971.1825808994863,
+            0,
+            true,
+            -3.9193757624186043
+          ],
+          [
+            763.7250029969166,
+            971.029950026073,
+            -1,
+            true,
+            -3.914695435576755
+          ],
+          [
+            763.947722139518,
+            970.8773191526598,
+            -1,
+            true,
+            -3.890927598965867
+          ],
+          [
+            764.1704412821193,
+            970.7246882792465,
+            -1,
+            true,
+            -3.8983893757965955
+          ],
+          [
+            764.3931604247208,
+            970.5720574058332,
+            -1,
+            true,
+            -3.9128469948727007
+          ],
+          [
+            764.6158795673222,
+            970.4194265324198,
+            -1,
+            true,
+            -3.926595448598147
+          ],
+          [
+            764.8385987099235,
+            970.2667956590066,
+            -1,
+            true,
+            -3.939380408217759
+          ],
+          [
+            765.0613178525249,
+            970.1141647855933,
+            -1,
+            true,
+            -3.952654588427613
+          ],
+          [
+            765.2840369951263,
+            969.96153391218,
+            -1,
+            true,
+            -3.9678919711747245
+          ]
+        ],
+        [
+          [
+            759.0231544308874,
+            974.252157353687,
+            0,
+            true,
+            -3.6950148661586995
+          ],
+          [
+            758.800435288286,
+            974.4047882271003,
+            0,
+            true,
+            -3.6827706405060057
+          ],
+          [
+            758.5777161456847,
+            974.5574191005137,
+            0,
+            true,
+            -3.6701831927909145
+          ],
+          [
+            758.3549970030833,
+            974.710049973927,
+            7,
+            true,
+            -3.6642254874222173
+          ],
+          [
+            758.132277860482,
+            974.8626808473402,
+            7,
+            true,
+            -3.650873301570913
+          ],
+          [
+            757.9095587178806,
+            975.0153117207535,
+            7,
+            true,
+            -3.637105152731105
+          ],
+          [
+            757.6868395752791,
+            975.1679425941668,
+            7,
+            true,
+            -3.6229072029980154
+          ],
+          [
+            757.4641204326778,
+            975.3205734675802,
+            7,
+            true,
+            -3.608270482313964
+          ],
+          [
+            757.2414012900764,
+            975.4732043409934,
+            7,
+            true,
+            -3.5931798556504857
+          ],
+          [
+            757.018682147475,
+            975.6258352144067,
+            7,
+            true,
+            -3.577611717063969
+          ],
+          [
+            756.7959630048737,
+            975.77846608782,
+            7,
+            true,
+            -3.5615325894275216
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "obchod-vychod",
+      "x": 771.55,
+      "z": 971.02,
+      "yaw": -0.807,
+      "marks": 5,
+      "points": [
+        {
+          "p": [
+            770.3727888606987,
+            969.8925808527858
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            770.9613944303493,
+            970.4562904263929
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            771.55,
+            971.02
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            772.1386055696506,
+            971.583709573607
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            772.7272111393012,
+            972.1474191472141
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            770.3727888606987,
+            969.8925808527858,
+            0,
+            true,
+            -4.318685904774313
+          ],
+          [
+            770.17779069652,
+            969.7058304418975,
+            0,
+            true,
+            -4.320241091712121
+          ],
+          [
+            769.9827925323413,
+            969.5190800310094,
+            0,
+            true,
+            -4.321618844331861
+          ],
+          [
+            769.7877943681625,
+            969.3323296201211,
+            0,
+            true,
+            -4.322849130863306
+          ],
+          [
+            769.5927962039838,
+            969.1455792092329,
+            -1,
+            true,
+            -4.271416637487465
+          ],
+          [
+            769.397798039805,
+            968.9588287983446,
+            -1,
+            true,
+            -4.273958043002112
+          ],
+          [
+            769.2027998756264,
+            968.7720783874564,
+            -1,
+            true,
+            -4.274247080520778
+          ],
+          [
+            769.0078017114477,
+            968.5853279765681,
+            -1,
+            true,
+            -4.274244790141183
+          ],
+          [
+            768.8128035472689,
+            968.39857756568,
+            -1,
+            true,
+            -4.271642220766909
+          ],
+          [
+            768.6178053830902,
+            968.2118271547916,
+            -1,
+            true,
+            -4.268003285990251
+          ],
+          [
+            768.4228072189114,
+            968.0250767439035,
+            -1,
+            true,
+            -4.264065280340915
+          ]
+        ],
+        [
+          [
+            772.7272111393012,
+            972.1474191472141,
+            0,
+            true,
+            -4.277093502174083
+          ],
+          [
+            772.9222093034799,
+            972.3341695581024,
+            0,
+            true,
+            -4.271811989039152
+          ],
+          [
+            773.1172074676587,
+            972.5209199689906,
+            0,
+            true,
+            -4.266338139729697
+          ],
+          [
+            773.3122056318374,
+            972.7076703798789,
+            0,
+            true,
+            -4.260691218372362
+          ],
+          [
+            773.5072037960161,
+            972.8944207907671,
+            -1,
+            true,
+            -4.164529639435122
+          ],
+          [
+            773.7022019601949,
+            973.0811712016554,
+            -1,
+            true,
+            -4.187298125890825
+          ],
+          [
+            773.8972001243735,
+            973.2679216125435,
+            -1,
+            true,
+            -4.192217775661342
+          ],
+          [
+            774.0921982885523,
+            973.4546720234318,
+            -1,
+            true,
+            -4.163533292832845
+          ],
+          [
+            774.287196452731,
+            973.64142243432,
+            -1,
+            true,
+            -4.1516920302722715
+          ],
+          [
+            774.4821946169097,
+            973.8281728452083,
+            -1,
+            true,
+            -4.139339407829442
+          ],
+          [
+            774.6771927810885,
+            974.0149232560965,
+            -1,
+            true,
+            -4.126559349806312
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "skolni-rampa",
+      "x": 713.27,
+      "z": 1095.87,
+      "yaw": 0.68,
+      "marks": 5,
+      "points": [
+        {
+          "p": [
+            714.2949326291501,
+            1094.602556468436
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            713.782466314575,
+            1095.236278234218
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            713.27,
+            1095.87
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            712.757533685425,
+            1096.5037217657818
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            712.2450673708498,
+            1097.1374435315638
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            714.2949326291501,
+            1094.602556468436,
+            0,
+            true,
+            3.9978809898328254
+          ],
+          [
+            714.4647067456351,
+            1094.3926118343732,
+            0,
+            true,
+            3.989901785175777
+          ],
+          [
+            714.6344808621201,
+            1094.1826672003103,
+            0,
+            true,
+            3.982014128327277
+          ],
+          [
+            714.8042549786051,
+            1093.9727225662477,
+            0,
+            true,
+            3.9741983491421693
+          ],
+          [
+            714.97402909509,
+            1093.762777932185,
+            -1,
+            true,
+            4.029106628891418
+          ],
+          [
+            715.143803211575,
+            1093.552833298122,
+            -1,
+            true,
+            4.018630147079371
+          ],
+          [
+            715.31357732806,
+            1093.3428886640593,
+            -1,
+            true,
+            4.009267851443264
+          ],
+          [
+            715.483351444545,
+            1093.1329440299967,
+            -1,
+            true,
+            4.000687179635783
+          ],
+          [
+            715.6531255610299,
+            1092.9229993959339,
+            -1,
+            true,
+            3.9922654604712458
+          ],
+          [
+            715.822899677515,
+            1092.713054761871,
+            -1,
+            true,
+            3.9848896177948627
+          ],
+          [
+            715.992673794,
+            1092.5031101278084,
+            -1,
+            true,
+            3.978369211072693
+          ]
+        ],
+        [
+          [
+            712.2450673708498,
+            1097.1374435315638,
+            0,
+            true,
+            4.1103610075633
+          ],
+          [
+            712.0752932543649,
+            1097.3473881656266,
+            0,
+            true,
+            4.121812359364852
+          ],
+          [
+            711.9055191378799,
+            1097.5573327996894,
+            0,
+            true,
+            4.133704826700487
+          ],
+          [
+            711.7357450213949,
+            1097.767277433752,
+            0,
+            true,
+            4.146055853220368
+          ],
+          [
+            711.5659709049099,
+            1097.9772220678149,
+            -1,
+            true,
+            4.223869999910505
+          ],
+          [
+            711.396196788425,
+            1098.1871667018777,
+            -1,
+            true,
+            4.246814901775644
+          ],
+          [
+            711.22642267194,
+            1098.3971113359405,
+            -1,
+            true,
+            4.266588679749205
+          ],
+          [
+            711.056648555455,
+            1098.607055970003,
+            -1,
+            true,
+            4.267699216119525
+          ],
+          [
+            710.88687443897,
+            1098.817000604066,
+            -1,
+            true,
+            4.283506242941436
+          ],
+          [
+            710.717100322485,
+            1099.0269452381287,
+            -1,
+            true,
+            4.294954877211907
+          ],
+          [
+            710.547326206,
+            1099.2368898721913,
+            -1,
+            true,
+            4.307024772928447
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "revolucni-vychod",
+      "x": 1178.28,
+      "z": 950.48,
+      "yaw": 0.46,
+      "marks": 7,
+      "points": [
+        {
+          "p": [
+            1179.3654531215307,
+            948.2891516435501
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1179.0036354143538,
+            949.0194344290334
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1178.6418177071769,
+            949.7497172145167
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1178.28,
+            950.48
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1177.918182292823,
+            951.2102827854833
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1177.5563645856462,
+            951.9405655709667
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1177.1945468784693,
+            952.6708483564499
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            1179.3654531215307,
+            948.2891516435501,
+            0,
+            true,
+            -12.599468294231913
+          ],
+          [
+            1179.4853191104114,
+            948.0472174692183,
+            0,
+            true,
+            -12.611856706431837
+          ],
+          [
+            1179.6051850992922,
+            947.8052832948863,
+            0,
+            true,
+            -12.625237211712717
+          ],
+          [
+            1179.7250510881727,
+            947.5633491205544,
+            -1,
+            true,
+            -12.646315356000141
+          ],
+          [
+            1179.8449170770534,
+            947.3214149462225,
+            -1,
+            true,
+            -12.666516989792786
+          ],
+          [
+            1179.9647830659342,
+            947.0794807718906,
+            -1,
+            true,
+            -12.68671862358542
+          ],
+          [
+            1180.084649054815,
+            946.8375465975588,
+            -1,
+            true,
+            -12.706176271544722
+          ],
+          [
+            1180.2045150436954,
+            946.5956124232268,
+            -1,
+            true,
+            -12.725324395669471
+          ],
+          [
+            1180.3243810325762,
+            946.353678248895,
+            -1,
+            true,
+            -12.744472519794208
+          ],
+          [
+            1180.444247021457,
+            946.111744074563,
+            -1,
+            true,
+            -12.757775865555587
+          ],
+          [
+            1180.5641130103377,
+            945.8698099002312,
+            -1,
+            true,
+            -12.76840286210816
+          ]
+        ],
+        [
+          [
+            1177.1945468784693,
+            952.6708483564499,
+            0,
+            true,
+            -12.462007746349142
+          ],
+          [
+            1177.0746808895885,
+            952.9127825307818,
+            0,
+            true,
+            -12.454149308348418
+          ],
+          [
+            1176.9548149007078,
+            953.1547167051137,
+            0,
+            true,
+            -12.445810167988475
+          ],
+          [
+            1176.8349489118273,
+            953.3966508794456,
+            6,
+            true,
+            -12.418946167048018
+          ],
+          [
+            1176.7150829229465,
+            953.6385850537775,
+            5,
+            true,
+            -12.409523306210213
+          ],
+          [
+            1176.5952169340658,
+            953.8805192281094,
+            5,
+            true,
+            -12.399519860869939
+          ],
+          [
+            1176.475350945185,
+            954.1224534024412,
+            5,
+            true,
+            -12.388929613844459
+          ],
+          [
+            1176.3554849563045,
+            954.3643875767732,
+            5,
+            true,
+            -12.377778605476552
+          ],
+          [
+            1176.2356189674238,
+            954.606321751105,
+            5,
+            true,
+            -12.36610360501573
+          ],
+          [
+            1176.115752978543,
+            954.848255925437,
+            -1,
+            true,
+            -12.388002739588899
+          ],
+          [
+            1175.9958869896623,
+            955.0901900997688,
+            -1,
+            true,
+            -12.37406203468969
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ke-skolce-revolucni",
+      "x": 1374.04,
+      "z": 1059.84,
+      "yaw": 0.357,
+      "marks": 7,
+      "points": [
+        {
+          "p": [
+            1374.8944418315587,
+            1057.5491586356793
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1374.6096278877058,
+            1058.312772423786
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1374.3248139438529,
+            1059.0763862118931
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1374.04,
+            1059.84
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1373.755186056147,
+            1060.6036137881067
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1373.4703721122942,
+            1061.3672275762137
+          ],
+          "type": 0,
+          "clear": true
+        },
+        {
+          "p": [
+            1373.1855581684413,
+            1062.1308413643205
+          ],
+          "type": 0,
+          "clear": true
+        }
+      ],
+      "ends": [
+        [
+          [
+            1374.8944418315587,
+            1057.5491586356793,
+            0,
+            true,
+            -0.9468922715872615
+          ],
+          [
+            1374.98879737124,
+            1057.2961822886991,
+            0,
+            true,
+            -0.9614530434816461
+          ],
+          [
+            1375.0831529109214,
+            1057.043205941719,
+            0,
+            true,
+            -0.9766728380212629
+          ],
+          [
+            1375.1775084506028,
+            1056.7902295947388,
+            -1,
+            true,
+            -1.0043231311715015
+          ],
+          [
+            1375.2718639902841,
+            1056.5372532477586,
+            -1,
+            true,
+            -1.0208633275359578
+          ],
+          [
+            1375.3662195299655,
+            1056.2842769007782,
+            -1,
+            true,
+            -1.037403523900427
+          ],
+          [
+            1375.4605750696467,
+            1056.031300553798,
+            -1,
+            true,
+            -1.0539437202648778
+          ],
+          [
+            1375.554930609328,
+            1055.7783242068178,
+            -1,
+            true,
+            -1.0737311206310258
+          ],
+          [
+            1375.6492861490094,
+            1055.5253478598377,
+            -1,
+            true,
+            -1.0943401256597574
+          ],
+          [
+            1375.7436416886908,
+            1055.2723715128575,
+            -1,
+            true,
+            -1.1156036041186348
+          ],
+          [
+            1375.8379972283722,
+            1055.0193951658773,
+            -1,
+            true,
+            -1.1368670825775122
+          ]
+        ],
+        [
+          [
+            1373.1855581684413,
+            1062.1308413643205,
+            0,
+            true,
+            -0.7405908131985004
+          ],
+          [
+            1373.09120262876,
+            1062.3838177113007,
+            0,
+            true,
+            -0.7288661360621229
+          ],
+          [
+            1372.9968470890785,
+            1062.6367940582809,
+            0,
+            true,
+            -0.7167989503169007
+          ],
+          [
+            1372.9024915493972,
+            1062.889770405261,
+            6,
+            true,
+            -0.6863740844827295
+          ],
+          [
+            1372.8081360097158,
+            1063.1427467522412,
+            5,
+            true,
+            -0.6735813694038504
+          ],
+          [
+            1372.7137804700344,
+            1063.3957230992216,
+            5,
+            true,
+            -0.6604147374948861
+          ],
+          [
+            1372.6194249303533,
+            1063.6486994462018,
+            5,
+            true,
+            -0.6468710812625864
+          ],
+          [
+            1372.525069390672,
+            1063.901675793182,
+            5,
+            true,
+            -0.6329488711031008
+          ],
+          [
+            1372.4307138509905,
+            1064.1546521401622,
+            5,
+            true,
+            -0.6186445792363625
+          ],
+          [
+            1372.3363583113091,
+            1064.4076284871423,
+            7,
+            true,
+            -0.6289222845602366
+          ],
+          [
+            1372.2420027716278,
+            1064.6606048341225,
+            -1,
+            true,
+            -0.6270484461205101
+          ]
+        ]
+      ]
+    }
+  ],
+  "lamps": 724,
+  "train_dimensions": [
+    {
+      "width": 3.09,
+      "height": 4.6715,
+      "length": 26.4
+    },
+    {
+      "width": 2.864,
+      "height": 4.625,
+      "length": 26.379
+    },
+    {
+      "width": 3.09,
+      "height": 4.6355,
+      "length": 26.4
+    }
+  ]
+}

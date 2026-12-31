@@ -1,0 +1,162 @@
+id,type,x,z,detail,confidence,severity,status,image
+osa-2536,skok_vysky,968.203,985.966,"2 vzorků, {'name': 'Vrbová', 'kind': 'paths', 'delta': -0.3027357421487302}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2536.jpg
+osa-2619,skok_vysky,929.357,850.83,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3075868923077216}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2619.jpg
+osa-2620,skok_vysky,920.67,862.817,"2 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7183965381612474}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2620.jpg
+osa-2620,pesina_kolize,918.02,866.405,"5 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2620.jpg
+osa-2621,skok_vysky,909.931,877.027,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7182795424488866}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2621.jpg
+osa-2625,pesina_kolize,902.59,889.4,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2625.jpg
+osa-2626,pesina_kolize,902.59,889.4,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2626.jpg
+osa-2627,pesina_kolize,900.695,888.675,"2 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2627.jpg
+osa-2628,pesina_kolize,900.22,888.34,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2628.jpg
+osa-2681,pesina_kolize,853.7,919.61,"3 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2681.jpg
+osa-2690,pesina_kolize,956.895,991.044,"3 vzorků, {'name': 'Náměstí Emila Kolbena'}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2690.jpg
+osa-2698,pesina_kolize,928.76,849.28,"4 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2698.jpg
+osa-2699,pesina_kolize,927.08,848.25,"3 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-2699.jpg
+osa-2714,skok_vysky,1954.978,1637.902,"10 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3129881994844901}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2714.jpg
+osa-2717,skok_vysky,1963.296,1635.224,"9 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.34318425879321524}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2717.jpg
+osa-2719,skok_vysky,1973.744,1605.885,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3004296925589003}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2719.jpg
+osa-2720,skok_vysky,1974.968,1603.647,"4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3473584843558051}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2720.jpg
+osa-2797,skok_vysky,860.498,911.84,"4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3041258666666984}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2797.jpg
+osa-2804,skok_vysky,1786.47,745.596,"2 vzorků, {'name': '', 'kind': 'paths', 'delta': 0.3489290813542516}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2804.jpg
+osa-2930,skok_vysky,596.11,769.763,"6 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.32528296802473333}",střední,P2,k ověření,k-overeni/skok_vysky-osa-2930.jpg
+osa-3066,pesina_kolize,945.15,904.065,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3066.jpg
+osa-3140,pesina_kolize,917.866,951.072,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3140.jpg
+osa-3156,pesina_kolize,943.945,1081.559,"4 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3156.jpg
+osa-3157,pesina_kolize,947.697,1085.037,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3157.jpg
+osa-3310,pesina_kolize,925.095,857.87,"3 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3310.jpg
+osa-3311,pesina_kolize,925.09,859.24,"3 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3311.jpg
+osa-3312,pesina_kolize,925.09,859.24,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3312.jpg
+osa-3313,pesina_kolize,928.76,849.28,"1 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3313.jpg
+osa-3314,pesina_kolize,908.487,872.72,"2 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3314.jpg
+osa-3315,pesina_kolize,908.51,873.54,"2 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3315.jpg
+osa-3316,pesina_kolize,908.51,873.54,"2 vzorků, {'name': ''}",střední,P2,k ověření,k-overeni/pesina_kolize-osa-3316.jpg
+strom-0,strom_v_pevne_plose,1465.85,1153.72,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-1,strom_v_pevne_plose,1467.68,1159.68,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-2,strom_v_pevne_plose,1469.51,1163.96,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-3,strom_v_pevne_plose,1471.34,1166.56,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-4,strom_v_pevne_plose,1477.6,1159.68,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-5,strom_v_pevne_plose,1479.43,1163.96,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-6,strom_v_pevne_plose,1261.86,628.64,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-7,strom_v_pevne_plose,1267.35,622.84,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-8,strom_v_pevne_plose,1271.01,621.24,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-9,strom_v_pevne_plose,1274.67,612.92,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-10,strom_v_pevne_plose,1260.97,630.52,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-11,strom_v_pevne_plose,1292.8,607.36,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-12,strom_v_pevne_plose,1296.46,604.0,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-13,strom_v_pevne_plose,1298.29,599.8,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-14,strom_v_pevne_plose,1300.12,593.92,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-15,strom_v_pevne_plose,1301.95,586.36,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-16,strom_v_pevne_plose,1307.44,585.6,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-17,strom_v_pevne_plose,1280.93,601.72,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-18,strom_v_pevne_plose,1286.42,602.72,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-19,strom_v_pevne_plose,1293.74,591.2,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-20,strom_v_pevne_plose,1295.57,592.12,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-21,strom_v_pevne_plose,1297.4,591.36,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-22,strom_v_pevne_plose,1299.23,588.92,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-23,strom_v_pevne_plose,1301.06,584.8,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-24,strom_v_pevne_plose,1284.59,612.92,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-25,strom_v_pevne_plose,1291.91,608.12,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-26,strom_v_pevne_plose,1317.36,566.08,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-27,strom_v_pevne_plose,1321.02,567.84,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-28,strom_v_pevne_plose,1313.7,577.12,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-29,strom_v_pevne_plose,1312.81,579.0,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-30,strom_v_pevne_plose,1541.31,1555.96,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-31,strom_v_pevne_plose,1546.8,1555.2,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-32,strom_v_pevne_plose,1538.59,1558.52,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+strom-33,strom_v_pevne_plose,1540.42,1554.4,"1 vzorků, {'group': 'tree'}",střední,P2,bez odpovídající výstrahy po opravách,
+dlazdice-173331-LOD0,duplicitni_trojuhelniky,686.29,1115.233,2 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-403668-LOD0,duplicitni_trojuhelniky,711.11,1112.199,4 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-1264647-LOD0,duplicitni_trojuhelniky,805.769,1173.237,2 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2015814-LOD0,duplicitni_trojuhelniky,911.776,865.714,452 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2120445-LOD0,duplicitni_trojuhelniky,901.139,890.494,452 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2192004-LOD0,duplicitni_trojuhelniky,904.563,924.395,64 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2532033-LOD0,duplicitni_trojuhelniky,936.979,837.28,132 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2545647-LOD0,duplicitni_trojuhelniky,928.146,861.974,372 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2691771-LOD0,duplicitni_trojuhelniky,931.128,925.735,96 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2717481-LOD0,duplicitni_trojuhelniky,936.404,963.286,26 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2871894-LOD0,duplicitni_trojuhelniky,937.726,986.152,71 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-3085833-LOD0,duplicitni_trojuhelniky,935.434,1117.784,2 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-3123213-LOD0,duplicitni_trojuhelniky,972.458,769.15,16 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-3289638-LOD0,duplicitni_trojuhelniky,962.654,993.504,45 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-3644946-LOD0,duplicitni_trojuhelniky,1000.525,1049.398,2 stejných ploch,vysoká,P2,opraveno,podloubi
+district-922-867-888-876-L0,obal_vlaku,891.667,876.755,"Y -14.718, staničení 1009.25, 685 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-884-876-L0,obal_vlaku,887.667,876.542,"Y -14.706, staničení 1001.75, 134 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-892-876-L0,obal_vlaku,895.667,876.866,"Y -14.730, staničení 1013.00, 728 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-896-876-L0,obal_vlaku,899.667,876.941,"Y -14.742, staničení 1015.25, 676 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-900-876-L0,obal_vlaku,903.333,876.985,"Y -15.127, staničení 1015.25, 539 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-904-876-L0,obal_vlaku,904.333,876.995,"Y -15.130, staničení 1015.25, 274 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-928-876-L0,obal_vlaku,931.667,877.334,"Y -14.838, staničení 1048.25, 378 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-924-876-L0,obal_vlaku,927.667,877.282,"Y -14.826, staničení 1043.00, 41 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-932-876-L0,obal_vlaku,935.667,877.374,"Y -14.850, staničení 1052.75, 775 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-936-876-L0,obal_vlaku,939.667,877.399,"Y -14.862, staničení 1056.50, 599 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-940-876-L0,obal_vlaku,943.333,877.403,"Y -15.247, staničení 1058.75, 594 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-944-876-L0,obal_vlaku,947.333,877.39,"Y -15.259, staničení 1060.25, 507 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-948-876-L0,obal_vlaku,951.667,877.361,"Y -14.898, staničení 1074.50, 299 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-952-876-L0,obal_vlaku,955.333,877.332,"Y -15.283, staničení 1078.25, 57 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-968-876-L0,obal_vlaku,971.667,877.284,"Y -14.958, staničení 1069.25, 73 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-972-876-L0,obal_vlaku,975.667,877.307,"Y -14.970, staničení 1073.75, 83 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-976-876-L0,obal_vlaku,979.667,877.339,"Y -14.982, staničení 1077.50, 79 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-980-876-L0,obal_vlaku,983.667,877.375,"Y -14.994, staničení 1080.50, 53 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-956-876-L0,obal_vlaku,959.667,877.3,"Y -14.922, staničení 1082.75, 78 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-984-876-L0,obal_vlaku,984.667,877.385,"Y -14.997, staničení 1081.25, 11 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-960-876-L0,obal_vlaku,963.667,877.279,"Y -14.934, staničení 1086.50, 82 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-964-876-L0,obal_vlaku,967.333,877.274,"Y -15.319, staničení 1090.25, 53 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-992-876-L0,obal_vlaku,995.667,877.477,"Y -15.030, staničení 1112.00, 343 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-996-876-L0,obal_vlaku,999.667,877.495,"Y -15.042, staničení 1117.25, 510 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-988-876-L0,obal_vlaku,991.667,877.448,"Y -15.018, staničení 1106.00, 21 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-1000-876-L0,obal_vlaku,1003.667,877.499,"Y -15.054, staničení 1121.00, 604 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-1004-876-L0,obal_vlaku,1005.333,877.478,"Y -15.433, staničení 1122.50, 277 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+rail-tile-1952-1248-1956-1252-L0,obal_vlaku,1959.046,1254.629,"Y -23.627, staničení 2147.00, 523 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1952-1252-L0,obal_vlaku,1955.883,1252.604,"Y -23.591, staničení 2141.75, 27 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1960-1252-L0,obal_vlaku,1961.18,1255.977,"Y -23.961, staničení 2147.00, 322 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1960-1256-L0,obal_vlaku,1962.233,1256.627,"Y -23.662, staničení 2171.00, 966 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1964-1256-L0,obal_vlaku,1967.366,1259.756,"Y -24.030, staničení 2180.00, 2306 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1968-1260-L0,obal_vlaku,1971.535,1262.205,"Y -24.077, staničení 2186.75, 4110 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1964-1260-L0,obal_vlaku,1967.886,1260.065,"Y -24.036, staničení 2180.75, 392 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1972-1260-L0,obal_vlaku,1974.694,1263.986,"Y -24.492, staničení 2186.75, 3554 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1972-1264-L0,obal_vlaku,1974.682,1264.008,"Y -24.112, staničení 2186.75, 390 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+dlazdice-2015814-LOD1,duplicitni_trojuhelniky,910.222,865.252,302 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2120445-LOD1,duplicitni_trojuhelniky,902.01,893.054,298 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2192004-LOD1,duplicitni_trojuhelniky,904.902,924.482,40 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2532033-LOD1,duplicitni_trojuhelniky,937.566,833.93,88 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2545647-LOD1,duplicitni_trojuhelniky,929.179,862.527,248 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-2691771-LOD1,duplicitni_trojuhelniky,930.902,925.184,64 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-3085833-LOD1,duplicitni_trojuhelniky,935.651,1117.869,2 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-3123213-LOD1,duplicitni_trojuhelniky,971.625,769.052,16 stejných ploch,vysoká,P2,opraveno,podloubi
+dlazdice-3644946-LOD1,duplicitni_trojuhelniky,1000.466,1049.395,2 stejných ploch,vysoká,P2,opraveno,podloubi
+district-922-867-888-876-L1,obal_vlaku,891.667,876.755,"Y -14.718, staničení 1009.25, 685 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-884-876-L1,obal_vlaku,887.667,876.542,"Y -14.706, staničení 1001.75, 134 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-892-876-L1,obal_vlaku,895.667,876.866,"Y -14.730, staničení 1013.00, 728 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-896-876-L1,obal_vlaku,899.667,876.941,"Y -14.742, staničení 1015.25, 676 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-900-876-L1,obal_vlaku,903.333,876.985,"Y -15.127, staničení 1015.25, 539 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-904-876-L1,obal_vlaku,904.333,876.995,"Y -15.130, staničení 1015.25, 274 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-928-876-L1,obal_vlaku,931.667,877.334,"Y -14.838, staničení 1048.25, 378 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-924-876-L1,obal_vlaku,927.667,877.282,"Y -14.826, staničení 1043.00, 41 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-932-876-L1,obal_vlaku,935.667,877.374,"Y -14.850, staničení 1052.75, 775 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-936-876-L1,obal_vlaku,939.667,877.399,"Y -14.862, staničení 1056.50, 599 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-940-876-L1,obal_vlaku,943.333,877.403,"Y -15.247, staničení 1058.75, 594 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-944-876-L1,obal_vlaku,947.333,877.39,"Y -15.259, staničení 1060.25, 507 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-948-876-L1,obal_vlaku,951.667,877.361,"Y -14.898, staničení 1074.50, 299 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-952-876-L1,obal_vlaku,955.333,877.332,"Y -15.283, staničení 1078.25, 57 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-968-876-L1,obal_vlaku,971.667,877.284,"Y -14.958, staničení 1069.25, 73 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-972-876-L1,obal_vlaku,975.667,877.307,"Y -14.970, staničení 1073.75, 83 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-976-876-L1,obal_vlaku,979.667,877.339,"Y -14.982, staničení 1077.50, 79 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-980-876-L1,obal_vlaku,983.667,877.375,"Y -14.994, staničení 1080.50, 53 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-956-876-L1,obal_vlaku,959.667,877.3,"Y -14.922, staničení 1082.75, 78 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-984-876-L1,obal_vlaku,984.667,877.385,"Y -14.997, staničení 1081.25, 11 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-960-876-L1,obal_vlaku,963.667,877.279,"Y -14.934, staničení 1086.50, 82 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-964-876-L1,obal_vlaku,967.333,877.274,"Y -15.319, staničení 1090.25, 53 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-992-876-L1,obal_vlaku,995.667,877.477,"Y -15.030, staničení 1112.00, 343 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-996-876-L1,obal_vlaku,999.667,877.495,"Y -15.042, staničení 1117.25, 510 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-988-876-L1,obal_vlaku,991.667,877.448,"Y -15.018, staničení 1106.00, 21 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-1000-876-L1,obal_vlaku,1003.667,877.499,"Y -15.054, staničení 1121.00, 604 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+district-922-867-1004-876-L1,obal_vlaku,1005.333,877.478,"Y -15.433, staničení 1122.50, 277 zásahů; konzervativní obal",střední,P1,opraveno,zapadni_hrana
+rail-tile-1952-1248-1956-1252-L1,obal_vlaku,1959.046,1254.629,"Y -23.627, staničení 2147.00, 523 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1952-1252-L1,obal_vlaku,1955.883,1252.604,"Y -23.591, staničení 2141.75, 27 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1960-1252-L1,obal_vlaku,1961.18,1255.977,"Y -23.961, staničení 2147.00, 322 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1960-1256-L1,obal_vlaku,1962.233,1256.627,"Y -23.662, staničení 2171.00, 966 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1964-1256-L1,obal_vlaku,1967.366,1259.756,"Y -24.030, staničení 2180.00, 2306 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1968-1260-L1,obal_vlaku,1971.535,1262.205,"Y -24.077, staničení 2186.75, 4110 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1964-1260-L1,obal_vlaku,1967.886,1260.065,"Y -24.036, staničení 2180.75, 392 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1972-1260-L1,obal_vlaku,1974.694,1263.986,"Y -24.492, staničení 2186.75, 3554 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
+rail-tile-1952-1248-1972-1264-L1,obal_vlaku,1974.682,1264.008,"Y -24.112, staničení 2186.75, 390 zásahů; konzervativní obal",střední,P1,opraveno,most_kolej
