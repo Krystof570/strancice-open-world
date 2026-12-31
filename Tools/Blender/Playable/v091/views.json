@@ -1,0 +1,22 @@
+{
+ "forecourt":{"title":"Nádraží · jižní přednádraží","camera":[886.8,902.2,902.5,890.2,-0.09,2],"references":[213,219]},
+ "southlift":{"title":"Nádraží · čekání pod lávkou","camera":[910.85,888.11,901.78,887.55,-0.08,0],"references":[198,199,213]},
+ "northlift":{"title":"Nádraží · severní výtah","camera":[940,837.6,929,848.2,-0.07,0],"references":[]},
+ "stationwalk":{"title":"Nádraží · chodník u kolejí","camera":[888.91,881.56,878.7,884,0.038,0],"references":[215,216]},
+ "passage":{"title":"Nádraží · ulička","camera":[867.34,895.24,867.43,885,0.17,0],"references":[219,220]},
+ "eastlots":{"title":"Nádraží · jižní parkoviště","camera":[1117,902,1067,891,-0.39,13],"references":[]},
+ "northlot":{"title":"Nádraží · severní parkoviště","camera":[1083,839.2,1054.76,839.16,-0.35,12],"references":[]},
+ "square":{"title":"Náměstí · dlažba u podloubí","camera":[921,968,934,960,-0.07,0],"references":[]},
+ "zebra":{"title":"Náměstí · pěší napojení a stání","camera":[921.9,957.8,925.69,953.25,-0.16,1.3],"references":[]},
+ "squaretop":{"title":"Náměstí · souvislá plocha a zeleň","camera":[913,971,943,967,-0.91,37],"references":[]},
+ "yard":{"title":"Náměstí · jižní obytný dvůr","camera":[903,991,936,1007,-0.52,20],"references":[]},
+ "village":{"title":"Náves · východní strana zeleného klínu","camera":[909,1026,896,1017,-0.28,8],"references":[244]},
+ "primary":{"title":"Základní škola · nástup po Pivovarské","camera":[722,1102,740,1119,-0.26,3],"references":[]},
+ "schoolyard":{"title":"Základní škola · západní dvůr","camera":[677,1120,698,1143,-0.56,19],"references":[]},
+ "ms":{"title":"Mateřská škola · parkování před vchodem","camera":[1395,1021,1411,1020,-0.07,2],"references":[354,356]},
+ "msyard":{"title":"Mateřská škola · zadní areál","camera":[1440,1063,1468,1045,-0.49,23],"references":[]},
+ "shop":{"title":"Obchodní areál · hlavní parkoviště","camera":[333,1185,341,1213,-0.46,18],"references":[]},
+ "rytz":{"title":"Rudé armády · předprostor obchodu","camera":[759.1,971.5,744,976,-0.22,2],"references":[235]},
+ "factory":{"title":"Průmyslová · manipulační dvůr","camera":[910,795,894,830,-0.69,27],"references":[47,48]},
+ "crossing":{"title":"Hrdinů · dvůr u přejezdu","camera":[1278,886,1230,908,-0.58,27],"references":[365,367]}
+}
