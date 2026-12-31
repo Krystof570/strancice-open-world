@@ -16,12 +16,18 @@ def build():
     with tempfile.TemporaryDirectory(dir=REVIEW) as work:
         stage = Path(work) / "architecture.html"
         architecture(source, stage, stage=True, edition=HERE)
+        visual = Path(work) / "visual.html"
         subprocess.run([
             sys.executable, "-X", "utf8", "-B", str(HERE.parent / "v084/build.py"),
-            "--source", str(stage), "--output", str(Path(work) / "Strancice_V09_RC.html"),
+            "--source", str(stage), "--output", str(visual),
             "--version", "0.9 RC",
         ], check=True)
-        (Path(work) / "Strancice_V09_RC.html").replace(REVIEW / "Strancice_V09_RC.html")
+        verified = Path(work) / "Strancice_V09_RC.html"
+        subprocess.run([
+            sys.executable, "-X", "utf8", "-B", str(HERE.parent / "v085/build.py"),
+            "--source", str(visual), "--output", str(verified),
+        ], check=True)
+        verified.replace(REVIEW / "Strancice_V09_RC.html")
 
 if __name__ == "__main__":
     build()

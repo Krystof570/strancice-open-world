@@ -1,6 +1,6 @@
 # Strančice Online V0.9 RC
 
-Sestavuj z kořene repozitáře. Základ je webová V0.8.3 z 4d96015. Přípravu popisuje [návod V0.8.3](../v083/README.md). V0.9 používá generátor architektury a na jeho výsledek aplikuje grafický generátor. Soubor Saved/Review/Strancice_V09_RC.html funguje offline. Pro generátor jsou potřeba Python, NumPy, SciPy a Pillow. Pro testy Node, playwright-core a Chromium. CHROMIUM_PATH určuje cestu k prohlížeči.
+Sestavuj z kořene repozitáře. Základ je webová V0.8.3 z 4d96015. Přípravu popisuje [návod V0.8.3](../v083/README.md). V0.9 používá generátor architektury a na jeho výsledek aplikuje grafický generátor a World Integrity z 3c64bb3. Soubor Saved/Review/Strancice_V09_RC.html funguje offline. Pro generátor jsou potřeba Python, NumPy, SciPy, Pillow a Shapely 2.1 s GEOS 3.10+. Pro testy Node, playwright-core a Chromium. CHROMIUM_PATH určuje cestu k prohlížeči.
 
 ```sh
 D=Tools/Blender/Playable/v09

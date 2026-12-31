@@ -116,18 +116,19 @@ def build(source=PUBLISHED,dest=RESULT):
   }
  }
  if(x>1360''')
-    swap(" const x=868.2+i*.8"," const x=855.7+i*.8")
-    # Verified location of the eastern path at the bridge entrance.
-    swap('  for(const s of [-1,1]){\n   const w=s<0?-4.79:3.36', '''  for(const s of [-1,1]){
-   if(s>0&&b<=574.13)continue;
-   const lower=s>0?Math.max(a,574.48):a;
-   if(lower>=b)continue;
-   const w=s<0?-4.79:3.36''')
-    start='   strip(a,b,-.77,.116,w,w,0x9f9e96)'
-    end='   fixedWalls.push([x,z,.02075,.999785,1.41,.138])'
-    old=html[html.index(start):html.index(end)+len(end)]
-    swap(old,old.replace('strip(a,b','strip(lower,b').replace('p(a+k*(b-a)/4','p(lower+k*(b-lower)/4')
-         .replace('p((a+b)*.5','p((lower+b)*.5').replace('1.41,.138','(b-lower)/2+.035,.138'))
+    if not spec.get('arch84'):
+        swap(" const x=868.2+i*.8"," const x=855.7+i*.8")
+        # Verified location of the eastern path at the bridge entrance.
+        swap('  for(const s of [-1,1]){\n   const w=s<0?-4.79:3.36', '''  for(const s of [-1,1]){
+       if(s>0&&b<=574.13)continue;
+       const lower=s>0?Math.max(a,574.48):a;
+       if(lower>=b)continue;
+       const w=s<0?-4.79:3.36''')
+        start='   strip(a,b,-.77,.116,w,w,0x9f9e96)'
+        end='   fixedWalls.push([x,z,.02075,.999785,1.41,.138])'
+        old=html[html.index(start):html.index(end)+len(end)]
+        swap(old,old.replace('strip(a,b','strip(lower,b').replace('p(a+k*(b-a)/4','p(lower+k*(b-lower)/4')
+             .replace('p((a+b)*.5','p((lower+b)*.5').replace('1.41,.138','(b-lower)/2+.035,.138'))
     # Match the outer edge of the twin-track crossing. Inboard guards cut
     # directly through CityElefant on the adjacent track.
     swap('function drawWays(m,tile,near){',(HERE/'bridge.js').read_text()+'\nfunction drawWays(m,tile,near){')
@@ -159,9 +160,9 @@ def build(source=PUBLISHED,dest=RESULT):
     # Use one roof surface with painted standing seams. The old strip and
     # pitched facet shared the same plane and fought for the depth buffer.
     swap('m.quad(P(-15.42,0),P(15.42,0),P(15.42,v),P(-15.42,v),0x6a6b6c)',
-         'm.quad(P(-15.42,0),P(15.42,0),P(15.42,v),P(-15.42,v),0x6a6b6c,42)')
+         'm.quad(P(-15.42,0),P(15.42,0),P(15.42,v),P(-15.42,v),0x6a6b6c,48)')
     section('  for(let i=-14;i<=14;i+=2){\n   m.quad(P(i,0)', '  const a=15.42*side')
-    swap(' if(grass){\n  base=mix(base,vec3(.345', ' if(kind==42.){\n  float u=dot(pos.xz-vec2(838.1,935.04),vec2(.743,.669*-1.));\n  float k=abs(fract(.5*u+.5)-.5);\n  float seam=1.-smoothstep(.012,.029,k);\n  base=mix(base,vec3(.25,.285,.32),seam*.55*near);\n  rough=.42;relief=grain*.13+seam*.06;\n }else if(grass){\n  base=mix(base,vec3(.345')
+    swap(' if(grass){\n  base=mix(base,vec3(.345', ' if(kind==48.){\n  float u=dot(pos.xz-vec2(838.1,935.04),vec2(.743,.669*-1.));\n  float k=abs(fract(.5*u+.5)-.5);\n  float seam=1.-smoothstep(.012,.029,k);\n  base=mix(base,vec3(.25,.285,.32),seam*.55*near);\n  rough=.42;relief=grain*.13+seam*.06;\n }else if(grass){\n  base=mix(base,vec3(.345')
     # One continuous shell instead of nine overlapping coplanar prisms.
     swap(' function box(x,y,z,w,h,d,c,rot=0,k=0){\n  const co=Math.cos(rot),si=Math.sin(rot),pt=(i,j,l)=>[x+i*w*co/2-l*d*si/2,y+j*h/2',
          ' function box(x,y,z,w,h,d,c,rot=0,k=0,grade=0){\n  const co=Math.cos(rot),si=Math.sin(rot),pt=(i,j,l)=>[x+i*w*co/2-l*d*si/2,y+j*h/2+i*w*.5*grade')
