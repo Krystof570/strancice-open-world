@@ -1,0 +1,56 @@
+{
+  fps: 20,
+  arcs: 2231.17127712639,
+  count: 9300,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411462623489249,
+  gap: 0,
+  maxAxle: 0.00011996951280757173,
+  acc: 0.7800000000000296,
+  brake: 0.8800000000244631,
+  eastbound: true,
+  westbound: true
+}
+{
+  fps: 30,
+  arcs: 2231.17127712639,
+  count: 13950,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411513847972057,
+  gap: 0,
+  maxAxle: 0.00012247436087164942,
+  acc: 0.7800000000000207,
+  brake: 0.8800000003162567,
+  eastbound: true,
+  westbound: true
+}
+{
+  fps: 60,
+  arcs: 2231.17127712639,
+  count: 27901,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411521446429498,
+  gap: 0,
+  maxAxle: 0.00012319133896987466,
+  acc: 0.7800000000001006,
+  brake: 0.8800000009476304,
+  eastbound: true,
+  westbound: true
+}
+{
+  fps: 0,
+  arcs: 2231.17127712639,
+  count: 9740,
+  turns: 2,
+  stops: 2,
+  maxRoll: 0.011411358050045731,
+  gap: 0,
+  maxAxle: 0.0001189200832314441,
+  acc: 0.7800000000000388,
+  brake: 0.8800000002247316,
+  eastbound: true,
+  westbound: true
+}

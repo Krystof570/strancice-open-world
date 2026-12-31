@@ -21,9 +21,36 @@ Plochy jsou přírůstky polygonální vrstvy po odpočtu jejího původního po
 - Srovnávač používá 39 skutečných párů z kamery WebGL ve stejné světelné situaci a se shodnou polohou i směrem. Mezi nimi je 12 pohledů chodce, 10 z kabiny a 17 shora. Záběry mimo hlavní upravené oblasti slouží též jako kontrola zachovaných ploch.
 - Grafické profily sdílí stejné půdorysy, kolize a údaje o výškách. Profil mění zobrazovací rozsah, detail okolí a efekty. Testy vykreslení používají Chromium a softwarový SwiftShader. Výkon na fyzických grafických kartách z nich nelze určit.
 
+## Změřené výsledky vydání
+
+| Měření | Výsledek |
+|---|---:|
+| Polygonální pokrytí V0.8.5 | 206 539 m² |
+| Polygonální pokrytí V0.8.6 | 214 109 m² |
+| Čistý přírůstek | 7 571 m² |
+| Půdorysný překryv pevných povrchů před úpravou | 0,212 m² |
+| Půdorysný překryv pevných povrchů po úpravě | pod 0,001 m² |
+| Neplatné a duplicitní polygonální trojúhelníky | 0 |
+| Vyrenderovatelné trojúhelníky povrchů | 1 048 821 |
+| Porovnání kolizní a viditelné výšky | 188 896 |
+| Odchylky vyšší než 12 mm | 0 |
+| Sondy terénu po 4 m | 254 016 |
+| Vzorky na ose vozovky / pěšiny / kolejí | 45 206 / 11 998 / 8 665 |
+| Vyřazené odhadované plotové panely ve vjezdu P+R | 4 |
+| Zásahy do testovaného 3D obrysu skříní vlaku | 0 v obou LOD |
+
+Ve V0.8.5 i V0.8.6 je 20 půdorysných výstrah na pěších osách a 11 výškových upozornění. Přetrvává 31 z původních 31 skupin. Výpočet zahrnuje vzorky mapované přes části schodišť, lávky nebo šachet a strmé úseky mimo centrum. Jednotlivé výstrahy jsou v mapě a CSV. Žádná nová skupina nedostatků hlavní vozovky nebo vlakového obrysu v této sadě vzorků nevznikla.
+
+- **Auto.** V obou sestaveních prošlo všech 22 tras ve skutečné herní fyzice. Ujetá vzdálenost V0.8.6 je 1 862,8 m. Prohlížečový průchod ověřil nastoupení, kabinu, jízdu, zabrzdění a vystoupení. Dva vjezdy P+R byly testovány také plošně od veřejné komunikace.
+- **CityElefant.** Prošel jízdní řadič v režimech 20, 30 a 60 kroků za sekundu i s proměnným krokem. Prohlížeč umožnil nástup a výstup všemi šesti dveřmi, jízdu k oběma koncům a návrat do stanice. Praktická zkouška násobila časové kroky během jízdy.
+- **Pohyb a ovládání.** Prošla chůze, uložení a obnovování pozice, otevření mapy a načtení sektorů. Praktická jízda jižním výtahem prošla oběma směry. Společný řadič a polohy zbývajících šachet jsou z V0.8.5. Výtahový test na SwiftShaderu používá více běžných kroků na jeden snímek.
+- **Grafika.** Prošlo offline spuštění, přepnutí všech pěti profilů a počasí včetně mokra a deště. Test skutečných grafických karet je mimo tento protokol. Dříve nakreslené jemné čáry u severní strany náměstí vyžadují pozemní rozlišení, viz seznam podkladů.
+
 ## Strojový výstup
 
 - [441 sektorů](testy/sektory.csv)
+- [Parametry 39 párových kamer](testy/srovnani.csv)
+- [Ověření atlasu](testy/atlas.txt)
 - [Strojové výsledky](testy/vysledky.json)
 - [Jednotlivé kandidáty ke kontrole](testy/kontrola-trasy.csv)
 - [Revize původních 31 upozornění](testy/kontrola-31.csv)

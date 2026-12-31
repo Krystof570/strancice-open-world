@@ -69,7 +69,8 @@ def publish(game, work, out):
     signature='\n'.join(f'{sha256(p.read_bytes()).hexdigest()}  {p.name}' for p in (browser,atlas))+'\n'
     (DOCS/'SHA256.txt').write_text(signature)
     archive=out/'Strancice_V086.zip'
-    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+    temporary=archive.with_suffix('.partial.zip')
+    with zipfile.ZipFile(temporary,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
         z.write(browser,browser.name)
         z.write(atlas,atlas.name)
         readme=(DOCS/'README.md').read_text()
@@ -92,11 +93,12 @@ def publish(game, work, out):
         z.write(work/'camera-datum.json','Data/camera-datum.json')
         z.write(GEO/'geodata_manifest.json','Data/geodata_manifest.json')
         z.write(ROOT/'DATA_SOURCES.md','Data/DATA_SOURCES.md')
-    with zipfile.ZipFile(archive) as verify:
+    with zipfile.ZipFile(temporary) as verify:
         assert verify.testzip() is None
         assert set(p for p in verify.namelist() if p.startswith('Srovnani/'))=={
             f'Srovnani/{mode}/{key}.jpg' for key in assets for mode in ('pred','po')}
         print(len(verify.namelist()),'files')
+    temporary.replace(archive)
     print(archive,archive.stat().st_size)
     print(signature,end='')
 

@@ -10,7 +10,9 @@ def check(file: Path, shot: Path | None):
         browser=pw.chromium.launch(executable_path='/usr/bin/chromium')
         page=browser.new_page(viewport={'width':1360,'height':920},offline=True)
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(file.resolve().as_uri())
+        body=file.read_bytes()
+        page.route('http://localhost:3088/',lambda route:route.fulfill(content_type='text/html',body=body))
+        page.goto('http://localhost:3088/')
         page.wait_for_function('document.querySelector("#before").naturalWidth===960 && document.querySelector("#after").naturalWidth===960')
         assert page.locator('#shot option').count()>=30
         assert page.locator('#legend input').count()==page.evaluate('Object.keys(data.model.layers).length')
