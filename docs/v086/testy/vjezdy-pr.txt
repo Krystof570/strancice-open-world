@@ -1,0 +1,6 @@
+Sjednocený půdorys vyrenderovatelných tříd 0, 2, 10 a 11 z přesných souřadnic trojúhelníků.
+P+R sever: kontrolní linie 39,79 m, délka mimo zpevnění 0,00 m.
+Body (1097,9; 853,0), (1098,5; 848,2), (1098,6; 846,0), (1097,5; 842,0), (1090; 838), (1070; 836).
+Společné dvojice hran mezi vozovkou a parkovací plochou měří přibližně 4,71 a 4,68 m.
+P+R jih: kontrolní linie 83,96 m, délka mimo zpevnění 0,00 m.
+Body (1123,3; 918,4), (1124,5; 907), (1121,8; 895), (1102; 891), (1062; 891).

@@ -1,0 +1,8 @@
+Strančice Online V0.9.1 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+0 clear {'hour': 15.604899999999997, 'weather': 'clear', 'cycle': True, 'wet': 0, 'hdr': False, 'blends': 0, 'lamps': 720, 'shadowSize': 768}
+1 cloud {'hour': 15.610633333333327, 'weather': 'cloud', 'cycle': True, 'wet': 0, 'hdr': False, 'blends': 0, 'lamps': 720, 'shadowSize': 1024}
+2 fog {'hour': 15.615533333333325, 'weather': 'fog', 'cycle': True, 'wet': 0, 'hdr': False, 'blends': 0, 'lamps': 720, 'shadowSize': 1536}
+3 wet {'hour': 15.622066666666655, 'weather': 'wet', 'cycle': True, 'wet': 1, 'hdr': True, 'blends': 2, 'lamps': 720, 'shadowSize': 2048}
+4 rain {'hour': 15.628599999999985, 'weather': 'rain', 'cycle': True, 'wet': 1, 'hdr': True, 'blends': 5, 'lamps': 720, 'shadowSize': 4096}
+J E G [952.101739803046, 878.9284311358955] [953.1956610682257, 878.9227012416362] 1.3888680000000053 {'hour': 15.732886666666596, 'weather': 'clear', 'cycle': True, 'wet': 0.9165706666666656, 'hdr': False, 'blends': 6, 'lamps': 720, 'shadowSize': 768}
+PASS offline / controls / five profiles / temporal / train

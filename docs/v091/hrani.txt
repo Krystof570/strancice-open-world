@@ -1,0 +1,6 @@
+PASS save and restore
+PASS walking [1396.3423484870418, 1017.1162496081786] [1397.8120217497067, 1017.4589056005489]
+PASS car spawn, cockpit, drive, brake, exit [608.4214697299118, 580.2627900579403] 9.160171132495382
+PASS lower lift call [903.3495096647279, 884.3698131856333]
+PASS lift in both directions
+PASS streaming and actors 24 21 0 3

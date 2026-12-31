@@ -1,0 +1,35 @@
+Saved/Review/Strancice_V091.html 84 sample alerts 1015 mesh groups 2858 train frames
+Surface mesh 1048821 faces, 0 surface warnings
+{'0': {'triangles': 1037708, 'degenerate': 0, 'duplicates': 0, 'train_candidate_tests': 979544, 'train_clusters': 0}, '1': {'triangles': 796454, 'degenerate': 0, 'duplicates': 0, 'train_candidate_tests': 979544, 'train_clusters': 0}} findings 29
+types Counter({'pesina_kolize': 20, 'skok_vysky': 9})
+doors [{'i': 0, 'u': -5.6, 'x': 978.8119864427259, 'z': 877.47619820574, 'gap': 0.19291594402420742, 'vertical': 3.4460662485358284e-05, 'walkable': True}, {'i': 0, 'u': 3.592, 'x': 988.0036435783562, 'z': 877.5555902772285, 'gap': 0.16895967117022792, 'vertical': 3.624550758374312e-05, 'walkable': True}, {'i': 1, 'u': -6.041, 'x': 951.9509715919536, 'z': 877.5042272040162, 'gap': 0.18406439379657513, 'vertical': -2.4826985804082824e-05, 'walkable': True}, {'i': 1, 'u': 6.132, 'x': 964.1237695375293, 'z': 877.4340903649903, 'gap': 0.20143790406541484, 'vertical': -2.5186850818315065e-05, 'walkable': True}, {'i': 2, 'u': -3.956, 'x': 927.6603099219766, 'z': 877.4012769776386, 'gap': 0.15721356849689982, 'vertical': 4.5223383091652636e-05, 'walkable': True}, {'i': 2, 'u': 6.583, 'x': 938.198713646923, 'z': 877.5133837572473, 'gap': 0.18744915993033828, 'vertical': 4.5312815146303365e-05, 'walkable': True}]
+walk graph {'segments': 787, 'open': 755, 'components': 28}
+{
+  "before_m2": 206538.57112151568,
+  "after_m2": 214109.48523399996,
+  "before_overlap_m2": 0.21234848429440645,
+  "after_overlap_m2": 1.0771938896425581e-11,
+  "before_duplicates": 0,
+  "after_duplicates": 0,
+  "before_invalid": 0,
+  "after_invalid": 0,
+  "mesh_faces": 1048821,
+  "mesh_collision_samples": 188896,
+  "mesh_misses": 0,
+  "max_mesh_delta": 1.7053025658242404e-13,
+  "max_ground_overshoot": 0,
+  "mesh_area_error": 5.820766091346741e-11,
+  "road_checks": 45206,
+  "walk_checks": 11998,
+  "rail_checks": 8665,
+  "heights": 254016,
+  "runtime_before": {
+    "skok_vysky": 11,
+    "pesina_kolize": 20
+  },
+  "runtime_after": {
+    "skok_vysky": 9,
+    "pesina_kolize": 20
+  },
+  "cleared_entrance_panels": 4
+}
