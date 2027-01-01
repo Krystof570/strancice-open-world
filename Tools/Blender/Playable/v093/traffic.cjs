@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 const source=path.resolve(__dirname,'../v086/regress.cjs'),fixture={exports:{}}
 vm.runInNewContext(fs.readFileSync(source,'utf8'),{module:fixture,require,__dirname:path.dirname(source),process,Buffer,console})
-const {world:w,spec}=fixture.exports.load('V093')
-const page=fs.readFileSync('Saved/Review/Strancice_V093.html','utf8')
+const {world:w,spec}=fixture.exports.load(process.argv[2]||'V093')
+const page=fs.readFileSync('Saved/Review/Strancice_'+(process.argv[2]||'V093')+'.html','utf8')
 const extract=(a,b)=>page.slice(page.indexOf(a),page.indexOf(b,page.indexOf(a)))
 w.assert=require('node:assert/strict')
 vm.runInContext(`

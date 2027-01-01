@@ -1,0 +1,2 @@
+PASS unchanged geography, collision grid and train logic except modal mute
+PASS 20160 shop minutes, 7 rollovers, closed and stock guards, funds, 12-item cap, food, 7 invalid states, allowance and reset

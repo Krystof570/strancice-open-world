@@ -1,5 +1,9 @@
 # Změny
 
+## V0.9.4 · webová hra
+
+Volby 78 a 79 zpřístupňují prodej u kiosku a na Revoluční. E otevírá prodej, P batoh. Offline technická mapa má 441 sektorů a původních 31 hlášení. [Podklady a omezení](docs/v094/README.md)
+
 ## V0.9.3 · webová hra
 
 Přibylo 7 413,33 m² v polygonální síti, 57 stromů, tři uliční trasy, dvě místní autobusové služby, parkování u obchodu, pohyb cestujících, interiér a řízení výšky sběrače S9. [Podklady a omezení](docs/v093/README.md)

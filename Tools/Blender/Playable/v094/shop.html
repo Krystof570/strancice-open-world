@@ -1,0 +1,28 @@
+<style>
+#packButton{position:fixed;right:84px;top:143px;border-radius:12px;padding:8px 13px;background:#132924eb;color:#e3fbb7;border:1px solid #769080;font:600 14px system-ui}
+#market{width:min(450px,96vw);max-height:91dvh;background:#122723;border:1px solid #567268;color:#f5f7f0;border-radius:20px;padding:22px;box-shadow:0 12px 70px #0005;font:15px/1.35 system-ui}
+#market::backdrop{background:#071d2459}
+#market h2{margin:4px 0;font-size:clamp(20px,4vw,27px);letter-spacing:-.7px}
+#market small{display:block;color:#b9ccc2;font-size:13px}
+#market .ledger,#market .item,#market .toprow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#market .ledger{padding:10px 14px;margin:14px 0;background:#25403a;border-radius:12px;color:#dcf6c0;font-size:16px}
+#market #toBag{width:100%;margin-top:12px;background:#325349;color:#fff}
+#market .item{border-bottom:1px solid #ffffff24;padding:8px 0}
+#market .item b{flex:1}
+#market button{width:auto;margin:0;white-space:nowrap;flex-shrink:0;background:#d6fb8b;color:#162721;font:700 14px system-ui;border-radius:10px;border:0;padding:9px 13px;cursor:pointer}
+#market button:hover{background:#f3ffda}
+#market button:disabled{background:#41554d;color:#cedad2;cursor:default}
+#market #packClose{color:white;background:#2c4741}
+#market #packMsg{color:#ffdc9e;min-height:1.5em;margin:12px 0}
+#market #packClock{letter-spacing:1.2px;font-size:12px;text-transform:uppercase;color:#d6fb8b;font-weight:700}
+@media(max-height:620px),(max-width:760px){#packButton{top:116px;right:74px;font-size:12px;padding:6px 9px}#market{padding:14px}#market .item{padding:5px 0}}
+</style>
+<button id="packButton">P · Batoh</button>
+<dialog id="market" aria-labelledby="packTitle">
+ <div class="toprow"><div id="packClock"></div><button id="packClose" autofocus>Zavřít</button></div>
+ <h2 id="packTitle"></h2><small id="packHours"></small>
+ <div class="ledger"><strong id="packCash"></strong><span id="packFood"></span></div>
+ <div id="packList"></div>
+ <div role="status" id="packMsg"></div>
+ <small id="packTip"></small>
+</dialog>

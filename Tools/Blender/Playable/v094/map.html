@@ -1,0 +1,131 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strančice Online · Technická mapa V0.9.4</title>
+<style>
+*{box-sizing:border-box}body{display:grid;grid-template-columns:326px 1fr;height:100dvh;margin:0;font:15px/1.45 system-ui;color:#e8f4ec;background:#162723}
+aside{padding:24px;overflow:auto}main{position:relative;min-width:0;min-height:0}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+h1{font-size:27px;margin:6px 0;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 6px}
+b{color:#d6fb8b;letter-spacing:1px;font-size:12px}small{color:#b6c8c0}nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+label{display:block;margin:6px 0}input{accent-color:#cbe88d}button,select{padding:9px 10px;color:inherit;background:#28423c;border-radius:8px;cursor:pointer;border:1px solid #416158;font:inherit}
+button:hover{background:#436553}select{width:100%;margin-bottom:8px}article{padding:15px;background:#233e37;border-radius:12px;margin:12px 0}p{margin:8px 0}
+#bar{position:absolute;right:16px;top:14px;display:flex;gap:4px}#bar button{font-weight:bold;font-size:20px;min-width:44px}
+#coord{position:absolute;left:12px;bottom:12px;color:#e8f6e5;background:#162723e8;padding:8px;border-radius:6px;font-size:13px}
+@media(max-width:730px){body{grid-template-columns:auto;grid-template-rows:55dvh auto}aside{grid-row:2;padding:16px}main{grid-row:1}nav{margin:8px 0}h1{font-size:22px}}
+</style>
+<aside><b>STRANČICE ONLINE &nbsp; / &nbsp; V0.9.4</b><h1>Kontrola světa</h1>
+<small>441 sektorů · 27 přetrvávajících upozornění</small>
+<nav><button id="all">Celá mapa</button><button id="station">Nádraží</button><button id="east">Partyzánská</button><button id="shop">Obchody</button></nav>
+<select id="point" aria-label="Přejít na místo"><option value="">Najít upozornění nebo budovu</option></select>
+<article id="info" aria-live="polite">Načítání podkladů…</article>
+<label><input id="alert" type="checkbox" checked> <span style="color:#ff9979">●</span> Kolize · <span style="color:#ffd05c">●</span> výšky · ○ pod prahem</label>
+<label><input id="building" type="checkbox" checked> <span style="color:#f5bf7c">■</span> 29 domů V0.9.2</label>
+<label><input id="pave" type="checkbox" checked> <span style="color:#aabdc8">■</span> Polygonální zpevnění</label>
+<label><input id="move" type="checkbox" checked> <span style="color:#3ae2dd">━</span> Nové trasy a prodejny</label>
+<label><input id="green" type="checkbox" checked> <span style="color:#89cb69">●</span> Nové stromy</label>
+<label><input id="grid" type="checkbox" checked> Síť 100 m a krajní výřezy</label>
+<p><small>Tažením posouvej, kolečkem přibližuj. Klepni na sektor, značku nebo zvýrazněný dům. Sever je nahoře. Zpevnění je pro náhled zjednodušené, nezahrnuje všechny pevné modely.</small></p>
+<small>Geometrie hry V0.9.4 · testy V0.9.3<br>© ČÚZK · © OpenStreetMap contributors (ODbL)</small></aside>
+<main><canvas id="map"></canvas><div id="bar"><button id="plus" aria-label="Přiblížit">+</button><button id="minus" aria-label="Oddálit">−</button></div><div id="coord"></div></main>
+<script>
+const $=id=>document.getElementById(id),c=$('map'),ctx=c.getContext('2d'),on=id=>$(id).checked
+async function start(){
+const stream=new Blob([Uint8Array.from(atob('@@DATA@@'),ch=>ch.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+const d=await new Response(stream).json(),stores=[{x:901.17,z:893.86,name:'Kiosek u nádraží',n:78},{x:351.6,z:1208.8,name:'Potraviny na Revoluční',n:79}]
+const places=[...stores,...d.issues,...d.buildings.map(r=>({...r,x:r.X,z:r.Z}))]
+const title=r=>r.name||(r.id?r.id+' · '+(r.type==='pesina_kolize'?'průchod':'výška'):'Dům '+r['RÚIAN'])
+for(const [i,p] of places.entries())$('point').add(new Option(title(p),i))
+function path(lines,close=false){
+ const p=new Path2D()
+ for(const a of lines){if(!a.length)continue;p.moveTo(...a[0]);for(let i=1;i<a.length;i++)p.lineTo(...a[i]);if(close)p.closePath()}
+ return p
+}
+const road=path(d.roads.map(r=>r.slice(0,2))),track=path(d.rail),water=path(d.water,true),asphalt=path(d.paved.flat(),true),routes=path(d.routes)
+const blocks=[0,1,2].map(n=>path(d.homes.filter(r=>r[1]===n).map(r=>r[0]),true))
+let X=946,Z=960,span=570,W,H,k,selected=null,cell=null,drag=null
+const scale=()=>Math.min(W,H)/span
+function draw(){
+ W=c.clientWidth;H=c.clientHeight;k=scale()
+ const ratio=Math.min(2,devicePixelRatio)
+ c.width=W*ratio;c.height=H*ratio
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#192e2a';ctx.fillRect(0,0,W,H)
+ ctx.translate(W/2,H/2);ctx.scale(k,k);ctx.translate(-X,-Z)
+ const fill=(p,color)=>{ctx.fillStyle=color;ctx.fill(p,'evenodd')}
+ const stroke=(p,color,w)=>{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke(p)}
+ const dot=(x,z,r,color,outline='#14241e')=>{let p=new Path2D();p.arc(+x,+z,r,0,7);fill(p,color);stroke(p,outline,1.3/k)}
+ ctx.fillStyle='#30473c';ctx.fillRect(0,0,2016,2016)
+ fill(water,'#396883')
+ stroke(road,'#788879',Math.max(.7,1/k))
+ if(on('pave'))fill(asphalt,'#87969b')
+ blocks.forEach((p,i)=>fill(p,i===2&&on('building')?'#f8bc74':i===1?'#e4dcca':'#beb9aa'))
+ stroke(track,'#1b2b32',Math.max(1.6,2/k));stroke(track,'#dbd6bc',Math.max(.42,.65/k))
+ if(on('green'))for(let [x,z,h] of d.trees)dot(x,z,h*.27,'#88bd69')
+ if(on('grid'))for(let i=0;i<2017;i+=100){
+  ctx.strokeStyle='#e7f2db36';ctx.lineWidth=.85/k
+  ctx.strokeRect(i,0,Math.min(100,2016-i),2016)
+  ctx.strokeRect(0,i,2016,Math.min(100,2016-i))
+ }
+ if(cell){ctx.strokeStyle='#e0fb96';ctx.lineWidth=2/k;ctx.strokeRect(+cell.x,+cell.z,Math.min(100,2016-cell.x),Math.min(100,2016-cell.z))}
+ if(on('move')){stroke(routes,'#38d3cd',Math.max(1.3,2/k));for(let r of stores)dot(r.x,r.z,7/k,'#3ae2dd')}
+ if(on('alert'))for(let r of d.issues)dot(r.x,r.z,5.5/k,r.status!=='přetrvává'?'#273930':r.type==='pesina_kolize'?'#ff785f':'#ffce60','#fff3d4')
+ if(selected)dot(selected.x,selected.z,11/k,'#ffffff00','#fff')
+ const m=[1,2,5,10,20,50,100,200,500].find(q=>k*q>=52)||500
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='white';ctx.fillRect(W-22-m*k,H-24,m*k,3)
+ ctx.font='bold 13px system-ui';ctx.textAlign='right';ctx.fillText(m+' m',W-22,H-31)
+ $('coord').textContent='X '+X.toFixed(1)+'  ·  Z '+Z.toFixed(1)+' m'
+}
+function street(x,z){
+ let best=95,label=''
+ for(const [[a,b],[u,v],name] of d.roads){
+  if(!name)continue
+  const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1)))
+  const gap=Math.hypot(x-a-dx*t,z-b-dz*t)
+  if(gap<best){best=gap;label=name}
+ }
+ return label
+}
+function select(x,z,r){
+ cell=d.cells[Math.floor(z/100)*21+Math.floor(x/100)]
+ selected=r;$('point').value=r?String(places.indexOf(r)):''
+ const info=$('info');info.replaceChildren()
+ const line=(t,tag='p')=>{const el=document.createElement(tag);el.textContent=t;info.append(el)}
+ if(r){
+  line(title(r),'h2')
+  if(r.id){line(r.status);line(r.context);line('Posouzení z V0.9.2 · stav měření z V0.9.3','small')}
+  else if(r.n)line('Místo '+r.n+' v nabídce hry. Stiskni E u vstupu a P pro batoh.')
+  else line('Půdorys '+r['půdorys_m2']+' m² · rozdíl obrysu '+Math.round(1000*r['odchylka_od_RÚIAN_m']*100)/100+' mm. Vzhled fasády je odhad.')
+ }
+ line('Sektor '+cell.sector,r?'b':'h2')
+ const near=street(x,z)
+ if(near)line('Nejbližší ulice · '+near,'small')
+ line('Zpevnění '+Number(cell.paved_after).toFixed(1)+' m² · oproti RC '+(cell.paved_after-cell.paved_before).toFixed(1)+' m²')
+ line('Vzorky · silnice '+cell.roads+' / pěší '+cell.paths+' / koleje '+cell.rail,'small')
+ draw()
+}
+function fly(x,z,size,r=null){X=x;Z=z;span=size;select(x,z,r)}
+function pos(e){return [X+(e.offsetX-W/2)/k,Z+(e.offsetY-H/2)/k]}
+function zoom(f,u=0,v=0){const prev=k;span=Math.max(42,Math.min(2450,span*f));X+=u*(1/prev-1/scale());Z+=v*(1/prev-1/scale());draw()}
+c.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.23:.81,e.offsetX-W/2,e.offsetY-H/2)}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,X,Z]}
+c.onpointermove=e=>{if(drag){X=drag[2]+(drag[0]-e.offsetX)/k;Z=drag[3]+(drag[1]-e.offsetY)/k;draw()}}
+c.onpointercancel=()=>drag=null
+c.onpointerup=e=>{
+ const dist=drag?Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1]):100;drag=null
+ if(dist>5)return
+ const [x,z]=pos(e)
+ if(x<0||x>=2016||z<0||z>=2016)return
+ let best=Infinity,r=null
+ for(const q of places){
+  if(!on(q.n?'move':q.id?'alert':'building'))continue
+  const gap=Math.hypot(x-q.x,z-q.z)
+  if(gap<best&&gap<(q['RÚIAN']?Math.max(6,3/k):12/k)){best=gap;r=q}
+ }
+ select(r?+r.x:x,r?+r.z:z,r)
+}
+$('point').onchange=e=>{const r=places[e.target.value];if(r)fly(+r.x,+r.z,107,r)}
+$('plus').onclick=()=>zoom(.65);$('minus').onclick=()=>zoom(1.55)
+$('all').onclick=()=>fly(1008,1008,2110);$('east').onclick=()=>fly(1095,1070,178)
+$('station').onclick=()=>fly(919,880,218);$('shop').onclick=()=>fly(351.6,1208.8,149,stores[1])
+document.querySelectorAll('input').forEach(el=>el.onchange=draw)
+window.onresize=draw;fly(967,963,528)
+}
+start().catch(e=>{$('info').textContent='Otevři mapu v aktuální verzi Chrome, Edge nebo Firefoxu.';throw e})
+</script></html>

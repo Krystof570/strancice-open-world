@@ -1,0 +1,10 @@
+Strančice Online V0.9.4 79 places
+Kiosk E · Nakoupit
+PASS keyboard, buy, consume and close
+Save Procházka uložena v tomto prohlížeči.
+Load Procházka načtena.
+PASS store, closed, inventory, load and rejected overdraft
+PASS malformed save rejected and legacy fallback
+Testing S9 boarding
+Testing S9 departure
+PASS S9 0.45864000000000005

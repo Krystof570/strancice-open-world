@@ -1,0 +1,2 @@
+PASS 20 image pairs, keyboard and wrap
+PASS shops, 31 reports, 29 houses, zoom, layers and mobile sector hit

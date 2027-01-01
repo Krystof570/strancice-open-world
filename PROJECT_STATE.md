@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.9.4 · webová hra
+
+Samostatná V094 na základu 48bb6b5 má dvě prodejny, batoh, sytost, týdenní příspěvek a samostatný klíč uložené hry. Vygeneruj ji skriptem Tools/Blender/Playable/v094/build.py. [Podklady a omezení](docs/v094/README.md)
+
 ## V0.9.3 · webová hra
 
 Hratelná V093 navazuje na V092 a integruje vybrané veřejné plochy z 61618e3. Po celé mapě je upraven materiál asfaltu a stromů. Soubor Saved/Review/Strancice_V093.html vzniká pomocí Tools/Blender/Playable/v093/build.py. [Podklady a omezení](docs/v093/README.md)
