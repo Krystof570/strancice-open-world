@@ -20,7 +20,7 @@ class Patch:
         self.replace(self.text[start:self.text.index(closing, start)], new)
 
     def read(self, name):
-        return (HERE/name).read_text()
+        return (HERE/name).read_text(encoding='utf-8')
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -30,15 +30,17 @@ def main():
     args = parser.parse_args()
     if args.source.resolve() == args.output.resolve():
         parser.error('Choose an output path distinct from the original build.')
-    patch = Patch(args.source.read_text())
+    patch = Patch(args.source.read_text(encoding='utf-8'))
     rendering(patch)
+    from train import apply as train_passes
+    train_passes(patch)
     if not args.renderer_only:
         from runtime import apply as stability
         from interface import apply as settings
         stability(patch)
         settings(patch)
     tmp = args.output.with_suffix('.partial')
-    tmp.write_text(patch.text)
+    tmp.write_text(patch.text,encoding="utf-8")
     tmp.replace(args.output)
     print(args.output, args.output.stat().st_size)
 

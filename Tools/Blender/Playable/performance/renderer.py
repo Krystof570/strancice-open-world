@@ -1,6 +1,4 @@
 """Reduce geometry submission and reuse temporary render resources."""
-import math
-
 def apply(p):
     p.replace("renderLand(span,f,inView);renderCentre(span,inView);renderLifts();",
               "renderLand(span,f,inView);renderCentre(span,inView);renderLifts(inView);")
@@ -62,14 +60,6 @@ function hud(){liftHud();""")
   if(built&&performance.now()-started>6)break
   built++""")
     p.replace("landRevision=Math.max(0,todo.length-3)","landRevision=todo.length-built")
-    # Same PCF kernel and tap counts. Precompute its rotation and radius
-    # once in the builder rather than evaluating trig functions per fragment.
-    spiral=[(math.cos(i*2.399963)*math.sqrt(i)*.85,
-             math.sin(i*2.399963)*math.sqrt(i)*.85) for i in range(16)]
-    taps="const vec2 shadowOffsets[16]=vec2[16]("+",".join(f"vec2({x:.9f},{y:.9f})" for x,y in spiral)+");"
-    p.replace("float visibility(float nl){",taps+"\nfloat visibility(float nl){")
-    p.cut("  float a=float(i)*2.399963;", "  sum+=texture(dark", "  vec2 q=shadowOffsets[i]*texel;\n")
-    p.replace("float farLit=tier>=3&&edge<1.3?", "float farLit=tier>=3&&edge<1.3&&(edge>.409||sm.z<.0||sm.z>1.)?")
     # Batch shadow refreshes during a wave of sector uploads. Crossing the
     # origin threshold still refreshes the map immediately and at full size.
     p.replace("performance.now()-lastShadow>380",
