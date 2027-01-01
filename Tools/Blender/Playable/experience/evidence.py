@@ -15,7 +15,7 @@ VIEWS = {
     'car': ('Lípa na parkovišti', [330.5, 1196.15, 326, 1199.54, -.135, 0]),
     'cockpit': ('Pohled řidiče', [326, 1199.54, 350, 1199.54, -.245, 0]),
     'bus': ('Autobus u zastávky', [385.9, 1181.6, 379.2, 1182.2, -.025, 0]),
-    'people': ('Postava u nádraží', [945.6, 873.6, 948.1, 875.25, -.136, 0]),
+    'people': ('Postava v obci', [328.6, 1203.42, 331.17, 1203.64, -.21, 0]),
     'train': ('CityElefant u nástupiště', [946, 874, 955, 879, -.095, 0]),
 }
 SETUP = """
@@ -31,9 +31,20 @@ window.evidenceStage=(name,cam)=>{
     const [u,v]=busPoint(bus,5.15,-7.3)
     x=u;s=v;yaw=Math.atan2(a-x,s-b)
   }
-  window.evidencePed=name==='people'?{x:948.1,s:875.25,y:-.99,moving:false,fixed:true,index:1}:null
+  window.evidencePed=name==='people'?{x:331.17,s:1203.64,y:-1.59,moving:false,fixed:true,index:1}:null
+  window.benchPrewarming=true
   dirty=true
 }
+window.evidencePaint=()=>new Promise(resolve=>{
+  const before=perfFrames
+  function ready(){
+    if(perfFrames===before){requestAnimationFrame(ready);return}
+    window.benchPrewarming=true
+    resolve()
+  }
+  window.benchPrewarming=false
+  requestAnimationFrame(ready)
+})
 """
 def capture(browser, source, folder):
     text = instrument(source.read_text(encoding='utf-8'))
@@ -54,10 +65,10 @@ def capture(browser, source, folder):
     for key, (_, cam) in VIEWS.items():
         page.evaluate('([stage,cam])=>evidenceStage(stage,cam)', [key, cam])
         prep = page.evaluate('benchPrewarm(8000)')
-        page.wait_for_timeout(580)
+        page.evaluate('evidencePaint()')
         assert not errors, errors
         assert page.evaluate('document.querySelector("#scene").getContext("webgl2").getError()') == 0
-        page.screenshot(path=str(folder / (key + '.jpg')), quality=94)
+        page.screenshot(path=str(folder / (key + '.jpg')), quality=94, timeout=90000)
         print(source.name, key, prep, flush=True)
     page.close()
 

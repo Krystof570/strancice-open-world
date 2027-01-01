@@ -17,6 +17,38 @@ window.expTest={
  yaw(a,b){yaw=Math.atan2(a-x,s-b);dirty=true},
  trainAim(sign){const q=train.stats().rider;yaw=q.angle+sign*Math.PI/2;pitch=-.11;dirty=true},
  busAim(sign){yaw=busRide.r.y+(sign===1?0:Math.PI);pitch=-.10;dirty=true},
+ doorChecks(){
+   const base={...car},px=x,pz=s
+   let parked=null,wall=null
+   try{
+    // Find real, clear curb and parking positions inside the streamed shop blocks.
+    for(let a=327;a<350;a+=.7)for(let b=1199.54;b<1211;b+=.55){
+     Object.assign(car,{x:a,s:b,y:Math.PI/2,v:0,turn:0})
+     if(!clear(a,b)||blocked(a,b))continue
+     x=a;s=b-1.6
+     const near=vehicleDoorSite(false)
+     x=a;s=b+1.6
+     const far=vehicleDoorSite(false)
+     if(!parked&&near&&far&&near.side!==far.side){
+      localTraffic.push({x:near.a,s:near.b,y:car.y,v:0})
+      x=a;s=b-1.6
+      const fallback=vehicleDoorSite(false)
+      localTraffic.push({x:far.a,s:far.b,y:car.y,v:0})
+      const closed=vehicleDoorSite(false)===undefined
+      localTraffic.splice(-2)
+      if(closed&&fallback?.side===far.side)parked=[a,b]
+      // Exercise the same static collision index used by walls along the curb.
+      fixedWalls.push([a+.23,b+near.side*1.49,1,0,1.1,.16])
+      const atWall=vehicleDoorSite(false)
+      fixedWalls.pop()
+      if(atWall?.side===far.side)wall=[a,b,near.side]
+     }
+     if(parked&&wall)return {parked,wall}
+    }
+    return {parked,wall}
+   }finally{Object.assign(car,base);x=px;s=pz}
+ },
+ audio(){return {active:audioContext?.state==='running',spatial:awayLoop?.position?.panningModel,tyres:!!tyreLoop}},
  busStage(){
     const bus=feeder[7]
     Object.assign(bus,{dir:-1,served:343,hold:6.8,v:0,...onRoute({...bus,dir:-1},343)})
@@ -83,6 +115,14 @@ def run(page,origin,out,mode):
         hold(['w'],'x=>expTest.state().x>x',start+1.25)
         hold(['Shift','w'],'x=>expTest.state().x>x',start+3.95)
         print('Walked then ran on the existing paved approach',flush=True)
+        doors=ev('expTest.doorChecks()')
+        assert doors['parked'] and doors['wall'],doors
+        print('Door selection checked next to traffic and a static obstacle', doors, flush=True)
+        wait('expTest.audio().active&&expTest.audio().tyres&&expTest.audio().spatial==="HRTF"')
+        setting('eye-fov',75)
+        ev("document.querySelector('#eye-fov').dispatchEvent(new Event('input'))")
+        assert ev("JSON.parse(localStorage.getItem('strancice-experience-view')).fov") == 75
+        ev("document.querySelector('#eye-fov').value=66;document.querySelector('#eye-fov').dispatchEvent(new Event('input'))")
         jump(80);key('t')
         wait('playStats.drivingNow&&playStats.vehicleCamera===1')
         key('l');key('z')
