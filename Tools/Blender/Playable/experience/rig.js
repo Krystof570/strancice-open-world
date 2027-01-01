@@ -81,3 +81,14 @@ function withPanes(draw){
  draw()
  gl.depthMask(true);gl.disable(gl.BLEND)
 }
+function rigBeam(m,a,b,width,depth,ink,kind=0){
+ const dx=b[0]-a[0],dz=b[1]-a[1],dy=b[2]-a[2]
+ const flat=Math.hypot(dx,dz),length=Math.hypot(flat,dy)
+ if(length<.00001)return
+ const right=flat>.00001?[-dz/flat,0,dx/flat]:[1,0,0]
+ const up=[dy*right[2]/length,(dz*right[0]-dx*right[2])/length,-dy*right[0]/length]
+ const ends=[a,b].map(([x,z,y])=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>
+  [x,y,z].map((v,k)=>v+i*right[k]*width*.5+j*up[k]*depth*.5)))
+ m.quad(...ends[0],ink,kind);m.quad(...ends[1],ink,kind)
+ for(let i=0;i<4;i++){const j=(i+1)%4;m.quad(ends[0][i],ends[0][j],ends[1][j],ends[1][i],ink,kind)}
+}

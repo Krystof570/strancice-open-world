@@ -43,7 +43,7 @@ function carBody(m){
     }
     const [p0,p1]=clip(q/steps),[s0,s1]=clip((q+1)/steps)
     face(m,p0,s0,s1,p1,paint,59)
-    if(wheelArch(p0[0])>.4)m.beam([p0[0],p0[2],p0[1]],[s0[0],s0[2],s0[1]],.034,.025,black)
+    if(wheelArch(p0[0])>.4)rigBeam(m,[p0[0],p0[2],p0[1]],[s0[0],s0[2],s0[1]],.034,.025,black)
    }
   }
  }
@@ -53,12 +53,12 @@ function carBody(m){
  const rings=roof.map(([u,h,w])=>[[u,h-.056,-w],[u,h-.018,-w*.78],[u,h+.014,0],[u,h-.018,w*.78],[u,h-.056,w]])
  for(let j=1;j<rings.length;j++)for(let q=0;q<4;q++)face(m,rings[j-1][q],rings[j][q],rings[j][q+1],rings[j-1][q+1],paint,59)
  for(const v of [-1,1]){
-  m.beam([.42,v*.57,1.395],[.976,v*.845,.905],.103,.073,paint,59)
-  m.beam([-1.405,v*.646,1.318],[-1.89,v*.84,.893],.115,.115,paint,59)
-  m.beam([-.416,v*.65,1.424],[-.409,v*.854,.89],.083,.061,black)
+  rigBeam(m,[.42,v*.57,1.395],[.976,v*.845,.905],.103,.073,paint,59)
+  rigBeam(m,[-1.405,v*.646,1.318],[-1.89,v*.84,.893],.115,.115,paint,59)
+  rigBeam(m,[-.416,v*.65,1.424],[-.409,v*.854,.89],.083,.061,black)
   for(let i=1;i<rings.length;i++){
    const a=rings[i-1][v<0?0:4],b=rings[i][v<0?0:4]
-   m.beam([a[0],a[2],a[1]-.015],[b[0],b[2],b[1]-.015],.051,.045,paint,59)
+   rigBeam(m,[a[0],a[2],a[1]-.015],[b[0],b[2],b[1]-.015],.051,.045,paint,59)
   }
   box(-.714,.924,v*.861,.31,.024,.042,black)
   box(-.73,.835,v*.885,.164,.035,.038,0xa0a5a4,0,32)
@@ -69,7 +69,7 @@ function carBody(m){
   box(-2.135,.743,v*.698,.075,.089,.147,0xbd5043)
   box(1.02,1.005,v*.967,.221,.106,.183,paint,-v*.12,59)
   box(.908,1.013,v*1.012,.025,.077,.102,0x8d9996,0,7)
-  m.beam([.96,v*.87,.921],[1.017,v*.927,.989],.053,.052,black)
+  rigBeam(m,[.96,v*.87,.921],[1.017,v*.927,.989],.053,.052,black)
  }
  for(const u of [-2.167,2.164]){
   const n=Math.sign(u)
@@ -98,7 +98,7 @@ function carDoorMesh(m,side,glass=false){
  face(m,[-1.202,.424,v*.848],[-1.199,.885,v*.829],[-.016,.912,v*.817],[-.006,.422,v*.851],0x384547,60)
  for(let q=0;q<=3;q++){
   const p=upper[q],a=upper[(q+1)%4]
-  m.beam([p[0],p[2],p[1]],[a[0],a[2],a[1]],.039,.030,black)
+  rigBeam(m,[p[0],p[2],p[1]],[a[0],a[2],a[1]],.039,.030,black)
  }
  box(-.987,.858,v*.889,.165,.029,.041,0xc0c8c0,0,32)
  box(-.932,.731,v*.827,.226,.069,.060,0x4c5758)
@@ -116,7 +116,7 @@ function carCabin(m){
   capRing(m,dial,0x132125)
   for(let i=0;i<9;i++){
    const a=-2.3+i*.575
-   m.beam([.655,v+Math.sin(a)*.059,.979+Math.cos(a)*.059],
+   rigBeam(m,[.655,v+Math.sin(a)*.059,.979+Math.cos(a)*.059],
           [.655,v+Math.sin(a)*.080,.979+Math.cos(a)*.080],.004,.003,0xa7bab0,62)
   }
  }
@@ -151,8 +151,8 @@ function steeringWheel(m){
  }))
  ringSurface(m,[...rows,rows[0]],0x262f30,60)
  m.box(0,0,0,.062,.139,.148,0x373f42)
- for(const v of [-1,1])m.beam([.001,0,-.013],[0,v*.145,.047],.054,.05,0x364043)
- m.beam([0,0,0],[0,0,-.147],.054,.045,0x354044)
+ for(const v of [-1,1])rigBeam(m,[.001,0,-.013],[0,v*.145,.047],.054,.05,0x364043)
+ rigBeam(m,[0,0,0],[0,0,-.147],.054,.045,0x354044)
 }
 function tyre(m,n=20,bus=false){
  const R=bus?.445:CAR.radius,w=bus?.134:.113
