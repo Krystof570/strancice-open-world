@@ -35,8 +35,11 @@ def build():
         id = q["id"]
         assert id not in spec["arch84"]["custom"] and ids[id] == q["ring"],id
     features = add_paving(spec, data("aprons.json"), public_spaces.encode, public_spaces.polygon)
+    removal = {int(i):p for i,p in data("fences.json").items()}
+    assert all(spec["gardens"][i] == p for i,p in removal.items())
+    spec["gardens"] = [p for i,p in enumerate(spec["gardens"]) if i not in removal]
     paths = data("access.json")
-    fields = ("wall","roof","cover","shape","origin","front","skylights")
+    fields = ("wall","roof","cover","shape","origin","front","skylights","panels","chimneys")
     spec["environment092"] = {
         "buildings":{q["id"]:{k:q[k] for k in fields if k in q} for q in buildings},
         "paths":paths

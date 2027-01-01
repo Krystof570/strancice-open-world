@@ -18,7 +18,9 @@ def read(version):
 def verify():
     old, old_grid, old_stock = read("V091")
     current, grid, stock = read("V092")
-    expected = {**old, "environment092":current["environment092"], "paving":current["paving"]}
+    removed = {int(i) for i in json.loads((ROOT/"fences.json").read_text("utf8"))}
+    fences = [p for i,p in enumerate(old["gardens"]) if i not in removed]
+    expected = {**old, "environment092":current["environment092"], "paving":current["paving"], "gardens":fences}
     assert current == expected
     assert old_grid == grid and old_stock == stock
     buildings = json.loads((ROOT/"buildings.json").read_text("utf8"))

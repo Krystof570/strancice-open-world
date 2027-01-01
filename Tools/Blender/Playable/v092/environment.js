@@ -11,6 +11,11 @@
   const material=building.shape==='flat'||building.shape==='shed'?44:
       ((cover>>16)>1.24*(cover&255)?43:44)
   for(const [a,b,c] of building.roof)m.tri(a,b,c,cover,material)
+  for(const tile of building.panels||[])m.quad(...tile,0x334557,2)
+  for(const [x,y,z] of building.chimneys||[]){
+   m.box(x,y+.22,z,.46,.74,.43,0x877871,45)
+   m.box(x,y+.619,z,.55,.09,.52,0xa9a098,46)
+  }
   for(const corners of building.skylights||[]){
    m.quad(...corners,0x524e47,47)
    const mid=corners.reduce(([x,y,z],[a,b,c])=>[x+a/4,y+b/4,z+c/4],[0,0,0])
