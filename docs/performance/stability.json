@@ -1,0 +1,5419 @@
+{
+  "browser": "156.0.8078.79",
+  "engine": "chromium",
+  "errors": [],
+  "web_responses": [
+    [
+      200,
+      null
+    ],
+    [
+      200,
+      "gzip"
+    ]
+  ],
+  "fullscreen": "entered and exited",
+  "pointer_lock": {
+    "accepted": true,
+    "drag_fallback": true
+  },
+  "soak": [
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 231117783,
+        "bytes": 18648548,
+        "buffers": 964,
+        "land": 3,
+        "tiles": 7,
+        "pending": 13
+      },
+      "clk": 1656.428699984,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.47,
+          "rss": 141688832,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 6.68,
+          "rss": 714166272,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 53.87,
+          "rss": 300019712,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 245049629,
+        "bytes": 18263108,
+        "buffers": 948,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1657.211905364,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 246467995,
+        "bytes": 19493640,
+        "buffers": 979,
+        "land": 3,
+        "tiles": 8,
+        "pending": 14
+      },
+      "clk": 1657.812168849,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 252132117,
+        "bytes": 18620372,
+        "buffers": 953,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1659.114061539,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 271348733,
+        "bytes": 18229008,
+        "buffers": 977,
+        "land": 9,
+        "tiles": 12,
+        "pending": 11
+      },
+      "clk": 1659.818037967,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 247697035,
+        "bytes": 18571620,
+        "buffers": 952,
+        "land": 3,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1660.712199052,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 262790663,
+        "bytes": 18727572,
+        "buffers": 966,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1661.311106416,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.52,
+          "rss": 143081472,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 7.27,
+          "rss": 738287616,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 59.58,
+          "rss": 299155456,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 266673647,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1662.011172822,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.53,
+          "rss": 143048704,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 7.35,
+          "rss": 741408768,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 60.42,
+          "rss": 299130880,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 282089787,
+        "bytes": 18120036,
+        "buffers": 947,
+        "land": 2,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1662.615642538,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 263289633,
+        "bytes": 18789444,
+        "buffers": 967,
+        "land": 3,
+        "tiles": 8,
+        "pending": 14
+      },
+      "clk": 1663.257869885,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 287974665,
+        "bytes": 18921780,
+        "buffers": 956,
+        "land": 6,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1664.211943689,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 268576817,
+        "bytes": 18382320,
+        "buffers": 988,
+        "land": 9,
+        "tiles": 12,
+        "pending": 7
+      },
+      "clk": 1665.062176751,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 296046819,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 3,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1665.768440237,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 268277983,
+        "bytes": 19418580,
+        "buffers": 974,
+        "land": 9,
+        "tiles": 7,
+        "pending": 7
+      },
+      "clk": 1666.65533308,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.57,
+          "rss": 143912960,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 7.869999999999999,
+          "rss": 760061952,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 65.99,
+          "rss": 299233280,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 271149415,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1667.312433677,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.57,
+          "rss": 143884288,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 7.9399999999999995,
+          "rss": 757915648,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 66.74,
+          "rss": 299249664,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 272089693,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1668.269529723,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 304276768,
+        "bytes": 18932724,
+        "buffers": 969,
+        "land": 2,
+        "tiles": 8,
+        "pending": 15
+      },
+      "clk": 1669.321367238,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 278844785,
+        "bytes": 18632628,
+        "buffers": 954,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1670.509677264,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 294259619,
+        "bytes": 18066320,
+        "buffers": 970,
+        "land": 6,
+        "tiles": 8,
+        "pending": 10
+      },
+      "clk": 1671.120381271,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 284427835,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1671.813637698,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 303713147,
+        "bytes": 19242900,
+        "buffers": 970,
+        "land": 9,
+        "tiles": 7,
+        "pending": 7
+      },
+      "clk": 1672.452219801,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.63,
+          "rss": 144728064,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 8.5,
+          "rss": 776003584,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 73.22,
+          "rss": 299094016,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 291966719,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1673.055124505,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.64,
+          "rss": 144732160,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 8.55,
+          "rss": 776327168,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 74.08,
+          "rss": 299098112,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 306490388,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1673.917579692,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 319106744,
+        "bytes": 18632820,
+        "buffers": 965,
+        "land": 2,
+        "tiles": 8,
+        "pending": 15
+      },
+      "clk": 1674.647844058,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 322074376,
+        "bytes": 18632628,
+        "buffers": 954,
+        "land": 3,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1675.812173669,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 309409254,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 12,
+        "tiles": 16,
+        "pending": 8
+      },
+      "clk": 1676.611322466,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 317037378,
+        "bytes": 19161444,
+        "buffers": 957,
+        "land": 8,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1677.413093159,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 300641152,
+        "bytes": 19052868,
+        "buffers": 967,
+        "land": 4,
+        "tiles": 7,
+        "pending": 12
+      },
+      "clk": 1678.112897881,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.68,
+          "rss": 145362944,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 9.14,
+          "rss": 779988992,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 80.31,
+          "rss": 298819584,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 319966430,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 13,
+        "tiles": 7,
+        "pending": 3
+      },
+      "clk": 1678.711938768,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.68,
+          "rss": 145375232,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 9.190000000000001,
+          "rss": 774311936,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 81.05,
+          "rss": 298749952,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 332117802,
+        "bytes": 18120036,
+        "buffers": 947,
+        "land": 2,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1679.410352173,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 326132854,
+        "bytes": 19505896,
+        "buffers": 980,
+        "land": 4,
+        "tiles": 8,
+        "pending": 13
+      },
+      "clk": 1680.011777031,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 312082222,
+        "bytes": 19001364,
+        "buffers": 958,
+        "land": 7,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1681.11455516,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 316253288,
+        "bytes": 18650544,
+        "buffers": 992,
+        "land": 14,
+        "tiles": 17,
+        "pending": 3
+      },
+      "clk": 1681.713764034,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 329585742,
+        "bytes": 19302612,
+        "buffers": 958,
+        "land": 9,
+        "tiles": 0,
+        "pending": 7
+      },
+      "clk": 1682.611279151,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 347762604,
+        "bytes": 18727572,
+        "buffers": 966,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1683.413206278,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.75,
+          "rss": 147218432,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 9.740000000000002,
+          "rss": 801673216,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 88.45,
+          "rss": 298651648,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 340907326,
+        "bytes": 19666308,
+        "buffers": 978,
+        "land": 15,
+        "tiles": 7,
+        "pending": 1
+      },
+      "clk": 1684.012253818,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.75,
+          "rss": 147226624,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 9.81,
+          "rss": 803065856,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 89.38,
+          "rss": 298659840,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 323679806,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1684.763679935,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 337666214,
+        "bytes": 19620568,
+        "buffers": 983,
+        "land": 6,
+        "tiles": 8,
+        "pending": 11
+      },
+      "clk": 1685.409561515,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 334726558,
+        "bytes": 19143588,
+        "buffers": 961,
+        "land": 9,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1686.413259934,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 343827629,
+        "bytes": 18241264,
+        "buffers": 978,
+        "land": 9,
+        "tiles": 12,
+        "pending": 7
+      },
+      "clk": 1687.013999783,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 361301425,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1687.61054923,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 344019269,
+        "bytes": 19242900,
+        "buffers": 970,
+        "land": 9,
+        "tiles": 7,
+        "pending": 7
+      },
+      "clk": 1688.216525323,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.8,
+          "rss": 148594688,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 10.370000000000001,
+          "rss": 829820928,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 97.08,
+          "rss": 298790912,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 352842809,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1688.852201934,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.8,
+          "rss": 148537344,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 10.450000000000001,
+          "rss": 830509056,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 98.27,
+          "rss": 298790912,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 342851003,
+        "bytes": 18275364,
+        "buffers": 949,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1689.510276074,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 273962836,
+        "bytes": 19505896,
+        "buffers": 980,
+        "land": 6,
+        "tiles": 12,
+        "pending": 15
+      },
+      "clk": 1690.207391111,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 167762678,
+        "bytes": 18191940,
+        "buffers": 952,
+        "land": 4,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1691.215453142,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 169871815,
+        "bytes": 18542208,
+        "buffers": 991,
+        "land": 12,
+        "tiles": 16,
+        "pending": 4
+      },
+      "clk": 1692.013491495,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 184021076,
+        "bytes": 19161444,
+        "buffers": 957,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1692.725022551,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 166989308,
+        "bytes": 19180692,
+        "buffers": 969,
+        "land": 8,
+        "tiles": 7,
+        "pending": 8
+      },
+      "clk": 1693.609775109,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.89,
+          "rss": 137035776,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 11.360000000000001,
+          "rss": 650063872,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 106.62,
+          "rss": 298876928,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 176488502,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1694.215034571,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.89,
+          "rss": 137109504,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 11.450000000000001,
+          "rss": 650346496,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 107.73,
+          "rss": 298876928,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 165246496,
+        "bytes": 18275364,
+        "buffers": 949,
+        "land": 2,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1694.814845664,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 184942282,
+        "bytes": 19505896,
+        "buffers": 980,
+        "land": 6,
+        "tiles": 12,
+        "pending": 15
+      },
+      "clk": 1695.512417347,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 193382206,
+        "bytes": 18632628,
+        "buffers": 954,
+        "land": 3,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1696.264150418,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 165928502,
+        "bytes": 18241264,
+        "buffers": 978,
+        "land": 9,
+        "tiles": 12,
+        "pending": 7
+      },
+      "clk": 1696.911301325,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 187039634,
+        "bytes": 19447620,
+        "buffers": 960,
+        "land": 8,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1697.615639759,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 196903565,
+        "bytes": 19242900,
+        "buffers": 970,
+        "land": 9,
+        "tiles": 7,
+        "pending": 7
+      },
+      "clk": 1698.26597968,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.95,
+          "rss": 138801152,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 12.06,
+          "rss": 670466048,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 115.11,
+          "rss": 298930176,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 171582449,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 15,
+        "tiles": 7,
+        "pending": 1
+      },
+      "clk": 1698.915524145,
+      "processes": {
+        "browser": {
+          "cpu_s": 1.95,
+          "rss": 138801152,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 12.100000000000001,
+          "rss": 671129600,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 116.3,
+          "rss": 298598400,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 187997543,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1699.820379505,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 206554987,
+        "bytes": 19900140,
+        "buffers": 989,
+        "land": 4,
+        "tiles": 12,
+        "pending": 13
+      },
+      "clk": 1700.717004948,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 163769128,
+        "bytes": 18191940,
+        "buffers": 952,
+        "land": 4,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1701.448291214,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 174975922,
+        "bytes": 18653292,
+        "buffers": 994,
+        "land": 14,
+        "tiles": 17,
+        "pending": 3
+      },
+      "clk": 1702.21772575,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 170424212,
+        "bytes": 19656756,
+        "buffers": 963,
+        "land": 10,
+        "tiles": 0,
+        "pending": 6
+      },
+      "clk": 1702.971508529,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 154473586,
+        "bytes": 19052868,
+        "buffers": 967,
+        "land": 6,
+        "tiles": 7,
+        "pending": 10
+      },
+      "clk": 1703.815465514,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.03,
+          "rss": 137580544,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 12.98,
+          "rss": 628523008,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 125.03,
+          "rss": 298561536,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 178179004,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1704.451430641,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.03,
+          "rss": 137547776,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 13.030000000000001,
+          "rss": 629374976,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 126.25,
+          "rss": 298561536,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 183611698,
+        "bytes": 18431508,
+        "buffers": 950,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1705.218352542,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 166897650,
+        "bytes": 19228600,
+        "buffers": 977,
+        "land": 2,
+        "tiles": 8,
+        "pending": 15
+      },
+      "clk": 1706.25139764,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 170605542,
+        "bytes": 18632628,
+        "buffers": 954,
+        "land": 4,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1706.913557564,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 166293590,
+        "bytes": 18544956,
+        "buffers": 993,
+        "land": 12,
+        "tiles": 16,
+        "pending": 4
+      },
+      "clk": 1707.619329178,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 175587151,
+        "bytes": 20026500,
+        "buffers": 966,
+        "land": 13,
+        "tiles": 0,
+        "pending": 3
+      },
+      "clk": 1708.445435087,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 186435942,
+        "bytes": 19180692,
+        "buffers": 969,
+        "land": 8,
+        "tiles": 7,
+        "pending": 8
+      },
+      "clk": 1709.416203638,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.13,
+          "rss": 137850880,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 13.690000000000001,
+          "rss": 654815232,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 135.32,
+          "rss": 298778624,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 158288416,
+        "bytes": 19491972,
+        "buffers": 976,
+        "land": 13,
+        "tiles": 7,
+        "pending": 3
+      },
+      "clk": 1710.013440021,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.14,
+          "rss": 136761344,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 13.860000000000001,
+          "rss": 623382528,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 136.11,
+          "rss": 298778624,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 165724934,
+        "bytes": 18901044,
+        "buffers": 952,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1710.812841885,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 181233222,
+        "bytes": 19897884,
+        "buffers": 988,
+        "land": 6,
+        "tiles": 16,
+        "pending": 15
+      },
+      "clk": 1711.7172165,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 164946693,
+        "bytes": 18191940,
+        "buffers": 952,
+        "land": 4,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1712.416095991,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 176979275,
+        "bytes": 18653292,
+        "buffers": 994,
+        "land": 14,
+        "tiles": 17,
+        "pending": 3
+      },
+      "clk": 1713.12129315,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 162040667,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1713.911083374,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 189962789,
+        "bytes": 19418580,
+        "buffers": 974,
+        "land": 12,
+        "tiles": 7,
+        "pending": 4
+      },
+      "clk": 1714.758546546,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.2,
+          "rss": 137990144,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 14.590000000000002,
+          "rss": 641761280,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 144.73,
+          "rss": 298569728,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 161654489,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1715.408858553,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.2,
+          "rss": 137990144,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 14.64,
+          "rss": 633974784,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 145.91,
+          "rss": 298577920,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 198491830,
+        "bytes": 18901044,
+        "buffers": 952,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1716.233403075,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 167957860,
+        "bytes": 19228600,
+        "buffers": 977,
+        "land": 4,
+        "tiles": 12,
+        "pending": 17
+      },
+      "clk": 1716.913302631,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 170790941,
+        "bytes": 18632628,
+        "buffers": 954,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1717.615421083,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 197545523,
+        "bytes": 18382320,
+        "buffers": 988,
+        "land": 11,
+        "tiles": 16,
+        "pending": 9
+      },
+      "clk": 1718.318232558,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 189321275,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1718.911230494,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 204958461,
+        "bytes": 19418580,
+        "buffers": 974,
+        "land": 12,
+        "tiles": 7,
+        "pending": 4
+      },
+      "clk": 1719.709360619,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.26,
+          "rss": 139456512,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 15.340000000000002,
+          "rss": 659623936,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 153.66,
+          "rss": 298672128,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 203552639,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1720.35192507,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.27,
+          "rss": 139489280,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 15.41,
+          "rss": 660279296,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 154.91,
+          "rss": 298672128,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 180083959,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1721.208901119,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 184823246,
+        "bytes": 19505896,
+        "buffers": 980,
+        "land": 4,
+        "tiles": 8,
+        "pending": 13
+      },
+      "clk": 1721.808652787,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 147669840,
+        "bytes": 18921780,
+        "buffers": 956,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1722.71431246,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 150520814,
+        "bytes": 18653292,
+        "buffers": 994,
+        "land": 12,
+        "tiles": 16,
+        "pending": 4
+      },
+      "clk": 1723.346863986,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 159869940,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1723.968069265,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 153941837,
+        "bytes": 19418580,
+        "buffers": 974,
+        "land": 9,
+        "tiles": 7,
+        "pending": 7
+      },
+      "clk": 1724.80919935,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.32,
+          "rss": 137424896,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 16.15,
+          "rss": 635015168,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 162.81,
+          "rss": 298733568,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 159254373,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1725.5111895,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.32,
+          "rss": 136658944,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 16.2,
+          "rss": 634683392,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 164.14,
+          "rss": 298803200,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 156153237,
+        "bytes": 18901044,
+        "buffers": 952,
+        "land": 7,
+        "tiles": 0,
+        "pending": 9
+      },
+      "clk": 1726.212760118,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 154630960,
+        "bytes": 20012556,
+        "buffers": 991,
+        "land": 6,
+        "tiles": 12,
+        "pending": 11
+      },
+      "clk": 1726.910926163,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 165726905,
+        "bytes": 19001364,
+        "buffers": 958,
+        "land": 7,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1727.913104689,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 148925463,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 9,
+        "tiles": 12,
+        "pending": 7
+      },
+      "clk": 1728.550279362,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 151928271,
+        "bytes": 19161444,
+        "buffers": 957,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1729.310289472,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 169590193,
+        "bytes": 19418580,
+        "buffers": 974,
+        "land": 12,
+        "tiles": 7,
+        "pending": 4
+      },
+      "clk": 1730.112992401,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.38,
+          "rss": 137719808,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 16.94,
+          "rss": 635052032,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 172.46,
+          "rss": 299003904,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 169937621,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1730.813440218,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.38,
+          "rss": 137719808,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 17.0,
+          "rss": 635039744,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 173.79,
+          "rss": 299003904,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 184569153,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1731.557726937,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 164552447,
+        "bytes": 20012556,
+        "buffers": 991,
+        "land": 9,
+        "tiles": 16,
+        "pending": 12
+      },
+      "clk": 1732.409556914,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 166896683,
+        "bytes": 19215972,
+        "buffers": 962,
+        "land": 7,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1733.112173156,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 171186689,
+        "bytes": 18731388,
+        "buffers": 995,
+        "land": 15,
+        "tiles": 17,
+        "pending": 1
+      },
+      "clk": 1733.913140876,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 144332439,
+        "bytes": 18571620,
+        "buffers": 952,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1734.651065353,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 150808775,
+        "bytes": 19052868,
+        "buffers": 967,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1735.312746206,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.44,
+          "rss": 136994816,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 17.66,
+          "rss": 599191552,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 181.89,
+          "rss": 298778624,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 175707687,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1736.012527154,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.44,
+          "rss": 136994816,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 17.720000000000002,
+          "rss": 597454848,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 183.18,
+          "rss": 298782720,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 149505955,
+        "bytes": 19201188,
+        "buffers": 953,
+        "land": 8,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1736.86264562,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 160352691,
+        "bytes": 19505896,
+        "buffers": 980,
+        "land": 6,
+        "tiles": 12,
+        "pending": 15
+      },
+      "clk": 1737.609107018,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 167744622,
+        "bytes": 19143588,
+        "buffers": 961,
+        "land": 9,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1738.450375182,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 174731078,
+        "bytes": 18544956,
+        "buffers": 993,
+        "land": 13,
+        "tiles": 17,
+        "pending": 4
+      },
+      "clk": 1739.312397061,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 188135680,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1739.962850251,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 196912895,
+        "bytes": 18727572,
+        "buffers": 966,
+        "land": 4,
+        "tiles": 7,
+        "pending": 12
+      },
+      "clk": 1740.725597493,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.5,
+          "rss": 138371072,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 18.330000000000002,
+          "rss": 620687360,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 191.82,
+          "rss": 298790912,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 195926527,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 14,
+        "tiles": 7,
+        "pending": 2
+      },
+      "clk": 1741.417255126,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.51,
+          "rss": 137465856,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 18.39,
+          "rss": 622125056,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 193.11,
+          "rss": 298881024,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 170647173,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1742.117428874,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 180793663,
+        "bytes": 19505896,
+        "buffers": 980,
+        "land": 6,
+        "tiles": 12,
+        "pending": 15
+      },
+      "clk": 1742.745425844,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 186050477,
+        "bytes": 19143588,
+        "buffers": 961,
+        "land": 9,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1743.562534581,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 180553991,
+        "bytes": 17856608,
+        "buffers": 967,
+        "land": 6,
+        "tiles": 8,
+        "pending": 10
+      },
+      "clk": 1744.210934407,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 195821273,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1744.770437558,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 202331463,
+        "bytes": 19418580,
+        "buffers": 974,
+        "land": 12,
+        "tiles": 7,
+        "pending": 4
+      },
+      "clk": 1745.613266561,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.57,
+          "rss": 138407936,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 18.970000000000002,
+          "rss": 644702208,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 200.43,
+          "rss": 298795008,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 200931972,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1746.352413815,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.57,
+          "rss": 138481664,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 19.01,
+          "rss": 644448256,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 201.36,
+          "rss": 298795008,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 194353028,
+        "bytes": 18431508,
+        "buffers": 950,
+        "land": 2,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1747.107453514,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 222103290,
+        "bytes": 19228600,
+        "buffers": 977,
+        "land": 2,
+        "tiles": 8,
+        "pending": 15
+      },
+      "clk": 1748.670319904,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 195367794,
+        "bytes": 18045348,
+        "buffers": 950,
+        "land": 2,
+        "tiles": 0,
+        "pending": 15
+      },
+      "clk": 1750.4166751,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 222292726,
+        "bytes": 18066320,
+        "buffers": 970,
+        "land": 6,
+        "tiles": 8,
+        "pending": 10
+      },
+      "clk": 1751.516468375,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 218255137,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 2,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1752.314122005,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 219815587,
+        "bytes": 18660804,
+        "buffers": 965,
+        "land": 4,
+        "tiles": 7,
+        "pending": 12
+      },
+      "clk": 1753.411521888,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.64,
+          "rss": 139595776,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 19.5,
+          "rss": 657428480,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 207.91,
+          "rss": 298668032,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 201890121,
+        "bytes": 19242900,
+        "buffers": 970,
+        "land": 9,
+        "tiles": 7,
+        "pending": 7
+      },
+      "clk": 1754.050648607,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.64,
+          "rss": 139673600,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 19.55,
+          "rss": 658038784,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 208.76,
+          "rss": 298672128,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 229998877,
+        "bytes": 18275364,
+        "buffers": 949,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1754.915091335,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 233776073,
+        "bytes": 18632820,
+        "buffers": 965,
+        "land": 2,
+        "tiles": 8,
+        "pending": 19
+      },
+      "clk": 1755.913422789,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 237714265,
+        "bytes": 18632628,
+        "buffers": 954,
+        "land": 4,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1757.015549572,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 211584899,
+        "bytes": 18241264,
+        "buffers": 978,
+        "land": 6,
+        "tiles": 8,
+        "pending": 10
+      },
+      "clk": 1757.617149931,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 239416705,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 2,
+        "tiles": 0,
+        "pending": 14
+      },
+      "clk": 1758.368346534,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 220813015,
+        "bytes": 19052868,
+        "buffers": 967,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1759.314772721,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.69,
+          "rss": 141508608,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 19.95,
+          "rss": 676036608,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 214.42,
+          "rss": 298815488,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 228037983,
+        "bytes": 19491972,
+        "buffers": 976,
+        "land": 10,
+        "tiles": 7,
+        "pending": 6
+      },
+      "clk": 1760.153407681,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.7,
+          "rss": 141508608,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 20.01,
+          "rss": 675811328,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 215.25,
+          "rss": 298610688,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 244771425,
+        "bytes": 18120036,
+        "buffers": 947,
+        "land": 1,
+        "tiles": 0,
+        "pending": 15
+      },
+      "clk": 1761.530248069,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 225082517,
+        "bytes": 18932724,
+        "buffers": 969,
+        "land": 4,
+        "tiles": 8,
+        "pending": 14
+      },
+      "clk": 1762.214524485,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 204341982,
+        "bytes": 18632628,
+        "buffers": 954,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1763.315412274,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 165408119,
+        "bytes": 18314224,
+        "buffers": 980,
+        "land": 8,
+        "tiles": 12,
+        "pending": 8
+      },
+      "clk": 1764.135014859,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 169845012,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1764.85062823,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 148887712,
+        "bytes": 19242900,
+        "buffers": 970,
+        "land": 9,
+        "tiles": 7,
+        "pending": 7
+      },
+      "clk": 1765.81374301,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.75,
+          "rss": 136638464,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 20.650000000000002,
+          "rss": 601927680,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 221.85,
+          "rss": 298729472,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 161295777,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1766.458690786,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.75,
+          "rss": 136716288,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 20.720000000000002,
+          "rss": 602886144,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 223.1,
+          "rss": 298729472,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 168980795,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1767.263426991,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 156839181,
+        "bytes": 20012556,
+        "buffers": 991,
+        "land": 9,
+        "tiles": 16,
+        "pending": 12
+      },
+      "clk": 1768.112622515,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 162555951,
+        "bytes": 19143588,
+        "buffers": 961,
+        "land": 9,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1768.961719284,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 177208099,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 12,
+        "tiles": 16,
+        "pending": 8
+      },
+      "clk": 1769.652194961,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 183771234,
+        "bytes": 19161444,
+        "buffers": 957,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1770.315003183,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 185238024,
+        "bytes": 19242900,
+        "buffers": 970,
+        "land": 6,
+        "tiles": 7,
+        "pending": 10
+      },
+      "clk": 1771.166034754,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.82,
+          "rss": 138547200,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 21.330000000000002,
+          "rss": 623423488,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 231.74,
+          "rss": 298835968,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 192288746,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1771.907109002,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.84,
+          "rss": 138547200,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 21.41,
+          "rss": 623661056,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 232.94,
+          "rss": 298663936,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 200943970,
+        "bytes": 18431508,
+        "buffers": 950,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1772.754026943,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 189704205,
+        "bytes": 19310872,
+        "buffers": 978,
+        "land": 4,
+        "tiles": 8,
+        "pending": 13
+      },
+      "clk": 1773.619971671,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 200732565,
+        "bytes": 19215972,
+        "buffers": 962,
+        "land": 10,
+        "tiles": 0,
+        "pending": 7
+      },
+      "clk": 1774.413059012,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 183949852,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 12,
+        "tiles": 16,
+        "pending": 8
+      },
+      "clk": 1775.061870651,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 157554194,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1775.91347817,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 169023563,
+        "bytes": 19052868,
+        "buffers": 967,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1776.52085699,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.91,
+          "rss": 136843264,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 22.16,
+          "rss": 601944064,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 241.2,
+          "rss": 298684416,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 166476971,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 13,
+        "tiles": 7,
+        "pending": 3
+      },
+      "clk": 1777.164622946,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.91,
+          "rss": 136835072,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 22.23,
+          "rss": 600612864,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 242.45,
+          "rss": 298684416,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 163724807,
+        "bytes": 18431508,
+        "buffers": 950,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1777.93230923,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 165382599,
+        "bytes": 19505896,
+        "buffers": 980,
+        "land": 6,
+        "tiles": 12,
+        "pending": 15
+      },
+      "clk": 1778.859031009,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 175728459,
+        "bytes": 19215972,
+        "buffers": 962,
+        "land": 10,
+        "tiles": 0,
+        "pending": 7
+      },
+      "clk": 1779.750012142,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 141825835,
+        "bytes": 18653292,
+        "buffers": 994,
+        "land": 14,
+        "tiles": 17,
+        "pending": 3
+      },
+      "clk": 1780.513242759,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 162761776,
+        "bytes": 18829572,
+        "buffers": 955,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1781.250546037,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 172063086,
+        "bytes": 19052868,
+        "buffers": 967,
+        "land": 6,
+        "tiles": 7,
+        "pending": 10
+      },
+      "clk": 1782.242678956,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.97,
+          "rss": 136822784,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 23.07,
+          "rss": 601448448,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 251.54,
+          "rss": 298729472,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 164841294,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1782.94957025,
+      "processes": {
+        "browser": {
+          "cpu_s": 2.98,
+          "rss": 136822784,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 23.130000000000003,
+          "rss": 602050560,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 252.86,
+          "rss": 298733568,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 177697046,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1783.713222393,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 193861042,
+        "bytes": 19620568,
+        "buffers": 983,
+        "land": 9,
+        "tiles": 16,
+        "pending": 12
+      },
+      "clk": 1784.659154344,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 160849005,
+        "bytes": 19001364,
+        "buffers": 958,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1785.713132686,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 180690565,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 12,
+        "tiles": 16,
+        "pending": 8
+      },
+      "clk": 1786.313657648,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 164478113,
+        "bytes": 18571620,
+        "buffers": 952,
+        "land": 3,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1786.952882587,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 181536799,
+        "bytes": 19180692,
+        "buffers": 969,
+        "land": 8,
+        "tiles": 7,
+        "pending": 8
+      },
+      "clk": 1787.610063356,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.05,
+          "rss": 138326016,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 23.810000000000002,
+          "rss": 623935488,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 261.3,
+          "rss": 298856448,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 197593769,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1788.21538521,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.06,
+          "rss": 138297344,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 23.880000000000003,
+          "rss": 624025600,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 262.42,
+          "rss": 298647552,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 174788545,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1788.970099542,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 147853922,
+        "bytes": 19942380,
+        "buffers": 990,
+        "land": 8,
+        "tiles": 16,
+        "pending": 13
+      },
+      "clk": 1789.860332279,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 151827915,
+        "bytes": 19143588,
+        "buffers": 961,
+        "land": 9,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1790.951417483,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 167393907,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 12,
+        "tiles": 16,
+        "pending": 8
+      },
+      "clk": 1791.611515054,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 169776913,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 3,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1792.261552541,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 182904137,
+        "bytes": 18727572,
+        "buffers": 966,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1792.913914148,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.12,
+          "rss": 138301440,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 24.66,
+          "rss": 613748736,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 270.8,
+          "rss": 298688512,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 187863886,
+        "bytes": 19666308,
+        "buffers": 978,
+        "land": 13,
+        "tiles": 7,
+        "pending": 3
+      },
+      "clk": 1793.566232695,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.12,
+          "rss": 137871360,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 24.779999999999998,
+          "rss": 613429248,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 272.01,
+          "rss": 298692608,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 189006624,
+        "bytes": 18431508,
+        "buffers": 950,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1794.336956145,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 193389398,
+        "bytes": 18632820,
+        "buffers": 965,
+        "land": 2,
+        "tiles": 8,
+        "pending": 19
+      },
+      "clk": 1794.948199706,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 186533310,
+        "bytes": 18921780,
+        "buffers": 956,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1795.813966882,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 171064766,
+        "bytes": 18544956,
+        "buffers": 993,
+        "land": 13,
+        "tiles": 17,
+        "pending": 4
+      },
+      "clk": 1796.653996272,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 181636796,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1797.432354346,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 148476276,
+        "bytes": 19089492,
+        "buffers": 968,
+        "land": 6,
+        "tiles": 7,
+        "pending": 10
+      },
+      "clk": 1798.349496917,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.2,
+          "rss": 136757248,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 25.64,
+          "rss": 593350656,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 280.45,
+          "rss": 298770432,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 148356148,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1799.017983661,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.21,
+          "rss": 136765440,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 25.73,
+          "rss": 593915904,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 281.62,
+          "rss": 298774528,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 157448252,
+        "bytes": 18431508,
+        "buffers": 950,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1800.029096486,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 149455312,
+        "bytes": 19228600,
+        "buffers": 977,
+        "land": 4,
+        "tiles": 12,
+        "pending": 17
+      },
+      "clk": 1800.744352199,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 161413163,
+        "bytes": 18921780,
+        "buffers": 956,
+        "land": 6,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1801.616861909,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 181132685,
+        "bytes": 18653292,
+        "buffers": 994,
+        "land": 12,
+        "tiles": 16,
+        "pending": 4
+      },
+      "clk": 1802.209085606,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 182756164,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1802.810419765,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 178325388,
+        "bytes": 19360404,
+        "buffers": 972,
+        "land": 8,
+        "tiles": 7,
+        "pending": 8
+      },
+      "clk": 1803.712512039,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.28,
+          "rss": 138264576,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 26.56,
+          "rss": 615264256,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 289.93,
+          "rss": 298790912,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 186122764,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1804.413412319,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.29,
+          "rss": 138297344,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 26.619999999999997,
+          "rss": 615698432,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 291.25,
+          "rss": 298795008,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 176713636,
+        "bytes": 18901044,
+        "buffers": 952,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1805.016389655,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 182663417,
+        "bytes": 19014996,
+        "buffers": 970,
+        "land": 3,
+        "tiles": 8,
+        "pending": 14
+      },
+      "clk": 1805.740091018,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 176742364,
+        "bytes": 18921780,
+        "buffers": 956,
+        "land": 5,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1806.709406316,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 200598567,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 12,
+        "tiles": 16,
+        "pending": 8
+      },
+      "clk": 1807.316303686,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 186630517,
+        "bytes": 18184260,
+        "buffers": 949,
+        "land": 3,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1807.960241991,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 204419064,
+        "bytes": 18727572,
+        "buffers": 966,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1808.566426601,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.34,
+          "rss": 139587584,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 27.18,
+          "rss": 633507840,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 298.87,
+          "rss": 298655744,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 183398648,
+        "bytes": 19418580,
+        "buffers": 974,
+        "land": 12,
+        "tiles": 7,
+        "pending": 4
+      },
+      "clk": 1809.20947082,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.35,
+          "rss": 139587584,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 27.24,
+          "rss": 634216448,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 300.02,
+          "rss": 298659840,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 201763253,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1809.814263675,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 189691207,
+        "bytes": 20012556,
+        "buffers": 991,
+        "land": 6,
+        "tiles": 12,
+        "pending": 11
+      },
+      "clk": 1810.814172702,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 193921864,
+        "bytes": 18191940,
+        "buffers": 952,
+        "land": 4,
+        "tiles": 0,
+        "pending": 13
+      },
+      "clk": 1811.465386657,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 209836988,
+        "bytes": 18653292,
+        "buffers": 994,
+        "land": 14,
+        "tiles": 17,
+        "pending": 3
+      },
+      "clk": 1812.215014367,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 199590966,
+        "bytes": 18405348,
+        "buffers": 951,
+        "land": 4,
+        "tiles": 0,
+        "pending": 12
+      },
+      "clk": 1812.848591101,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 204094740,
+        "bytes": 18660804,
+        "buffers": 965,
+        "land": 4,
+        "tiles": 7,
+        "pending": 12
+      },
+      "clk": 1813.563545304,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.4,
+          "rss": 139874304,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 27.77,
+          "rss": 651739136,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 307.93,
+          "rss": 298119168,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 221888921,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1814.210924855,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.41,
+          "rss": 139952128,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 27.86,
+          "rss": 654065664,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 309.06,
+          "rss": 298123264,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 200712041,
+        "bytes": 18608052,
+        "buffers": 951,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1815.050757623,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 223999113,
+        "bytes": 18789444,
+        "buffers": 967,
+        "land": 3,
+        "tiles": 8,
+        "pending": 14
+      },
+      "clk": 1815.710155568,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 215837524,
+        "bytes": 18921780,
+        "buffers": 956,
+        "land": 6,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1816.462061193,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 233827854,
+        "bytes": 18437280,
+        "buffers": 989,
+        "land": 12,
+        "tiles": 16,
+        "pending": 8
+      },
+      "clk": 1817.111708429,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 211851470,
+        "bytes": 18742740,
+        "buffers": 954,
+        "land": 6,
+        "tiles": 0,
+        "pending": 10
+      },
+      "clk": 1817.765183883,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 220176444,
+        "bytes": 19052868,
+        "buffers": 967,
+        "land": 6,
+        "tiles": 7,
+        "pending": 10
+      },
+      "clk": 1818.412893997,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.46,
+          "rss": 141336576,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 28.4,
+          "rss": 674574336,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 316.79,
+          "rss": 298151936,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 218230426,
+        "bytes": 19714068,
+        "buffers": 979,
+        "land": 16,
+        "tiles": 7,
+        "pending": 0
+      },
+      "clk": 1819.014085604,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.47,
+          "rss": 141336576,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 28.45,
+          "rss": 675160064,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 317.91,
+          "rss": 298151936,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    },
+    {
+      "location": 78,
+      "sample": {
+        "state": [
+          351.6,
+          1208.8
+        ],
+        "profile": 0,
+        "heap": 248699994,
+        "bytes": 18431508,
+        "buffers": 950,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1819.809905875,
+      "processes": {}
+    },
+    {
+      "location": 70,
+      "sample": {
+        "state": [
+          951.96,
+          875.55
+        ],
+        "profile": 0,
+        "heap": 155400751,
+        "bytes": 18632820,
+        "buffers": 965,
+        "land": 2,
+        "tiles": 8,
+        "pending": 15
+      },
+      "clk": 1820.412722849,
+      "processes": {}
+    },
+    {
+      "location": 76,
+      "sample": {
+        "state": [
+          1111,
+          1225
+        ],
+        "profile": 0,
+        "heap": 169775054,
+        "bytes": 19143588,
+        "buffers": 961,
+        "land": 9,
+        "tiles": 0,
+        "pending": 8
+      },
+      "clk": 1821.209719828,
+      "processes": {}
+    },
+    {
+      "location": 15,
+      "sample": {
+        "state": [
+          980.4,
+          778.9
+        ],
+        "profile": 0,
+        "heap": 161605218,
+        "bytes": 18653292,
+        "buffers": 994,
+        "land": 14,
+        "tiles": 17,
+        "pending": 3
+      },
+      "clk": 1821.913020373,
+      "processes": {}
+    },
+    {
+      "location": 32,
+      "sample": {
+        "state": [
+          1269.9698676621601,
+          863.0167251403291
+        ],
+        "profile": 0,
+        "heap": 160498760,
+        "bytes": 18571620,
+        "buffers": 952,
+        "land": 5,
+        "tiles": 0,
+        "pending": 11
+      },
+      "clk": 1822.557400862,
+      "processes": {}
+    },
+    {
+      "location": 73,
+      "sample": {
+        "state": [
+          1081,
+          1062
+        ],
+        "profile": 0,
+        "heap": 171284749,
+        "bytes": 18727572,
+        "buffers": 966,
+        "land": 5,
+        "tiles": 7,
+        "pending": 11
+      },
+      "clk": 1823.170762328,
+      "processes": {
+        "browser": {
+          "cpu_s": 3.52,
+          "rss": 137887744,
+          "pids": [
+            3850
+          ]
+        },
+        "renderer": {
+          "cpu_s": 29.08,
+          "rss": 607363072,
+          "pids": [
+            3953,
+            3954,
+            3942
+          ]
+        },
+        "GPU": {
+          "cpu_s": 325.52,
+          "rss": 298131456,
+          "pids": [
+            3902
+          ]
+        }
+      }
+    }
+  ],
+  "laps": 31,
+  "loss_event": true,
+  "status": "PASS"
+}

@@ -1,0 +1,4 @@
+body0 opaque 10748 glass 638
+body1 opaque 5186 glass 528
+body2 opaque 9672 glass 746
+For the three outward body meshes: 55036 before, 27518 after.

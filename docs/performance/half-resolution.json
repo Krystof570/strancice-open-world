@@ -1,0 +1,102 @@
+{
+  "game": "Strancice_Performance.html",
+  "browser": "156.0.8078.79",
+  "viewport": [
+    640,
+    360
+  ],
+  "startup_ms": 5708.46798499997,
+  "cases": {
+    "station:2": {
+      "gpu_timing": {
+        "samples": 0,
+        "median_ms": null
+      },
+      "frames": 29,
+      "seconds": 13.001199999999953,
+      "fps": 2.230563332615459,
+      "low_1pct": 1.018018935152387,
+      "frame_ms": {
+        "p50": 453.9,
+        "p95": 911.1,
+        "p99": 982.3,
+        "max": 982.2999999998137
+      },
+      "js_draw_ms": 3.093,
+      "gl_draw_calls": 117.03,
+      "gl_triangles": 239836.03,
+      "calls_by_phase": {
+        "land": [
+          30,
+          81682
+        ],
+        "post": [
+          1,
+          1
+        ],
+        "scene": [
+          86.03,
+          158153.03
+        ]
+      },
+      "js_by_phase_ms": {
+        "land": {
+          "mean": 0.255,
+          "max": 3.5
+        },
+        "land_stream": {
+          "mean": 0.041,
+          "max": 0.10000000009313226
+        },
+        "lighting": {
+          "mean": 0.003,
+          "max": 0.10000000009313226
+        },
+        "packed_stream": {
+          "mean": 0.079,
+          "max": 0.19999999995343387
+        },
+        "post": {
+          "mean": 0.041,
+          "max": 0.10000000009313226
+        },
+        "simulation": {
+          "mean": 3.493,
+          "max": 12
+        }
+      },
+      "buffer_bytes_max": 29253144,
+      "buffer_objects_max": 1153,
+      "processes": {
+        "browser": {
+          "cpu_pct": 0.2307479309602201,
+          "rss_bytes_end": 136032256
+        },
+        "renderer": {
+          "cpu_pct": 2.922807125496118,
+          "rss_bytes_end": 582361088
+        },
+        "GPU": {
+          "cpu_pct": 201.67369165923222,
+          "rss_bytes_end": 297529344
+        }
+      },
+      "pendingAtStart": 0,
+      "pendingAtEnd": 0,
+      "heap": 146490797,
+      "raster": [
+        320,
+        180
+      ],
+      "glError": 0,
+      "preload": {
+        "ms": 1379.5,
+        "ready": true
+      }
+    }
+  },
+  "errors": [],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "gpuTimer": true,
+  "heap": 198713583
+}

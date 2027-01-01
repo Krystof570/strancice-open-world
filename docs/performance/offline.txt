@@ -1,0 +1,2 @@
+File navigation denied by this browser policy. Testing the exact HTML over loopback, then offline.
+PASS offline after loopback Strančice Online V0.9.4 156.0.8078.79

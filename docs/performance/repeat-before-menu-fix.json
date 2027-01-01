@@ -1,0 +1,371 @@
+{
+  "game": "Strancice_Performance.html",
+  "browser": "156.0.8078.79",
+  "viewport": [
+    640,
+    360
+  ],
+  "startup_ms": 5088.427794999916,
+  "cases": {
+    "station:2": {
+      "gpu_timing": {
+        "samples": 0,
+        "median_ms": null
+      },
+      "frames": 13,
+      "seconds": 13.000199999999953,
+      "fps": 0.9999846156213017,
+      "low_1pct": 0.5468963631391851,
+      "frame_ms": {
+        "p50": 935.6,
+        "p95": 1828.5,
+        "p99": 1828.5,
+        "max": 1828.5
+      },
+      "js_draw_ms": 3.962,
+      "gl_draw_calls": 117,
+      "gl_triangles": 239836,
+      "calls_by_phase": {
+        "land": [
+          30,
+          81682
+        ],
+        "post": [
+          1,
+          1
+        ],
+        "scene": [
+          86,
+          158153
+        ]
+      },
+      "js_by_phase_ms": {
+        "land": {
+          "mean": 0.123,
+          "max": 0.30000000004656613
+        },
+        "land_stream": {
+          "mean": 0.054,
+          "max": 0.10000000009313226
+        },
+        "lighting": {
+          "mean": 0,
+          "max": 0
+        },
+        "packed_stream": {
+          "mean": 0.054,
+          "max": 0.10000000009313226
+        },
+        "post": {
+          "mean": 0.023,
+          "max": 0.10000000009313226
+        },
+        "simulation": {
+          "mean": 2.469,
+          "max": 7.600000000093132
+        }
+      },
+      "buffer_bytes_max": 29253144,
+      "buffer_objects_max": 1153,
+      "processes": {
+        "browser": {
+          "cpu_pct": 0.2307656805279929,
+          "rss_bytes_end": 135098368
+        },
+        "renderer": {
+          "cpu_pct": 1.6153597636959554,
+          "rss_bytes_end": 586452992
+        },
+        "GPU": {
+          "cpu_pct": 204.68915862832952,
+          "rss_bytes_end": 305831936
+        }
+      },
+      "pendingAtStart": 0,
+      "pendingAtEnd": 0,
+      "heap": 143972214,
+      "raster": [
+        640,
+        360
+      ],
+      "glError": 0,
+      "preload": {
+        "ms": 1280,
+        "ready": true
+      }
+    },
+    "gardens:2": {
+      "gpu_timing": {
+        "samples": 0,
+        "median_ms": null
+      },
+      "frames": 22,
+      "seconds": 13.00040000000014,
+      "fps": 1.6922556229038925,
+      "low_1pct": 0.9402914903620122,
+      "frame_ms": {
+        "p50": 581.6,
+        "p95": 1017.7,
+        "p99": 1063.5,
+        "max": 1063.5
+      },
+      "js_draw_ms": 1.636,
+      "gl_draw_calls": 44,
+      "gl_triangles": 81443,
+      "calls_by_phase": {
+        "land": [
+          31,
+          69813
+        ],
+        "post": [
+          1,
+          1
+        ],
+        "scene": [
+          12,
+          11629
+        ]
+      },
+      "js_by_phase_ms": {
+        "land": {
+          "mean": 0.436,
+          "max": 4.300000000046566
+        },
+        "land_stream": {
+          "mean": 0.045,
+          "max": 0.19999999995343387
+        },
+        "lighting": {
+          "mean": 0.014,
+          "max": 0.10000000009313226
+        },
+        "packed_stream": {
+          "mean": 0.059,
+          "max": 0.20000000018626451
+        },
+        "post": {
+          "mean": 0.041,
+          "max": 0.10000000009313226
+        },
+        "simulation": {
+          "mean": 5.695,
+          "max": 40.5
+        }
+      },
+      "buffer_bytes_max": 28345172,
+      "buffer_objects_max": 1114,
+      "processes": {
+        "browser": {
+          "cpu_pct": 0.3076828405279807,
+          "rss_bytes_end": 134877184
+        },
+        "renderer": {
+          "cpu_pct": 2.461462724223846,
+          "rss_bytes_end": 574746624
+        },
+        "GPU": {
+          "cpu_pct": 194.91707947447566,
+          "rss_bytes_end": 298164224
+        }
+      },
+      "pendingAtStart": 0,
+      "pendingAtEnd": 0,
+      "heap": 161676418,
+      "raster": [
+        640,
+        360
+      ],
+      "glError": 0,
+      "preload": {
+        "ms": 1134.1999999999534,
+        "ready": true
+      }
+    },
+    "traverse:2": {
+      "gpu_timing": {
+        "samples": 0,
+        "median_ms": null
+      },
+      "frames": 16,
+      "seconds": 13.0005,
+      "fps": 1.2307218953117187,
+      "low_1pct": 0.7609191903820084,
+      "frame_ms": {
+        "p50": 761.3,
+        "p95": 1314.2,
+        "p99": 1314.2,
+        "max": 1314.1999999999534
+      },
+      "js_draw_ms": 22.156,
+      "gl_draw_calls": 103.18,
+      "gl_triangles": 175001.99,
+      "calls_by_phase": {
+        "land": [
+          37.12,
+          79023.31
+        ],
+        "post": [
+          1,
+          1
+        ],
+        "scene": [
+          18.75,
+          19369.12
+        ],
+        "shadow": [
+          46.31,
+          76608.56
+        ]
+      },
+      "js_by_phase_ms": {
+        "land": {
+          "mean": 0.656,
+          "max": 4.699999999953434
+        },
+        "land_stream": {
+          "mean": 16.181,
+          "max": 45.89999999990687
+        },
+        "lighting": {
+          "mean": 0.006,
+          "max": 0.10000000009313226
+        },
+        "packed_stream": {
+          "mean": 2.8,
+          "max": 12.200000000186265
+        },
+        "post": {
+          "mean": 0.05,
+          "max": 0.10000000009313226
+        },
+        "shadow": {
+          "mean": 0.506,
+          "max": 3.800000000046566
+        },
+        "simulation": {
+          "mean": 5.712,
+          "max": 15.899999999906868
+        }
+      },
+      "buffer_bytes_max": 36781414,
+      "buffer_objects_max": 1272,
+      "processes": {
+        "browser": {
+          "cpu_pct": 0.15384023691396329,
+          "rss_bytes_end": 137986048
+        },
+        "renderer": {
+          "cpu_pct": 3.307565093650242,
+          "rss_bytes_end": 617095168
+        },
+        "GPU": {
+          "cpu_pct": 184.68520441521483,
+          "rss_bytes_end": 298647552
+        }
+      },
+      "pendingAtStart": 0,
+      "pendingAtEnd": 73,
+      "heap": 169881818,
+      "raster": [
+        640,
+        360
+      ],
+      "glError": 0,
+      "preload": {
+        "ms": 1397.6999999999534,
+        "ready": true
+      }
+    },
+    "station:4": {
+      "gpu_timing": {
+        "samples": 0,
+        "median_ms": null
+      },
+      "frames": 5,
+      "seconds": 13.000699999999954,
+      "fps": 0.3845946756713114,
+      "low_1pct": 0.3008423586040915,
+      "frame_ms": {
+        "p50": 3214.1,
+        "p95": 3324.0,
+        "p99": 3324.0,
+        "max": 3324.0
+      },
+      "js_draw_ms": 16.38,
+      "gl_draw_calls": 209,
+      "gl_triangles": 410357,
+      "calls_by_phase": {
+        "land": [
+          88,
+          191974
+        ],
+        "post": [
+          1,
+          1
+        ],
+        "scene": [
+          120,
+          218382
+        ]
+      },
+      "js_by_phase_ms": {
+        "land": {
+          "mean": 1.44,
+          "max": 6
+        },
+        "land_stream": {
+          "mean": 0.18,
+          "max": 0.39999999990686774
+        },
+        "lighting": {
+          "mean": 0,
+          "max": 0
+        },
+        "packed_stream": {
+          "mean": 0.14,
+          "max": 0.30000000004656613
+        },
+        "post": {
+          "mean": 0.16,
+          "max": 0.39999999990686774
+        },
+        "simulation": {
+          "mean": 6.96,
+          "max": 7.800000000046566
+        }
+      },
+      "buffer_bytes_max": 47158512,
+      "buffer_objects_max": 1475,
+      "processes": {
+        "browser": {
+          "cpu_pct": 0.23075680540278704,
+          "rss_bytes_end": 134299648
+        },
+        "renderer": {
+          "cpu_pct": 0.9999461567454156,
+          "rss_bytes_end": 547074048
+        },
+        "GPU": {
+          "cpu_pct": 236.83340127839358,
+          "rss_bytes_end": 412110848
+        }
+      },
+      "pendingAtStart": 0,
+      "pendingAtEnd": 0,
+      "heap": 166916713,
+      "raster": [
+        640,
+        360
+      ],
+      "glError": 0,
+      "preload": {
+        "ms": 3435.0999999998603,
+        "ready": true
+      }
+    }
+  },
+  "errors": [],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "gpuTimer": true,
+  "heap": 206303757
+}

@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.9.4 · performance a stabilita
+
+Ověřeno pět profilů, fullscreen, velikost okna, šest načtení uložené hry, Pointer Lock a záložní ovládání, 22 tras auta a S9. Opakované načítání sektorů prošlo 31 cykly a 217 kontrolami WebGL v Chromiu se SwiftShader. [Metodika a benchmark](docs/performance/README.md)
+
 ## V0.9.4 · webová hra
 
 V Chromiu prošlo 79 voleb, nákupy, konzumace, zavřený obchod, kontrola prostředků, uložení a načtení, starý formát a rozjezd S9. Logika prodeje prošla 20 160 minutovými případy. Stejná geografie a kolizní mřížka jako V093. [Podklady a omezení](docs/v094/README.md)

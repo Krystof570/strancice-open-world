@@ -1,5 +1,9 @@
 # Změny
 
+## V0.9.4 · performance a stabilita
+
+Snížen počet odesílaných trojúhelníků při průjezdu a ve stínových průchodech. S9 kreslí karoserii a skla odděleně. Přidány rozlišení, limit FPS, dohled, stíny, odrazy, fullscreen a validace uloženého stavu před obnovou. [Technický přehled](docs/performance/README.md)
+
 ## V0.9.4 · webová hra
 
 Volby 78 a 79 zpřístupňují prodej u kiosku a na Revoluční. E otevírá prodej, P batoh. Offline technická mapa má 441 sektorů a původních 31 hlášení. [Podklady a omezení](docs/v094/README.md)

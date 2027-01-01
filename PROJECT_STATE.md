@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.9.4 · performance a stabilita
+
+Větev codex/performance-stability přidává modulární renderer, nastavení, zotavení po ztrátě WebGL a samostatný offline a webový build nad V0.9.4. [Výstupy a sestavení](docs/performance/README.md)
+
 ## V0.9.4 · webová hra
 
 Samostatná V094 na základu 48bb6b5 má dvě prodejny, batoh, sytost, týdenní příspěvek a samostatný klíč uložené hry. Vygeneruj ji skriptem Tools/Blender/Playable/v094/build.py. [Podklady a omezení](docs/v094/README.md)
