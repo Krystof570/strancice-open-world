@@ -207,6 +207,10 @@ def run(page,origin,folder,mode):
         finally:page.keyboard.up('Space')
         key('e');wait('!agTest.state().driving')
         print('Drove and parked',state()['x'],state()['s'],flush=True)
+        parked=state()
+        # The detailed car may let the driver out on the north side.
+        if parked['s']<parked['car']['s']:
+            walk(parked['car']['x']+3.45,parked['s'])
         walk(state()['x'],1206.2)
         walk(351.6,1206.2)
         walk(351.6,1208.9)
