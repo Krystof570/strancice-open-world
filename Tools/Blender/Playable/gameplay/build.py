@@ -15,11 +15,37 @@ class GameplayPatch(Patch):
     def read(self,name):
         return (HERE/name).read_text(encoding='utf-8')
 
+SKY= """    gl.disableVertexAttribArray(0);gl.disableVertexAttribArray(1);
+    gl.depthRange(1,1);gl.depthFunc(gl.LEQUAL);gl.depthMask(false)
+    environment.background(w,h);gl.drawArrays(gl.TRIANGLES,0,3)
+    gl.depthRange(0,1);gl.depthFunc(gl.LESS);gl.depthMask(true)
+    """
+
+def performance095(source):
+    """Retain V095's depth-tested sky while applying the existing performance modules."""
+    p=Patch(source)
+    early_actor="    drawActors(span)\n"+SKY+"train.draw"
+    if early_actor in p.text:
+        p.replace(early_actor, "drawActors(span);train.draw")
+    else:
+        raise ValueError("V095 depth-tested sky anchor changed")
+    performance_build.rendering(p)
+    from train import apply as train_passes
+    from runtime import apply as stability
+    from interface import apply as settings
+    train_passes(p)
+    stability(p)
+    settings(p)
+    p.replace("drawActors(span,inView);train.draw", "drawActors(span,inView);\n"+SKY+"train.draw")
+    return p.text
+
+
 def build(source):
     p=GameplayPatch(source)
     edit=p.replace
-    edit('Strančice Online V0.9.4','Strančice Online · Život v obci')
-    edit('Strančice • V0.9.4','Život v obci')
+    version="0.9.5" if '<title>Strančice Online V0.9.5' in source else "0.9.4"
+    edit('Strančice Online V'+version,'Strančice Online · Život v obci')
+    edit('Strančice • V'+version,'Život v obci')
     edit('<p>Na místech 78 a 79 nakoupíš klávesou E. Batoh otevřeš klávesou P.', '<p>Vydej se do potravin nebo čekárny. E používá předmět před tebou, P otevře batoh, B košík a O deník zakázek.')
     p.cut('<button id="packButton">','<button id="pause">',p.read('ui.html')+'\n')
     edit('<div id="feedback" role="status"></div>', '<div id="feedback" role="status"></div><label>Automaticky ukládat<input type="checkbox" id="autoLife" checked></label><button id="loadAuto">Načíst automatické uložení</button>')
@@ -120,10 +146,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--v095',action='store_true',help='Apply performance changes to a raw V095 build before adding gameplay.')
     args=parser.parse_args()
     if args.source.resolve()==args.output.resolve():parser.error('Use a new output file.')
     tmp=args.output.with_suffix('.partial')
-    tmp.write_text(build(args.source.read_text(encoding='utf-8')),encoding='utf-8')
+    source=args.source.read_text(encoding='utf-8')
+    if args.v095:
+        source=performance095(source)
+    tmp.write_text(build(source),encoding='utf-8')
     tmp.replace(args.output)
     print(args.output,args.output.stat().st_size)
 if __name__=='__main__':main()

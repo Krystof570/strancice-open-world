@@ -6,7 +6,7 @@ try{
 }catch{}
 const categoryGains={}
 let audioContext=null,soundNoise,weatherLoop,engineLoop,awayLoop
-let soundElapsed=0,stepsElapsed=0,birdElapsed=4,birdSeed=4701,lifeQuiet=true
+let lastFoot=null,footDistance=0,soundElapsed=0,birdElapsed=4,birdSeed=4701,lifeQuiet=true
 function randomSound(){
  birdSeed=(Math.imul(birdSeed,1664525)+1013904223)>>>0
  return birdSeed/4294967296
@@ -105,17 +105,18 @@ function updateSound(dt,a,b){
  lifeQuiet=false
  soundElapsed+=dt
  birdElapsed-=dt
- const moving=!drivingNow&&!ride&&!busRide&&!flight&&!train.inside&&!chair&&!doorMotion&&Math.hypot(a,b)>.1
- if(moving){
-  stepsElapsed+=dt
-  const sprint=keys.has('ShiftLeft')||keys.has('ShiftRight')
-  if(stepsElapsed>(sprint?.275:.47)){
-   stepsElapsed=0
+ const foot=insideRoom?[insideRoom.id,insideRoom.x,insideRoom.z]:['out',x,s]
+ const travelled=lastFoot?.[0]===foot[0]?Math.hypot(foot[1]-lastFoot[1],foot[2]-lastFoot[2]):0
+ lastFoot=foot
+ if(!drivingNow&&!ride&&!busRide&&!flight&&!train.inside&&!chair&&!doorMotion&&travelled>0&&travelled<1.6){
+  footDistance+=travelled
+  if(footDistance>(keys.has('ShiftLeft')||keys.has('ShiftRight')?1.09:.86)){
+   footDistance=0
    const c=insideRoom?7:roadType(x,s), ballast=!insideRoom&&railAt(x,s)[0]<3
    const f0=ballast?1950:c===7?1050:c>=0?540:305
    burst({type:'noise',f0,f1:f0*.49,duration:ballast?.15:.12,gain:insideRoom?.12:.082,pan:(Math.floor(sim*2.7)%2-.5)*.24})
   }
- }else stepsElapsed=0
+ }else footDistance=0
  if(soundElapsed<.075)return
  soundElapsed=0
  const {weather,hour}=environment.state(),indoors=Boolean(insideRoom||train.inside)

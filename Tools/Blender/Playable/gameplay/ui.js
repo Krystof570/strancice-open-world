@@ -188,6 +188,6 @@ function refreshHUD(){
  }
 }
 $('lifeFocus').onclick=interact
-pack.onclose=()=>{reset();dirty=true}
+pack.onclose=()=>{dirty=true}
 $('packClose').onclick=()=>pack.close()
 $('packButton').onclick=()=>{if(!ride&&!drivingNow)panel()}

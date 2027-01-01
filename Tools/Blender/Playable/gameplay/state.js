@@ -32,7 +32,7 @@ function createLife(market){
        !vector(saved.stash,goods.length,12)||total(saved.stash)>24||!vector(saved.quick,3,goods.length-1)||new Set(saved.quick).size!==3||
        !Number.isFinite(saved.stockClock)||saved.stockClock<0||saved.stockClock>=50||
        !Array.isArray(saved.done)||saved.done.length>Object.keys(taskList).length||
-       new Set(saved.done).size!==saved.done.length||!saved.done.every(id=>Object.hasOwn(taskList,id))||
+       new Set(saved.done).size!==saved.done.length||!saved.done.every(id=>typeof id==='string'&&Object.hasOwn(taskList,id))||
        !saved.signals||typeof saved.signals.head!=='boolean'||![-1,0,1,2].includes(saved.signals.turn)||
        !validReceipt(saved.receipt))return false
     for(const [key,limit] of [['store',maxStock],['basket',12]]){
@@ -41,7 +41,7 @@ function createLife(market){
          !matrix.every((a,id)=>vector(a,goods.length,limit)&&a.every((q,i)=>!q||stores[id].stock.includes(i))))return false
     }
     const job=saved.job
-    return job===null||Boolean(job&&Object.hasOwn(taskList,job.id)&&!saved.done.includes(job.id)&&
+    return job===null||Boolean(job&&typeof job.id==='string'&&Object.hasOwn(taskList,job.id)&&!saved.done.includes(job.id)&&
       count(job.progress,job.id==='clean'?7:job.id==='stock'?2:0)&&
       (job.id!=='stock'||saved.done.length>0))
   }
@@ -86,7 +86,7 @@ function createLife(market){
     state.store=state.store.map((r,id)=>r.map((q,i)=>stores[id].stock.includes(i)?Math.min(maxStock,q+2):0))
   }
   function begin(id){
-    if(state.job||state.done.includes(id)||!(Object.hasOwn(taskList,id))||(id==='stock'&&!state.done.length))return false
+    if(typeof id!=='string'||state.job||state.done.includes(id)||!Object.hasOwn(taskList,id)||(id==='stock'&&!state.done.length))return false
     state.job={id,progress:0}
     return true
   }

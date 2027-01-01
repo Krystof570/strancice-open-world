@@ -60,6 +60,7 @@ function actionTarget(){
   if(!facing(x,s,a,b,2.85)||!worldLine(a+.16*u,b+.16*v))continue
   return {title:id==='shop'?'Vstoupit do potravin':'Otevřít čekárnu',hint:room.title,act:()=>adjustDoor(id)}
  }
+ if(approach())return {title:'Přivolat výtah',hint:'Vstup na lávku nebo k ulici',act:requestLift}
  if(counter()===0){
   return {title:'Obslužné okénko',hint:'Kiosek u nádraží',act:()=>panel('kiosk',0)}
  }
