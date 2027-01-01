@@ -17,3 +17,10 @@ node Tools/Blender/Playable/v09/qa.cjs Saved/Review/Strancice_V096.html
 ```
 
 Spustitelný soubor je `Saved/Review/Strancice_V096.html`. Prohlížečový test ověřuje ovládání v herní scéně a ukládá snímek sepnutých brzdových a výstražných světel ve složce `Saved/Review/qa096`. Dopravní test zkouší parkovací manévr a obě autobusové linky. Úplná V0.9.6 má ještě před sebou ověření předností na konkrétních křižovatkách a denních tras cestujících.
+
+## Ověřený stav
+
+- V herní scéně prošlo zapínání obou směrovek a výstražných světel, blikání, brzdění, couvání a vystoupení z auta.
+- Prošlo všech 22 tras jízdy, parkovací manévr oběma směry a všechny zastávky obou autobusových linek. V prohlížeči prošla také 35metrová jízda přes přejezd na Hrdinů.
+- V hardwarově akcelerovaném prohlížeči prošlo všech pět grafických profilů s různým počasím, myš, minimapa, všech 79 startovních míst a čtyři výtahy oběma směry.
+- CityElefant projel oběma směry s cestujícím. Prošel výstup na nástupiště, přechod mezi vozy a patry i kontrola závor. Samostatná kontrola vyhodnotila 8 573 vzorků sběrače a 30 514 vzorků pohybu při výměně cestujících.
