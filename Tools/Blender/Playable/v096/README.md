@@ -1,0 +1,19 @@
+# Strančice Online V0.9.6 DEV
+
+První sada změn se zaměřuje na signalizaci silničních vozidel. Vychází z offline sestavení V0.9.5 a používá stejná data mapy i uloženého postupu.
+
+- **U** zapíná levou směrovku, **I** pravou a **B** výstražná světla. Opětovný stisk příslušná světla vypne. Směrovka se vypne i po projetí zatáčky a narovnání řízení.
+- Vozidla před zatáčkou vyhodnocují směr podle svého plánovaného průběhu jízdy. Autobus signalizuje brzdění i stání na zastávce. Zaparkované vozidlo má při vycouvávání výstražná a couvací světla.
+- Autobusy v dohledu sdílejí jedno vykreslovací volání. Přidaná světla používají stávající scénu včetně okolního osvětlení, deště a mlhy.
+
+Z kořene repozitáře po sestavení V0.9.5 spusť
+
+```sh
+python Tools/Blender/Playable/v096/build.py
+node Tools/Blender/Playable/v096/check.cjs
+node Tools/Blender/Playable/v093/traffic.cjs V096
+node Tools/Blender/Playable/v086/regress.cjs Saved/Review/rides095.json V095 V096
+node Tools/Blender/Playable/v09/qa.cjs Saved/Review/Strancice_V096.html
+```
+
+Spustitelný soubor je `Saved/Review/Strancice_V096.html`. Prohlížečový test ověřuje ovládání v herní scéně a ukládá snímek sepnutých brzdových a výstražných světel ve složce `Saved/Review/qa096`. Dopravní test zkouší parkovací manévr a obě autobusové linky. Úplná V0.9.6 má ještě před sebou ověření předností na konkrétních křižovatkách a denních tras cestujících.
