@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.9.2 · webová hra
+
+Prošly výtahy, 77 stanovišť, 29 střech proti RÚIAN, 22 tras a kontrola 441 sektorů. Doporučené pěší obchůzky jsou vedené odděleně od zdrojových os. [Podklady a omezení](docs/v092/README.md)
+
 ## V0.9.1 · webová hra
 
 Prošlo 22 tras, jízda S9 oběma směry, šest dveří, pět profilů a geometrický audit 441 sektorů. Na původních pěších osách zůstává 29 upozornění. [Podklady a omezení](docs/v091/README.md)

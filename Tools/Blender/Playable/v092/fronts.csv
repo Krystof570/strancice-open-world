@@ -1,0 +1,30 @@
+id,edge,bays,entry,roof,rise,cover,wall,trim,feature,source
+14544857,10,2,1,hip,2.4,755047,e1d6c3,5a443e,canopy,hnědá střecha s jižním výstupkem
+79507271,2,1,0,flat,0,676969,c8c0af,524e46,shed,úzká vedlejší stavba
+14548054,6,4,0,hip,3,80473c,d9c8b3,634c44,loggia,šikmé severozápadní průčelí
+120277280,4,2,0,gable,1.3,794c40,e4dcd1,4a413b,garage,menší samostatný objekt
+14547155,1,3,2,hip,2.5,774c43,ebdfcd,52463f,canopy,tmavá krytina s bočním křídlem
+14547163,4,4,0,hip,2.7,b85837,e3cbaf,72442f,loggia,jasně červená krytina
+14547422,4,2,1,hip,1.95,b15139,efe2cb,59423a,canopy,nižší dům s červenou krytinou
+14547171,3,3,1,gable,2.1,44474a,dfdfd7,394342,dormer,tmavá krytina
+14545527,5,2,1,hip,2.2,775044,e4d2b7,675c50,canopy,lomený severní obrys
+14546043,2,3,0,gable,2.3,685c51,dbd3bd,4e4641,dormer,obdélník se šedohnědou střechou
+105276464,1,2,1,flat,0,694a40,c9c1b2,655d53,garage,garáž u komunikace
+120066017,3,1,0,flat,0,575853,d5d1c7,494844,garage,malá garáž při vjezdu
+105469807,3,3,1,gable,1.8,555454,e4e1d3,434b50,solar,tmavá plocha s rastrem panelů
+14546124,1,3,2,hip,1.96,585252,ddd6c9,56483f,canopy,tmavá střecha v zákrytu stromů
+14546183,10,2,0,hip,2.0,855a48,e6d8bf,6a5347,sharedE,západní polovina dvojdomu
+14546108,4,3,2,hip,2.35,a54f39,e7d3b8,604238,sharedW,východní polovina dvojdomu
+14546159,6,2,1,gable,1.45,575454,d8d8d0,4e5252,solar,tmavá krytina s rastrem
+14547295,7,3,1,hip,2.65,a15d46,e8dac0,625045,loggia,červenohnědá střecha šikmo k ulici
+14548348,1,2,1,gable,1.4,75675c,d3cbbb,514843,canopy,menší zalomený půdorys
+14546833,3,2,0,flat,0,c8c6ba,e6e4db,58595b,terrace,světlá plocha s přístavbou
+14545853,4,3,0,gable,1.85,a35944,e3ceb4,655548,canopy,úzké podélné stavení
+14545888,7,3,1,hip,2.18,515356,d8d9d4,42484a,loggia,tmavá střecha s výstupkem
+150548974,4,2,0,flat,0,cac8bd,e5e3d9,4e5353,terrace,první světlý obdélník
+150549415,4,2,1,flat,0,cac9bd,eae6dc,635345,terrace,druhý světlý obdélník
+155227483,3,2,1,flat,0,c2c3bd,e0dfda,4b4d50,terrace,třetí světlý obdélník
+150303416,3,2,0,flat,0,d1cfc7,ebe8de,52565c,terrace,čtvrtý světlý obdélník
+120500540,4,2,0,flat,0,766056,c3b8aa,584e46,shed,malá dvorní stavba
+120500612,4,1,0,flat,0,69615b,d2c7af,645248,shed,jižní dvorní stavba
+120500523,4,2,1,flat,0,635e54,cec4b0,5c5343,shed,vedlejší objekt pod stromy

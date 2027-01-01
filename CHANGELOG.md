@@ -1,5 +1,9 @@
 # Změny
 
+## V0.9.2 · webová hra
+
+29 vlastních půdorysných řešení, šest vjezdů, pět pěších tras v mapě a na radaru, dílčí index povrchů a čtyři nová stanoviště. [Podklady a omezení](docs/v092/README.md)
+
 ## V0.9.1 · webová hra
 
 Samostatné materiálové pozice budov a povrchů, společná výšková síť a odstranění nadbytečné vrstvy obou P+R. [Podklady a omezení](docs/v091/README.md)

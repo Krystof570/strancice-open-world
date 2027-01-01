@@ -1,0 +1,32 @@
+osa,typ,x,z,opakováno,zařazení,zjištění
+2536,skok_vysky,968.203,985.966,ano,terén,Okraj zeleně a přístup ve Vrbové. U konce přechod na polygon. Ruční kontrola výšky vstupu chybí.
+2619,skok_vysky,929.357,850.83,ano,lávka,"Průmět lávky protíná terén a kolejiště. Vzorek v úrovni země nevypovídá o průchodu lávkou ve výšce −7,55 m."
+2620,skok_vysky,920.67,862.817,ano,lávka,"Průmět lávky protíná terén a kolejiště. Vzorek v úrovni země nevypovídá o průchodu lávkou ve výšce −7,55 m."
+2620,pesina_kolize,918.02,866.405,ano,lávka,"Průmět lávky protíná terén a kolejiště. Vzorek v úrovni země nevypovídá o průchodu lávkou ve výšce −7,55 m."
+2621,skok_vysky,909.931,877.027,ano,lávka,"Průmět lávky protíná terén a kolejiště. Vzorek v úrovni země nevypovídá o průchodu lávkou ve výšce −7,55 m."
+2625,pesina_kolize,902.59,889.4,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+2626,pesina_kolize,902.59,889.4,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+2627,pesina_kolize,900.695,888.675,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+2628,pesina_kolize,900.22,888.34,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+2681,pesina_kolize,853.7,919.61,ano,napojení,"Osa končí uvnitř RÚIAN 14544661. Pěší vedení končí před Sokolovnou, obvodová stěna zůstává."
+2690,pesina_kolize,956.895,991.044,ano,obchozí trasa,"Lavička s výsadbou ve stínu domu. Zachován mobiliář, trasa po volné straně."
+2698,pesina_kolize,928.76,849.28,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+2699,pesina_kolize,927.08,848.25,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+2714,skok_vysky,1954.477,1638.643,ano,svah,"Nezpevněná cesta ve výrazném spádu. Více souvislých vzorků, bez prokázaného schodu. Ověřit sklon v terénu."
+2717,skok_vysky,1963.296,1635.224,ano,svah,"Nezpevněná cesta ve výrazném spádu. Více souvislých vzorků, bez prokázaného schodu. Ověřit sklon v terénu."
+2719,skok_vysky,1973.744,1605.885,ano,svah,"Nezpevněná cesta ve výrazném spádu. Více souvislých vzorků, bez prokázaného schodu. Ověřit sklon v terénu."
+2720,skok_vysky,1974.968,1603.647,ano,svah,"Nezpevněná cesta ve výrazném spádu. Více souvislých vzorků, bez prokázaného schodu. Ověřit sklon v terénu."
+2797,skok_vysky,860.498,911.84,ano,terén,"Spád k nádraží je i ve statické síti chodníku, ve stínu stromů. Ověřit schody, do té doby nezarovnávat."
+2804,skok_vysky,1786.47,745.596,ne,pod prahem,"Při opakovaném vzorkování v RC a po sjednocení pod 0,30 m."
+2930,skok_vysky,596.11,769.763,ne,pod prahem,"Při opakovaném vzorkování v RC a po sjednocení pod 0,30 m."
+3066,pesina_kolize,945.15,904.065,ano,obchozí trasa,V masce i v modelu je sloup u chodníku. Krátká odchylka pěší trasy.
+3140,pesina_kolize,917.866,951.072,ano,obchozí trasa,"Kmen a lem výsadby u zebry. Trasa kolem stromu, vyžaduje kontrolu pohybu u vozovky."
+3156,pesina_kolize,943.945,1081.559,ano,obchozí trasa,"Osa vede asi 0,4 m od stěny RÚIAN 14544555. Společná odchylka po volné straně. Prověřit šířku u kraje komunikace."
+3157,pesina_kolize,947.697,1085.037,ano,obchozí trasa,"Osa vede asi 0,4 m od stěny RÚIAN 14544555. Společná odchylka po volné straně. Prověřit šířku u kraje komunikace."
+3310,pesina_kolize,925.095,857.87,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+3311,pesina_kolize,925.09,859.24,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+3312,pesina_kolize,925.09,859.24,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+3313,pesina_kolize,928.76,849.28,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+3314,pesina_kolize,908.487,872.72,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+3315,pesina_kolize,908.51,873.54,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.
+3316,pesina_kolize,908.51,873.54,ano,výtah,Osa u výtahu nebo uvnitř šachty. Pevná maska ponechána. Ověřeno ovládání kabiny z obou prahů.

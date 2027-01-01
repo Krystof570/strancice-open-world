@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.9.2 · webová hra
+
+Stabilní webová V0.9.2 ve větvi codex/v092-urban-reconstruction vychází z 23dd04e. [Podklady a omezení](docs/v092/README.md)
+
 ## V0.9.1 · webová hra
 
 Stabilní sestavení sjednocuje V0.9 RC 94b4fd4 a V0.8.6 5ea4048. Větev codex/v091-unified-surfaces. [Podklady a omezení](docs/v091/README.md)
