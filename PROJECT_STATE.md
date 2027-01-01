@@ -150,3 +150,7 @@ Architektura ve větvi codex/v084-real-architecture vychází z 4d96015. Generá
 ## V0.9 RC · Sjednocený svět
 
 Větev codex/v09-unified-world obsahuje společné offline sestavení. Geometrie, počasí, pět grafických profilů a provoz jsou dostupné v jednom souboru. [Předání V0.9 RC](docs/v09/README.md)
+
+## V0.9.1 · Veřejná prostranství
+
+Webové V0.9.1 z větve codex/v091-public-spaces doplňuje zpevněné plochy a průchodnost při zachování vykreslování a provozu V0.9. [Předání V0.9.1](docs/v091/README.md)

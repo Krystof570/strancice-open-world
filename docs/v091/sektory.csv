@@ -1,0 +1,65 @@
+﻿Sektor;X;Z;Silniční vzorky;Pěší vzorky;Kolejové vzorky;Upravené polygony;Upravená plocha v sektoru [m²];Rozsah
+A1;0;0;48;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+B1;252;0;0;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+C1;504;0;0;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+D1;756;0;0;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+E1;1008;0;121;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+F1;1260;0;1014;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+G1;1512;0;384;244;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+H1;1764;0;253;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+A2;0;252;674;0;0;1;4557.42;Plošná rekonstrukce a ortofoto
+B2;252;252;302;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+C2;504;252;374;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+D2;756;252;410;28;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+E2;1008;252;352;271;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+F2;1260;252;1109;34;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+G2;1512;252;319;158;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+H2;1764;252;224;190;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+A3;0;504;873;166;880;0;0;Ortofoto a kontrola existující mapové vrstvy
+B3;252;504;121;286;1002;0;0;Ortofoto a kontrola existující mapové vrstvy
+C3;504;504;762;141;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+D3;756;504;1305;19;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+E3;1008;504;848;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+F3;1260;504;590;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+G3;1512;504;917;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+H3;1764;504;44;221;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+A4;0;756;747;0;78;0;0;Ortofoto a kontrola existující mapové vrstvy
+B4;252;756;905;0;242;0;0;Ortofoto a kontrola existující mapové vrstvy
+C4;504;756;799;118;1089;0;0;Ortofoto a kontrola existující mapové vrstvy
+D4;756;756;1071;1261;1047;21;2998.93;Plošná rekonstrukce a ortofoto
+E4;1008;756;1736;294;1124;6;2935.07;Plošná rekonstrukce a ortofoto
+F4;1260;756;930;216;636;3;624.33;Plošná rekonstrukce a ortofoto
+G4;1512;756;952;220;435;0;0;Ortofoto a kontrola existující mapové vrstvy
+H4;1764;756;44;9;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+A5;0;1008;780;282;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+B5;252;1008;1109;366;0;7;2264.58;Plošná rekonstrukce a ortofoto
+C5;504;1008;905;670;0;3;360.77;Plošná rekonstrukce a ortofoto
+D5;756;1008;836;208;0;4;241.67;Plošná rekonstrukce a ortofoto
+E5;1008;1008;1169;18;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+F5;1260;1008;653;421;0;3;418.98;Plošná rekonstrukce a ortofoto
+G5;1512;1008;537;0;174;0;0;Ortofoto a kontrola existující mapové vrstvy
+H5;1764;1008;1025;0;590;0;0;Ortofoto a kontrola existující mapové vrstvy
+A6;0;1260;295;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+B6;252;1260;707;268;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+C6;504;1260;667;121;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+D6;756;1260;845;567;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+E6;1008;1260;533;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+F6;1260;1260;82;183;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+G6;1512;1260;673;72;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+H6;1764;1260;1303;168;111;0;0;Ortofoto a kontrola existující mapové vrstvy
+A7;0;1512;621;42;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+B7;252;1512;407;271;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+C7;504;1512;0;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+D7;756;1512;627;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+E7;1008;1512;935;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+F7;1260;1512;422;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+G7;1512;1512;210;649;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+H7;1764;1512;403;806;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+A8;0;1764;482;436;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+B8;252;1764;956;84;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+C8;504;1764;938;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+D8;756;1764;320;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+E8;1008;1764;259;0;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+F8;1260;1764;474;5;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+G8;1512;1764;600;210;0;0;0;Ortofoto a kontrola existující mapové vrstvy
+H8;1764;1764;533;409;0;0;0;Ortofoto a kontrola existující mapové vrstvy

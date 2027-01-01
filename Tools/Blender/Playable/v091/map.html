@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa povrchů · Strančice Online V0.9.1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#ebf1ed;background:#162521;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1360px,94%);margin:2rem auto 3rem}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.1em 0;letter-spacing:-.043em}
+nav,label{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+nav{margin:1rem 0}
+a{color:#c3e3d0}
+button,select{font:inherit;color:inherit;background:#203d36;border:1px solid #608479;padding:.5rem .76rem;border-radius:.34rem}
+button{cursor:pointer}
+.panels{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:1.6rem}
+svg{display:block;width:100%;border:1px solid #3c584a;background:#1f382e}
+.surface{cursor:pointer;stroke:#0e2018;stroke-width:1.15;vector-effect:non-scaling-stroke}
+.surface:hover,.surface:focus,.chosen{stroke:#fffde8;stroke-width:2}
+aside{min-width:0}aside h2{margin-top:0}ol{padding-left:0;list-style:none;max-height:520px;overflow:auto}
+li button{width:100%;margin-bottom:.28rem;text-align:left}li button:hover,.active{background:#a5ccb6;color:#10271e}
+.note,footer{color:#b6c8bc}
+footer{margin-top:1.2rem}
+@media(max-width:740px){.panels{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>Mapa zpevněných ploch</h1>
+<p class="note">Strančice Online V0.9.1 · 2 016 × 2 016 m</p>
+<nav><label>Povrch <select id="filter"><option value="">Všechny</option></select></label>
+<button id="overview">Celá mapa</button>
+<a href="index.html">Herní srovnání</a></nav>
+<section class="panels">
+<svg id="map" viewBox="0 0 2016 2016" aria-label="Povrchy a mapové sektory. Sever je nahoře."></svg>
+<aside>
+<h2 id="title">Vyber plochu na mapě</h2>
+<p id="info" class="note"></p>
+<ol id="list"></ol>
+</aside>
+</section>
+<footer>Mapové osy © OpenStreetMap contributors. Zakreslení ploch vzniklo podle ortofota © ČÚZK a místních fotografií. Plocha se týká nových nebo přepracovaných polygonů.</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const kinds={asphalt:['Asfalt','#819591'],blocks:['Zámková dlažba','#e3c9a9'],concrete:['Beton','#dae1da'],stone:['Kamenná dlažba','#dea07b'],gravel:['Štěrk','#b9ac86']}
+const $=id=>document.getElementById(id)
+const map=$('map'),picker=$('filter'),list=$('list')
+const add=(tag,attrs,parent=map)=>{
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));parent.append(node)
+ return node
+}
+for(const [id,[label]] of Object.entries(kinds))picker.add(new Option(label,id))
+const line=p=>p.map(([x,z],i)=>(i?'L':'M')+x+','+z).join('')
+const area=({coordinates,type})=>(type==='Polygon'?[coordinates]:coordinates)
+ .flatMap(p=>p.map(r=>line(r)+'Z')).join('')
+for(let i=1;i<8;i++){
+ const a=i*252
+ add('path',{d:'M'+a+',0V2016M0,'+a+'H2016',stroke:'#426051','stroke-width':2})
+}
+for(const [a,b,k] of data.lines)add('path',{d:line([a,b]),stroke:k==='rail'?'#ad9587':'#6c8676','stroke-width':k==='rail'?2.8:1.8,fill:'none'})
+for(let i=0;i<64;i++){
+ const text=add('text',{x:(i%8)*252+11,y:Math.floor(i/8)*252+26,fill:'#b3cbbd','font-size':23})
+ text.textContent='ABCDEFGH'[i%8]+(1+Math.floor(i/8))
+}
+const layer=add('g',{})
+let selected='',items=[]
+function reset(){
+ selected='';map.setAttribute('viewBox','0 0 2016 2016')
+ $('title').textContent='Vyber plochu na mapě'
+ $('info').textContent=data.features.length+' ploch · '+data.added.toLocaleString('cs-CZ')+' m² nově zpevněno'
+ render()
+}
+function choose(f){
+ selected=f.id
+ $('title').textContent=f.name
+ $('info').textContent=kinds[f.surface][0]+' · '+f.area.toLocaleString('cs-CZ')+' m² · '+f.source
+ const path=items.find(a=>a[0]===f.id)?.[1]
+ if(path){
+  const b=path.getBBox(),d=Math.max(b.width,b.height,60)+48
+  map.setAttribute('viewBox',[(b.x+b.width/2-d/2),(b.y+b.height/2-d/2),d,d].join(' '))
+ }
+ render()
+}
+function render(){
+ layer.replaceChildren();list.replaceChildren();items=[]
+ for(const f of data.features){
+  if(picker.value&&picker.value!==f.surface)continue
+  const path=add('path',{d:area(f.geometry),fill:kinds[f.surface][1],'fill-rule':'evenodd',class:'surface'+(f.id===selected?' chosen':''),tabindex:0,'aria-label':f.name},layer)
+  items.push([f.id,path]);path.onclick=()=>choose(f)
+  path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(f)}}
+  const li=document.createElement('li'),b=document.createElement('button')
+  b.textContent=f.name;if(f.id===selected)b.className='active'
+  b.onclick=()=>choose(f);li.append(b);list.append(li)
+ }
+}
+picker.onchange=reset
+$('overview').onclick=reset
+reset()
+</script>
+</html>

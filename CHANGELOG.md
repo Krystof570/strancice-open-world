@@ -137,3 +137,7 @@ Nová vrstva mění devět regionálních budov, detailem doplňuje nádraží, 
 ## V0.9 RC · Sjednocený svět
 
 V0.9 RC slučuje architekturu a grafiku V0.8.4. Přidává tři stavby Ke Školce, výplně plotu, příjezdovou dlažbu a materiálové vlastnosti pro individuální modely. [Předání V0.9 RC](docs/v09/README.md)
+
+## V0.9.1 · Veřejná prostranství
+
+Sjednoceno 43 zpevněných ploch podle ortofota a vybraných záběrů. Přibyly individuální objekty přednádraží a opravy parkovacího značení, průchodů a překryvů na Pivovarské. [Předání V0.9.1](docs/v091/README.md)

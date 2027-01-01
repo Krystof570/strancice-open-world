@@ -1,0 +1,44 @@
+﻿ID;Místo;Povrch;Plocha [m²];Podklad
+stair-gravel;Nádraží · propustný pás u točitého schodiště;štěrk;8.95;Úsek 34 · štěrk s řídkou zelení. Okraj přibližný.
+station-annex;Nádraží · před přístavkem;zámková dlažba;100.49;ČÚZK · dlažba podél obou západních budov, úseky 34–35
+station-passage;Nádraží · ulička;zámková dlažba;40.66;Úsek 34 · zámková dlažba mezi sokly
+station-trackwalk;Nádraží · podél výpravní budovy;zámková dlažba;79.43;Úsek 34 · pás kostek mezi soklem a kolejovým okrajem
+south-lift;Nádraží · jižní výtah a přístřešek;zámková dlažba;327.51;Úseky 31, 33–34 · zámková dlažba a povrch pod lávkou
+north-lift;Nádraží · severní výtah;zámková dlažba;118.86;ČÚZK · cesta od výtahu k rozšířenému nástupu
+north-lot-core;Nádraží · západní část severního parkoviště;zámková dlažba;81.83;ČÚZK · pokračování existujícího parkoviště
+square-alley;Náměstí · prostor mezi severními domy;kamenná dlažba;101.94;ČÚZK · souvislá plocha mezi fasádami
+square-arcade;Náměstí · podloubí a pěší plocha;kamenná dlažba;152.14;ČÚZK · vstupní plocha u fasád 27498506 a 26715023
+square-south;Náměstí · jižní dvůr a vstupy;zámková dlažba;333.5;ČÚZK · plošná dlažba mezi jižními křídly
+village-stone;Náves · východní strana klínu;kamenná dlažba;65.37;ČÚZK a úsek 41 · klín zeleně ponechaný
+school-route;ZŠ · pěší plocha u tělocvičny;zámková dlažba;152.07;ČÚZK · školní nástup podél tělocvičny, oddělený travnatým pásem
+school-court;ZŠ · nástup mezi školními křídly;zámková dlažba;108.21;ČÚZK · viditelný dvůr mimo sportovní trávník
+ms-walk;MŠ · vstupní obsluha podél křídel;zámková dlažba;67.23;ČÚZK a úsek 65 · dlážděný vstup a vnitřní pěší pás
+shop-stalls-n;Obchodní areál · severní řada stání;beton;440.86;ČÚZK · samostatný pás stání
+shop-front;Obchodní areál · před prodejnou;zámková dlažba;471.0;ČÚZK · stání a pěší nástup podél severní fasády
+shop-stalls-w;Obchodní areál · západní stání;beton;177.67;ČÚZK · dvě větve kolmo k jízdnímu pásu
+shop-stalls-i;Obchodní areál · vnitřní západní stání;beton;92.36;ČÚZK · stání před boční stěnou
+rail-industry;Průmyslová · dvůr mezi halami;beton;294.5;ČÚZK · plochy jižně od 14544644
+hrdinu-yard;Hrdinů · dvůr jižně od přejezdu;beton;1040.71;ČÚZK · světle šedé díly v manipulačním prostoru
+square-court-east;Náměstí · pokračování dvora mezi fasádami;zámková dlažba;85.21;ČÚZK · pěší průchod stinnou částí dvora
+civic-corner;Revoluční · nároží u obecního domu;zámková dlažba;48.62;ČÚZK · klín navazující na obrubu a vstup
+football-east;Hřiště · zpevněný nástup u tribuny;beton;454.02;ČÚZK · světlý obdélník mimo trávník, vzhled materiálu přibližný
+west-industry;Západní okraj · manipulační dvůr;štěrk;4557.42;ČÚZK · zpevněná plocha mezi halami, jemný typ povrchu přibližný
+station-west;Nádraží · západní předprostor;asfalt;150.66;ČÚZK · jižní okraj asfaltu před přístavkem
+station-bus;Nádraží · příjezd a čekací prostor;asfalt;187.3;ČÚZK a úsek 31 · silniční předprostor před jižním výtahem
+north-bus;Průmyslová · severní nástup;asfalt;69.68;ČÚZK · zpevněné ústí Průmyslové a severní strana stanice
+north-road-apron;Průmyslová · prostor u trati;asfalt;91.8;ČÚZK · rozšířená plocha u protihlukové stěny
+south-lot-core;Nádraží · západní část jižního parkoviště;asfalt;222.07;ČÚZK · zpevněný nájezd podél zeleného ostrůvku
+square-north;Náměstí · severní stání;asfalt;168.89;ČÚZK · obrys stání a pás podél obruby
+square-middle;Náměstí · stání podél Revoluční;asfalt;148.62;ČÚZK · vrstevnice parkovacího pásu a ústí přechodu
+sokol-front;Sokolovna · podélná nástupní plocha;asfalt;252.83;ČÚZK a úsek 35 · plocha podél fasády, vstupní schody samostatně
+school-parking;Pivovarská · nástup a šikmá stání;asfalt;185.77;ČÚZK · dvě stání se souvislým jízdním pásem a severním vjezdem
+ms-gate;MŠ · stání a branka Ke Školce;asfalt;46.21;Úsek 65 a ČÚZK · stání s křížky před školkou
+ms-carpark;MŠ · zadní parkoviště;asfalt;305.85;ČÚZK · zpevněná plocha a vjezd z jihu, ponechán trávník a pěší větve
+shop-loop;Obchodní areál · hlavní parkoviště;asfalt;587.22;ČÚZK · zpevněné jízdní pásy a stání okolo prodejny
+rail-industry-east;Průmyslová · manipulační dvůr;asfalt;333.76;ČÚZK · východní přístup mezi halami a pásem zeleně
+hrdinu-parking;Hrdinů · parkování u kolejí;asfalt;477.5;ČÚZK · plocha mezi kolejemi a jižním objektem
+pond-access;Hrdinů · příjezd u rybníka;asfalt;146.52;ČÚZK · příjezd a zpevněný vstup mimo veřejnou vodu a břeh
+partyzanska-access;Partyzánská · zpevněný prostor mezi domy;asfalt;35.33;ČÚZK · souvislá plocha v místech vzorků 3156 a 3157
+football-north;Hřiště · severní zpevněný výklenek;asfalt;41.44;ČÚZK · plocha pod zázemím, oddělená od travnatého hřiště
+station-east-0;Nádraží · východní parkoviště;zámková dlažba;479.64;Hranice z V0.8.4A ověřené na ortofotu
+station-east-1;Nádraží · východní parkoviště;asfalt;1070.09;Hranice z V0.8.4A ověřené na ortofotu

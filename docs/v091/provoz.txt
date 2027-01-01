@@ -1,0 +1,47 @@
+walk
+Lift 1 up/down OK
+Lift 2 up/down OK
+Lift 3 up/down OK
+Lift 4 up/down OK
+Walk 10 10 m OK
+Walk 27 3 m OK
+Walk 31 3 m OK
+Walk 26 3 m OK
+Round 1 73 loaded 6.21 MiB tracked
+Round 2 73 loaded 4.87 MiB tracked
+PASS 160 seconds
+through
+Start 32
+Car [ 1269.9698676621601, 863.0167251403291 ] 2.634875828568263 gate false 0 NPC [ [ 1261.3248798520003, 853.8175861960419, 5.95 ] ]
+Car [ 1268.981427242708, 898.1318100272798 ] 3.505201236367299 gate false 0 NPC []
+32 Hrdinů • přejezd {
+  d: 35.04,
+  speed: 19.9,
+  frames: 299,
+  offset: 0.41,
+  z: 898.0477148876075
+}
+ride
+door 0 0 0 -5.6
+door 0 1 0 3.592
+door 1 0 1 -6.041
+door 1 1 1 6.132
+door 2 0 2 -3.956
+door 2 1 2 6.583
+dolni station 1 1 958.00 1 0
+sedadlo station 1 1 958.00 1 0
+schody station 1 1 958.00 1 0
+patro station 1 1 958.00 1 0
+motorovy out 1 0 959.89 0 0
+kabina out 1 0 996.09 0 0
+ridici out 1 2 1142.23 0 1
+jizda out 1 2 1194.14 0 1
+vychod turn 1 2 1976.51 0 0
+navrat-vychod station -1 undefined 958.00 1 0
+zapad turn -1 1 38.71 0 0
+navrat-zapad station 1 undefined 958.00 1 0
+prejezd out 1 undefined 1252.85 0 1
+PASS []
+clearance
+LOD 0 station area facets 78357 possible intersections 0
+LOD 1 station area facets 37618 possible intersections 0
