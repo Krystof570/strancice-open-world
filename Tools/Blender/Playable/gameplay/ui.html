@@ -1,0 +1,66 @@
+<style>
+:root{--ink:#12201e;--paper:#edf3e6;--accent:#d8ef9f;--muted:#a9c0b9;--line:#c3dfd331}
+#lifeBand{position:fixed;top:17px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:11px;color:var(--paper);background:#122421eb;line-height:1.24;font-size:13px;font-variant-numeric:tabular-nums}
+#lifeBand strong{color:var(--accent);font-weight:680;white-space:nowrap} #lifeBand small{white-space:nowrap;color:#c4d2cb}
+#lifeBand[hidden],#lifeFocus[hidden],#lifeJob[hidden]{display:none}
+#lifeFocus{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:22%;text-align:left;color:var(--paper);background:#102320ed;border:1px solid #d5f7c758;border-radius:12px;padding:10px 15px;display:flex;gap:11px;align-items:center;min-height:44px;font:600 14px system-ui;cursor:pointer;max-width:90vw}
+#lifeFocus kbd{padding:4px 7px;border-radius:5px;color:var(--ink);background:var(--accent);min-width:24px;text-align:center}
+#lifeFocus small{display:block;color:#a6c2b9;font-weight:450;margin-top:3px}
+#lifeJob{position:fixed;right:17px;bottom:26%;max-width:240px;padding:10px 13px;border-left:3px solid #e0b782;border-radius:7px;background:#182a26ec;color:#f1eee0;z-index:6;font-size:13px}
+#lifeJob strong{display:block;color:#f2d1a5;font-size:13px;letter-spacing:.02em}
+#lifeJob small{font-size:12px;color:#c9d5cb}
+#doorFade{position:fixed;inset:0;pointer-events:none;background:#111b18;opacity:0;z-index:14;transition:opacity 190ms ease}
+#doorFade.passing{opacity:1}#reticleLife{position:fixed;pointer-events:none;left:50%;top:50%;background:#eef6e2;border-radius:100%;width:4px;height:4px;box-shadow:0 0 3px #000b;z-index:4}
+#reticleLife[hidden]{display:none}
+#market{width:min(600px,94vw);max-width:94vw;max-height:88dvh;overflow:auto;background:#122420;color:var(--paper);border:1px solid #6c8d7b;border-radius:18px;padding:clamp(15px,3vw,27px);box-shadow:0 30px 90px #0008}
+#market .toprow,#market .ledger,#market .item,#market .lifeActions{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#market .lifeActions{justify-content:flex-start;flex-wrap:wrap;margin:12px 0}
+#market h2{color:#f5f4e8;font-size:clamp(22px,4vw,36px);line-height:1.05;letter-spacing:-.043em;margin:10px 0 8px}
+#market .ledger{background:#244039;border-radius:10px;border:1px solid var(--line);font-size:15px;margin:12px 0;padding:10px 12px}
+#market .ledger strong,#packClock{color:var(--accent)}
+#market .item{border-bottom:1px solid var(--line);padding:8px 0}
+#market button{background:var(--accent);color:var(--ink);font:650 13px system-ui;border:none;border-radius:7px;padding:8px 11px;margin:0;width:auto;cursor:pointer;flex:none}
+#market button:not(:disabled):hover{background:#eaffb8}
+#market button:disabled{background:#384b45;color:#d0d5c9;cursor:default}
+#market .quiet{color:#e6ede8;background:#2c4940;border:1px solid #7f9b864e}
+#market small,#packHours{color:#bfd0c5;line-height:1.35}
+#market #packMsg{color:#f6d2a3;min-height:0;margin:9px 0}
+#lifeVolume label{margin:8px 0}
+#packList select{font:13px system-ui;background:#2a433b;color:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px;max-width:100%}
+#packList select:focus,#market button:focus-visible,#lifeFocus:focus-visible{outline:2px solid #fbe0ad;outline-offset:3px}
+#lifeSigns{position:fixed;inset:0;z-index:4;pointer-events:none}
+#lifeSigns span{position:absolute;white-space:nowrap;transform:translate(-50%,-50%);padding:4px 9px;border-radius:3px;background:#1f4740;color:#eaf1dd;letter-spacing:.14em;font:750 11px system-ui;box-shadow:0 2px 6px #0005}
+body.lifeRoom #dash,body.lifeRoom #keys,body.lifeRoom #status,body.lifeRoom #mode,body.lifeRoom #compass,
+body.lifeRoom #service,body.lifeBus #dash,body.lifeBus #keys,body.lifeBus #status,body.lifeBus #mode{display:none!important}
+#packButton{z-index:7;right:16px;top:auto;bottom:100px;background:#182e28eb}
+#packButton[hidden]{display:none}
+@media(max-width:850px){#lifeBand{top:58px;font-size:11px;padding:6px 8px;margin:auto;gap:8px}#lifeJob{right:7px;bottom:26%;max-width:164px;font-size:11px}#lifeFocus{bottom:22%;font-size:12px}#packButton{bottom:89px}}
+@media(max-width:530px){#lifeJob{bottom:auto;top:112px;right:8px;max-width:149px}#lifeJob small{font-size:10px}#lifeBand{top:58px}#lifeFocus{bottom:19%;gap:7px;min-height:37px;padding:6px 10px}#market .item{flex-wrap:wrap}#market{border-radius:12px}}
+@media(max-height:520px){#lifeJob{top:auto;bottom:21%;right:8px;max-width:150px}#lifeBand{top:46px}#packButton{bottom:53px}}
+@media(prefers-reduced-motion:reduce){#doorFade{transition:none}}
+</style>
+<div id="lifeBand" hidden><small id="worldTime"></small><strong id="worldCash"></strong><small id="worldRoom"></small></div>
+<div id="lifeSigns" aria-hidden="true"></div>
+<div id="reticleLife" hidden></div>
+<aside id="lifeJob" hidden></aside>
+<div id="doorFade"></div>
+<button id="lifeFocus" type="button" hidden><kbd>E</kbd><span><b id="focusTitle"></b><small id="focusHint"></small></span></button>
+<button id="packButton">P · Batoh</button>
+<dialog id="market" aria-labelledby="packTitle">
+ <div class="toprow"><small id="packClock"></small><button id="packClose" class="quiet" autofocus>Zavřít</button></div>
+ <h2 id="packTitle"></h2><small id="packHours"></small>
+ <div class="ledger"><strong id="packCash"></strong><span id="packFood"></span></div>
+ <div id="packList"></div>
+ <div class="lifeActions" id="packActions"></div>
+ <p role="status" id="packMsg"></p>
+ <small id="packTip"></small>
+</dialog>
+<template id="lifeVolumeInputs">
+ <details id="lifeVolume"><summary>Prostorový zvuk</summary>
+  <label>Prostředí<input id="volume-ambient" type="range" min="0" max="1" step=".05"></label>
+  <label>Vozidla<input id="volume-vehicles" type="range" min="0" max="1" step=".05"></label>
+  <label>Kroky a interakce<input id="volume-effects" type="range" min="0" max="1" step=".05"></label>
+  <label>Železnice<input id="volume-train" type="range" min="0" max="1" step=".05"></label>
+ </details>
+</template>
+<style>body.lifeRoom footer,body.lifeBus footer{display:none!important} #lifeSigns span[hidden]{display:none}</style>
