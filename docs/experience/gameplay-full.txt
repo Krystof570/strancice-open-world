@@ -1,0 +1,8 @@
+Car started {'x': 308.5, 's': 1199.54, 'y': 1.5707963267948966, 'v': 0, 'turn': 0, 'i': 0}
+Drove and parked 326.85459195889075 1197.72
+Shelf, basket, checkout, receipt, consumed food
+Exited grocery
+Collected litter 0 2
+Collected litter 1 6
+Collected litter 2 7
+Job, mid-task save, reload, paid once, completed save and reload

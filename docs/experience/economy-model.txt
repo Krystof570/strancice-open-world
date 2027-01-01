@@ -1,0 +1,2 @@
+PASS atomic sale, full/cash/closed guards, receipts, stash, idempotent rewards, unlock, task order and legacy inventory migration
+PASS room bounds, furniture collision and item line of sight

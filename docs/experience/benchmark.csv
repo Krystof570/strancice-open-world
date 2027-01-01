@@ -1,0 +1,9 @@
+scena,sestava,fps,fps_1pct_low,p95_frame_ms,draw_calls,triangles,vrcholy_buffer_bytes,frames,raster,pending_start,pending_end
+station:2,Gameplay,3.167,1.76,558.0,115.03,221503.03,29255448,38,256x160,0,0
+gardens:2,Gameplay,5.415,2.34,339.9,42.52,90636.66,28347476,65,256x160,0,0
+traverse:2,Gameplay,2.75,1.14,818.3,85.4,139798.54,36970384,33,256x160,0,52
+station:4,Gameplay,1.0,0.829,1206.9,205,394445,47122320,12,256x160,0,0
+station:2,Experience,2.666,1.269,737.0,123.03,223514.03,29506920,32,256x160,0,0
+gardens:2,Experience,5.0,2.379,394.6,46.38,81470.07,28598948,60,256x160,0,0
+traverse:2,Experience,3.917,1.089,756.7,98.06,152203.25,37805826,47,256x160,0,24
+station:4,Experience,1.083,0.711,1405.8,214,398163,47928144,13,256x160,0,0

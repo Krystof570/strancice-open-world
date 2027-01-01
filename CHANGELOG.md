@@ -1,5 +1,9 @@
 # Změny
 
+## Hráč a vozidla
+
+Přibylo vozidlo s fyzikou v pevném kroku, nová geometrie autobusů a vozů, řízené dveře, použitelná kabina s přístroji, postupný přechod po schodech a artikulované postavy. Samostatně lze nastavit zorné pole i pohupování. [Předání](docs/experience/README.md)
+
 ## Život v obci · hratelnost
 
 Do hry přibyly vstupy do vybavených místností, odebírání zboží a účtenka, tři zakázky, sytost a rychlé volby, automatické uložení, světla vozu a procedurální prostorový zvuk. [Podrobnosti](docs/gameplay/README.md)

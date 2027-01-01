@@ -1,0 +1,1 @@
+PASS offline gallery scene selection, embedded photos and split slider

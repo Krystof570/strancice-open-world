@@ -1,0 +1,2 @@
+Boarded train, stairs up, sat while moving, completed 1816 steps, stairs down and platform exit
+PASS train

@@ -1,0 +1,17 @@
+{
+  "build": "Strancice_Experience.html",
+  "browser": "156.0.8078.79",
+  "profiles": 5,
+  "errors": [],
+  "samples": [
+    {
+      "bytes": 21578466,
+      "buffers": 1030,
+      "heap": 181859500,
+      "fps": 5.1431510372021325
+    }
+  ],
+  "seconds": 6.74,
+  "cycles": 1,
+  "status": "PASS"
+}

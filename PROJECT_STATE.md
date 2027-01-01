@@ -1,5 +1,9 @@
 # Stav projektu
 
+## Hráč a vozidla
+
+Větev `codex/realistic-player-vehicles` přidává řízení a kabinu Lípy, pohyb i sezení v autobusu, úpravy interiéru CityElefantu, artikulované postavy a nastavitelnou kameru. Vychází z `3eeac3a`. Sestavení používá shodný svět, mřížku kolizí a formát uložení. [Předání](docs/experience/README.md)
+
 ## Život v obci · hratelnost
 
 Větev codex/advanced-gameplay přidává na V094 Performance hratelné interiéry čekárny a potravin, nákupy, úschovnu, zakázky, cestování autobusem a verzovaný postup. Samostatný adaptér přebírá runtime V095. [Hra a sestavení](docs/gameplay/README.md)

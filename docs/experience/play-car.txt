@@ -1,0 +1,4 @@
+Walked then ran on the existing paved approach
+Door selection checked next to traffic and a static obstacle {'parked': [327, 1199.54], 'wall': [327, 1199.54, -1]}
+Door animation, cockpit, controls, braking, reverse and repeated safe exit
+PASS car

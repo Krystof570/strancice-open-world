@@ -1,0 +1,17 @@
+{
+  "build": "experience-fixture.html",
+  "browser": "156.0.8078.79",
+  "profiles": 5,
+  "errors": [],
+  "samples": [
+    {
+      "bytes": 20915394,
+      "buffers": 1030,
+      "heap": 230388071,
+      "fps": 6.667111140742709
+    }
+  ],
+  "seconds": 18.49,
+  "cycles": 1,
+  "status": "PASS"
+}

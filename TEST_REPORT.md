@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## Hráč a vozidla
+
+Praktické jízdy a regresní zkoušky jsou zaznamenány v [protokolu Hráč a vozidla](docs/experience/TESTS.md). Ověření V0.9.5 používá jeho kód nad náhradními podklady a zdokumentovanými modely střech.
+
 ## Život v obci · hratelnost
 
 Chromium prošlo jízdou autem k prodejně, nákupem, konzumací, placeným úklidem a opakovaným načtením. Opakovaná zkouška dokončila 19 cyklů v obou interiérech. Prošly také grafické profily, automatické ukládání a migrace V094. [Protokoly](docs/gameplay/TESTS.md)
