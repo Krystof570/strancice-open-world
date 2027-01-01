@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.9.2 · codex/v092-realistic-environment
+
+Vychází z V0.9.1 na 2ebdd4f. Evidence uvádí u každé z 42 staveb výšku střechy, zdroj, míru jistoty a chybějící podklady k průčelí. [Hratelný offline export, dokumentace a známé nedostatky](docs/v092/README.md). [Postup sestavení](Tools/Blender/Playable/v092/README.md).
+
 ## V0.8.5 · codex/v085-world-integrity
 
 Webová verze vychází z grafické V0.8.4. Při kontrole zůstaly zdrojové vrstvy RÚIAN, OSM, trasa S9 a model soupravy shodné. Přehled přístupu ke zdrojům, pokrytí i zbývající nálezy obsahuje [přejímka V0.8.5](docs/v085/testy.md).

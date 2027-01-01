@@ -1,0 +1,22 @@
+Rudé armády 69.9 0.051 0.051 0.37 OK OK
+Revoluční 37.3 0.035 0.035 0.71 OK OK
+Průmyslová 84.7 0.035 0.035 0.65 OK OK
+Úzká 94.6 0.044 0.044 0.04 OK OK
+Rudé armády 77 0.022 0.022 1.19 OK OK
+Partyzánská 107.7 0.056 0.056 4.05 OK OK
+Revoluční 80.6 0.026 0.026 2.7 OK OK
+Revoluční 94.5 0.067 0.067 4.07 OK OK
+Ke Školce 43.4 0.069 0.069 0.62 OK OK
+Na Vráž 129.8 0.12 0.12 4.78 OK OK
+Hrdinů 95.3 0.014 0.014 0.09 OK OK
+8. května 80.5 0.032 0.032 0.05 OK OK
+K Pískovně 94.9 0.024 0.024 1.08 OK OK
+U Parku 92.9 0.093 0.093 3.91 OK OK
+Spojovací 119.1 0.085 0.085 4.06 OK OK
+Sokolská 69.6 0.055 0.055 0.5 OK OK
+Březová 90.5 0.054 0.054 2.61 OK OK
+Pivovarská 70.3 0.065 0.065 1.97 OK OK
+Pražská 149 0.064 0.064 3.47 OK OK
+V Březince 102.3 0.056 0.056 5.07 OK OK
+Hrdinů 14.4 0.048 0.048 0.72 OK OK
+Družstevní 64.5 0.149 0.149 1.84 OK OK

@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.9.2 · zkoušky prostředí a provozu
+
+Kontrola půdorysů a střech, World Integrity Validator, 22 simulovaných jízd, průjezd autem přes Hrdinů, průchod CityElefantem, čtyři výtahy, 73 míst a pět grafických profilů. Výsledky i měření na Intel HD 4600 v [přejímce V0.9.2](docs/v092/README.md).
+
 ## V0.8.5 · model a hratelnost
 
 Automat prověřil 441 sektorů. Prošlo 22 zkušebních jízd autem, čtyři simulace vlakového jízdního řádu, šest dveří v praktickém průchodu a obě směrové jízdy s výstupem po návratu. V testovaném 3D obrysu skříní po opravách 0 zásahů v obou LOD. [Zkoušky a limity](docs/v085/testy.md).

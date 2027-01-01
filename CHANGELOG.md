@@ -1,5 +1,11 @@
 # Změny
 
+## V0.9.2 · architektura a prostředí
+
+- Zpřesněno 42 střešních a obvodových modelů s půdorysy RÚIAN. Dvě uliční strany, střešní panely a komíny vycházejí z fotografií nebo detailního ortofota.
+- Doplněny čtyři souvislé plochy, dvě ověřené pěší obchůzky a opraveno odvozené oplocení ve stáních a vjezdech.
+- Vyhledávání povrchu pracuje s menšími buňkami v existujících dlaždicích. Obloha se stínuje až po neprůhledné scéně. [Mapa a galerie](docs/v092/README.md).
+
 ## V0.8.5 · kontrola světa
 
 Přestavěné zebry a nástupy, přemístěné překážky, upravený průjezdný obrys u nástupiště a východního mostu. Opravené překryvy a pořadí vrstvy skel CityElefantu. Součástí vydání je opakovatelný validator a offline atlas.

@@ -75,10 +75,10 @@
     "title": "Ke Školce · domy po směru k Revoluční",
     "camera": [
       1366.5,
-      945,
-      1331,
-      935,
-      -0.018,
+      951.22,
+      1330.3,
+      942.5,
+      -0.025,
       0
     ],
     "references": [
@@ -135,7 +135,7 @@
     "references": []
   },
   "crossing": {
-    "title": "Hrdinů · pohled řidiče u přejezdu",
+    "title": "Hrdinů · pohled po směru jízdy u přejezdu",
     "camera": [
       1302.7,
       882.8,

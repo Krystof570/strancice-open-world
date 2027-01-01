@@ -27,7 +27,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path')
    if(!renderer||renderer.includes('SwiftShader'))throw Error('No accelerated WebGL')
    await p.uncheck('#adaptive')
    await p.click('#resume')
-   const cases=[0,11,26,32,35,27]
+   const cases=process.env.STRANCICE_PERF_PLACES?.split(',').map(Number)||[0,11,26,32,35,27]
    for(const i of cases){
     await p.selectOption('#place',String(i))
     await p.evaluate(()=>document.activeElement.blur())
@@ -41,16 +41,17 @@ const {pathToFileURL}=require('node:url'),path=require('node:path')
     await p.mouse.click(683,384)
     await p.waitForFunction(()=>document.pointerLockElement)
     const result=await p.evaluate(async()=>{
-     const frame=()=>new Promise(r=>requestAnimationFrame(r)),times=[],scene=document.querySelector('#scene')
+     const frame=()=>new Promise(r=>requestAnimationFrame(r)),times=[],cpu=[],scene=document.querySelector('#scene')
      const y=playStats.yaw
      for(let j=0;j<=140;j++){
       const now=await frame()
       scene.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:j%40<20?5:-5}))
       if(j===20)window.draws=0
-      if(j>=20)times.push(now)
+      if(j>=20){times.push(now);cpu.push(playStats.drawMs)}
      }
      const durations=times.slice(1).map((v,i)=>v-times[i]).sort((a,b)=>a-b)
      return {draws:Math.round(window.draws/120),profile:playStats.profile,width:scene.width,height:scene.height,
+      cpuMs:+(cpu.reduce((a,b)=>a+b,0)/cpu.length).toFixed(1),
       hz:+(120000/(times.at(-1)-times[0])).toFixed(1),p95ms:+durations[113].toFixed(1),
       rotation:+Math.abs(y-playStats.yaw).toFixed(3),pending:playStats.pending,gl:scene.getContext('webgl2').getError()}
     })

@@ -1,0 +1,4 @@
+V091 ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000416) Direct3D11 vs_5_0 ps_5_0, D3D11)
+V091 11 {"draws":121,"profile":2,"width":752,"height":423,"cpuMs":2.6,"hz":11.7,"p95ms":100.1,"rotation":0.3,"pending":0,"gl":0}
+V092 ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000416) Direct3D11 vs_5_0 ps_5_0, D3D11)
+V092 11 {"draws":122,"profile":2,"width":752,"height":423,"cpuMs":5.4,"hz":9.9,"p95ms":116.9,"rotation":0.3,"pending":0,"gl":0}
