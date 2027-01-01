@@ -1,0 +1,176 @@
+{
+  "forecourt": {
+    "title": "Nádraží · jižní přednádraží",
+    "camera": [
+      886.8,
+      902.2,
+      902.5,
+      890.2,
+      -0.09,
+      2
+    ],
+    "references": [
+      "0039_0267",
+      "0039_0246"
+    ]
+  },
+  "southlift": {
+    "title": "Nádraží · výtah, přístřešek a stojany",
+    "camera": [
+      909.25,
+      888.56,
+      913.62,
+      884.22,
+      -0.14,
+      0
+    ],
+    "references": [
+      "0039_0247",
+      "0039_0251"
+    ]
+  },
+  "stationwalk": {
+    "title": "Nádraží · sokl výpravní budovy a průchod podél kolejí",
+    "camera": [
+      888.91,
+      881.56,
+      878.7,
+      884,
+      0.038,
+      0
+    ],
+    "references": [
+      "0039_0269",
+      "0039_0270",
+      "0039_0271"
+    ]
+  },
+  "passage": {
+    "title": "Nádraží · zámková dlažba mezi sokly",
+    "camera": [
+      867.16,
+      885.7,
+      867.45,
+      896.15,
+      -0.045,
+      0
+    ],
+    "references": [
+      "0039_0273"
+    ]
+  },
+  "platformnorth": {
+    "title": "Nádraží · severní nástupiště",
+    "camera": [
+      916,
+      859.1,
+      895.4,
+      859.9,
+      -0.16,
+      0
+    ],
+    "references": []
+  },
+  "platformsouth": {
+    "title": "Nádraží · jižní nástupiště a bezpečnostní pás",
+    "camera": [
+      933.3,
+      873.15,
+      905.3,
+      874.2,
+      -0.18,
+      0
+    ],
+    "references": []
+  },
+  "bridgeside": {
+    "title": "Nádraží · lávka a schodiště",
+    "camera": [
+      907.3,
+      888.3,
+      922,
+      856.2,
+      -0.15,
+      9
+    ],
+    "references": [
+      "0039_0260",
+      "0039_0263"
+    ]
+  },
+  "northentry": {
+    "title": "Nádraží · severní výtah a přístup",
+    "camera": [
+      940,
+      837.6,
+      929,
+      848.2,
+      -0.07,
+      0
+    ],
+    "references": []
+  },
+  "square": {
+    "title": "Náměstí · dlažba, zeleň a vstupy",
+    "camera": [
+      913,
+      971,
+      943,
+      967,
+      -0.91,
+      37
+    ],
+    "references": []
+  },
+  "primary": {
+    "title": "Pivovarská · nástup u školy",
+    "camera": [
+      722,
+      1102,
+      740,
+      1119,
+      -0.26,
+      3
+    ],
+    "references": []
+  },
+  "sokolska": {
+    "title": "Sokolská · průběh chodníku a opěrné zdi",
+    "camera": [
+      869,
+      918.6,
+      848,
+      902,
+      -0.38,
+      4
+    ],
+    "references": [
+      "0039_0291",
+      "0039_0297"
+    ]
+  },
+  "schoolwest": {
+    "title": "Ke Školce · doložené střechy a uliční fasády",
+    "camera": [
+      1366.5,
+      951.22,
+      1330.3,
+      942.5,
+      -0.025,
+      0
+    ],
+    "references": []
+  },
+  "row": {
+    "title": "Nad tratí · zaměřené střechy bytových domů",
+    "camera": [
+      1125.7,
+      777,
+      1151.3,
+      798.1,
+      -0.44,
+      20
+    ],
+    "references": []
+  }
+}

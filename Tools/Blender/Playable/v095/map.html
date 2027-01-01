@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa V0.9.5 · Strančice Online</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#172521;color:#e3eee8}
+body{margin:0 auto;max-width:1450px;padding:1.15rem}
+h1{font-size:clamp(1.3rem,3vw,2.1rem);margin:.1rem 0 .6rem}
+nav{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1rem}
+button,select,input{font:inherit;background:#253e35;color:inherit;border:1px solid #6e9281;padding:.42rem .65rem;border-radius:.28rem}
+button{cursor:pointer}
+a{color:#ade0c6}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(17rem,1fr);gap:1rem}
+svg{width:100%;height:auto;background:#243831;border:1px solid #658375;border-radius:.38rem}
+.surface{cursor:pointer;vector-effect:non-scaling-stroke;stroke-width:.7;stroke:#0f2623}
+.surface:focus,.surface:hover,.surface.chosen{stroke:#fff4bb;stroke-width:2}
+aside h2{margin:.08rem 0;font-size:1.19rem}
+ul{list-style:none;padding:0;max-height:52vh;overflow:auto}
+li button{width:100%;text-align:left;margin-bottom:.3rem}
+button:hover,.selected{background:#a9d8bd;color:#152720}
+p{margin:.4rem 0}
+.note{color:#b4ccc0}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+<h1>Mapa úprav Strančic V0.9.5</h1>
+<nav>
+ <label>Zdroj <select id="source"><option value="">Všechny</option><option value="DTM">DTM</option><option value="Foto">Fotografie a ortofoto</option><option value="RÚIAN">Stavby podle RÚIAN</option></select></label>
+ <label>Druh <select id="kind"><option value="">Všechny</option></select></label>
+ <label>Místo <input id="query" type="search" placeholder="Název nebo ID"></label>
+ <button id="reset">Celá mapa</button>
+ <a href="index.html">Porovnání ve hře</a>
+</nav>
+<main>
+ <svg id="map" viewBox="0 0 2016 2016" aria-label="Mapa Strančic v metrech, sever nahoře"></svg>
+ <aside>
+  <h2 id="title">Výběr na mapě</h2>
+  <p id="description" aria-live="polite"></p>
+  <p class="note" id="count"></p>
+  <ul id="items"></ul>
+ </aside>
+</main>
+<p class="note">Zobrazená plocha má 2 016 × 2 016 m. Mřížka dělí mapu na 441 sektorů. Zdroj hranic DTM Středočeského kraje, stav 30. 11. 2026, výdej ČÚZK. Doplněné vrstvy © ČÚZK a © OpenStreetMap contributors (ODbL).</p>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id)
+const map=$('map'), list=$('items')
+const palette=new Map([
+ ['provozní plocha pozemní komunikace','#9ba8a3'],['chodník','#f1c79a'],
+ ['parkoviště, odstavná plocha','#8facbe'],['nájezd','#c99ab4'],
+ ['manipulační plocha','#a6c4a0'],['přidružená plocha pozemní komunikace','#b7b29f'],
+ ['Zeleň podle DTM','#77a962'],['Zpevnění podle fotografií','#dcbf6e'],
+ ['Stavba','#dca58a']
+])
+function add(tag,attrs,at=map){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value))
+ at.append(node);return node
+}
+const path=p=>p.map(([x,z],i)=>(i?'L':'M')+x+','+z).join('')
+const polygon=g=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).flatMap(p=>p.map(r=>path(r)+'Z')).join('')
+for(let t=100;t<2016;t+=100)add('path',{d:`M${t},0V2016M0,${t}H2016`,stroke:'#465f54','stroke-width':1.2})
+for(const [a,b,k] of data.lines)add('path',{d:path([a,b]),stroke:k==='rail'?'#d0a599':'#7b9389','stroke-width':k==='rail'?3:1.7})
+for(const k of [...new Set(data.features.map(f=>f.kind))].sort((a,b)=>a.localeCompare(b,'cs'))) $('kind').add(new Option(k,k))
+const shapes=add('g',{})
+const norm=s=>s.toLocaleLowerCase('cs').normalize('NFD').replace(/\p{Diacritic}/gu,'')
+let selection=null
+const model=new Map()
+function render(){
+ const name=norm($('query').value.trim()),kind=$('kind').value,source=$('source').value
+ const matches=data.features.filter(f=>(!kind||kind===f.kind)&&(!source||source===f.source)&&
+   (!name||norm(f.title+' '+f.id+' '+f.kind).includes(name)))
+ list.replaceChildren();shapes.replaceChildren();model.clear()
+ for(const f of matches){
+  const node=add('path',{d:polygon(f.geometry),fill:palette.get(f.kind)||'#d6c1a8','fill-rule':'evenodd',
+     class:'surface'+(f.id===selection?' chosen':''),tabindex:0,'aria-label':f.title},shapes)
+  model.set(f.id,node)
+  const li=document.createElement('li'), button=document.createElement('button')
+  button.textContent=f.title;button.classList.toggle('selected',f.id===selection)
+  li.append(button);list.append(li)
+  node.onclick=button.onclick=()=>choose(f)
+  node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(f)}}
+ }
+ $('count').textContent=matches.length+' z '+data.features.length+' položek'
+}
+function choose(f){
+ const b=model.get(f.id).getBBox(),d=Math.max(b.width,b.height,35)+30
+ map.setAttribute('viewBox',[(b.x+b.width/2-d/2),(b.y+b.height/2-d/2),d,d].join(' '))
+ selection=f.id;$('title').textContent=f.title;$('description').textContent=f.detail
+ render()
+}
+function reset(){
+ map.setAttribute('viewBox','0 0 2016 2016');selection=null
+ $('title').textContent='Výběr na mapě';$('description').textContent=data.summary
+ render()
+}
+for(const id of ['source','kind','query']) $(id).oninput=reset
+$('reset').onclick=reset
+reset()
+</script>
+</html>
