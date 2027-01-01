@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.9.3 · webová hra
+
+Prošlo 441 sektorů, 196 362 porovnání výšek, 22 tras auta, 77 míst, čtyři výtahy, šest dveří S9, oba obraty a pět profilů v Chromiu. Zůstává 27 upozornění na původních pěších osách. Srovnání zahrnuje 20 dvojic herních snímků ze tří verzí. [Podklady a omezení](docs/v093/README.md)
+
 ## V0.9.2 · webová hra
 
 Prošly výtahy, 77 stanovišť, 29 střech proti RÚIAN, 22 tras a kontrola 441 sektorů. Doporučené pěší obchůzky jsou vedené odděleně od zdrojových os. [Podklady a omezení](docs/v092/README.md)

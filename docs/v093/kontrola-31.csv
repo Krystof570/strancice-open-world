@@ -1,0 +1,32 @@
+id,type,x,z,detail,confidence,severity,status,image,note
+osa-2536,skok_vysky,968.203,985.966,"2 vzorků, {'name': 'Vrbová', 'kind': 'paths', 'delta': -0.3027357421487302}",střední,P2,přetrvává,,
+osa-2619,skok_vysky,929.357,850.83,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3075868923077216}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2620,skok_vysky,920.67,862.817,"2 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7183965381612474}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2620,pesina_kolize,918.02,866.405,"5 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2621,skok_vysky,909.931,877.027,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.7182795424488866}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2625,pesina_kolize,902.59,889.4,"1 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2626,pesina_kolize,902.59,889.4,"1 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2627,pesina_kolize,900.695,888.675,"2 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2628,pesina_kolize,900.22,888.34,"1 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2681,pesina_kolize,853.7,919.61,"3 vzorků, {'name': ''}",střední,P2,přetrvává,,
+osa-2690,pesina_kolize,956.895,991.044,"3 vzorků, {'name': 'Náměstí Emila Kolbena'}",střední,P2,přetrvává,,
+osa-2698,pesina_kolize,928.76,849.28,"4 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2699,pesina_kolize,927.08,848.25,"3 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-2714,skok_vysky,1954.978,1637.902,"10 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3129881994844901}",střední,P2,přetrvává,,
+osa-2717,skok_vysky,1963.296,1635.224,"9 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.34318425879321524}",střední,P2,přetrvává,,
+osa-2719,skok_vysky,1973.744,1605.885,"3 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3004296925589003}",střední,P2,přetrvává,,
+osa-2720,skok_vysky,1974.968,1603.647,"4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3473584843558051}",střední,P2,přetrvává,,
+osa-2797,skok_vysky,860.498,911.84,"4 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.3041258666666984}",střední,P2,přetrvává,,
+osa-2804,skok_vysky,1786.47,745.596,"2 vzorků, {'name': '', 'kind': 'paths', 'delta': 0.3489290813542516}",střední,P2,pod prahem při opakovaném vzorkování,,
+osa-2930,skok_vysky,596.11,769.763,"6 vzorků, {'name': '', 'kind': 'paths', 'delta': -0.32528296802473333}",střední,P2,pod prahem při opakovaném vzorkování,,
+osa-3066,pesina_kolize,945.15,904.065,"1 vzorků, {'name': ''}",střední,P2,přetrvává,,
+osa-3140,pesina_kolize,917.866,951.072,"1 vzorků, {'name': ''}",střední,P2,přetrvává,,
+osa-3156,pesina_kolize,943.945,1081.559,"4 vzorků, {'name': ''}",střední,P2,pod prahem při opakovaném vzorkování,,
+osa-3157,pesina_kolize,947.697,1085.037,"1 vzorků, {'name': ''}",střední,P2,pod prahem při opakovaném vzorkování,,
+osa-3310,pesina_kolize,925.095,857.87,"3 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-3311,pesina_kolize,925.09,859.24,"3 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-3312,pesina_kolize,925.09,859.24,"1 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-3313,pesina_kolize,928.76,849.28,"1 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-3314,pesina_kolize,908.487,872.72,"2 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-3315,pesina_kolize,908.51,873.54,"2 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.
+osa-3316,pesina_kolize,908.51,873.54,"2 vzorků, {'name': ''}",střední,P2,přetrvává,,Víceúrovňová trasa se šachtou nebo schodištěm. Půdorysný vzorek nevyjadřuje průchod lávkou. Viz samostatný test výtahu a dveří.

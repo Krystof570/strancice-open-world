@@ -1,0 +1,48 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strančice Online · Proměny ulic</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vh 4vw;background:#131918;color:#eff3ea;font:16px/1.5 system-ui;max-width:1330px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+b{color:#f9b36b;letter-spacing:2px;font:700 13px monospace}small,footer{color:#bbccc8;font-size:14px}
+h1{font-size:clamp(23px,3vw,40px);margin:.35em 0;letter-spacing:-.03em}
+select,button{color:inherit;background:#25312f;border:1px solid #53655f;font:inherit;border-radius:7px;cursor:pointer;padding:9px;max-width:100%}button{padding:9px 16px}
+button:hover,select:hover{border-color:#f9b36b}
+figure{margin:1em auto;position:relative;overflow:hidden;border-radius:10px;aspect-ratio:960/544;--at:50%;background:#213231;touch-action:pan-y;cursor:ew-resize}
+img{position:absolute;width:100%;height:100%;user-select:none;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+figure:after{content:"";position:absolute;height:100%;width:2px;background:#ffbc74;left:var(--at);top:0}
+label{position:absolute;top:3%;left:2%;padding:5px 12px;border-radius:6px;background:#131918e0;font-size:14px;font-weight:600}
+#new{left:auto;right:2%}input{width:100%;margin:0 0 12px;accent-color:#ffbc74}
+@media(max-width:720px){header small{display:none}nav{gap:5px}select{width:100%}figure{border-radius:4px}label{font-size:12px}h1{width:100%}}
+</style>
+<header><b>STRANČICE ONLINE &nbsp; / &nbsp; V0.9</b><small>Stejná kamera v obou verzích · snímky přímo ze hry</small></header>
+<nav><h1 id="heading"></h1><select id="scene" aria-label="Místo a verze"></select></nav>
+<figure><img id="right" alt="Po úpravě"><img id="left" alt="Před úpravou"><label id="old"></label><label id="new"></label></figure>
+<input id="split" type="range" min="0" max="100" aria-label="Podíl staršího snímku" value="50">
+<nav><button id="prev">← Zpět</button><b id="index"></b><button id="next">Další →</button></nav>
+<p><small>Táhněte po obrázku nebo použijte posuvník. Na další místo přejdete klávesami A a D. Pohyb postav, počasí a animace se mohou mezi snímky mírně lišit.</small></p>
+<footer>Podklady © ČÚZK · © OpenStreetMap contributors (ODbL)</footer>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),fig=document.querySelector('figure'),menu=el('scene'),split=el('split')
+data.forEach(([title,n],i)=>menu.add(new Option('V0.9.'+(n-1)+' → '+n+'   ·   '+title,i)))
+function show(i){
+ i=(i+data.length)%data.length
+ const [title,n,l,r]=data[i]
+ menu.selectedIndex=i
+ el('left').src=l;el('right').src=r
+ el('heading').textContent=title
+ el('old').textContent='V0.9.'+(n-1);el('new').textContent='V0.9.'+n
+ el('index').textContent=String(i+1).padStart(2,'0')+' / '+data.length
+}
+menu.onchange=()=>show(menu.selectedIndex)
+el('next').onclick=()=>show(menu.selectedIndex+1)
+el('prev').onclick=()=>show(menu.selectedIndex-1)
+onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target===menu)return
+ if(e.code==='KeyA')el('prev').click()
+ if(e.code==='KeyD')el('next').click()}
+split.oninput=()=>fig.style.setProperty('--at',split.value+'%')
+fig.onpointerdown=e=>{fig.setPointerCapture(e.pointerId);fig.onpointermove(e)}
+fig.onpointermove=e=>{if(fig.hasPointerCapture(e.pointerId)){
+ const box=fig.getBoundingClientRect();split.value=100*(e.clientX-box.left)/box.width;split.oninput()}}
+show(0)
+</script></html>

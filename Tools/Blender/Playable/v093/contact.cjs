@@ -25,3 +25,29 @@ for(let d=west;d<=end;d+=.25){
 console.log({count,before,after,side,residual})
 assert(after<1e-5&&side<.60&&residual<.002)
 `,{console,line,assert,clamp:(v,a,b)=>Math.max(a,Math.min(v,b))})
+const platform=page.slice(page.indexOf('const platformY='),page.indexOf('function onPlatform'))
+vm.runInNewContext(platform+rail.split('// A separate coach')[0]+`
+let trials=0,maxStep=0
+for(const cutoff of [0,5,8,11,16,30,34,36,37.5]){
+ station()
+ let prev=riders93(),peak=0
+ for(let j=0;j<2400&&phase==='station';j++){
+  if(j===cutoff*60&&cutoff>4)callDeparture93()
+  advance(1/60)
+  const people=riders93()
+  assert.equal(people.length,2)
+  people.forEach((q,i)=>{
+   const p=prev[i]
+   assert([q.x,q.s,q.y,q.h].every(Number.isFinite))
+   if(q.v<-.2&&open<.99)throw Error('passenger in closed door')
+   maxStep=Math.max(maxStep,Math.hypot(p.x-q.x,p.s-q.s,p.h-q.h))
+   peak=Math.max(peak,-q.v)
+   trials++
+  })
+  prev=people
+ }
+ if(!cutoff)assert(peak>3.2)
+ assert(phase==='out'&&prev.every(p=>p.v>.78))
+}
+console.log('Door exchange and early departures',trials,'samples, max 3D step',maxStep)
+`,{console,line,unit,assert,clamp:(v,a,b)=>Math.max(a,Math.min(v,b))})

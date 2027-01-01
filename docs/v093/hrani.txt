@@ -1,0 +1,3 @@
+Strančice Online V0.9.3
+PASS 77 locations, Partyzánská, map, Ke Skále
+PASS boarded S9 and started 0.9099480000000013

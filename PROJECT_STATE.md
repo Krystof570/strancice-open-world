@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.9.3 · webová hra
+
+Hratelná V093 navazuje na V092 a integruje vybrané veřejné plochy z 61618e3. Po celé mapě je upraven materiál asfaltu a stromů. Soubor Saved/Review/Strancice_V093.html vzniká pomocí Tools/Blender/Playable/v093/build.py. [Podklady a omezení](docs/v093/README.md)
+
 ## V0.9.2 · webová hra
 
 Stabilní webová V0.9.2 ve větvi codex/v092-urban-reconstruction vychází z 23dd04e. [Podklady a omezení](docs/v092/README.md)

@@ -1,0 +1,11 @@
+PASS board/exit 0 0
+PASS board/exit 0 1
+PASS board/exit 1 0
+PASS board/exit 1 1
+PASS board/exit 2 0
+PASS board/exit 2 1
+PASS terminus 1 1976.5148518661308
+PASS return, stopped and exit 1
+PASS terminus -1 38.70877639316717
+PASS return, stopped and exit -1
+PASS both directions and all doors

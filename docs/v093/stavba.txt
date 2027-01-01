@@ -1,0 +1,6 @@
+{'ms-gate': 46.213, 'ms-walk': 66.211, 'ms-carpark': 1.574, 'shop-loop': 272.176, 'shop-stalls-n': 181.437, 'shop-front': 110.271, 'shop-stalls-w': 36.017, 'shop-stalls-i': 0.0, 'hrdinu-yard': 1039.684, 'hrdinu-parking': 477.502, 'pond-access': 146.52, 'football-east': 453.216, 'football-north': 39.857, 'west-industry': 4542.64}
+Verified walkable mask cells {'osa-2690': 11, 'osa-3066': 11, 'osa-3156': 47, 'osa-3157': 7}
+3694805404 Strančice, škola 4.09 m
+7196905841 Strančice, obchodní centrum 7.3 m
+12147378825 Strančice, železniční stanice 2.96 m
+Saved/Review/Strancice_V093.html 46892592

@@ -1,5 +1,9 @@
 # Změny
 
+## V0.9.3 · webová hra
+
+Přibylo 7 413,33 m² v polygonální síti, 57 stromů, tři uliční trasy, dvě místní autobusové služby, parkování u obchodu, pohyb cestujících, interiér a řízení výšky sběrače S9. [Podklady a omezení](docs/v093/README.md)
+
 ## V0.9.2 · webová hra
 
 29 vlastních půdorysných řešení, šest vjezdů, pět pěších tras v mapě a na radaru, dílčí index povrchů a čtyři nová stanoviště. [Podklady a omezení](docs/v092/README.md)

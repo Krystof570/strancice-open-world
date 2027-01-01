@@ -1,0 +1,8 @@
+{
+  count: 8573,
+  before: 0.02120016310440942,
+  after: 8.881784197001252e-16,
+  side: 0.013366151261077161,
+  residual: 2.031992169163654e-9
+}
+Door exchange and early departures 30514 samples, max 3D step 0.020407848455786914
