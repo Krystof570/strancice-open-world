@@ -6,7 +6,7 @@ function refreshGraphics(){
  for(const [id,key] of Object.entries(graphicsControls)){
   const control=$(id)
   if(control.type==='checkbox')control.checked=graphics[key]
-  else control.value=graphics[key]
+  else control.value=[...control.options].find(option=>Number(option.value)===graphics[key]).value
  }
 }
 try{
@@ -21,6 +21,7 @@ if(graphics.shadow!==1){resizeShadow();anchor=[-1,0,-1]}
 refreshGraphics()
 for(const [id,key] of Object.entries(graphicsControls))$(id).onchange=e=>{
  const control=e.target,previous=graphics[key]
+ if(control.type!=='checkbox'&&control.selectedIndex<0){refreshGraphics();return}
  graphics[key]=control.type==='checkbox'?control.checked:Number(control.value)
  if(previous===graphics[key])return
  if(key==='shadow'){

@@ -60,7 +60,9 @@ window.benchCamera=([a,b,c,d,tilt,fly],level,resolution)=>{
   if(resolution!==null){
     const select=document.querySelector('#resolution')
     if(!select)throw Error('This build has no render-resolution option')
-    select.value=String(resolution);select.dispatchEvent(new Event('change'))
+    const option=[...select.options].find(o=>Number(o.value)===resolution)
+    if(!option)throw Error('Unsupported render-resolution option')
+    select.value=option.value;select.dispatchEvent(new Event('change'))
   }
   environment.set(14.4,'clear',false,0)
   yaw=Math.atan2(c-a,b-d);pitch=tilt;deck=null;flight=fly;x=a;s=b;dirty=true
@@ -194,6 +196,8 @@ def main():
                 raster:[document.querySelector('#scene').width,document.querySelector('#scene').height],
                 glError:document.querySelector('#scene').getContext('webgl2').getError()}
             }""",[args.seconds*1000,name=='traverse'])
+            if min(args.width,args.height)>=100 and min(raw['raster'])<10:
+                raise RuntimeError(f'Unexpected benchmark raster {raw["raster"]}')
             case=analyze(raw.pop('rows'),raw.pop('elapsed'),before,proc(client))
             case.update(raw)
             case['preload']=prep

@@ -17,6 +17,9 @@ with sync_playwright() as pw:
     page=browser.new_page(viewport={'width':480,'height':320})
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
+    page.add_init_script('''(()=>{
+      try{localStorage.setItem('strancice-graphics-v1',JSON.stringify({scale:.5,distance:.7,shadow:.5}))}catch{}
+    })()''')
     mode='local file URL'
     try:
         page.context.set_offline(True)
@@ -29,12 +32,14 @@ with sync_playwright() as pw:
         mode='offline after loopback'
         load_page(page,args.game.read_bytes())
     page.locator('#loader').wait_for(state='hidden',timeout=50_000)
+    assert page.locator('#resolution').input_value()=='.5'
+    assert page.locator('#view-distance').input_value()=='.7'
+    assert page.locator('#shadow-detail').input_value()=='.5'
     page.evaluate("""()=>{
-     const r=document.querySelector('#resolution');r.value='.5';r.dispatchEvent(new Event('change'));
      const q=document.querySelector('#preset');q.value='0';q.dispatchEvent(new Event('change'));
      document.querySelector('#resume').click();
     }""")
-    page.wait_for_function('window.playStats?.profile===0 && playStats.raster[0]<400')
+    page.wait_for_function('window.playStats?.profile===0 && playStats.raster[0]===240&&playStats.raster[1]===160')
     page.keyboard.press('p')
     page.locator('#market').wait_for()
     assert page.locator('#packCash').inner_text()=='300 Kč'
