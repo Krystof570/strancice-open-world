@@ -1,4 +1,4 @@
-const CAR={size:[4.34,1.78,1.48],seat:[.39,1.23,-.387],axles:[-1.27,1.31],radius:.329}
+const CAR={size:[4.34,1.78,1.48],seat:[.224,1.248,-.387],axles:[-1.27,1.31],radius:.329}
 const paintColors=[0x3e668f,0x964938,0x838b91,0x73865a]
 const vehicleGlass=[]
 let carDoor=null
@@ -56,7 +56,10 @@ function carBody(m){
   m.beam([.42,v*.57,1.395],[.976,v*.845,.905],.103,.073,paint,59)
   m.beam([-1.405,v*.646,1.318],[-1.89,v*.84,.893],.115,.115,paint,59)
   m.beam([-.416,v*.65,1.424],[-.409,v*.854,.89],.083,.061,black)
-  m.beam([-1.435,v*.652,1.337],[.40,v*.563,1.403],.052,.049,paint,59)
+  for(let i=1;i<rings.length;i++){
+   const a=rings[i-1][v<0?0:4],b=rings[i][v<0?0:4]
+   m.beam([a[0],a[2],a[1]-.015],[b[0],b[2],b[1]-.015],.051,.045,paint,59)
+  }
   box(-.714,.924,v*.861,.31,.024,.042,black)
   box(-.73,.835,v*.885,.164,.035,.038,0xa0a5a4,0,32)
   box(-1.48,.432,v*.882,.69,.031,.04,black)
@@ -107,8 +110,16 @@ function carCabin(m){
  box(.894,.834,0,.347,.268,1.611,black,0,60)
  box(.834,.954,0,.345,.051,1.608,grey,0,60)
  box(.66,.775,0,.147,.175,.84,0x424e50,0,60)
- box(.517,.885,-.382,.205,.157,.444,black,0,60)
- box(.403,.887,-.382,.023,.106,.344,0x142125)
+ box(.720,.974,-.386,.109,.212,.412,black,0,60)
+ for(const v of [-.478,-.291]){
+  const dial=Array.from({length:24},(_,j)=>[.658,.979+Math.sin(j*Math.PI/12)*.086,v+Math.cos(j*Math.PI/12)*.086])
+  capRing(m,dial,0x132125)
+  for(let i=0;i<9;i++){
+   const a=-2.3+i*.575
+   m.beam([.655,v+Math.sin(a)*.059,.979+Math.cos(a)*.059],
+          [.655,v+Math.sin(a)*.080,.979+Math.cos(a)*.080],.004,.003,0xa7bab0,62)
+  }
+ }
  for(const v of [-.65,-.08,.12,.645]){
   box(.661,.871,v,.031,.080,.147,0x232e31)
   for(let n=0;n<3;n++)box(.642,.848+n*.019,v,.012,.009,.124,stitch)
@@ -202,6 +213,13 @@ function drawCars(vehicles){
  rigDraw(rigMesh('lp-cabin',carCabin),cabins)
  rigDraw(rigMesh('lp-wheel',m=>tyre(m,profile>=2?24:16)),tyres)
  rigDraw(rigMesh('lp-steering',steeringWheel),wheels)
+ if(drivingNow&&camera===1){
+  const {origin,axes}=carRigPose(car,true)
+  const dials=[[-.478,Math.abs(car.v)/22],[-.291,playerDrive.pose.rpm/5200]]
+  const needles=dials.map(([v,f])=>rigPose(rigAt(origin,axes,.651,.979,v),
+    [axes[0],...rotatedWheel([axes[1],axes[2],axes[0]],2.3-4.6*clamp(f,0,1)).slice(0,2)]))
+  rigDraw(rigMesh('lp-needle',m=>m.box(0,.026,0,.005,.073,.006,0xe58756,0,62)),needles)
+ }
  for(const [i,v] of [-1,1].entries()){
   rigDraw(rigMesh('lp-door'+i,m=>carDoorMesh(m,v)),doors[i])
   vehicleGlass.push([rigMesh('lp-door-pane'+i,m=>carDoorMesh(m,v,true)),doorPanes[i]])

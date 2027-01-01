@@ -135,6 +135,29 @@ def build(source):
    }else resetGait()
 ''')
     edit('window.playStats={id,insideRoom:', 'window.playStats={id,vehicleCamera:camera,busLocal:busRide?{u:busRide.u,v:busRide.v,seat:busRide.seat}:null,carDoor:carDoor?.progress??null,driver:playerDrive.pose,insideRoom:')
+    edit("let lastFoot=null,",read('audio.js')+"\nlet lastFoot=null,")
+    edit(" awayLoop=loopSound('vehicles','triangle')",""" awayLoop=loopSound('vehicles','triangle',true)
+ tyreLoop=loopSound('vehicles','noise')""")
+    edit("function loopSound(category,type){","function loopSound(category,type,located=false){")
+    edit("gain.connect(pan);pan.connect(categoryGains[category])","""if(located){
+  const node=c.createPanner()
+  node.panningModel='HRTF';node.distanceModel='inverse';node.rolloffFactor=0
+  gain.connect(node);node.connect(categoryGains[category])
+  return {...start(),position:node}
+ }
+ gain.connect(pan);pan.connect(categoryGains[category])
+ return start()
+ function start(){
+  source.start()
+  return {source,gain:gain.gain,pan:pan.pan,filter:filter.frequency}
+ }""")
+    edit(" }\n source.start()\n return {source,gain:gain.gain,pan:pan.pan,filter:filter.frequency}"," }")
+    edit("[weatherLoop,engineLoop,awayLoop]","[weatherLoop,engineLoop,awayLoop,tyreLoop]")
+    edit("Boolean(insideRoom||train.inside)","Boolean(insideRoom||train.inside||busRide||drivingNow)")
+    edit(" if(indoors)setTone(awayLoop,0,180)"," updateTyres(vehicle.v,roadType(x,s),rain,local)\n if(indoors)setTone(awayLoop,0,180)")
+    edit("   const [pan,level]=spatial(other.x,other.s,48)","   const [,level]=spatial(other.x,other.s,63)\n   placeTrafficSound(other)")
+    edit("setTone(awayLoop,.052*level,245+Math.abs(other.v)*22,pan,34+Math.abs(other.v)*4.3)",
+         "setTone(awayLoop,.070*level,245+Math.abs(other.v)*22,0,34+Math.abs(other.v)*(other.bus?3.12:4.3))")
     edit("  0,32+Math.abs(vehicle.v)*3.9+Math.max(a,0)*5)","  0,busRide?31+Math.abs(vehicle.v)*3.27:playerDrive.pose.rpm/30)")
     edit("local?.067+(vehicle.v?Math.min(.045,Math.abs(vehicle.v)*.004):0)","local?.039+Math.abs(busRide?vehicle.v*.018:playerDrive.pose.motor)*.048+Math.min(.021,Math.abs(vehicle.v)*.002)")
     edit("\n drawPeople(crowd,inView)\n",'''
