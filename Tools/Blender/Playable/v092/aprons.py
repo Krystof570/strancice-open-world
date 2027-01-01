@@ -14,7 +14,7 @@ APRON=[
  ('revolucni',14,[(1058.42,918.5),(1064.6,919.47),(1062.17,933.51),(1059.08,932.98)]),
  ('brezova',11,[(1127.1,1215.68),(1133.41,1212.39),(1134.95,1215.36),(1128.57,1218.56)]),
 ]
-def improve(spec):
+def improve(spec, additions=APRON, protected=None):
     source=unpack(spec['paving'])
     shapes=[sh.Polygon(h[0]) for h in spec['region']['homes']]
     barriers=[]
@@ -24,10 +24,11 @@ def improve(spec):
     mask=sh.union_all([g for g in shapes if g.bounds[2]>1054 and g.bounds[0]<1158]+barriers).buffer(.04)
     changes={}
     areas={}
-    for name,k,ring in APRON:
+    for name,k,ring in additions:
         shape=sh.Polygon(ring)
-        assert shape.is_valid and shape.bounds[0]>1056
-        shape=subtract(shape,mask)
+        assert shape.is_valid and (protected is not None or shape.bounds[0]>1056)
+        shape=subtract(shape,mask if protected is None else protected)
+        if shape.is_empty:continue
         areas[name]=0.
         x,z,r,b=shape.bounds
         for i in range(int(x//32),int(r//32)+1):
@@ -63,5 +64,6 @@ def improve(spec):
     cells |= subgrade_cells(altered)
     spec['surface86']['cells']=encode(cells.tobytes())
     spec['paving']=pack(source)
-    spec['aprons92']={k:round(v,3) for k,v in areas.items()}
-    print(spec['aprons92'])
+    key='aprons92' if protected is None else 'public93'
+    spec[key]={k:round(v,3) for k,v in areas.items()}
+    print(spec[key])
