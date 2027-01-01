@@ -1,5 +1,9 @@
 # Stav projektu
 
+## Život v obci · hratelnost
+
+Větev codex/advanced-gameplay přidává na V094 Performance hratelné interiéry čekárny a potravin, nákupy, úschovnu, zakázky, cestování autobusem a verzovaný postup. Samostatný adaptér přebírá runtime V095. [Hra a sestavení](docs/gameplay/README.md)
+
 ## V0.9.4 · performance a stabilita
 
 Větev codex/performance-stability přidává modulární renderer, nastavení, zotavení po ztrátě WebGL a samostatný offline a webový build nad V0.9.4. [Výstupy a sestavení](docs/performance/README.md)

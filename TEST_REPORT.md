@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## Život v obci · hratelnost
+
+Chromium prošlo jízdou autem k prodejně, nákupem, konzumací, placeným úklidem a opakovaným načtením. Opakovaná zkouška dokončila 19 cyklů v obou interiérech. Prošly také grafické profily, automatické ukládání a migrace V094. [Protokoly](docs/gameplay/TESTS.md)
+
 ## V0.9.4 · performance a stabilita
 
 Ověřeno pět profilů, fullscreen, velikost okna, šest načtení uložené hry, Pointer Lock a záložní ovládání, 22 tras auta a S9. Opakované načítání sektorů prošlo 31 cykly a 217 kontrolami WebGL v Chromiu se SwiftShader. [Metodika a benchmark](docs/performance/README.md)

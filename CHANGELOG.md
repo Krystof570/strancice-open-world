@@ -1,5 +1,9 @@
 # Změny
 
+## Život v obci · hratelnost
+
+Do hry přibyly vstupy do vybavených místností, odebírání zboží a účtenka, tři zakázky, sytost a rychlé volby, automatické uložení, světla vozu a procedurální prostorový zvuk. [Podrobnosti](docs/gameplay/README.md)
+
 ## V0.9.4 · performance a stabilita
 
 Snížen počet odesílaných trojúhelníků při průjezdu a ve stínových průchodech. S9 kreslí karoserii a skla odděleně. Přidány rozlišení, limit FPS, dohled, stíny, odrazy, fullscreen a validace uloženého stavu před obnovou. [Technický přehled](docs/performance/README.md)

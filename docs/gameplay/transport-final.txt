@@ -1,0 +1,4 @@
+Bus boarded {'d': 343, 'hold': 6.8, 'served': 343, 'speed': 0}
+Bus reached school stop and player exited
+Used a lift from street to footbridge
+Boarded CityElefant and departed
