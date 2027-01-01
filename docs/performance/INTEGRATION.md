@@ -9,3 +9,5 @@ Výchozí stav této větve je V0.9.4 v commitu `153cdaf`. Generátor bere hotov
 5. Připrav soukromý webový build a ověř kompresi, licence a offline HTML podle DEPLOY.md. Dokumenty a balíček obsahují naměřené údaje pouze pro konkrétní sestavení.
 
 Před převzetím ověř GitHub příkazem `git fetch origin` a porovnej kód generátorů vůči merge base. Stav vzdálených hlav V0.9.5 a V0.9.6 nebyl během první kontroly viditelný. Kompatibilitu s otevřenými změnami druhého vývojáře zajistí až sestavení, porovnání a průjezd jeho aktuální mapou.
+
+V průběhu práce se stav `origin/codex/v092-realistic-environment` posunul až na `7967d4d`. Porovnání změněných cest současných úprav rendereru s touto větví neukázalo překryv modulů. Obě větve mění dokumenty stavu a testů, které při sloučení spoj ručně. Testy nad sestavením V092 druhého vývojáře neproběhly, protože výchozím bodem tohoto úkolu byla V094.

@@ -54,9 +54,14 @@ def instrument(source):
     draw_step = "   if(dirty&&mayRender(now))draw();" if "   if(dirty&&mayRender(now))draw();" in source else "   if(dirty)draw();"
     edit(draw_step+"\n }", "   window.benchSim=performance.now()-simStart;\n"+draw_step+"\n }")
     hook = '''
-window.benchCamera=([a,b,c,d,tilt,fly],level)=>{
+window.benchCamera=([a,b,c,d,tilt,fly],level,resolution)=>{
   if(document.getElementById('start').open)document.getElementById('resume').click()
   quality(level);document.getElementById('adaptive').checked=auto=false
+  if(resolution!==null){
+    const select=document.querySelector('#resolution')
+    if(!select)throw Error('This build has no render-resolution option')
+    select.value=String(resolution);select.dispatchEvent(new Event('change'))
+  }
   environment.set(14.4,'clear',false,0)
   yaw=Math.atan2(c-a,b-d);pitch=tilt;deck=null;flight=fly;x=a;s=b;dirty=true
 }
@@ -103,7 +108,8 @@ def analyze(rows, elapsed, before, after):
            for k in sorted({k for r in rows for k in r['calls']})}
     times={k:{'mean':round(statistics.mean(r['ms'].get(k,0) for r in rows),3),
               'max':max(r['ms'].get(k,0) for r in rows)} for k in sorted({k for r in rows for k in r['ms']})}
-    return dict(frames=len(rows),seconds=elapsed/1000,fps=len(rows)*1000/elapsed,
+    gpu_times=[r['gpuMs'] for r in rows if 'gpuMs' in r]
+    return dict(gpu_timing={'samples':len(gpu_times),'median_ms':percentile(gpu_times,.5)},frames=len(rows),seconds=elapsed/1000,fps=len(rows)*1000/elapsed,
                 low_1pct=1000/statistics.mean(worst) if worst else None,
                 frame_ms={'p50':percentile(gaps,.5),'p95':percentile(gaps,.95),'p99':percentile(gaps,.99),'max':max(gaps,default=None)},
                 js_draw_ms=round(statistics.mean(r['cpu'] for r in rows),3),
@@ -126,6 +132,8 @@ def main():
     parser.add_argument('--scenes',default=DEFAULT)
     parser.add_argument('--seconds',type=float,default=10)
     parser.add_argument('--warmup',type=float,default=5)
+    parser.add_argument('--resolution',type=float,choices=[.5,.67,.8,1,1.25])
+    parser.add_argument('--gpu-timer',action='store_true',help='Collect optional hardware query samples')
     parser.add_argument('--preload',action='store_true')
     parser.add_argument('--settle',type=float,default=15)
     parser.add_argument('--width',type=int,default=768)
@@ -155,10 +163,12 @@ def main():
           const d=gl.getExtension('WEBGL_debug_renderer_info');
           return {renderer:gl.getParameter(d?d.UNMASKED_RENDERER_WEBGL:gl.RENDERER),
             gpuTimer:!!gl.getExtension('EXT_disjoint_timer_query_webgl2'),heap:performance.memory?.usedJSHeapSize??null}}"""))
+        if args.gpu_timer:
+            result['gpu_timer_enabled']=page.evaluate('sceneProbe.enableGpuTimer()')
         print(result['game'],result['renderer'],round(result['startup_ms']),flush=True)
         for test in args.scenes.split(','):
             name,level=test.split(':')
-            page.evaluate("([cam,l])=>benchCamera(cam,l)",[SCENES[name],int(level)])
+            page.evaluate("([cam,l,r])=>benchCamera(cam,l,r)",[SCENES[name],int(level),args.resolution])
             prep=page.evaluate('ms=>benchPrewarm(ms)',args.settle*1000) if args.preload else None
             try:
                 page.wait_for_function('window.playStats&&!playStats.pending',timeout=args.settle*1000)

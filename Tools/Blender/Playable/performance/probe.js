@@ -1,6 +1,5 @@
 (() => {
   const phase = () => window.benchPhase || 'scene'
-  const stores = new Map()
   const buffers = new WeakMap()
   const bound = new Map()
   let bytes = 0, count = 0, metrics = {}, frameStart = 0
@@ -42,11 +41,44 @@
       return original.apply(gl, args)
     })
   }
+  let timerGl, timerExt, query, frameNumber = 0
+  const queue = []
+  function collectGpuTime() {
+    if (!timerExt || timerGl.isContextLost()) return
+    const disjoint = timerGl.getParameter(timerExt.GPU_DISJOINT_EXT)
+    for (let i = queue.length-1; i >= 0; i--) {
+      const completed = queue[i]
+      if (!disjoint && !timerGl.getQueryParameter(completed.query, timerGl.QUERY_RESULT_AVAILABLE)) continue
+      if (!disjoint) completed.row.gpuMs = timerGl.getQueryParameter(completed.query, timerGl.QUERY_RESULT)/1e6
+      timerGl.deleteQuery(completed.query)
+      queue.splice(i,1)
+    }
+  }
   window.sceneProbe = {
-    begin() { frameStart = performance.now(); metrics = {} },
+    enableGpuTimer() {
+      timerGl = document.querySelector('#scene').getContext('webgl2')
+      timerExt = timerGl.getExtension('EXT_disjoint_timer_query_webgl2')
+      return Boolean(timerExt)
+    },
+    begin() {
+      frameStart = performance.now()
+      metrics = {}
+      collectGpuTime()
+      if (timerExt && window.benchRows && ++frameNumber%5===0 && queue.length<4) {
+        query = timerGl.createQuery()
+        if (query) timerGl.beginQuery(timerExt.TIME_ELAPSED_EXT,query)
+      }
+    },
     end() {
       if (!window.benchRows) return
-      window.benchRows.push({cpu: performance.now()-frameStart, at: performance.now(), calls: metrics, ms:window.benchTimings, bytes, buffers:count})
+      const row = {cpu: performance.now()-frameStart, at: performance.now(), calls: metrics,
+        ms:window.benchTimings, bytes, buffers:count}
+      window.benchRows.push(row)
+      if (query) {
+        timerGl.endQuery(timerExt.TIME_ELAPSED_EXT)
+        queue.push({query,row})
+        query = null
+      }
     },
     memory() { return {bytes,buffers:count} }
   }

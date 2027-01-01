@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import hashlib
+import json
 from pathlib import Path
 import re
 import zipfile
@@ -18,7 +19,10 @@ def validate_assets(base, final):
     # byte-for-byte from V094. Refuse to package new unknown media or credentials.
     assert MEDIA.findall(base) == MEDIA.findall(final), 'Embedded payloads differ from the approved input.'
     assert not PROTECTED.search(MEDIA.sub('',final)), 'Unexpected external endpoint, media tag or credential-like text.'
-    spec = lambda html: html.split('const spec=',1)[1].split('Content-Type',1)[0].split(';',1)[0]
+    def spec(html):
+        encoded = html.split('const spec=',1)[1]
+        _, end = json.JSONDecoder().raw_decode(encoded)
+        return encoded[:end]
     assert spec(base) == spec(final), 'World payload changed'
 
 def gzip_encode(data):

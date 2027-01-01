@@ -82,13 +82,14 @@ def test(page, report, seconds, client):
         page.locator('#fullscreen').click()
         wait('document.fullscreenElement || document.querySelector("#feedback").textContent.includes("nepovolil")')
         if page.evaluate('!!document.fullscreenElement'):
-            assert 'Ukončit' in page.locator('#fullscreen').inner_text()
+            wait('document.querySelector("#fullscreen").textContent.includes("Ukončit")')
             page.locator('#fullscreen').click()
             wait('!document.fullscreenElement')
             report['fullscreen']='entered and exited'
         else:
             report['fullscreen']='browser denied, in-game feedback displayed'
     click('resume')
+    print('Viewport and fullscreen OK',flush=True)
     def jump(i):
         set_control(page,'place',str(i))
         wait('i=>playStats.id===i',arg=i)
@@ -133,11 +134,12 @@ def test(page, report, seconds, client):
         page.evaluate('document.exitPointerLock()')
         wait('!playStats.mouseLocked')
     # This branch intentionally emulates an unsupported pointer lock request.
-    page.evaluate('document.querySelector("#scene").requestPointerLock=()=>Promise.reject(Error("Unavailable"))')
+    page.evaluate('()=>{document.querySelector("#scene").requestPointerLock=()=>Promise.reject(Error("Unavailable"))}')
     yaw=page.evaluate('playStats.yaw')
     page.mouse.move(378,204);page.mouse.down();page.mouse.move(445,211);page.mouse.up()
     wait('old=>Math.abs(playStats.yaw-old)>.01',arg=yaw)
     report['pointer_lock']={'accepted':locked,'drag_fallback':True}
+    print('Pointer lock',locked,'and drag fallback OK',flush=True)
     page.keyboard.press('j');wait('playStats.id===70')
     page.keyboard.press('e');wait('playStats.rail.rider!==null')
     page.keyboard.press('g');wait('playStats.rail.speed>.4')

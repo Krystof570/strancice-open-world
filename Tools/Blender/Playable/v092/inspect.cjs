@@ -32,7 +32,7 @@ for(const [id,path] of Object.entries(paths)){
 {
  let deck=null,x,s,yaw=0,pitch,dirty,drivingNow=false,flight=0
  const train={inside:false},reset=()=>{},message=()=>{}
- ${select('const lifts=spec.lifts','function renderLifts()')}
+ ${select('const lifts=spec.lifts','function renderLifts(')}
  for(const l of lifts){
   x=l.lowX;s=l.lowS
   assert(passable(x,s)&&!blocked(x,s))
