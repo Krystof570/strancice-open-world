@@ -136,7 +136,7 @@ def main():
     parser.add_argument('--software',action='store_true')
     parser.add_argument('--headed',action='store_true')
     args=parser.parse_args()
-    source=instrument(args.game.read_text())
+    source=instrument(args.game.read_text(encoding='utf-8'))
     with sync_playwright() as pw:
         browser=browser_for(pw,args)
         page=browser.new_page(viewport={'width':args.width,'height':args.height},device_scale_factor=1)
@@ -188,7 +188,7 @@ def main():
             case.update(raw)
             case['preload']=prep
             result['cases'][test]=case
-            args.report.write_text(json.dumps(result,indent=2))
+            args.report.write_text(json.dumps(result,indent=2),encoding="utf-8")
             print(test,round(case['fps'],2),case['gl_draw_calls'],case['gl_triangles'],flush=True)
         assert not errors,errors
         assert not any(c['glError'] for c in result['cases'].values())
