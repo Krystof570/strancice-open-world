@@ -1,0 +1,42 @@
+{
+  "body_dimensions": [
+    {
+      "car": 0,
+      "xyz": [
+        26.39,
+        5.649,
+        3.09
+      ]
+    },
+    {
+      "car": 1,
+      "xyz": [
+        26.379,
+        4.16,
+        2.864
+      ]
+    },
+    {
+      "car": 2,
+      "xyz": [
+        26.39,
+        4.468,
+        3.09
+      ]
+    }
+  ],
+  "motion_frames": 2858,
+  "upper": {
+    "0-0": {
+      "checks": 7139,
+      "clusters": 0,
+      "witnesses": []
+    },
+    "0-1": {
+      "checks": 7139,
+      "clusters": 0,
+      "witnesses": []
+    }
+  },
+  "head_contact": "see V093 contact test"
+}

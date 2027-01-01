@@ -25,7 +25,7 @@ p{margin:.4rem 0}
 </style>
 <h1>Mapa úprav Strančic V0.9.5</h1>
 <nav>
- <label>Zdroj <select id="source"><option value="">Všechny</option><option value="DTM">DTM</option><option value="Foto">Fotografie a ortofoto</option><option value="RÚIAN">Stavby podle RÚIAN</option></select></label>
+ <label>Zdroj <select id="source"><option value="">Všechny</option><option value="DTM">DTM</option><option value="Foto">Fotografie a ortofoto</option><option value="RÚIAN">Stavby podle RÚIAN</option><option value="Odstranění">Odstraněné zpevnění</option></select></label>
  <label>Druh <select id="kind"><option value="">Všechny</option></select></label>
  <label>Místo <input id="query" type="search" placeholder="Název nebo ID"></label>
  <button id="reset">Celá mapa</button>
@@ -49,7 +49,7 @@ const palette=new Map([
  ['provozní plocha pozemní komunikace','#9ba8a3'],['chodník','#f1c79a'],
  ['parkoviště, odstavná plocha','#8facbe'],['nájezd','#c99ab4'],
  ['manipulační plocha','#a6c4a0'],['přidružená plocha pozemní komunikace','#b7b29f'],
- ['Zeleň podle DTM','#77a962'],['Zpevnění podle fotografií','#dcbf6e'],
+ ['Obnovený nezpevněný povrch','#77a962'],['Zpevnění podle fotografií','#dcbf6e'],
  ['Stavba','#dca58a']
 ])
 function add(tag,attrs,at=map){

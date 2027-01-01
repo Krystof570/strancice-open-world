@@ -1,0 +1,8 @@
+V094 ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000416) Direct3D11 vs_5_0 ps_5_0, D3D11)
+V094 0 {"draws":89,"profile":2,"width":1152,"height":648,"hz":14.4,"p95ms":116.8,"rotation":0.3,"pending":0,"gl":0}
+V094 11 {"draws":116,"profile":2,"width":1152,"height":648,"hz":8.1,"p95ms":200.2,"rotation":0.3,"pending":0,"gl":0}
+V094 32 {"draws":59,"profile":2,"width":1152,"height":648,"hz":17.5,"p95ms":100.2,"rotation":5.983,"pending":0,"gl":0}
+V095 ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000416) Direct3D11 vs_5_0 ps_5_0, D3D11)
+V095 0 {"draws":90,"profile":2,"width":1152,"height":648,"hz":12,"p95ms":133.3,"rotation":0.3,"pending":0,"gl":0}
+V095 11 {"draws":126,"profile":2,"width":1152,"height":648,"hz":7.6,"p95ms":201.9,"rotation":0.3,"pending":0,"gl":0}
+V095 32 {"draws":60,"profile":2,"width":1152,"height":648,"hz":13.1,"p95ms":150,"rotation":5.983,"pending":0,"gl":0}

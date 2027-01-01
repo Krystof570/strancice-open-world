@@ -1,5 +1,11 @@
 # Změny
 
+## V0.9.5 · integrace a digitální technická mapa
+
+- Spojeny herní systémy V0.9.4 a ověřené modely obou předchozích větví.
+- Povrchy zpřesněny podle hranic DTM. Nástupiště mají samostatné materiálové pásy a přednádraží doplněnou protihlukovou stěnu, šrafování a stojany.
+- Zachováno ukládání postupu z V0.9.4. [Mapa, galerie a změny](docs/v095/README.md).
+
 ## V0.9.4 · webová hra
 
 Volby 78 a 79 zpřístupňují prodej u kiosku a na Revoluční. E otevírá prodej, P batoh. Offline technická mapa má 441 sektorů a původních 31 hlášení. [Podklady a omezení](docs/v094/README.md)

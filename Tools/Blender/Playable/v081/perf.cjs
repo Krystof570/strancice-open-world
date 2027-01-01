@@ -27,7 +27,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path')
    if(!renderer||renderer.includes('SwiftShader'))throw Error('No accelerated WebGL')
    await p.uncheck('#adaptive')
    await p.click('#resume')
-   const cases=[0,11,26,32,35,27]
+   const cases=process.env.STRANCICE_PERF_PLACES?.split(',').map(Number)||[0,11,26,32,35,27]
    for(const i of cases){
     await p.selectOption('#place',String(i))
     await p.evaluate(()=>document.activeElement.blur())

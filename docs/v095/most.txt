@@ -1,0 +1,1 @@
+PASS bridge approach 465 samples, maximum 0.125 m step [m] 0.007408329114454659

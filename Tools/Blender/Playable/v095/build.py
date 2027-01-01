@@ -114,7 +114,7 @@ def main(source):
     data,geo=load_dtm(source,spec)
     print("Georeference",geo,flush=True)
     prior=project_rows()
-    features,new_cover,changes=merge(spec,data,prior)
+    features,cleared,new_cover,changes=merge(spec,data,prior)
     counts={}
     for f in features:
         key=f["properties"]["typ"] if f["properties"]["kod"]!="photo-ortho" else "Fotografie a ortofoto"
@@ -130,7 +130,7 @@ def main(source):
     lane.erase_lane(spec,grid)
     duplicates=clean(spec)
     print("Adjusted baked mesh",changed,"fences",fences,flush=True)
-    report=dict(georeference=geo,treatments=counts,changes=changes,trimmed=changed,fences=fences,features=features,duplicate_baked_faces_removed=duplicates)
+    report=dict(georeference=geo,treatments=counts,changes=changes,trimmed=changed,fences=fences,features=features,cleared=cleared,duplicate_baked_faces_removed=duplicates)
     included={q["properties"]["id"]:q["properties"] for q in features}
     report["register"]=[included.get(r["id"],dict(r,status=r.get("status") or ("Oddělená výšková úroveň" if r["uroven"]!="0"
         else "Podklad hranic, materiálu nebo pokrytí"))) for r,g in data]

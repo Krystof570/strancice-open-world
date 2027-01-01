@@ -1,0 +1,2 @@
+PASS imported actual V094 save, money, inventory and consumption
+PASS both shops, opening hours, current save, malformed data, V077 fallback, all new spawns and S9 departure

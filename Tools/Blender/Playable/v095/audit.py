@@ -36,6 +36,8 @@ def class_note(id,kind):
         return "Osa zasahuje překážku. Prověřená obchůzka V092 používá navazující průchozí plochu."
     if n in (2536,2797,2714,2717,2719,2720):
         return "Sklon je doložen DMR 5G. Přesná niveleta cesty v terénu vyžaduje místní podklad."
+    if n==2902:
+        return "Napojení na severozápadní most má vlastní výškový profil. Při importu byl zachován po celé spojovací pěšině."
     return "Přehodnoceno stejným vzorkováním kolizní a výškové sítě."
 
 def main():
@@ -91,6 +93,8 @@ def main():
     current={(q["id"],q["type"]):q for q in findings}
     previous={(q["id"],q["type"]):q for q in old_rows}
     print("Before",Counter(k[1] for k in previous),"after",Counter(k[1] for k in current),flush=True)
+    bridge_approach=("osa-2902","skok_vysky")
+    assert bridge_approach not in current,"Height discontinuity on the north-west bridge approach"
     checks=[]
     for key in sorted(previous.keys()|current.keys()):
         data=previous.get(key,current.get(key))

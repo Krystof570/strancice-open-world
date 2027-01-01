@@ -1,0 +1,11 @@
+Saved\Review\Strancice_V095.html 79 sample alerts 121 mesh groups 2858 train frames
+Surface mesh 1252228 faces, 0 surface warnings
+PASS rail, lifts, occupancy, routes, shops and save data contract
+Paving plan 0 0 0 0 overlap 1.4072409904031247e-11
+Sector sample {'physical_facets': 1252228, 'max_grade_delta': 2.0605739337042905e-13, 'overlays_unknown': 0, 'sum_overlap': 0.0, 'duplicates': 0, 'invalid': 0, 'roads': 45206, 'walks': 11998, 'heights': 254016}
+{'0': {'triangles': 1021057, 'degenerate': 0, 'duplicates': 0, 'train_candidate_tests': 884188, 'train_clusters': 0}, '1': {'triangles': 781919, 'degenerate': 0, 'duplicates': 0, 'train_candidate_tests': 884188, 'train_clusters': 0}} findings 27
+types Counter({'pesina_kolize': 18, 'skok_vysky': 9})
+doors [{'i': 0, 'u': -5.6, 'x': 978.8119864427259, 'z': 877.47619820574, 'gap': 0.19291594402420742, 'vertical': 3.4460662485358284e-05, 'walkable': True}, {'i': 0, 'u': 3.592, 'x': 988.0036435783562, 'z': 877.5555902772285, 'gap': 0.16895967117022792, 'vertical': 3.624550758374312e-05, 'walkable': True}, {'i': 1, 'u': -6.041, 'x': 951.9509715919536, 'z': 877.5042272040162, 'gap': 0.18406439379657513, 'vertical': -2.4826985804082824e-05, 'walkable': True}, {'i': 1, 'u': 6.132, 'x': 964.1237695375293, 'z': 877.4340903649903, 'gap': 0.20143790406541484, 'vertical': -2.5186850818315065e-05, 'walkable': True}, {'i': 2, 'u': -3.956, 'x': 927.6603099219766, 'z': 877.4012769776386, 'gap': 0.15721356849689982, 'vertical': 4.5223383091652636e-05, 'walkable': True}, {'i': 2, 'u': 6.583, 'x': 938.198713646923, 'z': 877.5133837572473, 'gap': 0.18744915993033828, 'vertical': 4.5312815146303365e-05, 'walkable': True}]
+walk graph {'segments': 787, 'open': 757, 'components': 28}
+Rail upper profile {"body_dimensions": [{"car": 0, "xyz": [26.39, 5.649, 3.09]}, {"car": 1, "xyz": [26.379, 4.16, 2.864]}, {"car": 2, "xyz": [26.39, 4.468, 3.09]}], "motion_frames": 2858, "upper": {"0-0": {"checks": 7139, "clusters": 0, "witnesses": []}, "0-1": {"checks": 7139, "clusters": 0, "witnesses": []}}, "head_contact": "see V093 contact test"}
+Before Counter({'pesina_kolize': 18, 'skok_vysky': 9}) after Counter({'pesina_kolize': 18, 'skok_vysky': 9})

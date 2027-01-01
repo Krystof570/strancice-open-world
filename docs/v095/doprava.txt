@@ -1,0 +1,7 @@
+Březová 192 0 invalid poses
+Ke Skále 197 0 invalid poses
+Úzká 141 0 invalid poses
+Crossing yield and release OK
+Parked and reversed true true 11.342880000000005
+Bus 6 range 12 37.987445 stops [ 12 ] nearest local vehicle 125.9960674204772
+Bus 7 range 43.012555 343 stops [ 60, 343 ] nearest local vehicle 48.02606076580854

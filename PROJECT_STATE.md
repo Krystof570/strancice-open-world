@@ -1,5 +1,9 @@
 # Stav projektu
 
+## V0.9.5 · codex/v095-complete-integration
+
+Runtime V0.9.4 je společným základem. Geometrie, ulice a povrchy z V0.9.1 a obou V0.9.2 jsou integrovány se stavovou DTM z 30. 11. 2026. [Vydání, evidence a podklady](docs/v095/README.md). [Generátor](Tools/Blender/Playable/v095/README.md).
+
 ## V0.9.4 · webová hra
 
 Samostatná V094 na základu 48bb6b5 má dvě prodejny, batoh, sytost, týdenní příspěvek a samostatný klíč uložené hry. Vygeneruj ji skriptem Tools/Blender/Playable/v094/build.py. [Podklady a omezení](docs/v094/README.md)

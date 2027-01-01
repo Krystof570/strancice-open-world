@@ -52,13 +52,19 @@ def mapping(report, buildings):
         used.append(dict(id=p["id"],title=title,kind="Zpevnění podle fotografií" if old else p["typ"],
                          source="Foto" if old else "DTM",detail=f"{certainty} · {area:.2f} m² v plánu hry",
                          geometry=f["geometry"]))
+    for f in report["cleared"]:
+        p=f["properties"]
+        where=names[tree.nearest(shape(f["geometry"]).representative_point())]
+        used.append(dict(id=p["id"],title=where+" · "+p["typ"],kind=p["typ"],source="Odstranění",
+                         detail=f'{p["area_game"]:.2f} m² dřívějšího zpevnění odstraněno podle hranic DTM.',
+                         geometry=f["geometry"]))
     for b in buildings:
         used.append(dict(id=b["id"],title=b["street"]+" · "+str(b["id"]),kind="Stavba",source="RÚIAN",
                          detail="RÚIAN a DMP OK. Vrchol střechy Bpv "+str(round(b["top"]+425,2))+" m.",
                          geometry=dict(type="Polygon",coordinates=[b["ring"]])))
     heritage=Counter(f["source"] for f in used)
     data=dict(features=used,
-              summary=f"{heritage['DTM']} importovaných polygonů DTM, {heritage['Foto']} doložených doplňků a {heritage['RÚIAN']} převzatých staveb.",
+              summary=f"{heritage['DTM']} importovaných polygonů DTM, {heritage['Foto']} doložených doplňků a {heritage['RÚIAN']} převzatých staveb. Odstranění zpevnění je zakreslené v {heritage['Odstranění']} dlaždicích.",
               lines=[[a,b,t] for a,b,_,t,*_ in spec["region"]["lines"]])
     html=(HERE/"map.html").read_text("utf8").replace("/*DATA*/",json.dumps(data,ensure_ascii=False,separators=(",",":")))
     (DOCS/"mapa.html").write_text(html,"utf8")
@@ -114,7 +120,7 @@ def tests():
         shutil.copyfile(src,DOCS/path)
     logs={"audit095":"geometrie","rides095":"jizdy","traffic095":"doprava","contact095":"sberac",
           "train095":"vlak","profiles095":"profily","shops095":"obchody","browser095":"hrani","perf095":"vykon",
-          "walk095":"pesky"}
+          "walk095":"pesky","bridge095":"most"}
     data={name:(REVIEW/(source+".txt")).read_text("utf8").strip() for source,name in logs.items()}
     for name,value in data.items():
         assert value,name
@@ -124,6 +130,7 @@ def tests():
     assert "PASS imported actual V094 save" in data["obchody"] and "S9 departure" in data["obchody"]
     assert all(flag in data["hrani"] for flag in ["PASS []","Lift 4","navrat-zapad","navrat-vychod"])
     assert "Parked and reversed true true" in data["doprava"]
+    assert "PASS bridge approach" in data["most"]
     cases=[]
     for line in data["vykon"].splitlines():
         if line.startswith(("V094 ","V095 ")) and "{" in line:

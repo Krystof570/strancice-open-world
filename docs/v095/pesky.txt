@@ -1,0 +1,18 @@
+2681 285 tests, failed 0 max step 0.045 categories [ -1 ]
+2690 705 tests, failed 0 max step 0.092 categories [ 7, -1 ]
+3066 685 tests, failed 0 max step 0.128 categories [ 0, 5 ]
+3140 520 tests, failed 0 max step 0.017 categories [ 5 ]
+3156-3157 1250 tests, failed 0 max step 0.076 categories [ -1, 0, 1 ]
+Lift 902.04 887.54 both directions OK
+Lift 928.1246417519882 848.166705427523 both directions OK
+Lift 908.4830974794521 873.4894619170526 both directions OK
+Lift 926.4453015777189 859.2800522348975 both directions OK
+Individual buildings 29 far / near primitives [ 626, 4304 ] box materials [ 46, 47, 2, 42, 45, 44 ]
+Additional paving {
+  'garaz-jih': 19.826,
+  'garaz-sever': 24.141,
+  kratka: 178.254,
+  'ke-skale': 46.816,
+  revolucni: 66.692,
+  brezova: 23.442
+}

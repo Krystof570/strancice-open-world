@@ -1,5 +1,9 @@
 # Zpráva o testování
 
+## V0.9.5 · integrace a přesnost
+
+Protokol obsahuje všech 441 polí, kontrolu 27 původních upozornění, model sběrače, dveře CityElefantu, praktickou zkoušku výtahů a kompatibility uloženého postupu i testy povrchů a dopravy. [Výsledky](docs/v095/README.md).
+
 ## V0.9.4 · webová hra
 
 V Chromiu prošlo 79 voleb, nákupy, konzumace, zavřený obchod, kontrola prostředků, uložení a načtení, starý formát a rozjezd S9. Logika prodeje prošla 20 160 minutovými případy. Stejná geografie a kolizní mřížka jako V093. [Podklady a omezení](docs/v094/README.md)

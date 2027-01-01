@@ -1,0 +1,11 @@
+{
+  "physical_facets": 1252228,
+  "max_grade_delta": 2.0605739337042905e-13,
+  "overlays_unknown": 0,
+  "sum_overlap": 0.0,
+  "duplicates": 0,
+  "invalid": 0,
+  "roads": 45206,
+  "walks": 11998,
+  "heights": 254016
+}

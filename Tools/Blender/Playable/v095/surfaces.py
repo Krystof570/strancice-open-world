@@ -50,7 +50,10 @@ def prepare(spec, records, prior):
     waters = union(sh.make_valid(sh.Polygon(p)) for p in spec["region"]["ponds"])
     railway = union(sh.LineString([p[:2] for p in line]).buffer(2.85) for line in spec["railways"])
     perons = union(sh.Polygon(p) for p in spec["rail83"]["platform"].values())
-    abutments = sh.box(183,574,194.5,592)
+    # The north-west deck transition extends past the nominal bridge box.
+    # Preserve the shared grade on the complete connecting footpath.
+    approach = sh.LineString([(172.62,571.38),(189.485,580.548)]).buffer(3)
+    abutments = union([sh.box(183,574,194.5,592),approach])
     fences = union(sh.Polygon([(x+a*u-b*v,z+a*v+b*u)
                                for a,b in [(-w,-d),(w,-d),(w,d),(-w,d)]]).buffer(.018,quad_segs=1)
                    for x,z,u,v,w,d,*_ in spec["gardens"]+spec["arch84"]["panels"]+spec["arch84"]["fence09"])
@@ -90,6 +93,7 @@ def merge(spec, records, prior):
     changed_cover={}
     baked_additions={}
     adopted=defaultdict(list)
+    cleared=[]
     amounts=Counter()
     for tile in sorted(by_tile.keys()|green_by_tile.keys()):
         origin=tile_origin(tile)
@@ -139,7 +143,12 @@ def merge(spec, records, prior):
             if patch.area>.0001:
                 baked_additions[tile]=patch
         amounts["new_m2"]+=subtract(post,pre).area
-        amounts["removed_m2"]+=subtract(pre,post).area
+        removal=subtract(pre,post)
+        amounts["removed_m2"]+=removal.area
+        if removal.area>.025:
+            p=dict(id=f"clear-{int(origin[0])}-{int(origin[1])}",typ="Obnovený nezpevněný povrch",
+                   kod="green-cut",area_game=round(removal.area,2))
+            cleared.append(dict(type="Feature",properties=p,geometry=mapping(removal)))
         amounts["reseated_m2"]+=intersection(owned,pre).area
     spec["paving"]=pack(compiled)
     # Keep untouched nodes, but replace every changed tile's shared subgrade.
@@ -156,4 +165,4 @@ def merge(spec, records, prior):
         if g.area>.02:
             p={**records_by_id[id],"status":"Použito","area_game":round(g.area,2)}
             features.append(dict(type="Feature",properties=p,geometry=mapping(g)))
-    return features,baked_additions,{k:round(v,3) for k,v in amounts.items()}
+    return features,cleared,baked_additions,{k:round(v,3) for k,v in amounts.items()}
