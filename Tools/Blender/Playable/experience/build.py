@@ -89,7 +89,11 @@ def build(source):
  }
  instances(carMesh,distant);drawCars(detailed);drawCarLights(inView)''')
     edit('train.draw([ex,ey,es],f,r,vUp,lensX,lens,span);environment.finish', '''train.draw([ex,ey,es],f,r,vUp,lensX,lens,span);
-   if(vehicleGlass.length)withPanes(()=>{for(const [mesh,poses] of vehicleGlass)rigDraw(mesh,poses)})
+   if(vehicleGlass.length){
+     // V095 draws its sky after the opaque world and restores that program after the train.
+     gl.useProgram(view)
+     withPanes(()=>{for(const [mesh,poses] of vehicleGlass)rigDraw(mesh,poses)})
+   }
    environment.finish''')
     for a,b in [('lamp(1.985,','lamp(2.162,'),('lamp(-1.966,','lamp(-2.154,'),('lamp(-1.971,','lamp(-2.155,'),('lamp(1.989,','lamp(2.167,'),('lamp(-1.968,','lamp(-2.157,')]:edit(a,b)
     edit("function drawActors(span,inView){",read('people.js')+"\nfunction drawActors(span,inView){")

@@ -40,14 +40,19 @@ def package(base, build, gallery, output):
                   'THIRD_PARTY_LICENSES.md': Path('THIRD_PARTY_LICENSES.md').read_bytes()})
     files['SHA256SUMS.txt'] = ''.join(f'{digest(data)}  {name}\n' for name, data in sorted(files.items())).encode()
     archive = output / (label + '.zip')
-    with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=5) as z:
-        for name, data in sorted(files.items()):
-            z.writestr(zipfile.ZipInfo(name, STAMP), data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
-    with zipfile.ZipFile(archive) as z:
-        assert z.testzip() is None
-        for line in z.read('SHA256SUMS.txt').decode().splitlines():
-            sha, name = line.split('  ', 1)
-            assert sha == digest(z.read(name)), name
+    temporary = archive.with_suffix('.partial')
+    try:
+        with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=5) as z:
+            for name, data in sorted(files.items()):
+                z.writestr(zipfile.ZipInfo(name, STAMP), data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
+        with zipfile.ZipFile(temporary) as z:
+            assert z.testzip() is None
+            for line in z.read('SHA256SUMS.txt').decode().splitlines():
+                sha, name = line.split('  ', 1)
+                assert sha == digest(z.read(name)), name
+        temporary.replace(archive)
+    finally:
+        temporary.unlink(missing_ok=True)
     print(f'{len(files)} verified archive entries; {count} unchanged embedded payloads. SHA-256 {digest(target.read_bytes())}')
     print(f'{archive.name} {archive.stat().st_size} bytes')
 
